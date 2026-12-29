@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Tue 29 Dec 21:31 UTC: 2878 prices read, 72 matches priced, 58 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Tue 29 Dec 21:42 UTC: 2878 prices read, 73 matches priced, 58 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -36,7 +36,8 @@ No finished matches yet.
 | Wed 30 Dec 01:30 | Pierre Delage v Alexander Chang | M25 Bali | 48% | 49% | **49%** | 68% |  |
 | Wed 30 Dec 01:30 | Arjun Mehrotra v Robert Strombachs | M25 Bali | 3% | 3% | **3%** | 4% |  |
 | Wed 30 Dec 02:00 | Muhamad Rifqi Fitriadi v Nicholas Ionel | M25 Bali | 74% | 74% | **74%** | 77% |  |
-| Wed 30 Dec 02:10 | Shohei Chikami v Shion Yamada | UTR PTT Saitama Men 01 | 49% | 50% | **50%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 02:00 | Adrian Arcon v Jack Bruce-Smith | UTR PTT Melbourne Men 01 | 16% | 16% | **16%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 02:10 | Shohei Chikami v Shion Yamada | UTR PTT Saitama Men 01 | 49% | 49% | **49%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 04:00 | Pierre Yves Bailly v Ryotaro Taguchi | M25 Bali | 66% | 66% | **67%** | 71% |  |
 | Wed 30 Dec 04:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | W35 Pune | 86% | 86% | **85%** | 80% |  |
 | Wed 30 Dec 04:00 | Sandeepti Singh Rao v Sonal Patil | W35 Pune | 66% | 62% | **63%** | 69% |  |
@@ -67,8 +68,7 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Samir Hamza Reguig v Giovanni Ciocca | M15 Monastir | 84% | 84% | **83%** | 67% |  |
 | Wed 30 Dec 11:00 | Kylian Collignon v Ivan Dorokhov | M15 Monastir | 86% | 86% | **87%** | 88% |  |
 | Wed 30 Dec 11:00 | Mohamed Ali Abibsi v Timofei Derepasko | M15 Monastir | 25% | 25% | **25%** | 28% |  |
-| Wed 30 Dec 11:00 | Kasra Rahmani v Sebastian Heinrich | M15 Monastir | 98% | 97% | **96%** | 94% |  |
 
-Chances are for the first-named player. 72 matches in all.
+Chances are for the first-named player. 73 matches in all.
 
-Ledger: 148 lines, last fingerprint `ff98d5c23578af2c`.
+Ledger: 150 lines, last fingerprint `242972e9b4478efb`.

@@ -27,12 +27,16 @@ Once a day it fetches the new results and learns again.
 | `RESEARCHER.md` `paper/research/` | how matches are researched, and the notes |
 | `TEST_RULES.md` `EXPERIMENTS.md` `LIVE_RULES.md` | marks set first, everything tried, how live bets are chosen |
 
-## Running it on a computer
-    pip install -r requirements.txt
-    python first_time.py          once, about ten minutes
-    python desk.py once           one round
-    python desk.py run 24         rounds for a day
-On Windows `install_task.ps1` keeps it going and `install_task.ps1 -Remove` stops it.
+## Running it on a Windows computer
+    powershell -ExecutionPolicy Bypass -File setup_windows.ps1
+does everything: its own Python folder, the match history, the learning, the tests, taking the ledger over from any other desk, one real
+round, and one scheduled task, `GenesisTennis-Desk`, every ten minutes. About half an hour, and safe to run again: that is also how the
+computer takes newer code (`git pull` is `python desk.py update` here). `install_task.ps1 -Remove` stops it.
+
+**Only one computer may write the ledger.** `paper/desk_owner.json` on GitHub names it. Any other desk reads that before each round and
+stops by itself. The computer sends up the ledger, the page and research notes, never code, and signs them "Genesis Tennis desk".
+
+By hand, on any computer: `pip install -r requirements.txt`, `python first_time.py`, then `python desk.py once` or `python desk.py run 24`.
 
 ## If something looks wrong
 The top of the page shows the last round and any price source that failed. The page is renewed when a bet, forecast or result is written, and at least once an hour. More than two hours old: it has stopped.

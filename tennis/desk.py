@@ -2,6 +2,9 @@
 
     python desk.py once            one round
     python desk.py run 24          rounds for 24 hours: every 10 minutes, every 4 when a match with a bet is near its start
+    python desk.py run 1 --desk=pc --push    the same, as the desk named "pc", with the record pushed to GitHub
+    python desk.py claim --desk=pc take the ledger over from any other desk
+    python desk.py update          bring this folder, code included, level with GitHub
     python desk.py teach           refresh the data and teach the models again (also done by itself when the brain is a day old)
 
 Paper only. Nothing here can log in anywhere, place a bet or move money."""
@@ -30,6 +33,7 @@ import results
 HERE = Path(__file__).resolve().parent
 STATE, BEAT, LOCK = feeds.LIVE / 'state.json', feeds.LIVE / 'desk.json', feeds.LIVE / 'desk.lock'
 RESEARCH = HERE / 'paper' / 'research'
+DESK, PUSH = os.environ.get('GENESIS_TENNIS_DESK', 'cloud'), os.environ.get('GENESIS_TENNIS_PUSH') == '1'
 HOURS, CAUGHT, BRAIN_AGE = 96, 3., 24                           # look this far ahead; a price first seen within this many hours of a poll without it is an opening price
 CODE = ['brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'ledger.py', 'level.py', 'model.py', 'players.py', 'points.py', 'price.py', 'ratings.py', 'results.py']
 hours = lambda a, b: (a - b).total_seconds() / 3600
@@ -307,19 +311,94 @@ def ready_brain():
     return b, d, players.Players(d), players.events_table(d)
 
 
-def push():
-    """Commit and push paper/ only, when asked to with GENESIS_TENNIS_PUSH=1. The push dates the record from outside this computer."""
-    if os.environ.get('GENESIS_TENNIS_PUSH') != '1':
-        return
-    g = lambda *a: subprocess.run(['git', '-C', str(HERE), *a], capture_output=True, text=True, timeout=120)
-    g('add', 'paper')
-    if g('diff', '--cached', '--quiet', '--', 'paper').returncode == 0:
-        return
+def git(*a, **env):
+    return subprocess.run(['git', '-C', str(HERE), *a], capture_output=True, text=True, encoding='utf-8', timeout=180, env={**os.environ, 'GIT_TERMINAL_PROMPT': '0', 'GCM_INTERACTIVE': 'never', **env}, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+
+
+def upstream():
+    """the branch this folder was cloned from, newly fetched; None when offline"""
+    b = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
+    return 'refs/remotes/origin/' + b if git('fetch', '-q', 'origin', b + ':refs/remotes/origin/' + b).returncode == 0 else None
+
+
+def mine():
+    """Only one desk may write the ledger. paper/desk_owner.json on GitHub names it; any other desk stops by itself at its next round."""
+    if not PUSH:
+        return True
+    up = upstream()
+    r = git('show', up + ':./paper/desk_owner.json') if up else None
+    return r is None or r.returncode != 0 or json.loads(r.stdout).get('desk') == DESK
+
+
+def send(up, files, message):
+    """One commit on top of what GitHub has now, holding only these files. Nothing is ever removed there, and this computer's code is never changed."""
+    index = {'GIT_INDEX_FILE': str(feeds.LIVE / 'push.index')}
+    git('read-tree', up, **index)
+    git('add', '--ignore-removal', '--', *[f for f in files if (HERE / f).exists()], **index)
+    tree = git('write-tree', **index).stdout.strip()
+    if not tree or tree == git('rev-parse', up + '^{tree}').stdout.strip():
+        return True
+    who = {k: v for r in ('AUTHOR', 'COMMITTER') for k, v in (('GIT_%s_NAME' % r, 'Genesis Tennis desk'), ('GIT_%s_EMAIL' % r, 'desk@genesis-tennis.invalid'))}      # never the owner's own name or address
     extra = os.environ.get('GENESIS_TENNIS_TRAILER', '')
-    c = g('commit', '-q', '-m', 'paper(tennis): ledger and page' + ('\n\n' + extra if extra else ''), '--', 'paper')
-    p = g('push', '-q', 'origin', 'HEAD')
-    if c.returncode or p.returncode:
-        print('push failed:', (c.stderr + p.stderr)[-300:])
+    c = git('commit-tree', tree, '-p', up, '-m', message + ('\n\n' + extra if extra else ''), **who).stdout.strip()
+    p = git('push', '-q', 'origin', c + ':refs/heads/' + up.rsplit('origin/', 1)[1])
+    if p.returncode:
+        print('push failed:', p.stderr[-300:])
+        return False
+    if git('rev-parse', 'HEAD').stdout.strip() == git('rev-parse', c + '^').stdout.strip():        # nothing else has changed: keep this folder level with GitHub
+        git('reset', '-q', '--soft', c)
+        git('reset', '-q', '--', 'paper')
+    return True
+
+
+def push():
+    """Put the ledger, the page and the research notes on GitHub, when asked to with --push. The push dates the record from outside this computer."""
+    if not PUSH:
+        return True
+    up = upstream()
+    if up is None:
+        print('offline: the record will be pushed later')
+        return False
+    there = git('show', up + ':./paper/ledger.jsonl')
+    here = ledger.FILE.read_text(encoding='utf-8') if ledger.FILE.exists() else ''
+    if there.returncode == 0 and not here.startswith(there.stdout):
+        print('push refused: GitHub has ledger lines this computer does not. Two desks have been writing.')
+        return False
+    return send(up, ['paper/ledger.jsonl', 'paper/PAGE.md', 'paper/research'], 'paper(tennis): ledger and page')
+
+
+def fresh_notes():
+    """research notes written elsewhere arrive through GitHub; code never does"""
+    if PUSH:
+        git('restore', '--source=refs/remotes/origin/' + git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip(), '--worktree', '--', 'paper/research')
+
+
+def claim():
+    """Make this desk the only one allowed to write. The other one finishes its round, sees the new name and stops."""
+    up = upstream()
+    if up is None:
+        raise SystemExit('cannot reach GitHub: nothing claimed')
+    (HERE / 'paper' / 'desk_owner.json').write_text(json.dumps({'desk': DESK}) + '\n', encoding='utf-8', newline='\n')
+    if not send(up, ['paper/desk_owner.json'], 'paper(tennis): the ledger moves to the desk named ' + DESK) or not mine():
+        git('checkout', '-q', '--', 'paper/desk_owner.json')
+        raise SystemExit('this computer cannot push to GitHub: nothing claimed')
+    print('the ledger now belongs to the desk named', DESK)
+
+
+def update():
+    """Bring this folder level with GitHub, code included. Refuses unless every ledger line here is already there."""
+    up = upstream()
+    if up is None:
+        raise SystemExit('cannot reach GitHub: nothing updated')
+    there, here = git('show', up + ':./paper/ledger.jsonl').stdout, ledger.FILE.read_text(encoding='utf-8') if ledger.FILE.exists() else ''
+    if not there.startswith(here):
+        raise SystemExit('this computer has ledger lines GitHub does not: push them first')
+    git('checkout', '-q', up, '--', 'paper')
+    r = git('merge', '-q', '--ff-only', up)
+    if r.returncode:
+        raise SystemExit('could not update: ' + r.stderr[-300:])
+    ledger.read()
+    print('up to date at', git('rev-parse', '--short', 'HEAD').stdout.strip())
 
 
 def pause(view):
@@ -329,10 +408,23 @@ def pause(view):
 
 
 def main():
+    global DESK, PUSH
+    flags = [a for a in sys.argv if a.startswith('--')]
+    sys.argv = [a for a in sys.argv if not a.startswith('--')]
+    DESK, PUSH = next((a[7:] for a in flags if a.startswith('--desk=')), DESK), PUSH or '--push' in flags
     what = sys.argv[1] if len(sys.argv) > 1 else 'once'
     if what == 'teach':
         return brain.teach()
+    if what in ('claim', 'update', 'owner'):
+        PUSH = True
+        feeds.LIVE.mkdir(parents=True, exist_ok=True)
+        return print('mine' if mine() else 'not mine') if what == 'owner' else {'claim': claim, 'update': update}[what]()
     LOCK.parent.mkdir(parents=True, exist_ok=True)
+    if sys.stdout is None:                                       # started by Windows without a window: talk to a file, kept small
+        log = LOCK.parent / 'desk.log'
+        sys.stdout = sys.stderr = open(log, 'w' if log.exists() and log.stat().st_size > 5_000_000 else 'a', encoding='utf-8', buffering=1)
+    if not mine():
+        raise SystemExit('the ledger belongs to another desk now (paper/desk_owner.json): stopping')
     if LOCK.exists() and time.time() - LOCK.stat().st_mtime < 1500:
         raise SystemExit('another desk is running')
     end = time.time() + 3600 * float(sys.argv[2] if len(sys.argv) > 2 else 24) if what == 'run' else 0
@@ -340,7 +432,11 @@ def main():
         LOCK.write_text(str(os.getpid()))
         kit = ready_brain()
         while True:
+            if not mine():
+                print('another desk has taken over the ledger: stopping')
+                break
             try:
+                fresh_notes()
                 view, _ = round_once(*kit)
                 push()                                           # does nothing when neither the ledger nor the page changed
             except Exception:

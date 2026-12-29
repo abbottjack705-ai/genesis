@@ -21,7 +21,8 @@ if __name__ == '__main__':
         time.sleep(.7)
     if not data.SACK.exists():
         data.SACK.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(['git', 'clone', '--depth', '1', 'https://github.com/aneeshers/tennis-sackmann-archive.git', str(data.SACK)], check=True)
+        subprocess.run(['git', 'clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', 'https://github.com/aneeshers/tennis-sackmann-archive.git', str(data.SACK)], check=True)
+        subprocess.run(['git', '-C', str(data.SACK), 'sparse-checkout', 'set', 'atp', 'wta'], check=True)
     import desk
     sys.argv = ['desk.py', 'teach']
     desk.main()

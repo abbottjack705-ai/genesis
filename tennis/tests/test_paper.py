@@ -1,0 +1,195 @@
+"""Prices, bets, settlement, the ledger, the guards, and one whole life of a bet with invented matches."""
+import json
+import math
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import data
+import decide
+import feeds
+import ledger
+import players
+import price
+import proof
+
+B = price.Book(.62, .63, .07)
+ALL = [('win', 1), ('win', 2), ('set', 1, 1), ('set', 2, 2), ('score', 2, 0), ('score', 1, 2), ('sets', 'over', 2.5), ('sethcap', 1, -1.5), ('sethcap', 2, 1.5), ('total', 'over', 21.5), ('total', 'under', 22.0), ('hcap', 1, -3.5), ('hcap', 2, 3.0), ('player', 1, 'over', 12.5),
+       ('player', 2, 'under', 9.5), ('set1total', 'over', 9.5), ('set1hcap', 1, -1.5), ('nil', 'yes'), ('odd', 'odd')]
+
+
+@pytest.mark.parametrize('bet', ALL)
+def test_every_bet_has_a_whole_set_of_chances_and_an_opposite(bet):
+    c = B.chance(bet)
+    assert abs(sum(c) - 1) < 1e-6 and min(c) >= 0
+    o = feeds._other(bet)
+    if o:
+        x = B.chance(o)
+        assert abs(x[0] - c[2]) < 1e-6 and abs(x[1] - c[1]) < 1e-6
+        assert feeds._other(o) == bet
+    assert price.mirror(price.mirror(bet)) == bet
+    M = price.Book(.38, .63, .07).chance(price.mirror(bet))         # listed the other way round: the same bet, the same chance
+    assert abs(M[0] - c[0]) < 3e-3
+    assert isinstance(price.words(bet, 'A', 'B'), str)
+
+
+@pytest.mark.parametrize('bet', ALL)
+def test_settling_one_side_settles_the_other(bet):
+    for sets, st in [([(6, 4), (3, 6), (7, 6)], 'done'), ([(6, 0), (6, 2)], 'done'), ([(4, 6), (6, 7)], 'done'), ([(6, 3), (2, 1)], 'ret'), ([(3, 2)], 'ret'), ([], 'wo')]:
+        v = price.settle(bet, sets, st)
+        turned = [(y, x) for x, y in sets]
+        assert price.settle(price.mirror(bet), turned, st) == v
+        if feeds._other(bet):
+            assert price.settle(feeds._other(bet), sets, st) == -v
+        if st == 'wo':
+            assert v == 0
+
+
+def test_settling_by_hand():
+    s, done = [(6, 4), (3, 6), (7, 6)], 'done'                      # 16 games to 16
+    say = lambda bet, sets=s, st=done, **k: price.settle(bet, sets, st, **k)
+    assert say(('win', 1)) == 1 and say(('score', 2, 1)) == 1 and say(('score', 2, 0)) == -1
+    assert say(('total', 'over', 31.5)) == 1 and say(('total', 'over', 32.0)) == 0 and say(('total', 'under', 31.5)) == -1
+    assert say(('hcap', 1, -.5)) == -1 and say(('hcap', 2, .5)) == 1 and say(('hcap', 1, 0.0)) == 0
+    assert say(('sets', 'over', 2.5)) == 1 and say(('sethcap', 1, -1.5)) == -1 and say(('player', 2, 'over', 15.5)) == 1
+    assert say(('set', 3, 1)) == 1 and say(('set', 2, 1)) == -1 and say(('set1total', 'over', 9.5)) == 1 and say(('set1hcap', 1, -2.5)) == -1
+    assert say(('odd', 'even')) == 1 and say(('nil', 'no')) == 1
+    stopped = [(6, 3), (2, 1)]
+    assert say(('win', 2), stopped, 'ret', winner=2) == 1             # the leader retired: the other player went through
+    assert say(('win', 2), [(3, 2)], 'ret', winner=2) == 0            # no full set: returned
+    assert say(('set', 1, 1), stopped, 'ret') == 1 and say(('set', 2, 1), stopped, 'ret') == 0
+    assert say(('total', 'over', 18.5), stopped, 'ret') == 0
+
+
+def test_fair_prices():
+    assert abs(price.fair(1.9, 1.9) - .5) < 1e-9
+    p = price.fair(1.25, 4.2)
+    assert 1 / 1.25 / (1 / 1.25 + 1 / 4.2) < p < 1 / 1.25                # the cut falls harder on the outsider
+    assert abs(p + price.fair(4.2, 1.25) - 1) < 1e-9
+    assert abs(feeds.american(-150) - 1.66667) < 1e-4 and feeds.american(150) == 2.5
+    s = price.strength(.62, 22.5, .5, .07)
+    a, _, b = price.points.Joint(.62, s, .07).total(22.5)
+    assert abs(a / (a + b) - .5) < 2e-3
+
+
+def quote(venue, bet, odds, size=500., **k):
+    return dict(venue=venue, event='1', bet=bet, odds=odds, raw=odds, size=size, ref='1|buy', receipt='x', seen='t', **k)
+
+
+def facts(final=.5, now=.5, **k):
+    m, o = price.Book(now, .63, .07), price.Book(final, .63, .07)
+    return dict(dict(exact={}, market=m, ours=o, now=now, final=final, fresh=0., rated=True, level='tour', source='pinnacle', best_of=3, minutes=600, stop=False, reason=False, failed=()), **k)
+
+
+def test_decisions():
+    j = lambda q, f: (lambda r: (r['decision'], r.get('rule'), r['why']))(decide.judge(q, f))
+    assert j(quote('pinnacle', ('win', 1), 2.0), facts(.515, fresh=1.))[:2] == ('BET', 'OPEN')
+    assert j(quote('pinnacle', ('win', 1), 2.0), facts(.512, fresh=.5)) == ('PASS', None, 'NOT_ENOUGH_VALUE')
+    assert j(quote('smarkets', ('win', 1), 2.05), facts())[:2] == ('BET', 'GAP')
+    assert j(quote('smarkets', ('win', 1), 2.05), facts(.48))[0] == 'PASS'                          # a good price that our own view is against
+    assert j(quote('smarkets', ('win', 1), 2.05), facts(source='smarkets', final=.49))[0] == 'PASS'   # a venue cannot be better than itself
+    assert j(quote('smarkets', ('win', 1), 2.05, size=5.), facts())[2] == 'NOT_ENOUGH_MONEY_ON_OFFER'
+    assert j(quote('smarkets', ('win', 1), 2.6), facts())[2] == 'PRICE_TOO_GOOD'
+    assert j(quote('smarkets', ('win', 1), 2.05), facts(stop=True))[2] == 'STOPPED_BY_RESEARCH'
+    assert j(quote('smarkets', ('win', 1), 2.05), facts(minutes=1))[2] == 'TOO_CLOSE_TO_START'
+    assert j(quote('smarkets', ('total', 'over', 22.5), 2.6), facts(best_of=5))[0] == 'PASS'
+    assert j(quote('smarkets', ('total', 'over', 21.25), 2.0), facts())[2] == 'QUARTER_LINE'
+    assert j(quote('smarkets', ('odd', 'odd'), 2.2), facts())[2] == 'KIND_NOT_BET'
+    assert j(quote('pinnacle', ('win', 1), 2.0), facts(.53, fresh=1., level='itf'))[0] == 'PASS'         # our own view failed the exam at ITF level
+    assert j(quote('smarkets', ('win', 1), 2.05), facts(level='itf'))[:2] == ('BET', 'GAP')              # a better price than the sharp one is not our view
+    s1 = ('set1total', 'over', 9.5)
+    assert j(quote('smarkets', s1, 2.7), facts(failed={'set1total'}))[0] == 'PASS' and j(quote('smarkets', s1, 2.1), facts(failed={'set1total'}, exact={s1: .5}))[:2] == ('BET', 'GAP')
+    a = [decide.judge(quote(v, b, o), facts()) for v, b, o in [('smarkets', ('win', 1), 2.05), ('smarkets', ('set', 1, 1), 2.13), ('smarkets', ('total', 'over', 21.5), 2.6), ('kalshi', ('win', 1), 2.06), ('polymarket', ('win', 1), 2.07)]]
+    got = [(x['venue'], x['bet'][0]) for x in decide.choose(a) if x['decision'] == 'BET']
+    assert got.count(('smarkets', 'win')) == 1 and ('smarkets', 'set') not in got and ('polymarket', 'win') in got and ('kalshi', 'win') not in got
+    assert not [x for x in decide.choose([decide.judge(quote('smarkets', ('win', 1), 2.05), facts())], {('uk', 'winner')}) if x['decision'] == 'BET']
+
+
+def test_ledger_can_only_grow(tmp_path):
+    p = tmp_path / 'l.jsonl'
+    ledger.add([('note', {'x': 1}), ('note', {'x': 'é'})], p)
+    ledger.add([('note', {'x': 3})], p)
+    assert [r['x'] for r in ledger.read(p)] == [1, 'é', 3] and [r['n'] for r in ledger.read(p)] == [1, 2, 3]
+    lines = p.read_text(encoding='utf-8').splitlines()
+    for bad in ([lines[0], lines[2]], [lines[0].replace('"x": 1', '"x": 2'), *lines[1:]], [lines[1], lines[0], lines[2]]):
+        q = tmp_path / 'bad.jsonl'
+        q.write_text('\n'.join(bad) + '\n', encoding='utf-8')
+        with pytest.raises(ValueError):
+            ledger.read(q)
+        with pytest.raises(ValueError):
+            ledger.add([('note', {})], q)
+
+
+def test_the_real_ledger_is_whole():
+    book = ledger.read()
+    starts = {}
+    for r in book:
+        if r['kind'] in ('forecast', 'bet'):
+            assert feeds.when(r['at']) < feeds.when(r['start']), 'written after the start'
+            starts[r['match']] = r['start']
+        if r['kind'] == 'bet':
+            assert r['stake'] == 1 and r['odds'] <= r['shown'] + 1e-6 and r['receipt']
+
+
+def test_exam_years_are_shut_without_the_lock(tmp_path, monkeypatch):
+    monkeypatch.setattr(data, 'HERE', tmp_path)
+    monkeypatch.delenv('GENESIS_TENNIS_LIVE', raising=False)
+    data.allowed(2024)
+    with pytest.raises(PermissionError):
+        data.allowed(2025)
+    assert 'sealed' in str(data.folder('vbt', 2025)) and 'sealed' not in str(data.folder('vbt', 2024))
+
+
+def test_scores_are_read_correctly():
+    assert data.parse('6-4 3-6 7-6(5)') == (((6, 4), (3, 6), (7, 6)), 'done')
+    assert data.parse('6-4 2-1 RET')[1] == 'ret' and data.parse('W/O') == ((), 'wo')
+    assert data.legal([(6, 4), (3, 6), (10, 8)], 3) is False and data.legal([(6, 4), (7, 6)], 3) and not data.legal([(6, 4), (4, 6)], 3)
+
+
+def people():
+    day = pd.Timestamp('2026-12-01')
+    names = [(10, 'Carlos Alcaraz'), (11, 'Alexander Zverev'), (12, 'Mischa Zverev'), (13, 'Tomas Martin Etcheverry'), (14, 'Alejandro Davidovich Fokina'), (15, 'Jan-Lennard Struff'), (16, 'Li Wang'), (17, 'Li Wang')]
+    d = pd.DataFrame([dict(tour='atp', day=day, w=a, l=b, w_name=n, l_name=m) for (a, n) in names for (b, m) in names if a != b])
+    return players.Players(d)
+
+
+def test_players_are_found_or_left_alone():
+    p = people()
+    assert p.find('Alcaraz, Carlos', 'atp') == 10 and p.find('C. Alcaraz', 'atp') == 10 and p.find('Tomas Etcheverry', 'atp') == 13 and p.find('Alejandro Davidovich-Fokina', 'atp') == 14 and p.find('Jan Lennard Struff', 'atp') == 15
+    assert p.find('A. Zverev', 'atp') == 11 and p.find('Zverev', 'atp') is None
+    assert p.find('Li Wang', 'atp') is None                             # two people of one name, both playing
+    assert p.find('Maria Alcaraz', 'atp') is None and p.find('Carlos Alcaraz', 'wta') is None
+    assert p.pair('Carlos Alcaraz', 'Alexander Zverev') == ('atp', 10, 11)
+
+
+def test_competitions():
+    e = pd.DataFrame([('atp', 'itf', 'hard', 'M25 Bali', 'm bali', '2026-12-20'), ('wta', 'chall', 'clay', 'W35 Pune', 'w pune', '2026-01-20'), ('atp', 'tour', 'clay', 'Argentina Open - Buenos Aires', 'buenos aires', '2026-02-10'), ('atp', 'chall', 'clay', 'Buenos Aires Challenger', 'buenos aires challenger', '2026-09-10'),
+                      ('atp', 'tour', 'hard', 'United Cup - Australia', 'australia', '2026-01-05')], columns=['tour', 'level', 'surface', 'event', 'city', 'day']).assign(day=lambda x: pd.to_datetime(x.day))
+    c = lambda t, tour: (lambda r: (r['level'], r['code'], r['surface'], r['rated']))(players.competition(t, tour, e))
+    assert c(['ITF Men Bali - R1', 'M25 Bali Round of 32'], 'atp') == ('itf', 4, 'hard', True)
+    assert c(['ITF Women Pune - QF'], 'wta') == ('chall', 9, 'clay', True)
+    assert c(['ATP Challenger Buenos Aires - SF'], 'atp') == ('chall', 10, 'clay', True) and c(['ATP Buenos Aires - R16'], 'atp') == ('tour', 7, 'clay', True)
+    assert c(['United Cup Men Singles - Round Robin'], 'atp') == ('tour', 8, 'hard', True)
+    assert c(['Exhibition Six Kings Slam'], 'atp')[3] is False and c(['ATP Nowhere - R1'], 'atp')[3] is False
+
+
+def test_smarkets_contracts():
+    k = lambda n, c, p=None, cp=None, name='': feeds._smk_bet({'market_type': {'name': n, 'param': p}}, {'contract_type': {'name': c, 'param': cp}, 'name': name})
+    assert k('WINNER_2_WAY', 'PLAYER_B') == ('win', 2) and k('WINNER_SET', 'PLAYER_A', '2') == ('set', 2, 1) and k('CORRECT_SCORE', 'SCORE', cp='1-2') == ('score', 1, 2)
+
+
+def test_a_whole_life():
+    """forecast, bet, close, result: what the page says about it"""
+    st = '2026-12-01T12:00:00+00:00'
+    f = dict(kind='forecast', match='atp:1:2:x', names=['A', 'B'], start=st, open=.5, final=.55, sport=.6, fresh=1., level='tour', best_of=3)
+    b = dict(kind='bet', match='atp:1:2:x', words='A to win', uk=True, rule='GAP')
+    c = dict(kind='close', match='atp:1:2:x', start=st, now=.56, source='pinnacle', minutes_before=5)
+    r = dict(kind='result', match='atp:1:2:x', status='done', winner=1, bets=[dict(uk=True, rule='GAP', outcome=1, profit=1., against_close=.12)])
+    G = proof.gather([f, b, c, r])
+    assert len(G['marks']) == 1 and G['marks'][0]['ours'] < G['marks'][0]['open'] and G['marks'][0]['sharp']
+    assert 'too early' in proof.verdict(G['done']) and '+1.00' in proof.group_line('x', G['done'])
+    good = [dict(outcome=1 if i % 5 < 3 else -1, profit=1. if i % 5 < 3 else -1., against_close=.03 + .001 * (i % 3), start='2026-%02d-15T00:00:00+00:00' % (1 + i % 12)) for i in range(300)]
+    assert proof.verdict(good) == 'passes the live marks' and proof.verdict([dict(z, against_close=-.02, profit=-.1) for z in good]).startswith('losing')

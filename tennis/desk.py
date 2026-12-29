@@ -1,0 +1,319 @@
+"""The paper desk. One round: read every price, recognise the matches, forecast, decide, write down, watch the close, settle, publish the page.
+
+    python desk.py once            one round
+    python desk.py run 24          rounds for 24 hours: every 10 minutes, every 4 when a match with a bet is near its start
+    python desk.py teach           refresh the data and teach the models again (also done by itself when the brain is a day old)
+
+Paper only. Nothing here can log in anywhere, place a bet or move money."""
+import hashlib
+import json
+import os
+import sys
+import time
+import traceback
+from datetime import timedelta
+from pathlib import Path
+
+import pandas as pd
+
+import brain
+import data
+import decide
+import feeds
+import ledger
+import players
+import price
+import proof
+import results
+
+HERE = Path(__file__).resolve().parent
+STATE, BEAT, LOCK = feeds.LIVE / 'state.json', feeds.LIVE / 'desk.json', feeds.LIVE / 'desk.lock'
+RESEARCH = HERE / 'paper' / 'research'
+HOURS, CAUGHT, BRAIN_AGE = 96, 3., 24                           # look this far ahead; a price first seen within this many hours of a poll without it is an opening price
+CODE = ['brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'ledger.py', 'level.py', 'model.py', 'players.py', 'points.py', 'price.py', 'ratings.py', 'results.py']
+hours = lambda a, b: (a - b).total_seconds() / 3600
+
+
+def code():
+    return hashlib.sha256(b''.join((HERE / n).read_bytes() for n in CODE)).hexdigest()[:12]
+
+
+def keep(path, x):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix('.part')
+    tmp.write_text(json.dumps(x, indent=0, default=str), encoding='utf-8')
+    os.replace(tmp, path)
+
+
+def recognise(quotes, people, cache):
+    """quotes -> {pair key: match with every venue's quotes turned to the same side}, and the names nobody could place"""
+    out, lost = {}, {}
+    for q in quotes:
+        k = '%s|%s|%s' % (q.tour, q.a, q.b)
+        if k not in cache:
+            cache[k] = people.pair(q.a, q.b, q.tour)
+        if not cache[k]:
+            lost.setdefault(q.venue, set()).add((q.a, q.b, q.comp))
+            continue
+        tour, x, y = cache[k]
+        a, b, turned = (x, y, False) if x < y else (y, x, True)
+        pair = '%s:%d:%d' % (tour, a, b)
+        m = out.setdefault(pair, {'pair': pair, 'tour': tour, 'a': a, 'b': b, 'names': None, 'starts': {}, 'comps': {}, 'quotes': [], 'best_of': {}})
+        if m['names'] is None or q.venue == 'pinnacle':
+            m['names'] = [q.b, q.a] if turned else [q.a, q.b]
+        m['starts'][q.venue], m['comps'][q.venue] = q.start, q.comp
+        if q.info.get('best_of'):
+            m['best_of'][q.venue] = q.info['best_of']
+        r = q.row()
+        r['bet'] = tuple(price.mirror(q.bet) if turned else q.bet)
+        m['quotes'].append(r)
+    for m in out.values():
+        m['start'] = feeds.when(next(m['starts'][v] for v in ('pinnacle', 'smarkets', 'kalshi', 'polymarket') if v in m['starts'])).isoformat(timespec='seconds')
+    return out, lost
+
+
+def fair_now(m):
+    """(chance side 1 wins, source) from the sharpest two-sided price on offer"""
+    for v in ('pinnacle', 'smarkets', 'polymarket', 'kalshi'):
+        q = [x for x in m['quotes'] if x['venue'] == v and x['bet'][0] == 'win']
+        best = {s: max([x['raw'] for x in q if x['bet'][1] == s], default=0) for s in (1, 2)}
+        if best[1] and best[2] and .97 < 1 / best[1] + 1 / best[2] < 1.09:
+            return (price.fair(best[1], best[2]) if 1 / best[1] + 1 / best[2] > 1 else (1 / best[1]) / (1 / best[1] + 1 / best[2])), v
+    return None, None
+
+
+def notes():
+    """Research notes by pair key. A note may stop a match, or lean on it by a bounded amount; it is sealed in the ledger before it counts."""
+    out = {}
+    for f in sorted(RESEARCH.glob('*.json')) if RESEARCH.exists() else []:
+        try:
+            r = json.loads(f.read_text(encoding='utf-8'))
+            out[r['pair']] = {'file': f.name, 'sha': hashlib.sha256(f.read_bytes()).hexdigest(), 'stop': bool(r.get('stop')), 'lean': max(-.3, min(.3, float(r.get('lean', 0)))), 'why': str(r.get('why', ''))[:400]}
+        except Exception:
+            print('unreadable research note', f.name)
+    return out
+
+
+def books(m, p, serve, total=None):
+    """The market's own joint table and ours. total = (line, chance of over) at the sharp book."""
+    sd = brain.spread(m['tour'], m['comp']['level'])
+    s = price.strength(p, *total, sd, m['bo']) if total else serve
+    return s, price.Book(p, s, sd, m['bo'])
+
+
+def near_total(exact):
+    t = [(abs(v - .5), b[2], v) for b, v in exact.items() if b[0] == 'total' and b[1] == 'over' and b[2] % 1 == .5]
+    return min(t)[1:] if t else None
+
+
+def round_once(b=None, d=None, people=None, events=None, say=print):
+    t0, now = time.time(), feeds.now()
+    st = json.loads(STATE.read_text()) if STATE.exists() else {'matches': {}, 'names': {}, 'polls': {}}
+    quotes, failed = feeds.capture()
+    m_all, lost = recognise(quotes, people, st['names'])
+    book, sealed = ledger.read(), notes()
+    by_key = {}
+    for m in m_all.values():                                      # the same two players met again days later are another match
+        old = [k for k, s in st['matches'].items() if k.startswith(m['pair'] + ':') and abs(hours(feeds.when(s['start']), feeds.when(m['start']))) < 60]
+        m['key'] = old[-1] if old else '%s:%s' % (m['pair'], m['start'][:10])
+        by_key[m['key']] = m
+    # ---- first sight, and how sure we are that it was the opening price
+    fresh_rows = []
+    for k, m in by_key.items():
+        p, src = fair_now(m)
+        m['now'], m['source'] = p, src
+        c = players.competition(list(m['comps'].values()), m['tour'], events)
+        m.update(comp=c, bo=5 if (m['tour'] == 'atp' and c['level'] == 'slam' and c['code'] >= 4) else 3)
+        if 5 in m['best_of'].values() and c['level'] != 'slam':
+            m['bo'] = 5
+        m['rated'] = bool(c['rated'] and c['level'] != 'team')
+        s = st['matches'].get(k)
+        if s is None and p is not None:
+            last = st['polls'].get(src)
+            caught = src == 'pinnacle' and last is not None and hours(now, feeds.when(last)) <= CAUGHT
+            ahead = hours(feeds.when(m['start']), now)
+            s = st['matches'][k] = {'pair': m['pair'], 'tour': m['tour'], 'a': m['a'], 'b': m['b'], 'names': m['names'], 'start': m['start'], 'first': now.isoformat(timespec='seconds'), 'open': p, 'open_source': src, 'fresh': 1. if caught else .5 if ahead > 18 else .25}
+        if s is not None:
+            if s.get('open_source') != 'pinnacle' and src == 'pinnacle':    # the sharp book has just joined: its first price is the one that counts
+                last = st['polls'].get('pinnacle')
+                s.update(open=p, open_source=src, fresh=1. if last and hours(now, feeds.when(last)) <= CAUGHT else s['fresh'])
+            s['start'], s['names'] = m['start'], m['names']
+            if m['rated'] and s.get('feat_brain') != b['made']:
+                fresh_rows.append(dict(key=k, start=m['start'], tour=m['tour'], level=c['level'], code=c['code'], surface=c['surface'], best_of=m['bo'], event=c['event'], a=m['a'], b=m['b']))
+    # ---- features once for each match and brain
+    folder = feeds.LIVE / 'features'
+    folder.mkdir(parents=True, exist_ok=True)
+    store = folder / ('%s.parquet' % b['made'].replace(':', ''))
+    have = pd.read_parquet(store) if store.exists() else None
+    if fresh_rows:
+        f = brain.features(d, fresh_rows).drop(columns=['sets'])
+        have = f if have is None else pd.concat([have[~have.key.isin(f.key)], f], ignore_index=True)
+        have.to_parquet(store)
+        for r in fresh_rows:
+            st['matches'][r['key']]['feat_brain'] = b['made']
+    ans = {}
+    ready = [k for k, m in by_key.items() if m['now'] is not None and m['rated'] and have is not None and k in set(have.key)]
+    if ready:
+        f = have.set_index('key', drop=False).loc[ready].reset_index(drop=True)
+        z = brain.answer(b, f, [st['matches'][k]['open'] for k in ready], [by_key[k]['now'] for k in ready], [st['matches'][k]['fresh'] for k in ready])
+        ans = {r.key: r for r in z.itertuples()}
+    # ---- decide
+    said = {}
+    taken, bets_open = {}, {}
+    settled = {r['match'] for r in book if r['kind'] == 'result'}
+    closed = {r['match'] for r in book if r['kind'] == 'close'}
+    for r in book:
+        if r['kind'] == 'forecast':
+            said.setdefault(r['match'], []).append(r)
+        if r['kind'] == 'bet':
+            taken.setdefault(r['match'], set()).add((r['group'], r['family']))
+            bets_open.setdefault(r['match'], []).append(r)
+    write, view, why = [], [], {}
+    used = {r['sha256'] for r in book if r['kind'] == 'research'}
+    for k, m in sorted(by_key.items(), key=lambda x: x[1]['start']):
+        start = feeds.when(m['start'])
+        ahead = hours(start, now)
+        if m['now'] is None or not 0 < ahead < HOURS or k in closed:
+            continue
+        s, a, note = st['matches'][k], ans.get(k), sealed.get(m['pair'])
+        exact = decide.sharp(m['quotes'])
+        total = near_total(exact)
+        final = a.final if a else m['now']
+        plain = final
+        if note:
+            final = decide.S(decide.L(final) + .5 * note['lean'])
+            if note['sha'] not in used:
+                write.append(('research', {'match': k, 'names': m['names'], 'sha256': note['sha'], 'file': note['file'], 'stop': note['stop'], 'lean': note['lean'], 'why': note['why']}))
+                used.add(note['sha'])
+        serve = a.serve if a else .635 if m['tour'] == 'atp' else .565
+        s_mk, market = books(m, m['now'], serve, total)
+        sd = brain.spread(m['tour'], m['comp']['level'])
+        ours = price.Book(final, .75 * s_mk + .25 * serve, sd, m['bo'])
+        facts = dict(exact=exact, market=market, ours=ours, now=m['now'], final=final, fresh=s['fresh'], rated=bool(a), level=m['comp']['level'], source=m['source'], best_of=m['bo'], minutes=ahead * 60, stop=bool(note and note['stop']), reason=bool(note and note['lean']), failed=proof.failed_kinds())
+        if not a and m['bo'] == 3 and total is None:
+            facts['source'] = 'none' if m['source'] != 'pinnacle' else 'pinnacle'
+        judged = decide.choose([decide.judge(q, facts) for q in m['quotes']], taken.get(k, ()))
+        for j in judged:
+            why[j['why']] = why.get(j['why'], 0) + 1
+        # every match is forecast in writing: at first sight, and again when the view has moved
+        last = said.get(k, [None])[-1]
+        row = {'match': k, 'names': m['names'], 'start': m['start'], 'tour': m['tour'], 'level': m['comp']['level'], 'event': m['comp']['event'], 'surface': m['comp']['surface'], 'round': m['comp']['code'], 'best_of': m['bo'], 'source': m['source'], 'open': round(s['open'], 4), 'fresh': s['fresh'],
+               'now': round(m['now'], 4), 'sport': round(a.sport, 4) if a else None, 'settle': round(a.settle, 4) if a else None, 'final': round(final, 4), 'before_research': round(plain, 4), 'serve_market': round(s_mk, 4) if total else None, 'serve_ours': round(serve, 4) if a else None,
+               'assumed': m['comp']['guess'], 'brain': b['made'], 'code': code()}
+        go = [j for j in judged if j['decision'] == 'BET']
+        if last is None or abs(decide.L(final) - decide.L(last['final'])) > .08 or go:
+            write.append(('forecast', row))
+        for j in go:
+            j = {x: y for x, y in j.items() if x not in ('decision', 'why')}
+            write.append(('bet', {'match': k, 'names': m['names'], 'start': m['start'], 'words': price.words(j['bet'], *m['names']), 'uk': j['venue'] in feeds.UK, 'stake': 1, **j, 'code': code()}))
+            bets_open.setdefault(k, []).append({'bet': list(j['bet'])})
+        view.append(dict(row, judged=judged))
+        # the running picture of the close
+        if m['source'] == 'pinnacle' or s.get('last', {}).get('source') != 'pinnacle':
+            fair = {}
+            for z in bets_open.get(k, []):
+                bt = tuple(z['bet'])
+                c = market.chance(bt)
+                x = exact.get(bt, (m['now'] if bt == ('win', 1) else 1 - m['now']) if bt[0] == 'win' else c[0] / (1 - c[1]))
+                fair[json.dumps(bt)] = [round(x, 4), round(c[1], 4), 'exact' if bt in exact or bt[0] == 'win' else 'table']
+            s['last'] = {'at': now.isoformat(timespec='seconds'), 'now': round(m['now'], 4), 'source': m['source'], 'serve': round(s_mk, 4) if total else None, 'fair': fair}
+    # ---- closes: the last picture taken before the start
+    for k, s in st['matches'].items():
+        if k in said and k not in closed and hours(now, feeds.when(s['start'])) >= 0 and 'last' in s:
+            write.append(('close', {'match': k, 'names': s['names'], 'start': s['start'], 'minutes_before': round(60 * hours(feeds.when(s['start']), feeds.when(s['last']['at']))), **{x: s['last'][x] for x in ('at', 'now', 'source', 'serve', 'fair')}} | {'taken_at': s['last']['at']}))
+            closed.add(k)
+    write = [(kind, {x: y for x, y in r.items() if not (kind == 'close' and x == 'at')}) for kind, r in write]
+    write += settle_all(book + [dict(r, kind=k) for k, r in write], settled, people, now)
+    ledger.add(write)
+    for v in feeds.SOURCES:
+        if v not in failed:
+            st['polls'][v] = now.isoformat(timespec='seconds')
+    st['matches'] = {k: s for k, s in st['matches'].items() if hours(now, feeds.when(s['start'])) < 24 * 20}
+    keep(STATE, st)
+    keep(feeds.LIVE / 'unmatched.json', {v: sorted(map(list, x)) for v, x in lost.items()})
+    keep(feeds.LIVE / 'view.json', view)
+    beat = {'at': now.isoformat(timespec='seconds'), 'prices': len(quotes), 'matches_known': len(by_key), 'matches_priced': len(view), 'matches_unknown': {v: len(x) for v, x in lost.items()}, 'failed': failed, 'written': {k: sum(x[0] == k for x in write) for k in {x[0] for x in write}}, 'passes': why,
+            'brain': b['made'], 'learnt_through': b['through'], 'seconds': round(time.time() - t0)}
+    keep(BEAT, beat)
+    proof.publish(view, beat)
+    say(json.dumps(beat))
+    return view, beat
+
+
+def settle_all(book, settled, people, now):
+    """Results for matches that should be over. A bet is settled by the exchange that took it; if it says nothing within two days, by the score."""
+    closes = {r['match']: r for r in book if r['kind'] == 'close'}
+    due = {k: r for k, r in closes.items() if k not in settled and hours(now, feeds.when(r['start'])) > 1.25}
+    if not due:
+        return []
+    first = {r['match']: r for r in book if r['kind'] == 'forecast'}
+    days = sorted({(feeds.when(r['start']) + timedelta(days=x)).date() for r in due.values() for x in (0, 1)} & {(now - timedelta(days=x)).date() for x in range(12)})
+    rows = [r for t in {k.split(':')[0] for k in due if first[k]['level'] in ('tour', 'masters', 'slam')} for r in results.espn(days, t)]
+    tab = results.table() if any(hours(now, feeds.when(r['start'])) > 5 for r in due.values()) else pd.DataFrame()
+    out = []
+    for k, c in due.items():
+        tour, a, b, _ = k.split(':')
+        res = results.find({'tour': tour, 'a': int(a), 'b': int(b), 'start': c['start']}, rows, tab, people)
+        late = hours(now, feeds.when(c['start']))
+        if res is None:
+            if late > 24 * 12:
+                out.append(('result', {'match': k, 'names': c['names'], 'status': 'never found', 'winner': None, 'sets': [], 'source': None, 'bets': []}))
+            continue
+        bets, wait = [], False
+        for r in (r for r in book if r['kind'] == 'bet' and r['match'] == k):
+            own = results.verdict(r) if r['venue'] != 'pinnacle' else None
+            if own is None and r['venue'] != 'pinnacle' and late < 48:
+                wait = True
+                break
+            v = own if own is not None else price.settle(tuple(r['bet']), [tuple(z) for z in res['sets']], res['status'], first[k]['best_of'], res['winner'])
+            f = c['fair'].get(json.dumps(tuple(r['bet'])))
+            bets.append({'n': r.get('n'), 'words': r['words'], 'group': r['group'], 'rule': r['rule'], 'uk': r['uk'], 'odds': r['odds'], 'outcome': v, 'profit': round(r['odds'] - 1 if v == 1 else -1. if v == -1 else 0., 4), 'settled_by': r['venue'] if own is not None else 'score',
+                         'against_close': round((1 - f[1]) * (f[0] * r['odds'] - 1), 4) if f else None})
+        if not wait:
+            out.append(('result', {'match': k, 'names': c['names'], 'status': res['status'], 'winner': res['winner'], 'sets': res['sets'], 'source': res['source'], 'bets': bets}))
+    return out
+
+
+def ready_brain():
+    old = not brain.FILE.exists() or time.time() - brain.FILE.stat().st_mtime > BRAIN_AGE * 3600
+    if old:
+        brain.teach()
+    b, d = brain.load()
+    return b, d, players.Players(d), players.events_table(d)
+
+
+def pause(view):
+    """seconds to the next round"""
+    soon = [r for r in view if 0 < hours(feeds.when(r['start']), feeds.now()) < .6]
+    return 240 if soon else 600
+
+
+def main():
+    what = sys.argv[1] if len(sys.argv) > 1 else 'once'
+    if what == 'teach':
+        return brain.teach()
+    LOCK.parent.mkdir(parents=True, exist_ok=True)
+    if LOCK.exists() and time.time() - LOCK.stat().st_mtime < 1500:
+        raise SystemExit('another desk is running')
+    end = time.time() + 3600 * float(sys.argv[2] if len(sys.argv) > 2 else 24) if what == 'run' else 0
+    try:
+        LOCK.write_text(str(os.getpid()))
+        kit = ready_brain()
+        while True:
+            try:
+                view, _ = round_once(*kit)
+            except Exception:
+                traceback.print_exc()
+                view = []
+            LOCK.write_text(str(os.getpid()))
+            if time.time() > end:
+                break
+            time.sleep(pause(view))
+            if time.time() - brain.FILE.stat().st_mtime > BRAIN_AGE * 3600:
+                kit = ready_brain()
+    finally:
+        LOCK.unlink(missing_ok=True)
+
+
+if __name__ == '__main__':
+    main()

@@ -79,7 +79,7 @@ def expected(ch, odds):
 
 def strength(p, line, over, sd, best_of=3):
     """The average serve strength at which our table agrees with the market's own total."""
-    lo, hi = points.SUMS[0] + .03, points.SUMS[-1] - .03
+    lo, hi = .50, points.SUMS[-1] - .03                          # below one half the table is its own mirror image
     for _ in range(18):
         m = (lo + hi) / 2
         a, _, b = points.Joint(p, m, sd, best_of).total(line)

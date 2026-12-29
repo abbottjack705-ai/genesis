@@ -156,6 +156,16 @@ def people():
     return players.Players(d)
 
 
+def test_serve_strength_has_one_meaning():
+    """s and 1 - s are the same match, so ours must stay on the real side of one half before it is averaged with the market's"""
+    import brain
+    a, b = price.points.match(.49, .43, 2, 7), price.points.match(.57, .51, 2, 7)
+    assert abs(a[0] - b[0]).max() < 1e-12
+    assert brain.Strength.FLOOR == .5 and price.strength(.6, 21.5, .30, .08) >= .5
+    if brain.FILE.exists():
+        assert min(brain.pickle.loads(brain.FILE.read_bytes())['level'].start.values()) >= .5
+
+
 def test_players_are_found_or_left_alone():
     p = people()
     assert p.find('Alcaraz, Carlos', 'atp') == 10 and p.find('C. Alcaraz', 'atp') == 10 and p.find('Tomas Etcheverry', 'atp') == 13 and p.find('Alejandro Davidovich-Fokina', 'atp') == 14 and p.find('Jan Lennard Struff', 'atp') == 15
@@ -193,3 +203,31 @@ def test_a_whole_life():
     assert 'too early' in proof.verdict(G['done']) and '+1.00' in proof.group_line('x', G['done'])
     good = [dict(outcome=1 if i % 5 < 3 else -1, profit=1. if i % 5 < 3 else -1., against_close=.03 + .001 * (i % 3), start='2026-%02d-15T00:00:00+00:00' % (1 + i % 12)) for i in range(300)]
     assert proof.verdict(good) == 'passes the live marks' and proof.verdict([dict(z, against_close=-.02, profit=-.1) for z in good]).startswith('losing')
+
+
+def test_close_and_settlement(monkeypatch):
+    """from the last picture to the settled bet, with both sources of scores and an exchange that has its own verdict"""
+    import desk
+    import results
+    from datetime import timedelta
+    now = feeds.now()
+    start = (now - timedelta(hours=8)).isoformat(timespec='seconds')
+    k = 'atp:10:11:x'
+    fair = {json.dumps(('win', 2)): [.55, 0., 'exact'], json.dumps(('hcap', 1, 2.0)): [.5, .1, 'table']}
+    st = {k: {'names': ['A', 'B'], 'start': start, 'last': {'at': (now - timedelta(hours=8, minutes=4)).isoformat(timespec='seconds'), 'now': .45, 'source': 'pinnacle', 'serve': .6, 'fair': fair}},
+          'atp:1:2:y': {'names': ['C', 'D'], 'start': (now + timedelta(hours=1)).isoformat(), 'last': {}}}
+    c = desk.closes(st, {k: 1, 'atp:1:2:y': 1}, set(), now)
+    assert len(c) == 1 and c[0]['minutes_before'] == 4 and desk.closes(st, {k: 1}, {k}, now) == []
+    bet = lambda n, venue, b, odds: dict(kind='bet', n=n, match=k, venue=venue, ref='9|buy', bet=list(b), odds=odds, words='w', group=decide.GROUP[venue], rule='GAP', uk=venue == 'smarkets')
+    book = [dict(kind='forecast', match=k, level='tour', best_of=3), dict(c[0], kind='close'), bet(1, 'pinnacle', ('win', 2), 2.0), bet(2, 'smarkets', ('win', 2), 2.1), bet(3, 'pinnacle', ('hcap', 1, 2.0), 1.9), bet(4, 'kalshi', ('win', 2), 2.2)]
+    monkeypatch.setattr(results, 'espn', lambda days, tour: [dict(a='Alexander Zverev', b='Carlos Alcaraz', sets=[(6, 4), (6, 4)], status='done', winner=1, when=start, source='espn', receipt='r')])
+    monkeypatch.setattr(results, 'table', lambda: pd.DataFrame())
+    monkeypatch.setattr(results, 'verdict', lambda b: None if b['venue'] == 'smarkets' else .5)
+    assert desk.settle_all(book, set(), people(), now) == []                 # the exchange has not spoken yet: wait
+    monkeypatch.setattr(results, 'verdict', lambda b: 1 if b['venue'] == 'smarkets' else .5)
+    (kind, r), = desk.settle_all(book, set(), people(), now)
+    assert kind == 'result' and r['winner'] == 2 and r['sets'] == [[4, 6], [4, 6]]      # turned to our own order of players
+    b = {x['n']: x for x in r['bets']}
+    assert b[1]['profit'] == 1. and abs(b[1]['against_close'] - .1) < 1e-9 and b[2]['settled_by'] == 'smarkets' and abs(b[2]['profit'] - 1.1) < 1e-9
+    assert b[3]['outcome'] == -1 and abs(b[3]['against_close'] - .9 * (.5 * 1.9 - 1)) < 1e-4 and abs(b[4]['profit'] - .1) < 1e-9
+    assert desk.settle_all(book, {k}, people(), now) == []

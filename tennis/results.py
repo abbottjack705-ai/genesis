@@ -79,7 +79,7 @@ def find(match, rows, tab, people):
 
 
 def verdict(bet):
-    """The exchange's own settlement of this very bet: 1 won, -1 lost, 0 returned, a fraction if settled in between; None if not settled yet."""
+    """The exchange's own settlement of this very bet: 1 won, -1 lost, 0 returned, or what one share paid (between 0 and 1) if it was settled in between; None if not settled yet."""
     ref, side = bet['ref'].rsplit('|', 1)
     try:
         if bet['venue'] == 'smarkets':
@@ -90,13 +90,16 @@ def verdict(bet):
         if bet['venue'] == 'kalshi':
             k = feeds.ask('https://api.elections.kalshi.com/trade-api/v2/markets/' + ref, 'kalshi_result')[0]['market']
             r = k.get('result')
-            return None if r not in ('yes', 'no') else 1 if r == side else -1
+            if r in ('yes', 'no'):
+                return 1 if r == side else -1
+            v = k.get('settlement_value_dollars')                    # a walkover pays half
+            return None if v in (None, '') or k.get('status') not in ('settled', 'finalized', 'determined') else float(v) if side == 'yes' else 1 - float(v)
         if bet['venue'] == 'polymarket':
             k = feeds.ask('https://gamma-api.polymarket.com/markets/' + ref, 'polymarket_result')[0]
             if not k.get('closed') or k.get('umaResolutionStatus') not in ('resolved', None) and k.get('resolutionStatus') != 'resolved':
                 return None
             p = float(json.loads(k['outcomePrices'])[int(side)])
-            return 1 if p > .99 else -1 if p < .01 else None
+            return 1 if p > .99 else -1 if p < .01 else p              # called off: pays the last fair price
     except Exception:
         return None
     return None

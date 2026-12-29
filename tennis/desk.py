@@ -8,6 +8,7 @@ Paper only. Nothing here can log in anywhere, place a bet or move money."""
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import time
 import traceback
@@ -192,6 +193,7 @@ def round_once(b=None, d=None, people=None, events=None, say=print):
         facts = dict(exact=exact, market=market, ours=ours, now=m['now'], final=final, fresh=s['fresh'], rated=bool(a), level=m['comp']['level'], source=m['source'], best_of=m['bo'], minutes=ahead * 60, stop=bool(note and note['stop']), reason=bool(note and note['lean']), failed=proof.failed_kinds())
         if not a and m['bo'] == 3 and total is None:
             facts['source'] = 'none' if m['source'] != 'pinnacle' else 'pinnacle'
+        others = [price.fair(x, y) for x, y in ((max([q['raw'] for q in m['quotes'] if q['venue'] == v and q['bet'] == ('win', s2)], default=0) for s2 in (1, 2)) for v in feeds.SOURCES if v != m['source']) if x and y and .97 < 1 / x + 1 / y < 1.09]
         judged = decide.choose([decide.judge(q, facts) for q in m['quotes']], taken.get(k, ()))
         for j in judged:
             why[j['why']] = why.get(j['why'], 0) + 1
@@ -205,7 +207,7 @@ def round_once(b=None, d=None, people=None, events=None, say=print):
             write.append(('forecast', row))
         for j in go:
             j = {x: y for x, y in j.items() if x not in ('decision', 'why')}
-            write.append(('bet', {'match': k, 'names': m['names'], 'start': m['start'], 'words': price.words(j['bet'], *m['names']), 'uk': j['venue'] in feeds.UK, 'stake': 1, **j, 'code': code()}))
+            write.append(('bet', {'match': k, 'names': m['names'], 'start': m['start'], 'words': price.words(j['bet'], *m['names']), 'uk': j['venue'] in feeds.UK, 'stake': 1, **j, 'other_venues_say': round(sum(others) / len(others), 4) if others else None, 'code': code()}))
             bets_open.setdefault(k, []).append({'bet': list(j['bet'])})
         view.append(dict(row, judged=judged))
         # the running picture of the close
@@ -217,12 +219,8 @@ def round_once(b=None, d=None, people=None, events=None, say=print):
                 x = exact.get(bt, (m['now'] if bt == ('win', 1) else 1 - m['now']) if bt[0] == 'win' else c[0] / (1 - c[1]))
                 fair[json.dumps(bt)] = [round(x, 4), round(c[1], 4), 'exact' if bt in exact or bt[0] == 'win' else 'table']
             s['last'] = {'at': now.isoformat(timespec='seconds'), 'now': round(m['now'], 4), 'source': m['source'], 'serve': round(s_mk, 4) if total else None, 'fair': fair}
-    # ---- closes: the last picture taken before the start
-    for k, s in st['matches'].items():
-        if k in said and k not in closed and hours(now, feeds.when(s['start'])) >= 0 and 'last' in s:
-            write.append(('close', {'match': k, 'names': s['names'], 'start': s['start'], 'minutes_before': round(60 * hours(feeds.when(s['start']), feeds.when(s['last']['at']))), **{x: s['last'][x] for x in ('at', 'now', 'source', 'serve', 'fair')}} | {'taken_at': s['last']['at']}))
-            closed.add(k)
-    write = [(kind, {x: y for x, y in r.items() if not (kind == 'close' and x == 'at')}) for kind, r in write]
+    ends = closes(st['matches'], said, closed, now)
+    write += [('close', r) for r in ends]
     write += settle_all(book + [dict(r, kind=k) for k, r in write], settled, people, now)
     ledger.add(write)
     for v in feeds.SOURCES:
@@ -238,6 +236,16 @@ def round_once(b=None, d=None, people=None, events=None, say=print):
     proof.publish(view, beat)
     say(json.dumps(beat))
     return view, beat
+
+
+def closes(matches, said, closed, now):
+    """The last picture taken before the start, written down once the match has begun."""
+    out = []
+    for k, s in matches.items():
+        if k in said and k not in closed and 'last' in s and hours(now, feeds.when(s['start'])) >= 0:
+            z, start = s['last'], feeds.when(s['start'])
+            out.append({'match': k, 'names': s['names'], 'start': s['start'], 'taken_at': z['at'], 'minutes_before': round(60 * hours(start, feeds.when(z['at']))), 'now': z['now'], 'source': z['source'], 'serve': z['serve'], 'fair': z['fair']})
+    return out
 
 
 def settle_all(book, settled, people, now):
@@ -267,7 +275,7 @@ def settle_all(book, settled, people, now):
                 break
             v = own if own is not None else price.settle(tuple(r['bet']), [tuple(z) for z in res['sets']], res['status'], first[k]['best_of'], res['winner'])
             f = c['fair'].get(json.dumps(tuple(r['bet'])))
-            bets.append({'n': r.get('n'), 'words': r['words'], 'group': r['group'], 'rule': r['rule'], 'uk': r['uk'], 'odds': r['odds'], 'outcome': v, 'profit': round(r['odds'] - 1 if v == 1 else -1. if v == -1 else 0., 4), 'settled_by': r['venue'] if own is not None else 'score',
+            bets.append({'n': r.get('n'), 'words': r['words'], 'group': r['group'], 'rule': r['rule'], 'uk': r['uk'], 'odds': r['odds'], 'outcome': v, 'profit': round(r['odds'] - 1 if v == 1 else -1. if v == -1 else v * r['odds'] - 1 if v else 0., 4), 'settled_by': r['venue'] if own is not None else 'score',
                          'against_close': round((1 - f[1]) * (f[0] * r['odds'] - 1), 4) if f else None})
         if not wait:
             out.append(('result', {'match': k, 'names': c['names'], 'status': res['status'], 'winner': res['winner'], 'sets': res['sets'], 'source': res['source'], 'bets': bets}))
@@ -280,6 +288,21 @@ def ready_brain():
         brain.teach()
     b, d = brain.load()
     return b, d, players.Players(d), players.events_table(d)
+
+
+def push():
+    """Commit and push paper/ only, when asked to with GENESIS_TENNIS_PUSH=1. The push dates the record from outside this computer."""
+    if os.environ.get('GENESIS_TENNIS_PUSH') != '1':
+        return
+    g = lambda *a: subprocess.run(['git', '-C', str(HERE), *a], capture_output=True, text=True, timeout=120)
+    g('add', 'paper')
+    if g('diff', '--cached', '--quiet', '--', 'paper').returncode == 0:
+        return
+    extra = os.environ.get('GENESIS_TENNIS_TRAILER', '')
+    c = g('commit', '-q', '-m', 'paper(tennis): ledger and page' + ('\n\n' + extra if extra else ''), '--', 'paper')
+    p = g('push', '-q', 'origin', 'HEAD')
+    if c.returncode or p.returncode:
+        print('push failed:', (c.stderr + p.stderr)[-300:])
 
 
 def pause(view):
@@ -301,7 +324,9 @@ def main():
         kit = ready_brain()
         while True:
             try:
-                view, _ = round_once(*kit)
+                view, beat = round_once(*kit)
+                if beat['written']:                              # the page alone changing is not worth a commit
+                    push()
             except Exception:
                 traceback.print_exc()
                 view = []

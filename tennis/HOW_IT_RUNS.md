@@ -1,0 +1,43 @@
+# Genesis Tennis: how it runs
+
+Paper only. It cannot log in anywhere, place a bet or move money. Written 29 December 2026.
+
+## What to read
+`paper/PAGE.md`. Bets waiting, how past bets did, how the forecasts did, matches ahead. Nothing else is needed.
+
+## What it does by itself, every ten minutes
+1. **Reads every price** at Pinnacle, Smarkets, Kalshi and Polymarket. No keys, no accounts.
+2. **Works out who is playing** and where. A player or place it is not sure of gets no view of ours.
+3. **Forecasts** from every match since 2009: ratings, serve and return, surface, rest, travel through an event, and how the market
+   has treated each player. Then it asks where the price will settle.
+4. **Prices every bet from one table**, point by point: winner, sets, exact score, totals, handicaps, each player's games, set one.
+5. **Decides** by the fixed arithmetic in `LIVE_RULES.md` and writes bets into `paper/ledger.jsonl` before the match starts.
+6. **Keeps the last sharp price** before the start, then settles the bet and scores the forecast.
+Once a day it fetches the new results and learns again.
+
+## Files
+| | |
+|---|---|
+| `data.py` `ratings.py` `model.py` `level.py` `points.py` | history, ratings, winner model, serve level, scoring engine (locked for the exam) |
+| `brain.py` | teaches the models daily and answers for coming matches |
+| `feeds.py` `players.py` | live prices; names and competitions |
+| `price.py` `decide.py` | the chance and settlement of any bet; bet or pass |
+| `ledger.py` `proof.py` | the record that can only grow; the page |
+| `results.py` `desk.py` | scores; the loop that runs it all |
+| `RESEARCHER.md` `paper/research/` | how matches are researched, and the notes |
+| `TEST_RULES.md` `EXPERIMENTS.md` `LIVE_RULES.md` | marks set first, everything tried, how live bets are chosen |
+
+## Running it on a computer
+    pip install -r requirements.txt
+    python first_time.py          once, about ten minutes
+    python desk.py once           one round
+    python desk.py run 24         rounds for a day
+On Windows `install_task.ps1` keeps it going and `install_task.ps1 -Remove` stops it.
+
+## If something looks wrong
+The top of the page shows the last round and any price source that failed. More than an hour old: it has stopped.
+`python -m pytest tests` checks the whole thing, including that no line of the ledger was ever changed.
+
+## Whose data
+Valuebetennis (CC BY 4.0), TennisMyLife, and the Jeff Sackmann archive (CC BY-NC-SA). Personal, non-commercial use. Raw files stay outside
+this repository.

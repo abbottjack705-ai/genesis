@@ -43,6 +43,40 @@ def table(f, p):
     return out
 
 
+class Strength(level.Level):
+    """level.Level kept on the real side of one half. Average strengths s and 1 - s give exactly the same scores (server and receiver change
+    places), so women's matches, which sit near one half, could be learnt as .46 instead of .54. Harmless alone, wrong once averaged
+    with the market's own figure."""
+    FLOOR = .50
+
+    def fit(m, f, p, LL, rounds=250):
+        keep = points.SUMS >= m.FLOOR - 1e-9
+        LL = np.where(keep, LL, LL[:, [int(np.argmin(np.abs(points.SUMS - (1 - x)))) for x in points.SUMS]])     # the mirror image, exact
+        start = level.points.SUMS
+        ok = np.isfinite(LL).all(1)
+        A, LL = level.design(f, p)[ok], LL[ok]
+        m.cols, step = list(A.columns), start[1] - start[0]
+        group = (A.tour * 10 + A.surf).to_numpy(int)
+        first = int(np.argmax(keep))
+        m.start = {g: start[first + LL[group == g][:, first:].sum(0).argmax()] for g in np.unique(group)}
+        s0, U, r = np.array([m.start[g] for g in group]), 100., np.arange(len(A))
+
+        def obj(score, _):
+            s = np.clip(s0 + score / U, m.FLOOR, start[-2])
+            i = np.clip(np.round((s - start[0]) / step).astype(int), 1, len(start) - 2)
+            c, l, h = LL[r, i], LL[r, i - 1], LL[r, i + 1]
+            d2 = (h - 2 * c + l) / step ** 2
+            d1 = (h - l) / (2 * step) + d2 * (s - start[i])
+            return -d1 / U, np.maximum(-d2, 20.) / U ** 2
+        m.b = level.lgb.train(dict(m.PAR, objective=obj), level.lgb.Dataset(A.to_numpy(), np.zeros(len(A))), rounds)
+        return m
+
+    def __call__(m, f, p):
+        A = level.design(f, p)[m.cols]
+        s0 = np.array([m.start.get(g, .60) for g in (A.tour * 10 + A.surf).to_numpy(int)])
+        return np.clip(s0 + m.b.predict(A.to_numpy()) / 100., m.FLOOR, points.SUMS[-1] - .01)
+
+
 def year():
     return pd.Timestamp.now('UTC').year
 
@@ -59,7 +93,7 @@ def teach(refresh=True):
     g = f[(f.status == 'done') & f.level.ne('team') & (f.best_of == 3) & (f.day >= '2021-01-01')].reset_index(drop=True)
     p = np.where(g.p_close.notna(), g.p_close, g.p_open)
     g, p = g[np.isfinite(p)].reset_index(drop=True), p[np.isfinite(p)]
-    v = level.Level().fit(g, p, table(g, p))
+    v = Strength().fit(g, p, table(g, p))
     b = {'winner': w, 'level': v, 'made': pd.Timestamp.now('UTC').isoformat(timespec='seconds'), 'through': str(d[d.status == 'done'].when.max()), 'matches': len(d), 'refresh_failed': failed}
     FILE.parent.mkdir(parents=True, exist_ok=True)
     tmp = FILE.with_suffix('.part')

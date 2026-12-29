@@ -1,0 +1,26 @@
+{
+ "names": [
+  "Flavio Cobolli",
+  "Holger Rune"
+ ],
+ "pair": "atp:27735:28614",
+ "written": "2026-12-29T17:07:40+00:00",
+ "stop": false,
+ "lean": 0,
+ "facts": [
+  {
+   "fact": "Rune came back in September after 11 months out and won 6 of 11, beating Hurkacz, Bergs and Kecmanovic. He gave Fritz a walkover on 12 November.",
+   "source": "our own match records (Valuebetennis)",
+   "published": "2026-11-12",
+   "kind": "NUMBERS"
+  },
+  {
+   "fact": "He leads the Danish team on its first United Cup.",
+   "source": "https://tennisuptodate.com/tennis-news/united-cup-2027-groups-confirmed-as-coco-gauff-holger-rune-and-emma-raducanu-headline-star-studded-field",
+   "published": "2026-11",
+   "kind": "FACT"
+  }
+ ],
+ "against": "The November walkover was never explained in anything found, and Achilles comebacks are uneven.",
+ "why": "He is really back and our ratings have seen it. No lean."
+}

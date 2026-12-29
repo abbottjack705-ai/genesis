@@ -1,0 +1,32 @@
+{
+ "names": [
+  "Diane Parry",
+  "Emma Raducanu"
+ ],
+ "pair": "wta:19377:23297",
+ "written": "2026-12-29T17:07:40+00:00",
+ "stop": true,
+ "lean": 0,
+ "facts": [
+  {
+   "fact": "Raducanu has not played a match since losing to Vekic on 14 June 2026.",
+   "source": "our own match records (Valuebetennis)",
+   "published": "2026-06-14",
+   "kind": "NUMBERS"
+  },
+  {
+   "fact": "She is named in the British team after being out since June with injuries.",
+   "source": "https://www.lta.org.uk/fan-zone/united-cup/gb-drawn-against-france-and-australia-with-emma-raducanu-and-arthur-fery-set-to-star/",
+   "published": "2026-11",
+   "kind": "FACT"
+  },
+  {
+   "fact": "An injury-hit 2026: 21 matches in 11 months. Parry beat her in straight sets in Strasbourg this year; Raducanu won their 2024 team match in three.",
+   "source": "https://www.tennis365.com/tennis-news/emma-raducanus-first-opponent-2027",
+   "published": "2026-11",
+   "kind": "FACT"
+  }
+ ],
+ "against": "The price already knows about the lay-off, and she beat good players on grass just before it.",
+ "why": "Nobody outside her team knows what level she is at after six and a half months. Our ratings describe the June player, so no bet either way."
+}

@@ -1,0 +1,26 @@
+{
+ "names": [
+  "Clara Tauson",
+  "Elisabetta Cocciaretto"
+ ],
+ "pair": "wta:21518:21899",
+ "written": "2026-12-29T17:07:40+00:00",
+ "stop": true,
+ "lean": 0,
+ "facts": [
+  {
+   "fact": "Tauson retired hurt in her last match, against Bouzkova in Wuhan on 12 October 2026, and won 8 of 20 from June.",
+   "source": "our own match records (Valuebetennis)",
+   "published": "2026-10-12",
+   "kind": "NUMBERS"
+  },
+  {
+   "fact": "She said she had struggled with physical issues in 2026 and ended the season early to be ready for 2027.",
+   "source": "https://www.flashscore.com/news/tennis-united-cup-teams-mix-denmark-led-by-rune-and-tauson-to-take-part-in-united-cup-for-the-first-time-ever/Myrru4sh/",
+   "published": "2026-11",
+   "kind": "FACT"
+  }
+ ],
+ "against": "Eleven weeks of rest may have cured it, and stopping early was planned.",
+ "why": "Last seen retiring hurt and nothing newer found on her fitness. A doubt, not a lean."
+}

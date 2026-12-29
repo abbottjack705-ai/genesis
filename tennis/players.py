@@ -55,7 +55,7 @@ class Players:
             left = [w for w in small if w not in big]
             whole = len(small) - len(left)
             if whole >= 1 and len(small) >= 2 and max((len(w) for w in small & big), default=0) >= 4 and \
-                    (not left or (len(left) == 1 and any(w.startswith(left[0]) or left[0].startswith(w) for w in big - small) and (len(left[0]) == 1 or len(left[0]) >= 3))):
+                    (not left or (len(left) == 1 and any(w.startswith(left[0]) or left[0].startswith(w) or (min(len(w), len(left[0])) >= 5 and w[:4] == left[0][:4]) for w in big - small) and (len(left[0]) == 1 or len(left[0]) >= 3))):
                 good.add(int(r.id))
         return good.pop() if len(good) == 1 else None
 
@@ -75,7 +75,7 @@ def competition(texts, tour, events):
     grade = re.search(r'\b([mw])(15|25|35|50|60|75|80|100)\b', low)
     guess = []
     if NOT_RATED.search(t):
-        return dict(level='tour', code=code or 8, surface=None, event=t[:60], rated=False, guess=['exhibition or UTR: never in the learning data'])
+        return dict(level='tour', code=code or 8, surface=None, event=re.sub(r'\s+', ' ', texts[0])[:40], rated=False, guess=['exhibition or UTR: never in the learning data'])
     if 'united cup' in low:
         level, find = 'tour', 'australia'
     elif any(s in low for s in SLAMS):
@@ -104,7 +104,7 @@ def competition(texts, tour, events):
         if many > 1:
             guess.append('surface has varied at this place: newest used (%s)' % surface)
     else:
-        surface, event = None, t[:60]
+        surface, event = None, re.sub(r'\s+', ' ', texts[0])[:40]
     if code is None:
         code = 4
         guess.append('round not stated: taken as the first round')

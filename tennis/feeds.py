@@ -214,15 +214,16 @@ def _smk_bet(k, c):
 
 # ---------------------------------------------------------------- Kalshi
 def kalshi():
-    out = []
+    out, bad = [], 0
     for ser, tour in SERIES.items():
+        time.sleep(1.2)
         try:
             m, sha, seen = ask(KAL + ser, 'kalshi_' + ser)
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                continue
-            raise
-        time.sleep(.8)
+        except urllib.error.HTTPError as e:                      # one kind of market missing is not a reason to lose the rest
+            bad += e.code != 404
+            if bad > 4:
+                raise
+            continue
         for k in m.get('markets') or []:
             f = re.search(r'the (.+?) vs\.? (.+?) (?:professional|match|tennis|:|:?\s*[Ss]et)', k.get('rules_primary', ''))
             if not f or k.get('status') != 'active' or '/' in f[1]:

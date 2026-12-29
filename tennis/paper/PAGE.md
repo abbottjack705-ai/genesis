@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Tue 29 Dec 18:47 UTC: 2664 prices read, 57 matches priced, 73 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Tue 29 Dec 18:58 UTC: 2646 prices read, 58 matches priced, 72 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -59,14 +59,14 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Mohamed Ali Abibsi v Timofei Derepasko | M15 Monastir | 25% | 25% | **26%** | 30% |  |
 | Wed 30 Dec 11:00 | Walid Ahouda v Yassine Dlimi | M25 Marrakech | 47% | 47% | **47%** | 50% |  |
 | Wed 30 Dec 11:00 | Samir Hamza Reguig v Giovanni Ciocca | M15 Monastir | 84% | 84% | **82%** | 68% |  |
-| Wed 30 Dec 11:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 88% | 89% | **89%** | 82% |  |
+| Wed 30 Dec 11:30 | Nicolas Robert v Hugo Maurice | M15 Monastir | 83% | 83% | **83%** | 78% |  |
+| Wed 30 Dec 11:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 88% | 88% | **88%** | 82% |  |
 | Wed 30 Dec 11:30 | Toufik Sahtali v Pierre Ngijol Carre | M15 Monastir | 90% | 91% | **91%** | 92% |  |
-| Wed 30 Dec 11:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 38% | 41% | **40%** | 43% |  |
+| Wed 30 Dec 11:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 38% | 40% | **40%** | 43% |  |
 | Wed 30 Dec 11:30 | Ruslan Serazhetdinov v Aleksander Konstantin | M15 Monastir | 71% | 70% | **71%** | 68% |  |
-| Wed 30 Dec 11:30 | Ma RuoXi v Polina Skopintseva | W15 Monastir | 84% | 84% | **84%** | 80% |  |
+| Wed 30 Dec 11:30 | Ma RuoXi v Polina Skopintseva | W15 Monastir | 84% | 85% | **85%** | 80% |  |
 | Wed 30 Dec 11:30 | Yoana Moneva v Margot Phanthala | W15 Monastir | 6% | 5% | **4%** | 2% |  |
-| Wed 30 Dec 12:00 | Michiel De Krom v Sandro Kopp | M25 Marrakech | 18% | 18% | **18%** | 20% |  |
 
-Chances are for the first-named player. 57 matches in all.
+Chances are for the first-named player. 58 matches in all.
 
-Ledger: 75 lines, last fingerprint `ae37cfb180043f8f`.
+Ledger: 76 lines, last fingerprint `78166a18dda0550d`.

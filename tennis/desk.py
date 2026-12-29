@@ -237,7 +237,8 @@ def round_once(b=None, d=None, people=None, events=None, say=print):
     beat = {'at': now.isoformat(timespec='seconds'), 'prices': len(quotes), 'matches_known': len(by_key), 'matches_priced': len(view), 'matches_unknown': {v: len(x) for v, x in lost.items()}, 'failed': failed, 'written': {k: sum(x[0] == k for x in write) for k in {x[0] for x in write}}, 'passes': why,
             'brain': b['made'], 'learnt_through': b['through'], 'seconds': round(time.time() - t0)}
     keep(BEAT, beat)
-    proof.publish(view, beat)
+    if write or not proof.PAGE.exists() or time.time() - proof.PAGE.stat().st_mtime > 3300:      # the page changes when the record does, and once an hour to show the desk is alive
+        proof.publish(view, beat)
     say(json.dumps(beat))
     return view, beat
 
@@ -340,9 +341,8 @@ def main():
         kit = ready_brain()
         while True:
             try:
-                view, beat = round_once(*kit)
-                if beat['written']:                              # the page alone changing is not worth a commit
-                    push()
+                view, _ = round_once(*kit)
+                push()                                           # does nothing when neither the ledger nor the page changed
             except Exception:
                 traceback.print_exc()
                 view = []

@@ -35,7 +35,7 @@ Once a day it fetches the new results and learns again.
 On Windows `install_task.ps1` keeps it going and `install_task.ps1 -Remove` stops it.
 
 ## If something looks wrong
-The top of the page shows the last round and any price source that failed. More than an hour old: it has stopped.
+The top of the page shows the last round and any price source that failed. The page is renewed when a bet, forecast or result is written, and at least once an hour. More than two hours old: it has stopped.
 `python -m pytest tests` checks the whole thing, including that no line of the ledger was ever changed.
 
 ## Whose data

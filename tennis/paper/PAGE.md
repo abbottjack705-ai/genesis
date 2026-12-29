@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Tue 29 Dec 17:16 UTC: 2514 prices read, 44 matches priced, 74 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Tue 29 Dec 17:19 UTC: 2506 prices read, 44 matches priced, 74 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -42,7 +42,7 @@ No finished matches yet.
 | Wed 30 Dec 04:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | W35 Pune | 86% | 86% | **85%** | 80% |  |
 | Wed 30 Dec 04:00 | Gunawan Trismuwantara v Nathan Anthony Barki | M25 Bali | 48% | 48% | **49%** | 61% |  |
 | Wed 30 Dec 04:00 | Kashish Bhatia v Reina Goto | W35 Pune | 2% | 2% | **2%** | 8% |  |
-| Wed 30 Dec 04:30 | Yurii Dzhavakian v Riku Takahata | M25 Bali | 55% | 56% | **56%** | 69% |  |
+| Wed 30 Dec 04:30 | Yurii Dzhavakian v Riku Takahata | M25 Bali | 55% | 55% | **55%** | 69% |  |
 | Wed 30 Dec 05:00 | Hiroko Kuwata v Shihomi Li Xuan Leong | W35 Pune | 31% | 31% | **30%** | 19% |  |
 | Wed 30 Dec 05:00 | Elina Nepliy v Madhurima Sawant | W35 Pune | 90% | 90% | **91%** | 95% |  |
 | Wed 30 Dec 06:30 | Anchisa Chanta v Ella Seidel | W35 Pune | 15% | 15% | **15%** | 16% |  |

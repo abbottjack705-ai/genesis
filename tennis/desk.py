@@ -116,6 +116,7 @@ def round_once(b=None, d=None, people=None, events=None, say=print):
     quotes, failed = feeds.capture()
     m_all, lost = recognise(quotes, people, st['names'])
     book, sealed = ledger.read(), notes()
+    remember(st['matches'], book, now)
     by_key = {}
     for m in m_all.values():                                      # the same two players met again days later are another match
         old = [k for k, s in st['matches'].items() if k.startswith(m['pair'] + ':') and abs(hours(feeds.when(s['start']), feeds.when(m['start']))) < 60]
@@ -241,12 +242,24 @@ def round_once(b=None, d=None, people=None, events=None, say=print):
     return view, beat
 
 
+def remember(matches, book, now):
+    """A new or wiped computer picks up every unfinished match from the ledger, first price included, so nothing written down is ever left unsettled."""
+    over = {r['match'] for r in book if r['kind'] in ('close', 'result')}
+    for r in book:
+        if r['kind'] == 'forecast' and r['match'] not in over and r['match'] not in matches:
+            tour, a, b, _ = r['match'].split(':')
+            matches[r['match']] = {'pair': ':'.join((tour, a, b)), 'tour': tour, 'a': int(a), 'b': int(b), 'names': r['names'], 'start': r['start'], 'first': r['at'], 'open': r['open'], 'open_source': r['source'], 'fresh': r['fresh']}
+
+
 def closes(matches, said, closed, now):
-    """The last picture taken before the start, written down once the match has begun."""
+    """The last picture taken before the start, written down once the match has begun. If none was taken the bet is still settled, without a closing price."""
     out = []
     for k, s in matches.items():
-        if k in said and k not in closed and 'last' in s and hours(now, feeds.when(s['start'])) >= 0:
-            z, start = s['last'], feeds.when(s['start'])
+        if k in said and k not in closed and hours(now, feeds.when(s['start'])) >= 0:
+            z, start = s.get('last'), feeds.when(s['start'])
+            if z is None:
+                out.append({'match': k, 'names': s['names'], 'start': s['start'], 'taken_at': None, 'minutes_before': None, 'now': None, 'source': None, 'serve': None, 'fair': {}})
+                continue
             out.append({'match': k, 'names': s['names'], 'start': s['start'], 'taken_at': z['at'], 'minutes_before': round(60 * hours(start, feeds.when(z['at']))), 'now': z['now'], 'source': z['source'], 'serve': z['serve'], 'fair': z['fair']})
     return out
 

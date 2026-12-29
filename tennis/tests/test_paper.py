@@ -216,6 +216,12 @@ def test_close_and_settlement(monkeypatch):
     fair = {json.dumps(('win', 2)): [.55, 0., 'exact'], json.dumps(('hcap', 1, 2.0)): [.5, .1, 'table']}
     st = {k: {'names': ['A', 'B'], 'start': start, 'last': {'at': (now - timedelta(hours=8, minutes=4)).isoformat(timespec='seconds'), 'now': .45, 'source': 'pinnacle', 'serve': .6, 'fair': fair}},
           'atp:1:2:y': {'names': ['C', 'D'], 'start': (now + timedelta(hours=1)).isoformat(), 'last': {}}}
+    old = dict(kind='forecast', match='atp:5:6:z', names=['E', 'F'], start=start, at=start, open=.4, source='pinnacle', fresh=1., sport=.5, final=.4)
+    lost = {}
+    desk.remember(lost, [old], now)                                          # a wiped computer: the match comes back from the ledger
+    assert lost['atp:5:6:z']['open'] == .4 and lost['atp:5:6:z']['a'] == 5
+    c = desk.closes(lost, {'atp:5:6:z': 1}, set(), now)
+    assert c[0]['now'] is None and proof.gather([old, dict(c[0], kind='close'), dict(kind='result', match='atp:5:6:z', status='done', winner=1, bets=[])])['marks'] == []
     c = desk.closes(st, {k: 1, 'atp:1:2:y': 1}, set(), now)
     assert len(c) == 1 and c[0]['minutes_before'] == 4 and desk.closes(st, {k: 1}, {k}, now) == []
     bet = lambda n, venue, b, odds: dict(kind='bet', n=n, match=k, venue=venue, ref='9|buy', bet=list(b), odds=odds, words='w', group=decide.GROUP[venue], rule='GAP', uk=venue == 'smarkets')

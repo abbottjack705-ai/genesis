@@ -55,7 +55,7 @@ def gather(book):
     done = [dict(b, start=close[r['match']]['start'] if r['match'] in close else first[r['match']]['start'], match=r['match']) for r in res.values() for b in r['bets']]
     marks = []
     for k, r in res.items():
-        if r['status'] != 'done' or k not in close or first[k]['sport'] is None:
+        if r['status'] != 'done' or k not in close or first[k]['sport'] is None or close[k]['now'] is None:
             continue
         f, c = first[k], close[k]
         y = lambda p: -np.log(max(p if r['winner'] == 1 else 1 - p, 1e-6))

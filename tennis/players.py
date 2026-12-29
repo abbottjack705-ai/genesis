@@ -15,15 +15,17 @@ NOT_RATED = re.compile(r'exhib|six kings|utr|hopman|laver|kooyong|world tennis l
 
 
 class Players:
-    def __init__(m, d):
-        """d: the match table"""
+    def __init__(m, d=None, names=None, last=None):
+        """d: the match table; or names: one line for each (tour, id, name) with its last day and number of matches, and the newest day of all"""
+        if d is None:
+            return m._index(names, last)
         long = pd.concat([d[['tour', 'day', 'w', 'w_name']].set_axis(['tour', 'day', 'id', 'name'], axis=1), d[['tour', 'day', 'l', 'l_name']].set_axis(['tour', 'day', 'id', 'name'], axis=1)])
-        g = long.groupby(['tour', 'id', 'name']).day.agg(['max', 'size']).reset_index()
+        m._index(long.groupby(['tour', 'id', 'name']).day.agg(['max', 'size']).reset_index(), d.day.max())
+
+    def _index(m, g, last):
         g['key'] = g.name.map(data.name_key)
         g = g[g.id > 0].sort_values('max')
-        m.g, m.exact, m.last = g, {}, d.day.max()
-        for (t, k), z in g.groupby(['tour', 'key']):
-            m.exact[t, k] = z
+        m.g, m.exact, m.last = g, g.groupby(['tour', 'key']).indices, last      # positions, not copies: sixty thousand small tables weigh a lot
         m.word = {}
         for i, (t, k) in enumerate(zip(g.tour, g.key)):
             for w in set(k.split()):
@@ -34,6 +36,7 @@ class Players:
         k = data.name_key(name)
         z = m.exact.get((tour, k))
         if z is not None:
+            z = m.g.iloc[z]
             ids = z.id.unique()
             if len(ids) == 1:
                 return int(ids[0])

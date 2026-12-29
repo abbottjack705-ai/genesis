@@ -1,8 +1,8 @@
 """The paper desk. One round: read every price, recognise the matches, forecast, decide, write down, watch the close, settle, publish the page.
 
     python desk.py once            one round
-    python desk.py run 24          rounds for 24 hours: every 10 minutes, every 4 when a match with a bet is near its start
-    python desk.py run 1 --desk=pc --push    the same, as the desk named "pc", with the record pushed to GitHub
+    python loop.py 24              rounds for 24 hours: every 10 minutes, every 4 when a match is near its start
+    python loop.py 1 --desk=pc --push    the same, as the desk named "pc", with the record pushed to GitHub
     python desk.py claim --desk=pc take the ledger over from any other desk
     python desk.py update          bring this folder, code included, level with GitHub
     python desk.py teach           refresh the data and teach the models again (also done by itself when the brain is a day old)
@@ -11,10 +11,10 @@ Paper only. Nothing here can log in anywhere, place a bet or move money."""
 import hashlib
 import json
 import os
+import pickle
 import subprocess
 import sys
 import time
-import traceback
 from datetime import timedelta
 from pathlib import Path
 
@@ -24,18 +24,20 @@ import brain
 import data
 import decide
 import feeds
+import lean
 import ledger
+import loop
 import players
 import price
 import proof
 import results
 
 HERE = Path(__file__).resolve().parent
-STATE, BEAT, LOCK = feeds.LIVE / 'state.json', feeds.LIVE / 'desk.json', feeds.LIVE / 'desk.lock'
+STATE, BEAT = feeds.LIVE / 'state.json', feeds.LIVE / 'desk.json'
 RESEARCH = HERE / 'paper' / 'research'
 DESK, PUSH = os.environ.get('GENESIS_TENNIS_DESK', 'cloud'), os.environ.get('GENESIS_TENNIS_PUSH') == '1'
 HOURS, CAUGHT, BRAIN_AGE = 96, 3., 24                           # look this far ahead; a price first seen within this many hours of a poll without it is an opening price
-CODE = ['brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'ledger.py', 'level.py', 'model.py', 'players.py', 'points.py', 'price.py', 'ratings.py', 'results.py']
+CODE = ['brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'lean.py', 'ledger.py', 'level.py', 'model.py', 'players.py', 'points.py', 'price.py', 'ratings.py', 'results.py']
 hours = lambda a, b: (a - b).total_seconds() / 3600
 
 
@@ -114,7 +116,7 @@ def near_total(exact):
     return min(t)[1:] if t else None
 
 
-def round_once(b=None, d=None, people=None, events=None, say=print):
+def round_once(b, people, events, say=print):
     t0, now = time.time(), feeds.now()
     st = json.loads(STATE.read_text()) if STATE.exists() else {'matches': {}, 'names': {}, 'polls': {}}
     quotes, failed = feeds.capture()
@@ -154,12 +156,17 @@ def round_once(b=None, d=None, people=None, events=None, say=print):
     folder.mkdir(parents=True, exist_ok=True)
     store = folder / ('%s.parquet' % b['made'].replace(':', ''))
     have = pd.read_parquet(store) if store.exists() else None
+    later = set()
     if fresh_rows:
-        f = brain.features(d, fresh_rows).drop(columns=['sets'])
-        have = f if have is None else pd.concat([have[~have.key.isin(f.key)], f], ignore_index=True)
-        have.to_parquet(store)
-        for r in fresh_rows:
-            st['matches'][r['key']]['feat_brain'] = b['made']
+        try:
+            f = lean.features(fresh_rows)
+            have = f if have is None else pd.concat([have[~have.key.isin(f.key)], f], ignore_index=True)
+            have.to_parquet(store)
+            for r in fresh_rows:
+                st['matches'][r['key']]['feat_brain'] = b['made']
+        except Exception as e:                                    # short of memory: these matches wait for the next round, nothing is guessed
+            later = {r['key'] for r in fresh_rows}
+            failed = dict(failed, ratings=str(e)[-200:])
     ans = {}
     ready = [k for k, m in by_key.items() if m['now'] is not None and m['rated'] and have is not None and k in set(have.key)]
     if ready:
@@ -182,7 +189,7 @@ def round_once(b=None, d=None, people=None, events=None, say=print):
     for k, m in sorted(by_key.items(), key=lambda x: x[1]['start']):
         start = feeds.when(m['start'])
         ahead = hours(start, now)
-        if m['now'] is None or not 0 < ahead < HOURS or k in closed:
+        if m['now'] is None or not 0 < ahead < HOURS or k in closed or k in later:
             continue
         s, a, note = st['matches'][k], ans.get(k), sealed.get(m['pair'])
         exact = decide.sharp(m['quotes'])
@@ -304,11 +311,19 @@ def settle_all(book, settled, people, now):
 
 
 def ready_brain():
-    old = not brain.FILE.exists() or time.time() - brain.FILE.stat().st_mtime > BRAIN_AGE * 3600
+    """The models, who is who, and which events exist. Learns again once a day; when the computer is short of memory yesterday's models stay."""
+    old = not brain.FILE.exists() or not (feeds.LIVE / 'walk').exists() or time.time() - brain.FILE.stat().st_mtime > BRAIN_AGE * 3600
     if old:
-        brain.teach()
-    b, d = brain.load()
-    return b, d, players.Players(d), players.events_table(d)
+        try:
+            lean.teach()
+        except Exception as e:
+            if not (feeds.LIVE / 'walk').exists():
+                raise
+            print('learning put off:', str(e)[-600:], flush=True)
+    b = pickle.loads(brain.FILE.read_bytes())                    # our own file, written by lean.py
+    walk = feeds.LIVE / 'walk'
+    e = pd.read_parquet(walk / 'events.parquet')
+    return b, players.Players(names=pd.read_parquet(walk / 'names.parquet'), last=pd.Timestamp(json.loads((walk / 'about.json').read_text())['last_day'])), players.events_table(e)
 
 
 def git(*a, **env):
@@ -414,42 +429,23 @@ def main():
     DESK, PUSH = next((a[7:] for a in flags if a.startswith('--desk=')), DESK), PUSH or '--push' in flags
     what = sys.argv[1] if len(sys.argv) > 1 else 'once'
     if what == 'teach':
-        return brain.teach()
+        return lean.teach(patience=60)
     if what in ('claim', 'update', 'owner'):
         PUSH = True
         feeds.LIVE.mkdir(parents=True, exist_ok=True)
         return print('mine' if mine() else 'not mine') if what == 'owner' else {'claim': claim, 'update': update}[what]()
-    LOCK.parent.mkdir(parents=True, exist_ok=True)
-    if sys.stdout is None:                                       # started by Windows without a window: talk to a file, kept small
-        log = LOCK.parent / 'desk.log'
-        sys.stdout = sys.stderr = open(log, 'w' if log.exists() and log.stat().st_size > 5_000_000 else 'a', encoding='utf-8', buffering=1)
-    if not mine():
-        raise SystemExit('the ledger belongs to another desk now (paper/desk_owner.json): stopping')
-    if LOCK.exists() and time.time() - LOCK.stat().st_mtime < 1500:
+    feeds.LIVE.mkdir(parents=True, exist_ok=True)
+    if what == 'run':
+        raise SystemExit(subprocess.call([sys.executable, '-X', 'utf8', str(HERE / 'loop.py'), *sys.argv[2:], *flags]))
+    if '--inside' not in flags and loop.busy():
         raise SystemExit('another desk is running')
-    end = time.time() + 3600 * float(sys.argv[2] if len(sys.argv) > 2 else 24) if what == 'run' else 0
-    try:
-        LOCK.write_text(str(os.getpid()))
-        kit = ready_brain()
-        while True:
-            if not mine():
-                print('another desk has taken over the ledger: stopping')
-                break
-            try:
-                fresh_notes()
-                view, _ = round_once(*kit)
-                push()                                           # does nothing when neither the ledger nor the page changed
-            except Exception:
-                traceback.print_exc()
-                view = []
-            LOCK.write_text(str(os.getpid()))
-            if time.time() > end:
-                break
-            time.sleep(pause(view))
-            if time.time() - brain.FILE.stat().st_mtime > BRAIN_AGE * 3600:
-                kit = ready_brain()
-    finally:
-        LOCK.unlink(missing_ok=True)
+    if not mine():
+        print('the ledger belongs to another desk now (paper/desk_owner.json): stopping')
+        raise SystemExit(loop.OVER)
+    fresh_notes()
+    view, _ = round_once(*ready_brain())
+    push()                                                       # does nothing when neither the ledger nor the page changed
+    loop.NEXT.write_text(str(pause(view)))
 
 
 if __name__ == '__main__':

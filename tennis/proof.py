@@ -102,7 +102,7 @@ def publish(view, beat, book=None, page=PAGE):
     out = ['# Genesis Tennis - paper', '', 'Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.', '',
            'Last round %s UTC: %d prices read, %d matches priced, %d matches with a player we do not know. Learnt from results up to %s.' % (UKT(beat['at']), beat['prices'], beat['matches_priced'], sum(beat['matches_unknown'].values()), str(beat['learnt_through'])[:10])]
     if beat['failed']:
-        out.append('**Price sources that failed this round:** ' + ', '.join(beat['failed']) + '.')
+        out.append('**Failed this round (tried again next round):** ' + ', '.join(beat['failed']) + '.')
     waiting = [b for b in G['bets'] if b['match'] not in G['res']]
     out += ['', '## Bets waiting', '']
     if waiting:

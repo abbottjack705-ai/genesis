@@ -27,6 +27,7 @@ $free = [math]::Round((Get-PSDrive -Name $root.Substring(0, 1)).Free / 1GB)
 Say "memory $ram GB, free disk $free GB"
 if ($free -lt 5) { throw 'Needs 5 GB of free disk.' }
 if ($ram -lt 7) { throw 'Needs 8 GB of memory: the daily learning would not fit.' }
+Say ('free memory now {0:N1} GB; learning waits until 1.1 GB is free' -f ((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB))
 git --version | Out-Null; Must 'git'
 $env:GIT_TERMINAL_PROMPT = '0'
 if (-not $NoPush) {
@@ -56,7 +57,7 @@ Set-Location $here
 if (-not $NoPush) { & $py -B -c "import sys, desk; sys.argv = ['desk.py', 'owner', '--desk=pc']; desk.PUSH = True; desk.DESK = 'pc'; desk.push() if desk.mine() else None"; & $py -B desk.py update; Must 'taking the newest code' }
 
 # 3. history and learning, then the tests. The other desk keeps working meanwhile, so no price is missed
-Say 'fetching the match history and teaching the models: about ten minutes'
+Say 'fetching the match history and teaching the models: ten to thirty minutes, at low priority'
 & $py -B first_time.py; Must 'first_time.py'
 Say 'running the tests'
 & $py -B -m pytest -q tests -p no:cacheprovider; Must 'the tests'

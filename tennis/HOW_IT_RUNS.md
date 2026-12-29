@@ -15,15 +15,20 @@ Paper only. It cannot log in anywhere, place a bet or move money. Written 29 Dec
 6. **Keeps the last sharp price** before the start, then settles the bet and scores the forecast.
 Once a day it fetches the new results and learns again.
 
+## What it asks of the computer
+Nothing stays in memory between rounds but a waiting loop. A round takes about a minute and 350 MB; when new matches appear a helper
+takes another 600 MB for some seconds. The daily learning takes a few minutes, one season at a time, at low priority, never more than
+about 900 MB, and only starts when 1.1 GB is free: otherwise yesterday's models stay and it tries again at the next round.
+
 ## Files
 | | |
 |---|---|
 | `data.py` `ratings.py` `model.py` `level.py` `points.py` | history, ratings, winner model, serve level, scoring engine (locked for the exam) |
-| `brain.py` | teaches the models daily and answers for coming matches |
+| `brain.py` `lean.py` | the live models; the daily learning in small steps |
 | `feeds.py` `players.py` | live prices; names and competitions |
 | `price.py` `decide.py` | the chance and settlement of any bet; bet or pass |
 | `ledger.py` `proof.py` | the record that can only grow; the page |
-| `results.py` `desk.py` | scores; the loop that runs it all |
+| `results.py` `desk.py` `loop.py` | scores; one round; the loop that starts each round |
 | `RESEARCHER.md` `paper/research/` | how matches are researched, and the notes |
 | `TEST_RULES.md` `EXPERIMENTS.md` `LIVE_RULES.md` | marks set first, everything tried, how live bets are chosen |
 
@@ -36,7 +41,7 @@ computer takes newer code (`git pull` is `python desk.py update` here). `install
 **Only one computer may write the ledger.** `paper/desk_owner.json` on GitHub names it. Any other desk reads that before each round and
 stops by itself. The computer sends up the ledger, the page and research notes, never code, and signs them "Genesis Tennis desk".
 
-By hand, on any computer: `pip install -r requirements.txt`, `python first_time.py`, then `python desk.py once` or `python desk.py run 24`.
+By hand, on any computer: `pip install -r requirements.txt`, `python first_time.py`, then `python desk.py once` or `python loop.py 24`.
 
 ## If something looks wrong
 The top of the page shows the last round and any price source that failed. The page is renewed when a bet, forecast or result is written, and at least once an hour. More than two hours old: it has stopped.

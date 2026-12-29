@@ -179,6 +179,8 @@ def build(last):
         d['sets'], d['status'] = [x[0] for x in p], [x[1] for x in p]
         d['tag'] = [tag(x) if x else k for x, k in p]
         d['when'] = pd.to_datetime(d.tourney_date.astype(str).str[:8])
+    for c in ['minutes'] + [w + k for w in ('winner_', 'loser_') for k in ('ht', 'age', 'rank')] + [w + k for w in ('w_', 'l_') for k in STATS]:
+        new[c] = pd.to_numeric(new[c], errors='coerce')         # one 2025-26 file writes some counts as text
     links, known = join(v, new)
     # statistics: TennisMyLife first, Sackmann where it has none
     who = ['winner_hand', 'winner_ht', 'winner_age', 'winner_rank', 'winner_entry', 'loser_hand', 'loser_ht', 'loser_age', 'loser_rank', 'loser_entry']

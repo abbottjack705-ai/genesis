@@ -1,0 +1,6 @@
+{
+ "started": "2026-12-29 15:49:48.141096+00:00",
+ "ended": "crashed while building the match table, before any forecast or score was made",
+ "error": "ArrowInvalid: Could not convert '5' with type str, column l_bpFaced",
+ "seen": "nothing"
+}

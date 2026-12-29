@@ -35,8 +35,11 @@ CODE = ['brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'ledger.py', 
 hours = lambda a, b: (a - b).total_seconds() / 3600
 
 
+RUNNING = hashlib.sha256(b''.join((HERE / n).read_bytes() for n in CODE)).hexdigest()[:12]     # taken once, when the program starts
+
+
 def code():
-    return hashlib.sha256(b''.join((HERE / n).read_bytes() for n in CODE)).hexdigest()[:12]
+    return RUNNING
 
 
 def keep(path, x):

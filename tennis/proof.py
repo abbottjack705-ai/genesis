@@ -90,6 +90,12 @@ def verdict(z):
     return 'not proved'
 
 
+def elsewhere(b):
+    """what the venues other than the sharp one think of a winner bet; when they disagree with it, the bet is only as good as the sharp price"""
+    x = b.get('other_venues_say')
+    return '-' if x is None or b['bet'][0] != 'win' else '%.0f%%' % (100 * (x if b['bet'][1] == 1 else 1 - x))
+
+
 def publish(view, beat, book=None, page=PAGE):
     book = ledger.read() if book is None else book
     G = gather(book)
@@ -100,11 +106,11 @@ def publish(view, beat, book=None, page=PAGE):
     waiting = [b for b in G['bets'] if b['match'] not in G['res']]
     out += ['', '## Bets waiting', '']
     if waiting:
-        out += ['| Starts (UTC) | Match | Bet | Odds after fees | Where | Can be taken in the UK | Sharp price says | We say | Worth | Rule |', '|---|---|---|---|---|---|---|---|---|---|']
-        out += ['| %s | %s v %s | **%s** | %.2f | %s | %s | %.0f%% | %.0f%% | %s | %s |' % (UKT(b['start']), *b['names'], b['words'], b['odds'], b['venue'], 'yes' if b['uk'] else 'no', 100 * b['market'], 100 * b['ours'], pct(b['edge']), b['rule']) for b in sorted(waiting, key=lambda b: b['start'])]
+        out += ['| Starts (UTC) | Match | Bet | Odds after fees | Where | Can be taken in the UK | Sharp price says | Other venues say | We say | Worth | Rule |', '|---|---|---|---|---|---|---|---|---|---|---|']
+        out += ['| %s | %s v %s | **%s** | %.2f | %s | %s | %.0f%% | %s | %.0f%% | %s | %s |' % (UKT(b['start']), *b['names'], b['words'], b['odds'], b['venue'], 'yes' if b['uk'] else 'no', 100 * b['market'], elsewhere(b), 100 * b['ours'], pct(b['edge']), b['rule']) for b in sorted(waiting, key=lambda b: b['start'])]
     else:
         out.append('None. No price beats the marks right now.')
-    out += ['', '`OPEN` is the rule that was tested on past seasons. `GAP` is a price better than the sharp one, after fees. `MODEL` is our own view and is unproved.', '', '## How the bets have done', '']
+    out += ['', '`OPEN` is the rule that was tested on past seasons. `GAP` is a price better than the sharp one, after fees. `MODEL` is our own view and is unproved. Where the other venues say less than the sharp price, the bet is only right if the sharp price is.', '', '## How the bets have done', '']
     if G['done']:
         out += ['| Group | Settled | Won | Units | Return | Against the closing price |', '|---|---|---|---|---|---|']
         for n, f in [('**Could be taken in the UK**', lambda b: b['uk']), ('Everything else (evidence only)', lambda b: not b['uk'])] + [('rule ' + r, lambda b, r=r: b['rule'] == r) for r in ('OPEN', 'GAP', 'MODEL')]:

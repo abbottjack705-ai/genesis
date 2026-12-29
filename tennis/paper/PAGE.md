@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Tue 29 Dec 19:26 UTC: 2622 prices read, 67 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Tue 29 Dec 19:28 UTC: 2622 prices read, 66 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -62,11 +62,11 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Samir Hamza Reguig v Giovanni Ciocca | M15 Monastir | 84% | 84% | **83%** | 67% |  |
 | Wed 30 Dec 11:00 | Mohamed Ali Abibsi v Timofei Derepasko | M15 Monastir | 25% | 25% | **25%** | 28% |  |
 | Wed 30 Dec 11:00 | Alexandre Aubriot v Iannis Miletich | M25 Marrakech | 36% | 36% | **36%** | 33% |  |
-| Wed 30 Dec 11:30 | Nicolas Robert v Hugo Maurice | M15 Monastir | 83% | 82% | **82%** | 79% |  |
+| Wed 30 Dec 11:30 | Nicolas Robert v Hugo Maurice | M15 Monastir | 83% | 83% | **83%** | 79% |  |
 | Wed 30 Dec 11:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 88% | 88% | **88%** | 83% |  |
 | Wed 30 Dec 11:30 | Toufik Sahtali v Pierre Ngijol Carre | M15 Monastir | 90% | 91% | **91%** | 91% |  |
 | Wed 30 Dec 11:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 38% | 40% | **40%** | 44% |  |
 
-Chances are for the first-named player. 67 matches in all.
+Chances are for the first-named player. 66 matches in all.
 
-Ledger: 92 lines, last fingerprint `8b5143075252d85c`.
+Ledger: 93 lines, last fingerprint `4e6b67557c8c54d3`.

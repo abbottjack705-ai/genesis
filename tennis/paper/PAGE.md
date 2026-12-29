@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Tue 29 Dec 20:33 UTC: 2894 prices read, 72 matches priced, 59 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Tue 29 Dec 20:38 UTC: 2922 prices read, 71 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -69,6 +69,6 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Mohamed Ali Abibsi v Timofei Derepasko | M15 Monastir | 25% | 25% | **25%** | 28% |  |
 | Wed 30 Dec 11:00 | Kasra Rahmani v Sebastian Heinrich | M15 Monastir | 98% | 98% | **98%** | 94% |  |
 
-Chances are for the first-named player. 72 matches in all.
+Chances are for the first-named player. 71 matches in all.
 
-Ledger: 132 lines, last fingerprint `b6f571f717e267c6`.
+Ledger: 134 lines, last fingerprint `75ea682045550a71`.

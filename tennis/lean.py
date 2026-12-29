@@ -18,6 +18,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 START, NEED = '2009-01-01', 1100                                 # first day learnt from; free megabytes wanted before a heavy step
+HANDS = max(1, min(4, (os.cpu_count() or 2) // 2))              # half the processor: the other desks need the rest. The trees come out the same
 FILES = ['day', 'tour', 'surf', 'lev', 'bo', 'ev', 'evy', 'a', 'b', 'win', 'done', 'ga', 'gb', 'played', 'na', 'wa', 'nb', 'wb', 'cl', 'op', 'minutes', 'ret', 'rk', 'ag', 'hts', 'lf']
 
 
@@ -48,7 +49,7 @@ def step(*args, patience=0, need=NEED):
             raise MemoryError('only %d MB free, %d wanted for %s: left for later' % (free_mb(), need, args[0]))
         time.sleep(20)
     low = dict(creationflags=0x4000 | 0x08000000) if os.name == 'nt' else dict(preexec_fn=lambda: os.nice(10))     # below normal, no window
-    r = subprocess.run([sys.executable, '-X', 'utf8', str(HERE / 'lean.py'), *map(str, args)], cwd=HERE, capture_output=True, text=True, encoding='utf-8', timeout=3600, env=dict(os.environ, GENESIS_TENNIS_LIVE='1'), **low)
+    r = subprocess.run([sys.executable, '-X', 'utf8', str(HERE / 'lean.py'), *map(str, args)], cwd=HERE, capture_output=True, text=True, encoding='utf-8', timeout=3600, env=dict(os.environ, GENESIS_TENNIS_LIVE='1', OMP_WAIT_POLICY='PASSIVE'), **low)
     if r.returncode:
         raise RuntimeError('%s failed: %s' % (args[0], (r.stdout + r.stderr)[-1500:]))
     if r.stdout.strip():
@@ -362,6 +363,7 @@ def trees(params, rounds, A, y, sg, base=None, binary=True):
     import lightgbm as lgb
     import model
     (fill, n, kind), m = A, model.Trees(params, rounds)
+    params = dict(params, num_threads=HANDS)
     m.sg = np.asarray(sg, float)
     Z = np.empty((2 * n, len(sg)), kind)
     fill(Z[:n])
@@ -454,7 +456,9 @@ def learn_level(folder='walk.part'):
                 g = frame(c, ix[r], skip)[['tour', 'level', 'best_of', 'win']].assign(status='done', sets=sets)
                 LL[r], done[r] = brain.table(g, p[r]), True
     assert done.all(), 'scores missing for %d matches' % (~done).sum()
-    v = brain.Strength().fit(frame(c, ix, skip), p, LL)
+    v = brain.Strength()
+    v.PAR = dict(v.PAR, num_threads=HANDS)
+    v.fit(frame(c, ix, skip), p, LL)
     (where / 'level.pkl').write_bytes(pickle.dumps(v))
 
 

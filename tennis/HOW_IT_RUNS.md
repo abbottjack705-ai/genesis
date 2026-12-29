@@ -17,7 +17,7 @@ Once a day it fetches the new results and learns again.
 
 ## What it asks of the computer
 Nothing stays in memory between rounds but a waiting loop. A round takes about a minute and 350 MB; when new matches appear a helper
-takes another 600 MB for some seconds. The daily learning takes a few minutes, one season at a time, at low priority, never more than
+takes another 600 MB for some seconds. The daily learning takes about four minutes on a quiet computer, longer on a busy one: one season at a time, on half the processor, at low priority, never more than
 about 900 MB, and only starts when 1.1 GB is free: otherwise yesterday's models stay and it tries again at the next round.
 
 ## Files

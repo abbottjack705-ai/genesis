@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Tue 29 Dec 18:36 UTC: 2688 prices read, 59 matches priced, 72 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Tue 29 Dec 18:47 UTC: 2664 prices read, 57 matches priced, 73 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -27,46 +27,46 @@ No finished matches yet.
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
 | Tue 29 Dec 20:10 | Max Fardanesh v Maksym Kalabishka | UTR Newport Beach M01 | 16% | 16% | **16%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 00:30 | Filip Peliwo v Azuma Visaya | M25 Bali | 69% | 69% | **69%** | 65% |  |
-| Wed 30 Dec 00:30 | Aziz Dougaz v Shaheed Alam | M25 Bali | 96% | 97% | **97%** | 96% |  |
 | Wed 30 Dec 00:30 | Arthur Weber v Rafalentino Ali Da Costa | M25 Bali | 88% | 88% | **88%** | 92% |  |
 | Wed 30 Dec 00:30 | Moez Echargui v Anthony Susanto | M25 Bali | 97% | 97% | **97%** | 97% |  |
+| Wed 30 Dec 00:30 | Filip Peliwo v Azuma Visaya | M25 Bali | 69% | 67% | **67%** | 65% |  |
+| Wed 30 Dec 00:30 | Aziz Dougaz v Shaheed Alam | M25 Bali | 96% | 96% | **96%** | 96% |  |
 | Wed 30 Dec 00:30 | Dimitri Bagaric v Wihan van der Merwe | UTR PTT Melbourne Men 01 | 28% | 28% | **28%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 00:30 | Tom Evans v Jera Staley | UTR PTT Melbourne Men 01 | 55% | 54% | **54%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 01:30 | Arjun Mehrotra v Robert Strombachs | M25 Bali | 3% | 3% | **3%** | 4% |  |
 | Wed 30 Dec 01:30 | Pierre Delage v Alexander Chang | M25 Bali | 48% | 48% | **49%** | 69% |  |
 | Wed 30 Dec 02:00 | Muhamad Rifqi Fitriadi v Nicholas Ionel | M25 Bali | 74% | 74% | **74%** | 77% |  |
-| Wed 30 Dec 04:00 | Gunawan Trismuwantara v Nathan Anthony Barki | M25 Bali | 48% | 48% | **49%** | 60% |  |
-| Wed 30 Dec 04:00 | Kamilla Bartone v Sahaja Yamalapalli | W35 Pune | 33% | 33% | **32%** | 26% |  |
-| Wed 30 Dec 04:00 | Takuya Kumasaka v Manas Dhamne | M25 Bali | 40% | 40% | **40%** | 44% |  |
-| Wed 30 Dec 04:00 | Pierre Yves Bailly v Ryotaro Taguchi | M25 Bali | 66% | 66% | **67%** | 72% |  |
 | Wed 30 Dec 04:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | W35 Pune | 86% | 86% | **85%** | 80% |  |
-| Wed 30 Dec 04:00 | Florent Bax v Ryuki Matsuda | M25 Bali | 64% | 62% | **61%** | 63% |  |
 | Wed 30 Dec 04:00 | Kashish Bhatia v Reina Goto | W35 Pune | 2% | 2% | **2%** | 7% |  |
+| Wed 30 Dec 04:00 | Kamilla Bartone v Sahaja Yamalapalli | W35 Pune | 33% | 33% | **32%** | 26% |  |
+| Wed 30 Dec 04:00 | Pierre Yves Bailly v Ryotaro Taguchi | M25 Bali | 66% | 66% | **67%** | 72% |  |
+| Wed 30 Dec 04:00 | Takuya Kumasaka v Manas Dhamne | M25 Bali | 40% | 40% | **40%** | 44% |  |
+| Wed 30 Dec 04:00 | Florent Bax v Ryuki Matsuda | M25 Bali | 64% | 61% | **61%** | 63% |  |
+| Wed 30 Dec 04:00 | Gunawan Trismuwantara v Nathan Anthony Barki | M25 Bali | 48% | 48% | **49%** | 60% |  |
 | Wed 30 Dec 04:00 | Sandeepti Singh Rao v Sonal Patil | W35 Pune | 66% | 66% | **66%** | 69% |  |
-| Wed 30 Dec 04:30 | Yurii Dzhavakian v Riku Takahata | M25 Bali | 55% | 58% | **58%** | 69% |  |
+| Wed 30 Dec 04:30 | Yurii Dzhavakian v Riku Takahata | M25 Bali | 55% | 57% | **57%** | 69% |  |
 | Wed 30 Dec 05:00 | Elina Nepliy v Madhurima Sawant | W35 Pune | 90% | 90% | **91%** | 95% |  |
 | Wed 30 Dec 05:00 | Hiroko Kuwata v Shihomi Li Xuan Leong | W35 Pune | 31% | 31% | **30%** | 18% |  |
-| Wed 30 Dec 06:30 | Yashaswini Panwar v Maria Golovina | W35 Pune | 6% | 6% | **6%** | 3% |  |
 | Wed 30 Dec 06:30 | Anchisa Chanta v Ella Seidel | W35 Pune | 15% | 15% | **15%** | 16% |  |
+| Wed 30 Dec 06:30 | Yashaswini Panwar v Maria Golovina | W35 Pune | 6% | 6% | **6%** | 3% |  |
 | Wed 30 Dec 08:00 | Ksenia Zaytseva v Akansha Ghosh | W35 Pune | 95% | 95% | **95%** | 99% |  |
 | Wed 30 Dec 08:00 | Prathyusha Rachapudi v Victoria Milovanova | W35 Pune | 5% | 5% | **5%** | 2% |  |
-| Wed 30 Dec 09:30 | Alyssa Reguer v Anya Arora | W35 Pune | 49% | 48% | **48%** | 50% |  |
+| Wed 30 Dec 09:30 | Alyssa Reguer v Anya Arora | W35 Pune | 49% | 49% | **49%** | 50% |  |
+| Wed 30 Dec 10:00 | Branko Djuric v Reda El Aouni | M25 Marrakech | 96% | 96% | **97%** | 98% |  |
 | Wed 30 Dec 10:00 | Sean Cuenin v Zangar Nurlanuly | M25 Marrakech | 90% | 90% | **90%** | 98% |  |
 | Wed 30 Dec 10:00 | Kirill Kivattsev v Gerard Campana Lee | M25 Marrakech | 23% | 23% | **23%** | 18% |  |
-| Wed 30 Dec 10:00 | Branko Djuric v Reda El Aouni | M25 Marrakech | 96% | 96% | **97%** | 98% |  |
 | Wed 30 Dec 11:00 | Alexandre Aubriot v Iannis Miletich | M25 Marrakech | 36% | 36% | **36%** | 33% |  |
 | Wed 30 Dec 11:00 | Mohamed Ali Abibsi v Timofei Derepasko | M15 Monastir | 25% | 25% | **26%** | 30% |  |
-| Wed 30 Dec 11:00 | Samir Hamza Reguig v Giovanni Ciocca | M15 Monastir | 84% | 84% | **82%** | 68% |  |
 | Wed 30 Dec 11:00 | Walid Ahouda v Yassine Dlimi | M25 Marrakech | 47% | 47% | **47%** | 50% |  |
-| Wed 30 Dec 11:30 | Nicolas Robert v Hugo Maurice | M15 Monastir | 83% | 83% | **83%** | 78% |  |
-| Wed 30 Dec 11:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 88% | 88% | **88%** | 82% |  |
+| Wed 30 Dec 11:00 | Samir Hamza Reguig v Giovanni Ciocca | M15 Monastir | 84% | 84% | **82%** | 68% |  |
+| Wed 30 Dec 11:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 88% | 89% | **89%** | 82% |  |
 | Wed 30 Dec 11:30 | Toufik Sahtali v Pierre Ngijol Carre | M15 Monastir | 90% | 91% | **91%** | 92% |  |
-| Wed 30 Dec 11:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 38% | 39% | **39%** | 43% |  |
-| Wed 30 Dec 11:30 | Ruslan Serazhetdinov v Aleksander Konstantin | M15 Monastir | 71% | 71% | **71%** | 68% |  |
-| Wed 30 Dec 11:30 | Ma RuoXi v Polina Skopintseva | W15 Monastir | 84% | 85% | **85%** | 80% |  |
+| Wed 30 Dec 11:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 38% | 41% | **40%** | 43% |  |
+| Wed 30 Dec 11:30 | Ruslan Serazhetdinov v Aleksander Konstantin | M15 Monastir | 71% | 70% | **71%** | 68% |  |
+| Wed 30 Dec 11:30 | Ma RuoXi v Polina Skopintseva | W15 Monastir | 84% | 84% | **84%** | 80% |  |
 | Wed 30 Dec 11:30 | Yoana Moneva v Margot Phanthala | W15 Monastir | 6% | 5% | **4%** | 2% |  |
+| Wed 30 Dec 12:00 | Michiel De Krom v Sandro Kopp | M25 Marrakech | 18% | 18% | **18%** | 20% |  |
 
-Chances are for the first-named player. 59 matches in all.
+Chances are for the first-named player. 57 matches in all.
 
-Ledger: 72 lines, last fingerprint `22ef938e197efeb4`.
+Ledger: 75 lines, last fingerprint `ae37cfb180043f8f`.

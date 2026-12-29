@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Tue 29 Dec 21:48 UTC: 2878 prices read, 72 matches priced, 58 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Tue 29 Dec 21:59 UTC: 2850 prices read, 75 matches priced, 58 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -32,11 +32,13 @@ No finished matches yet.
 | Wed 30 Dec 00:30 | Moez Echargui v Anthony Susanto | M25 Bali | 97% | 97% | **97%** | 97% |  |
 | Wed 30 Dec 00:30 | Arthur Weber v Rafalentino Ali Da Costa | M25 Bali | 88% | 88% | **88%** | 92% |  |
 | Wed 30 Dec 00:30 | Aziz Dougaz v Shaheed Alam | M25 Bali | 96% | 97% | **97%** | 96% |  |
+| Wed 30 Dec 01:00 | Junri Namigata v Mana Kawamura | UTR PTT Saitama Women 01 | 74% | 77% | **77%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 01:30 | Pierre Delage v Alexander Chang | M25 Bali | 48% | 49% | **49%** | 68% |  |
 | Wed 30 Dec 01:30 | Arjun Mehrotra v Robert Strombachs | M25 Bali | 3% | 3% | **3%** | 4% |  |
 | Wed 30 Dec 02:00 | Muhamad Rifqi Fitriadi v Nicholas Ionel | M25 Bali | 74% | 74% | **74%** | 77% |  |
+| Wed 30 Dec 02:00 | Hugh Winter v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 68% | 68% | **68%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 02:00 | Adrian Arcon v Jack Bruce-Smith | UTR PTT Melbourne Men 01 | 16% | 16% | **16%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 02:10 | Shohei Chikami v Shion Yamada | UTR PTT Saitama Men 01 | 49% | 50% | **50%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 02:10 | Shohei Chikami v Shion Yamada | UTR PTT Saitama Men 01 | 49% | 49% | **49%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 04:00 | Kamilla Bartone v Sahaja Yamalapalli | W35 Pune | 33% | 27% | **26%** | 26% |  |
 | Wed 30 Dec 04:00 | Kashish Bhatia v Reina Goto | W35 Pune | 2% | 2% | **2%** | 8% |  |
 | Wed 30 Dec 04:00 | Sandeepti Singh Rao v Sonal Patil | W35 Pune | 66% | 62% | **63%** | 69% |  |
@@ -45,7 +47,7 @@ No finished matches yet.
 | Wed 30 Dec 04:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | W35 Pune | 86% | 86% | **85%** | 80% |  |
 | Wed 30 Dec 04:00 | Takuya Kumasaka v Manas Dhamne | M25 Bali | 40% | 38% | **38%** | 41% |  |
 | Wed 30 Dec 04:00 | Pierre Yves Bailly v Ryotaro Taguchi | M25 Bali | 66% | 66% | **67%** | 71% |  |
-| Wed 30 Dec 04:30 | Yurii Dzhavakian v Riku Takahata | M25 Bali | 55% | 58% | **58%** | 69% |  |
+| Wed 30 Dec 04:30 | Yurii Dzhavakian v Riku Takahata | M25 Bali | 55% | 57% | **57%** | 69% |  |
 | Wed 30 Dec 05:00 | Elina Nepliy v Madhurima Sawant | W35 Pune | 90% | 90% | **91%** | 95% |  |
 | Wed 30 Dec 05:00 | Hiroko Kuwata v Shihomi Li Xuan Leong | W35 Pune | 31% | 32% | **31%** | 20% |  |
 | Wed 30 Dec 06:30 | Anchisa Chanta v Ella Seidel | W35 Pune | 15% | 15% | **15%** | 16% |  |
@@ -66,9 +68,7 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Walid Ahouda v Yassine Dlimi | M25 Marrakech | 47% | 47% | **47%** | 49% |  |
 | Wed 30 Dec 11:00 | Ke Ren v Mirjana Jovanovic | W15 Monastir | 62% | 59% | **60%** | 61% |  |
 | Wed 30 Dec 11:00 | Alexandre Aubriot v Iannis Miletich | M25 Marrakech | 36% | 36% | **36%** | 33% |  |
-| Wed 30 Dec 11:00 | Ruslan Serazhetdinov v Aleksander Konstantin | M15 Monastir | 66% | 67% | **68%** | 68% |  |
-| Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | W15 Monastir | 64% | 59% | **60%** | 74% |  |
 
-Chances are for the first-named player. 72 matches in all.
+Chances are for the first-named player. 75 matches in all.
 
-Ledger: 151 lines, last fingerprint `0e11c6b8c675899d`.
+Ledger: 157 lines, last fingerprint `7e9f0c5b685ec095`.

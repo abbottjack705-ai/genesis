@@ -1,5 +1,6 @@
 """Kalshi's minute prices before the start for sets, games, handicaps, aces: matched to our table, fetched in a random order fixed by a seed, so that stopping early still leaves a fair sample. No result is read here."""
 import json, sys, time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -38,24 +39,66 @@ if __name__ == '__main__':
     p = OUT / 'kalshi_candles.jsonl'
     have = {json.loads(x)['ticker'] for x in open(p)} if p.exists() else set()
     order = d.match.drop_duplicates().sample(frac=1, random_state=5)
-    todo = d.set_index('match').loc[order].reset_index()
-    todo = todo[~todo.ticker.isin(have)]
-    print(len(todo), 'to fetch', flush=True)
-    t0, n = time.time(), 0
-    with open(p, 'a') as h:
-        for r in todo.itertuples():
-            t, old = int(r.when.timestamp()), r.closed < '2026-11-23'
-            x = gap1.get((('/historical/markets/%s/candlesticks' % r.ticker) if old else '/series/%s/markets/%s/candlesticks' % (r.series, r.ticker)) + '?start_ts=%d&end_ts=%d&period_interval=1' % (t - 6 * 3600, t + 300))
-            c, last = [], None
-            for k in (x or {}).get('candlesticks') or []:
+    d = d.set_index('match').loc[order].reset_index()
+    d['at'] = [int(w.timestamp()) for w in d.when]
+
+
+    def changes(cs, t):
+        c, last = [], None
+        for k in cs or []:
+            if t - 6 * 3600 <= k['end_period_ts'] <= t + 300:
                 b, a = (k['yes_bid'] or {}), (k['yes_ask'] or {})
                 v = (b.get('close') or b.get('close_dollars'), a.get('close') or a.get('close_dollars'))
                 if v != last:                                     # only changes are kept
                     c.append([k['end_period_ts'], *v])
                     last = v
-            h.write(json.dumps({'ticker': r.ticker, 'c': c}) + '\n')
+        return c
+
+
+    def single(r):
+        x = gap1.get((('/historical/markets/%s/candlesticks' % r.ticker) if r.closed < '2026-11-23' else '/series/%s/markets/%s/candlesticks' % (r.series, r.ticker)) + '?start_ts=%d&end_ts=%d&period_interval=1' % (r.at - 6 * 3600, r.at + 300))
+        return [(r.ticker, changes((x or {}).get('candlesticks'), r.at))]
+
+
+    def many(g):
+        x = gap1.get('/markets/candlesticks?market_tickers=%s&start_ts=%d&end_ts=%d&period_interval=1' % (','.join(r.ticker for r in g), g[0].at - 6 * 3600, g[-1].at + 300))
+        m = {k['market_ticker']: k['candlesticks'] for k in x['markets']}
+        return [(r.ticker, changes(m.get(r.ticker), r.at)) for r in g]
+
+
+    def groups(rows):
+        """newest markets, those starting close together in one question: Kalshi allows 10,000 minutes in all"""
+        g = []
+        for r in sorted(rows, key=lambda r: r.at):
+            if g and (len(g) + 1) * ((r.at - g[0].at) // 60 + 367) > 9900:
+                yield g
+                g = []
+            g.append(r)
+        if g:
+            yield g
+
+
+    if len(sys.argv) > 1 and sys.argv[1] == 'same':               # are batches the same as single questions?
+        old = {j['ticker']: j['c'] for j in map(json.loads, open(p))}
+        z = [r for r in d.itertuples() if r.closed >= '2026-11-23' and r.ticker in old]
+        g = max(groups(z), key=len)
+        r = many(g)
+        print('batch of', len(g), 'the same:', sum([list(q) for q in c] == [list(q) for q in old[k]] for k, c in r))
+        raise SystemExit
+    todo = d[~d.ticker.isin(have)]
+    shut = todo.when >= '2026-09-01'                              # the period that is scored comes first, all of it; the open one after, in the same random order
+    new = [r for r in todo[shut].itertuples() if r.closed >= '2026-11-23']
+    jobs = [(many, g) for g in groups(new)] + [(single, r) for r in todo[shut].itertuples() if r.closed < '2026-11-23'] + [(single, r) for r in todo[~shut].itertuples()]
+    print('shut period %d to fetch, open %d; %d questions' % (shut.sum(), (~shut).sum(), len(jobs)), flush=True)
+    t0, n, left = time.time(), 0, int(shut.sum())
+    with ThreadPoolExecutor(3) as ex, open(p, 'a') as h:
+        for out in ex.map(lambda j: j[0](j[1]), jobs):
+            for k, c in out:
+                h.write(json.dumps({'ticker': k, 'c': c}) + '\n')
+                n += 1
+                if n == left:
+                    h.flush()
+                    print('SHUT PERIOD COMPLETE %.0f s' % (time.time() - t0), flush=True)
+                if n % 250 == 0:
+                    print(n, 'of', len(todo), '%.0f s' % (time.time() - t0), flush=True)
             h.flush()
-            n += 1
-            if n % 250 == 0:
-                print(n, 'of', len(todo), '%.0f s' % (time.time() - t0), flush=True)
-    print('done', flush=True)

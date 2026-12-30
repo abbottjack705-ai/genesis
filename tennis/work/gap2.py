@@ -1,5 +1,6 @@
 """Match past Kalshi markets to our table, then fetch Kalshi's prices around the start, in a random order fixed by a seed. No result is read here. usage: gap2.py LEVELS N..."""
 import json, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -47,14 +48,19 @@ if __name__ == '__main__':
         f = gap1.OUT / 'candles.jsonl'
         have = {json.loads(x)['id'] for x in open(f)} if f.exists() else set()
         z = q[q.grp == sys.argv[1]].head(int(sys.argv[2]))
-        with open(f, 'a') as h:
-            for r in z.itertuples():
-                if r.id in have:
-                    continue
-                t = int(r.when.timestamp())
-                p = ('/historical/markets/%s/candlesticks' % r.ticker) if r.old else '/series/%s/markets/%s/candlesticks' % (r.ticker.split('-')[0], r.ticker)
-                x = gap1.get(p + '?start_ts=%d&end_ts=%d&period_interval=1' % (t - 9000, t + 9000))
-                c = [] if x is None else [[k['end_period_ts'], (k['yes_bid'] or {}).get('close') or k['yes_bid'].get('close_dollars'), (k['yes_ask'] or {}).get('close') or k['yes_ask'].get('close_dollars'), k.get('volume') or k.get('volume_fp')] for k in x.get('candlesticks') or []]
-                h.write(json.dumps({'id': int(r.id), 'ticker': r.ticker, 'c': c}) + '\n')
+
+
+        def one(r):
+            t = int(r.when.timestamp())
+            p = ('/historical/markets/%s/candlesticks' % r.ticker) if r.old else '/series/%s/markets/%s/candlesticks' % (r.ticker.split('-')[0], r.ticker)
+            x = gap1.get(p + '?start_ts=%d&end_ts=%d&period_interval=1' % (t - 9000, t + 9000))
+            c = [] if x is None else [[k['end_period_ts'], (k['yes_bid'] or {}).get('close') or k['yes_bid'].get('close_dollars'), (k['yes_ask'] or {}).get('close') or k['yes_ask'].get('close_dollars'), k.get('volume') or k.get('volume_fp')] for k in x.get('candlesticks') or []]
+            return {'id': int(r.id), 'ticker': r.ticker, 'c': c}
+
+
+        todo = [r for r in z.itertuples() if r.id not in have]
+        with ThreadPoolExecutor(3) as ex, open(f, 'a') as h:          # three patient workers, written in the order of the draw
+            for x in ex.map(one, todo):
+                h.write(json.dumps(x) + '\n')
                 h.flush()
-        print('done', sys.argv[1:], flush=True)
+        print('done', sys.argv[1:], len(todo), 'fetched', flush=True)

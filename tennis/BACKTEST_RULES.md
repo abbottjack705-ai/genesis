@@ -51,3 +51,8 @@ The open period on Polymarket has been studied (all of it in `EXPERIMENTS.md`). 
 - *GAP, a second venue*: the live rule. Pinnacle's fair **last** price against the last Polymarket trade that bought that side, no older than 30 minutes at 5 minutes before
   the start, 2% to 15%, odds 1.20 to 5.00. Marks G1, G2 and G3 of `GAP_RULES.md` unchanged, on the shut period, with its consequence: if both venues say the same, that settles it.
   If they differ, GAP is "not proved on the past". The same trap applies: Pinnacle's last price may be the later one, so a pass is not proof.
+
+## Added 30 December 2026, 05:57 UTC, before any Kalshi result was read: order of the Kalshi download
+Kalshi allows about 80 of these questions a minute, shared with others. Every line of the **shut period** is fetched first (about 5,850 left), then the open period. The choices are already
+fixed, so the open period on Kalshi is not needed to make any. Kalshi's shut period is scored once, when **all** of its lines are in, not before. How many bets there would be was counted beforehand, without results
+(`work/bt_k0.py`): enough for total games and first set, about 180 for the handicap.

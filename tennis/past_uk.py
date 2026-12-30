@@ -100,7 +100,9 @@ def plan():
 
 def fixtures(start, end):
     """Finished singles between two dates less than ten days apart: one counted request"""
-    _, v = ask('fixtures', 'fixtures_%s_%s' % (start, end), {'sportId': 12, 'from': start + 'T00:00:00Z', 'to': end + 'T00:00:00Z', 'statusId': 2, 'hasOdds': 'true'})
+    st, v = ask('fixtures', 'fixtures_%s_%s' % (start, end), {'sportId': 12, 'from': start + 'T00:00:00Z', 'to': end + 'T00:00:00Z', 'statusId': 2})      # not hasOdds: it seems to mean on offer now, and a finished match has none
+    if v is None:
+        raise SystemExit('the list of matches was not given (%d %s): stopping' % (st, _log()[-1].get('reply', '')[:200]))
     return [x for x in v or [] if x.get('statusId') == 2 and '/' not in (x.get('participant1Name') or '/') + (x.get('participant2Name') or '/')]
 
 
@@ -130,12 +132,14 @@ def look():
     print('copies of another firm:', {f: slugs[f].get('cloneOf') for f in uk if f in slugs and slugs[f].get('cloneOf')})
     _, mk = ask('markets', 'markets')
     mk = {str(m['marketId']): m for m in mk or [] if m.get('sportId') == 12}
-    print('tennis markets known:', dict(Counter('%s / %s' % (m.get('marketType'), m.get('period')) for m in mk.values()).most_common(60)))
+    print('tennis markets known:', {t: ' '.join(sorted({str(m.get('period')) for m in mk.values() if str(m.get('marketType')) == t})) for t in sorted({str(m.get('marketType')) for m in mk.values()})})
     fx = fixtures('2026-10-05', '2026-10-14')
     by = defaultdict(list)
     for x in fx:
         by[kind(x)].append(x)
-    print('finished singles 5-13 October 2026 with prices:', {k: len(v) for k, v in by.items()})
+    print('finished singles 5-13 October 2026:', {k: len(v) for k, v in by.items()}, '| said to have odds: %d of %d' % (sum(bool(x.get('hasOdds')) for x in fx), len(fx)))
+    if not fx:
+        raise SystemExit('no match listed: stopping')
     pick = [v[i] for k in ('atp', 'wta', 'challenger', 'itf') for v in [sorted(by.get(k, []), key=lambda x: x['fixtureId'])] for i in sorted({len(v) // 3, 2 * len(v) // 3}) if v]
     seen, mkts, first, last, after = Counter(), defaultdict(Counter), defaultdict(list), defaultdict(list), Counter()
     for x in pick:
@@ -154,7 +158,7 @@ def look():
     mid = lambda v: sorted(v)[len(v) // 2] if v else float('nan')
     print('%d matches asked for: %s' % (len(pick), [kind(x) for x in pick]))
     for f in uk:
-        print('%-12s in %d of %d | first price %.0f h before | last price before the start %.0f min before | entries after the start %d | %s' % (f, seen[f], len(pick), mid(first[f]) / 60, mid(last[f]), after[f], dict(mkts[f].most_common(30))))
+        print('%-12s in %d of %d | first price %.0f h before | last price before the start %.0f min before | entries after the start %d | %s' % (f, seen[f], len(pick), mid(first[f]) / 60, mid(last[f]), after[f], ', '.join('%s x%d' % k for k in mkts[f].most_common(60))))
     print('counted requests used so far: %d of %d' % (counted(), CAP))
 
 

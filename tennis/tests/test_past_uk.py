@@ -45,6 +45,10 @@ def test_the_limits_hold(fake, monkeypatch):
         monkeypatch.setitem(reply, 'account', {'subscriptions': [dict(reply['account']['subscriptions'][0], **change)]})
         with pytest.raises(SystemExit):
             past_uk.plan()
+    monkeypatch.setattr(past_uk, '_fetch', lambda *a: (404, b'{"error": {"code": "FIXTURE_NOT_FOUND"}}', None))
+    (at / 'requests.jsonl').unlink()
+    with pytest.raises(SystemExit, match='FIXTURE_NOT_FOUND'):                # an empty answer is never taken for "no matches"
+        past_uk.fixtures('2026-01-01', '2026-01-10')
     monkeypatch.setattr(past_uk, '_fetch', lambda *a: (429, b'{"error": {"code": "RATE_LIMITED"}}', None))
     with pytest.raises(SystemExit, match='refused'):
         past_uk.ask('historical-odds', 'x')

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 09:23 UTC: 2915 prices read, 58 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 09:28 UTC: 2919 prices read, 58 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -38,7 +38,7 @@ No finished matches yet.
 | Wed 30 Dec 09:30 | Mohamed Ali Abibsi v Timofei Derepasko | M15 Monastir | 25% | 25% | **25%** | 28% |  |
 | Wed 30 Dec 09:30 | Liviu Popirlan v Facundo Grasso | M15 Monastir | 4% | 5% | **5%** | 19% |  |
 | Wed 30 Dec 09:30 | Mohamed Nazim Makhlouf v Omar Knani | M15 Monastir | 94% | 91% | **89%** | 86% |  |
-| Wed 30 Dec 09:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 31% | 20% | **21%** | 44% |  |
+| Wed 30 Dec 09:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 31% | 11% | **13%** | 44% |  |
 | Wed 30 Dec 10:30 | Jay Clarke v Gabriele Pennaforti | M25 Marrakech | 76% | 76% | **76%** | 80% |  |
 | Wed 30 Dec 10:30 | Sean Cuenin v Zangar Nurlanuly | M25 Marrakech | 90% | 89% | **90%** | 98% |  |
 | Wed 30 Dec 10:30 | Adrian Andreev v Federico Guarducci | M25 Marrakech | 98% | 98% | **98%** | 99% |  |
@@ -61,9 +61,9 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Charlotte Pikkaart v Jiyun Oh | W15 Monastir | 40% | 40% | **40%** | 49% |  |
 | Wed 30 Dec 11:00 | Taha Baadi v Alex Marti Pujolras | M25 Marrakech | 14% | 15% | **14%** | 13% |  |
 | Wed 30 Dec 11:00 | Sarafina Olivia Hansen v Louna Zoppas | W15 Monastir | 34% | 6% | **6%** | 24% |  |
-| Wed 30 Dec 11:00 | Ma RuoXi v Polina Skopintseva | W15 Monastir | 89% | 88% | **88%** | 80% |  |
+| Wed 30 Dec 11:00 | Ma RuoXi v Polina Skopintseva | W15 Monastir | 89% | 92% | **91%** | 80% |  |
 | Wed 30 Dec 12:00 | Peter Alam v Cedric Stanke | UTR PTT Arnhem Men 01 | 67% | 70% | **70%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 15:00 | Shachf Lieberman v Emily Morgan | UTR Boca Raton W01 | 69% | 69% | **69%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 15:00 | Taly Licht v Noelle Dai | UTR Boca Raton W01 | 77% | 77% | **77%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | Exhibition Six Kings Slam | 29% | 29% | **29%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 92% | **92%** | 91% |  |
 | Wed 30 Dec 18:00 | Novak Djokovic v Lorenzo Musetti | Exhibition Six Kings Slam | 59% | 55% | **55%** | - | price only: not a match our data can judge |
@@ -77,4 +77,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 58 matches in all.
 
-Ledger: 362 lines, last fingerprint `111de4faed61f3e4`.
+Ledger: 364 lines, last fingerprint `42b0002aa8a967b5`.

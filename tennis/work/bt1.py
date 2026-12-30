@@ -59,16 +59,32 @@ def lines_poly(m):
     return pd.DataFrame(out, columns=['key', 'id', 'fam', 'x', 'one', 'start', 'when', 'pwhen', 'fee'])
 
 
+def side(r, mine):
+    """whose line is it? Kalshi sometimes writes an initial before the code (JBRO for BRO). None if neither code fits"""
+    if any(k.isdigit() for k in r.ticker.split('-')[1][7:]): return None          # both players share a code: the number may be the player's or the line's
+    s, e, c = r.part.rstrip('0123456789'), r.ticker.split('-')[1][7:], r.first_code; two = e[len(c):] if e.startswith(c) else e[:-len(c)]
+    return mine if s == c else not mine if s == two else mine if s.endswith(c) else not mine if s.endswith(two) else None
+
+
+def whole(sets):
+    """a finished best of three"""
+    w = [0, 0]
+    for i, s in enumerate(sets):
+        a, b = int(s[0]), int(s[1]); hi, lo = max(a, b), min(a, b); w[a < b] += 1
+        if not ((hi == 6 and lo <= 4) or (hi == 7 and lo in (5, 6)) or (i == 2 and ((hi >= 10 and hi - lo >= 2) or (hi, lo) == (1, 0)))): return False
+    return max(w) == 2 and len(sets) in (2, 3)
+
+
 def lines_kalshi(m):
     d = pd.read_parquet(O / 'kalshi_lines.parquet'); d = d[d.id.isin(m.index)]; out = []
     for r in d.itertuples():
         key = m.one.get(r.id); mine = r.first == key              # 'first' is the player whose code is first_code
         if r.fam == 'total': out.append((r.ticker, r.id, 'total', float(r.strike), None, r.when))
-        elif r.fam == 'hcap' and r.strike: s = r.part.rstrip('0123456789'); out.append((r.ticker, r.id, 'hcap', -float(r.strike), mine if s == r.first_code else not mine, r.when))
+        elif r.fam == 'hcap' and r.strike: out.append((r.ticker, r.id, 'hcap', -float(r.strike), side(r, mine), r.when))
         elif r.fam == 'set': out.append((r.ticker, r.id, 'set1', 0., mine if r.part == r.first_code else not mine, r.when))
         elif r.fam == 'sets' and r.strike: out.append((r.ticker, r.id, 'sets', float(r.strike), None, r.when))
-        elif r.fam == 'sethcap' and r.strike: s = r.part.rstrip('0123456789'); out.append((r.ticker, r.id, 'sethcap', -float(r.strike), mine if s == r.first_code else not mine, r.when))
-    return pd.DataFrame(out, columns=['key', 'id', 'fam', 'x', 'one', 'start'])
+        elif r.fam == 'sethcap' and r.strike: out.append((r.ticker, r.id, 'sethcap', -float(r.strike), side(r, mine), r.when))
+    return pd.DataFrame([o for o in out if o[2] in ('total', 'sets') or o[4] is not None], columns=['key', 'id', 'fam', 'x', 'one', 'start'])
 
 
 def trades():
@@ -80,6 +96,7 @@ def trades():
 
 def outcome(fam, x, one, sets, win):
     """1, 0, or None if the line was not decided. sets are written from the winner's side"""
+    if not whole(sets): return None
     a, b = sum(int(s[0]) for s in sets), sum(int(s[1]) for s in sets); d = {'total': a + b - x, 'sets': len(sets) - x, 's1g': int(sets[0][0]) + int(sets[0][1]) - x}
     if fam in d: return float(d[fam] > 0) if d[fam] else None
     u = 1 if (win == 1) == one else -1; v = {'set1': int(sets[0][0]) - int(sets[0][1]), 'hcap': a - b, 'sethcap': sum(1 if s[0] > s[1] else -1 for s in sets), 'win': 1}[fam] * u + (x if fam != 'set1' else 0)

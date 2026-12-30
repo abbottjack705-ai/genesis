@@ -1,0 +1,29 @@
+done ['main', '2400'] 0 fetched
+done ['chall', '600'] 0 fetched
+done ['itf', '600'] 58 fetched
+bets so far: 116
+done ['main', '2800'] 342 fetched
+done ['chall', '700'] 100 fetched
+done ['itf', '700'] 100 fetched
+bets so far: 132
+done ['main', '3200'] 353 fetched
+done ['chall', '800'] 100 fetched
+done ['itf', '800'] 100 fetched
+bets so far: 147
+done ['main', '3600'] 341 fetched
+done ['chall', '900'] 100 fetched
+done ['itf', '900'] 100 fetched
+bets so far: 165
+matches 5828 by level {'main': 4052, 'itf': 889, 'chall': 887}; bets 165 by level {'main': 102, 'itf': 33, 'chall': 30}; middle edge of all matches -0.024
+G1 money: 165 bets, return -0.1473 [-0.2876 -0.0018], won 41.2%, Pinnacle said 52.9%, needed 50.4%
+G2 who is right, all 5828: Pinnacle 0.58199 Kalshi 0.58164, difference +0.0004 [-0.0015 +0.0021]
+G3 price hardly moved: 76 bets, return -0.1209 [-0.3693 +0.1671]
+   main        102 bets -0.0556 [-0.2633 +0.1468]
+   chall        30 bets -0.4038 [-0.6786 -0.1303]
+   itf          33 bets -0.1976 [-0.4816 +0.0868]
+   edge 2-4%    81 bets -0.0965 [-0.3040 +0.1211]
+   edge 4%+     84 bets -0.1963 [-0.4032 +0.0328]
+   2025         36 bets +0.1700 [-0.1976 +0.4797]
+   2026        129 bets -0.2358 [-0.3952 -0.0942]
+   weight the results give each: Pinnacle 0.46 (0.12), Kalshi 0.53 (0.12)
+

@@ -1,0 +1,19 @@
+kalshi open from 2026-02-19 12:00:00 to 2026-08-31 23:00:00
+
+hcap: 2341 lines, 880 matches. Log loss venue 0.6097 ours 0.5970
+  K YES  -0.0127 [-0.0263 -0.0009]   (late -0.0162 [-0.0300 -0.0035])
+  M no         336 bets, return -10.2%, 99% range [-26.4 +7.8], won 44.9% needed 49.1%, said 52.5%
+  C no   halves -5.2% and -15.2%
+  desk bar 8%+: 115 bets, return +0.1%
+
+set1: 2480 lines, 2480 matches. Log loss venue 0.6316 ours 0.6393
+  K NO   +0.0077 [+0.0006 +0.0137]   (late +0.0062 [-0.0006 +0.0118])
+  M no         390 bets, return +6.1%, 99% range [-6.0 +19.5], won 56.2% needed 54.4%, said 57.2%
+  C no   halves +16.3% and -4.2%
+  desk bar 8%+: 67 bets, return +29.0%
+
+total: 2489 lines, 1108 matches. Log loss venue 0.6278 ours 0.6034
+  K YES  -0.0244 [-0.0434 -0.0114]   (late -0.0244 [-0.0444 -0.0105])
+  M no         315 bets, return -7.3%, 99% range [-16.4 +1.1], won 54.0% needed 56.2%, said 59.7%
+  C no   halves -6.9% and -7.7%
+  desk bar 8%+: 84 bets, return -5.2%

@@ -58,3 +58,4 @@ The prices stay on the owner's computer; only counts and averages come here.
 - Which player a handicap line belongs to is checked on Pinnacle's prices in the counting step, without results: the chance to cover must grow with the line in nearly every match.
 - The scoring program (`uk_score.py`) is finished and tested on made-up matches before the download. A world with nothing in it must give no bets, and one with a gift in it must find it.
 - Added 13:07 UTC after a trial of 7 matches, no price read: of the 7,000 drawn, 4,922 can be found at the provider with a true start, so "7,000 at most" means 4,922 at most.
+- Added 13:10 UTC: the owner said yes to the download of 3,000 matches, up to 4,922 if a market has too few bets, for Pinnacle, bet365 and Unibet. The second group of firms (Ladbrokes, Betway, Paddy Power) is not covered by that and is not fetched.

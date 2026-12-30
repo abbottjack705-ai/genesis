@@ -339,20 +339,20 @@ def test_sets_and_games_are_scored_from_the_ledger():
 
 def test_markets_that_failed_the_backtest_are_watched_not_bet():
     far = dict(market=price.Book(.5, .70, .07), ours=price.Book(.5, .70, .07), exact={}, now=.5, final=.5)
-    for bet, kalshi in ((('total', 'over', 22.5), 'WATCH'), (('set', 1, 1), 'WATCH'), (('sets', 'over', 2.5), 'BET')):      # total sets were not scored on Kalshi: too few
+    for bet, kalshi in ((('total', 'over', 22.5), 'WATCH'), (('set', 1, 1), 'WATCH'), (('sets', 'over', 2.5), 'WATCH'), (('set1total', 'over', 9.5), 'BET')):      # only first-set games may still be bet on our own view, and only at an exchange
         c = price.Book(.5, .70, .07).chance(bet)[0]
         f = dict(far, ours=price.Book(.56, .72, .07), final=.56, source='smarkets')
         got = {v: decide.judge(quote(v, bet, 1.10 / f['ours'].chance(bet)[0]), dict(facts(**f), source='pinnacle')) for v in ('polymarket', 'kalshi', 'smarkets')}
         assert all(x['rule'] in ('GAP', 'MODEL') for x in got.values()), got
         for v, x in got.items():
-            want = 'WATCH' if x['rule'] == 'GAP' or v == 'polymarket' else kalshi if v == 'kalshi' else 'BET'
+            want = 'WATCH' if x['rule'] == 'GAP' else kalshi
             assert x['decision'] == want, (bet, v, x)
 
 
 def test_our_own_view_of_the_winner_is_not_bet_where_it_failed():
     see = lambda v, **k: decide.judge(quote(v, ('win', 1), 2.0), facts(exact={}, **k))
     ours = dict(now=.45, final=.53, fresh=.1, source='pinnacle')
-    for v, d in (('polymarket', 'WATCH'), ('kalshi', 'WATCH'), ('smarkets', 'BET')):
+    for v, d in (('polymarket', 'WATCH'), ('kalshi', 'WATCH'), ('smarkets', 'WATCH'), ('pinnacle', 'WATCH'), ('unibet', 'WATCH')):
         assert (see(v, **ours)['rule'], see(v, **ours)['decision']) == ('MODEL', d)
     assert see('polymarket', **ours)['why'] == 'MARKET_FAILED_THE_BACKTEST'
     assert see('smarkets', **dict(ours, now=.53))['why'] == 'RULE_FAILED_THE_BACKTEST'
@@ -418,3 +418,34 @@ def test_bookmakers_bets_are_settled_from_the_score(monkeypatch):
 
 def test_no_uk_firm_is_read_until_the_owner_has_decided():
     assert set(feeds.SOURCES) == {'pinnacle', 'smarkets', 'kalshi', 'polymarket'} and not hasattr(feeds, 'ladbrokes')
+
+
+def test_the_sharp_line_is_the_only_view_where_ours_added_nothing():
+    s1, ours = ('set1total', 'over', 9.5), dict(ours=price.Book(.62, .72, .07), final=.62)
+    for bet in (s1, ('total', 'over', 22.5), ('hcap', 1, -2.5), ('set', 1, 1)):
+        got = decide.judge(quote('pinnacle', bet, 1.95), facts(exact={bet: .5}, **ours))
+        assert got['ours'] == got['market'] == .5 and got['decision'] == 'PASS'                                             # our table says more; it no longer counts
+        assert decide.judge(quote('unibet', bet, 2.1), facts(exact={bet: .5}, **ours))['rule'] == 'UK'
+    x = ('player', 1, 'over', 12.5)
+    assert decide.judge(quote('pinnacle', x, 1.95), facts(exact={x: .5}, **ours))['ours'] != .5                              # not tested on past prices: still said, only watched
+    assert decide.judge(quote('pinnacle', ('win', 1), 2.0), facts(.515, fresh=1.))['decision'] == 'BET'                      # the rule that passed the exam stays
+    for v, d in (('polymarket', 'BET'), ('kalshi', 'BET'), ('unibet', 'WATCH')):
+        c = price.Book(.56, .72, .07).chance(s1)[0]
+        j = decide.judge(quote(v, s1, 1.10 / c), dict(facts(.56), market=price.Book(.5, .70, .07), ours=price.Book(.56, .72, .07)))
+        assert (j['rule'], j['decision']) == ('MODEL', d), (v, j)
+
+
+def test_a_shorter_season_file_does_not_wipe_newer_days(tmp_path):
+    import keep
+    f = tmp_path / '2026.csv'
+    head, row = b'\xef\xbb\xbfmatch_id;date;x\n', lambda n, d: b'%d;"2026-12-%02d 10:00:00";"A"\n' % (n, d)
+    f.write_bytes(head + row(1, 22) + row(2, 23) + row(3, 28) + row(4, 29))
+    with keep.newer(f, tmp_path / 'none.csv'):
+        f.write_bytes(head + row(1, 22) + row(9, 23))
+    assert f.read_bytes() == head + row(1, 22) + row(9, 23) + row(3, 28) + row(4, 29)
+    with keep.newer(f):
+        f.write_bytes(head + row(1, 22) + row(5, 30))
+    assert f.read_bytes() == head + row(1, 22) + row(5, 30)                    # newer: taken as it is, whatever it left out
+    with pytest.raises(OSError), keep.newer(f):
+        raise OSError('no connection')
+    assert f.read_bytes() == head + row(1, 22) + row(5, 30) and keep.last(b'') == b''

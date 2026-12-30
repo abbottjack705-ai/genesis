@@ -8,6 +8,7 @@ import pandas as pd
 
 import data
 import feeds
+import keep
 
 
 def espn(days, tour):
@@ -46,7 +47,8 @@ def table(newest_only=True, max_age_hours=3):
         f = data.folder('vbt', yy) / ('%d.csv' % yy)
         if not f.exists() or time.time() - f.stat().st_mtime > max_age_hours * 3600:
             try:
-                data.fetch('https://www.valuebetennis.com/datasets/valuebetennis-matchs-%d.csv' % yy, f)
+                with keep.newer(f):
+                    data.fetch('https://www.valuebetennis.com/datasets/valuebetennis-matchs-%d.csv' % yy, f)
             except Exception:
                 pass
         if f.exists():

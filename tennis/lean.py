@@ -16,6 +16,8 @@ from pathlib import Path
 
 import numpy as np
 
+import keep
+
 HERE = Path(__file__).resolve().parent
 START, NEED = '2009-01-01', 1100                                 # first day learnt from; free megabytes wanted before a heavy step
 HANDS = max(1, min(4, (os.cpu_count() or 2) // 2))              # half the processor: the other desks need the rest. The trees come out the same
@@ -551,7 +553,9 @@ def teach(refresh=True, patience=0):
         raise MemoryError('only %d MB free, %d wanted: learning is left for later' % (free_mb(), NEED))
     note = data.STORE / 'refresh.json'                            # a learning that was put off does not fetch everything again ten minutes later
     if refresh and not (note.exists() and time.time() - note.stat().st_mtime < 12 * 3600):
-        data.refresh()
+        this = time.gmtime().tm_year
+        with keep.newer(*(data.folder('vbt', y) / ('%d.csv' % y) for y in (this, this - 1))):
+            data.refresh()
     failed = json.loads(note.read_text())['failed'] if note.exists() else {}
     where = live() / 'season'
     where.mkdir(parents=True, exist_ok=True)

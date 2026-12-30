@@ -4,7 +4,7 @@ Paper bets, singles, one unit.
 OPEN   the tested rule: a winner bet at a price just put up, when our final chance makes it worth 2% or more
 GAP    a venue's price is better than the sharp price says it should be, after fees; our own view must not be against it
 UK     the same at a UK bookmaker, on the very line the sharp book quotes, seen at two looks running (UK_RULES.md)
-MODEL  our view moves the fair chance enough to make the price worth taking; an untested claim, kept apart to be proved or not"""
+MODEL  our view moves the fair chance enough to make the price worth taking: lost or proved nothing on every past price it was tried on, so it is watched, except first-set games on the exchanges"""
 import math
 from datetime import datetime
 
@@ -22,6 +22,9 @@ NOT_BET = {'nil', 'odd'}                                       # 6-0 sets are sa
 # Watched, not bet: written down and settled like a bet but with no stake, so that they can still prove themselves (LIVE_RULES.md, 30 December 2026)
 WATCH = {'polymarket': {'win', 'set', 'total', 'hcap', 'sets', 'sethcap', 'score'}, 'kalshi': {'win', 'set', 'total', 'hcap'}}     # our own chances failed the backtest on that venue's own past prices (BACKTEST_RULES.md)
 WATCH_RULE = {'GAP'}                                           # lost clearly on Kalshi's past prices, unproved on Polymarket's (GAP_RULES.md)
+# The backtest on 4,922 matches with past UK prices (UK_BACKTEST_RULES.md, 30 December 2026)
+SHARP_ALONE = lambda bet: bet[0] in ('total', 'hcap', 'set1total') or bet[:2] == ('set', 1)     # our chance added nothing to Pinnacle's own on these: where it quotes the line, its price is the only view
+OWN_VIEW = {'set1total'}                                       # the only kind our own view may still bet, and only at an exchange
 L = lambda p: math.log(min(max(p, .002), .998) / (1 - min(max(p, .002), .998)))
 S = lambda x: 1 / (1 + math.exp(-x))
 
@@ -53,7 +56,7 @@ def judge(q, m):
     if win:
         mk, us, how = (m['now'] if bet[1] == 1 else 1 - m['now']), (m['final'] if bet[1] == 1 else 1 - m['final']), 'win'
     elif x is not None:
-        mk, us, how = x, S(L(x) + L(tb) - L(ta)), 'exact'
+        mk, us, how = x, x if SHARP_ALONE(bet) else S(L(x) + L(tb) - L(ta)), 'exact'
     else:
         mk, us, how = ta, tb, 'table'
     e_mk, e_us = (1 - push) * (mk * odds - 1), (1 - push) * (us * odds - 1)
@@ -75,7 +78,8 @@ def judge(q, m):
            'TOO_FAR_FROM_MARKET' if abs(us - mk) > FAR and not m['reason'] else
            'NO_SHARP_PRICE' if m['source'] != 'pinnacle' and how == 'table' else
            'TOO_CLOSE_TO_START' if m['minutes'] < 3 else None)
-    watch = why is None and ('RULE_FAILED_THE_BACKTEST' if rule in WATCH_RULE else 'MARKET_FAILED_THE_BACKTEST' if how != 'exact' and bet[0] in WATCH.get(q['venue'], ()) else None)
+    watch = why is None and ('RULE_FAILED_THE_BACKTEST' if rule in WATCH_RULE else 'MARKET_FAILED_THE_BACKTEST' if how != 'exact' and bet[0] in WATCH.get(q['venue'], ()) else
+                             'OWN_VIEW_FAILED_THE_BACKTEST' if rule == 'MODEL' and (bet[0] not in OWN_VIEW or q['venue'] in BOOKS | {'pinnacle'}) else None)
     if how == 'table' and m.get('mended') and (bet[0] in mend.KIND or bet[:2] == ('set', 1)):
         out['model'] = m['mended']                                # which corrected model the chance came from, so its bets can be counted apart
     return dict(out, rule=rule, decision='PASS' if why else 'WATCH' if watch else 'BET', why=why or watch or 'ALL_TESTS_MET', owner_range=OWNER_ODDS[0] <= odds <= OWNER_ODDS[1])

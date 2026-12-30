@@ -59,3 +59,6 @@ The averages in `EXPERIMENTS.md` were made before the stop. No single price from
 - Free plan: 250 requests a month. Past prices since January 2026 "are free and never use your request quota", finished matches only, up to three bookmakers a call, at least 3 seconds between calls. Each price change comes with its time. Its guide names backtests as a use.
 - Terms, section 3: no reselling, repackaging or redistributing the data as a product. Section 4: the key is personal. Nothing said about storing. So: replies stay on the owner's computer, only our own results go in here.
 - Lists 133 bookmakers for tennis, bet365 among them; Ladbrokes, Unibet and William Hill were not in the part of the list shown. Markets listed: winner, total sets, set handicap, exact score. Total games, games handicap and first-set games were not listed. To be checked with a few calls before anything is planned on it.
+
+## What the past says (30 December 2026, `EXPERIMENTS.md`)
+On 4,922 past matches at bet365 and Unibet the rule's bets were worth +4.5% against Pinnacle's last price [+4.2, +4.7], also on fresh prices (+4.6%), and returned +3.5% on 2,450 bets [-0.9, +8.4]. Not proved: luck is not ruled out. It stays switched off live until there is a permitted source of live UK prices, and on paper after that.

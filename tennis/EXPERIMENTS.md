@@ -196,3 +196,29 @@ The prices beaten were thin: about $5 a trade, 145 minutes old in the middle. Be
 
 So a UK bettor gives away about 6 to 8% on an ordinary line even at the best of four firms. Most of the lines above fair were on two or three big matches at Unibet, by 0.1 to 4.5%. Ladbrokes had none on 293. The exchanges look worst only because their order books are nearly empty this far out.
 bet365 refuses programs; William Hill and Betfred did not answer. **Not repeated:** these firms were read before their terms were, and are switched off again (`UK_RULES.md`, last section).
+
+## 30 December 2026: the backtest on UK bookmakers' past prices (bet365, Unibet, with Pinnacle)
+
+Marks in `UK_BACKTEST_RULES.md`, written before any price was compared. 4,922 matches of 2026 drawn by lot, scored once. All numbers: `results/backtest/uk_bookmakers_2026.txt`.
+
+**A. Are our set and games forecasts as good as Pinnacle's? No better, and they add nothing.** One line a match, about 3,900 each:
+
+| Market | ours minus Pinnacle (below zero is better) | weight on ours beside Pinnacle's price |
+|---|---|---|
+| First set winner | +0.0001 [-0.0010, +0.0013] | +0.40 [-0.37, +1.18] |
+| First-set games | +0.0000 [-0.0013, +0.0015] | +0.50 [-0.01, +0.96] |
+| Games handicap | +0.0014 [+0.0002, +0.0027], worse | +0.09 [-0.23, +0.43] |
+| Total games | +0.0031 [+0.0017, +0.0046], worse | -0.29 [-0.73, +0.09] |
+
+Level with the sharp book on the first set, without having seen its first-set prices; behind it on whole-match games. So, as written: where Pinnacle quotes the line, its price is the only view.
+
+**B. A UK firm pays more than Pinnacle says is fair (rule UK): the best lead so far, not proved.** 2,450 bets. Worth against Pinnacle's last price +4.5% [+4.2, +4.7]: holds. The same on prices the firm had set within the hour: +4.6% [+4.2, +5.0]: holds.
+Money: +3.5% [-0.9, +8.4]: fails, because luck cannot be ruled out. What came back is about what Pinnacle's prices said would. Needing all three, the rule is **not** "held on past prices"; it stays on paper.
+A clue, not a result, as five markets were looked at: match winner +7.7% on 996 [+2.0, +13.9]; first-set games -8.5% on 480.
+Limits: the prices are what OddsPapi wrote down, and nobody has shown that each could be typed in at that minute; bet365 limits people who win.
+
+**C. Our own view against UK prices: no market passes.** Winner -6.2% on 618, total games -9.0% on 367, first-set games -7.6% on 491, handicap +3.0% on 495, all with ranges across zero. First set winner is the one forecast better than the firm's price (-0.0023 [-0.0046, -0.0001]);
+its bets are too few (147 of the 150 asked for) and turned from +32.7% to -7.5% between the halves. Aces: too few prices to say anything.
+
+**What follows.** Bets on our own view (MODEL) are watched, not made, at Pinnacle, Smarkets and UK firms, as already at Kalshi and Polymarket; first-set games stay on paper at the exchanges. OPEN stays: it passed the exam at prices just put up, which this backtest did not touch.
+The models are not the edge at these prices. If there is one, it is a bookmaker being slower than Pinnacle, and that needs (1) a second, untouched set of matches with the match winner named beforehand, and (2) a permitted source of live UK prices.

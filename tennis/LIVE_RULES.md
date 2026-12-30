@@ -7,7 +7,7 @@ at the bottom with a date and never applied to bets already written.
 |---|---|---|
 | **OPEN** | the desk caught a price within 3 hours of its going up, and our final chance makes it worth 2% or more | passed the exam at Pinnacle's own prices; small |
 | **GAP** | another venue pays 2% or more above Pinnacle's fair chance after fees (3% on other markets with the same line at Pinnacle, 6% where only our table links them), and our view is not against it | arithmetic, not yet proved live. The only road to a bet the owner could take |
-| **MODEL** | our view alone makes a price worth 3% (4% and 8% on other markets) | unproved. Counted apart |
+| **MODEL** | our view alone makes a price worth 3% (4% and 8% on other markets) | nothing proved on any past prices tried: watched, not bet, except first-set games at the exchanges (last entry below) |
 
 - One unit, singles, odds 1.20 to 5.00, at least 20 in the venue's money on offer. The owner's own range, 1.50 to 2.50, is marked.
 - At most one winner-type and one games-type bet for each match in each group: UK (Smarkets), Pinnacle, US (Kalshi and Polymarket).
@@ -52,3 +52,7 @@ at the bottom with a date and never applied to bets already written.
   counted apart. One winner-type and one games-type bet for each match across all UK firms, at the best price. Our own view may be bet there as at Smarkets. Settled from the score. `paper/PAGE.md` shows each hour what a unit is worth at each UK firm.
 - **30 December 2026, 08:44 UTC. The entry above never went live and is switched off.** The UK firms were read from the cloud for a few rounds of trying out, before anybody had read their terms. That was the wrong way round. Another session read them:
   Ladbrokes bans reading its site by program. Its reader is removed. Unibet and Matchbook are switched off until the owner has decided. The desk on the owner's computer never asked any of the three, and no bet at them is in the ledger. Rule UK stays written down for a source that may be used.
+- **30 December 2026, 20:21 UTC, before any bet had settled. After the backtest on UK bookmakers' past prices** (`UK_BACKTEST_RULES.md`, `EXPERIMENTS.md`). (1) Where Pinnacle quotes the very line, its price is now our view for first set winner, total games,
+  handicap and first-set games: ours added nothing to it on about 3,900 matches each. (2) Bets on our own view (MODEL) are watched, not made, everywhere, except first-set games at the exchanges. What may still be bet on paper: OPEN at Pinnacle, first-set games at the
+  exchanges, and UK once there is a permitted source of UK prices. The bets already made stay and settle as bets. (3) A season file from Valuebetennis that ends earlier than the copy we had no longer wipes the newer days (`keep.py`): on 30 December it was published six days short,
+  so that evening's learning went back to 23 December.

@@ -1,0 +1,42 @@
+Scored once on the owner's computer, 30 December 2026, 20:15 UTC, by uk_score.py and UK_BACKTEST_RULES.md. Counts and averages only; the prices stay there.
+drawn 7000 | not listed 422, found 4922, no true start 1640, more than one fits 16 | in: matches 4922, with Pinnacle 4353, with bet365 3490, with unibet 4005, Pinnacle winner price at the moment 4148, moved too far 15, lines above the mark at a single look 5329
+test A lines: hcap 4045, set 3988, set1total 3911, total 4048
+test B bets, both firms: hcap 327, set 415, set1total 485, total 232, win 996
+test C lines: ace bet365 14, aces bet365 39, aces unibet 167, hcap bet365 1738, hcap unibet 1235, set bet365 3124, set unibet 524, set1total bet365 1952, set1total unibet 944, total bet365 1961, total unibet 1087, win bet365 3337, win unibet 787
+test C bets, both firms: ace 11, aces 61, hcap 495, set 147, set1total 491, total 367, win 618
+handicaps are read the right way round: 3990 of 3990 matches
+test B: middle age of the price taken 81 minutes; set in the last 60 minutes: 1144 of 2455 bets
+test C: middle age of the price taken 315 minutes; set in the last 60 minutes: 400 of 2190 bets
+how far ours is from Pinnacle, middle distance in points: hcap 1.7, set 1.2, set1total 1.5, total 1.8
+results found for 4587 matches
+
+TEST A: ours against Pinnacle on its most even line. Below zero: ours is better
+  first set winner    3988 lines | Pinnacle 0.6320 ours 0.6321 | ours minus Pinnacle +0.0001 [-0.0010 +0.0013] A1 fails | weight on ours +0.40 [-0.37 +1.18] A2 fails | said 0.497 / 0.497 happened 0.493
+  total games         3911 lines | Pinnacle 0.6928 ours 0.6959 | ours minus Pinnacle +0.0031 [+0.0017 +0.0046] A1 fails | weight on ours -0.29 [-0.73 +0.09] A2 fails | said 0.499 / 0.491 happened 0.497
+  games handicap      3870 lines | Pinnacle 0.6922 ours 0.6936 | ours minus Pinnacle +0.0014 [+0.0002 +0.0027] A1 fails | weight on ours +0.09 [-0.23 +0.43] A2 fails | said 0.500 / 0.500 happened 0.506
+  first-set games     3909 lines | Pinnacle 0.6217 ours 0.6217 | ours minus Pinnacle +0.0000 [-0.0013 +0.0015] A1 fails | weight on ours +0.50 [-0.01 +0.96] A2 fails | said 0.541 / 0.538 happened 0.537
+
+TEST B: a UK firm pays more than Pinnacle says is fair, at two looks running
+  B1 worth against Pinnacle at the start: +4.5% [+4.2 +4.7] on 2391: HOLDS
+  B2 money: 2450 bets, won 51.3% needed 49.1%, return +3.5% [-0.9 +8.4]: fails
+  B3 the same for prices the firm had set in the last 60 minutes: +4.6% [+4.2 +5.0] on 1119: HOLDS; money: 1119 bets, won 50.8% needed 49.5%, return +1.5% [-4.4 +7.7]
+  taken in the middle 11.5 hours before the start, at a value of +4.2%
+     at bet365          1918 bets, won 50.4% needed 47.9%, return +4.1% [-1.2 +9.4] | against the start +4.9%
+     at unibet           933 bets, won 53.7% needed 52.7%, return +1.1% [-5.3 +7.7] | against the start +3.2%
+     match winner        996 bets, won 58.1% needed 54.1%, return +7.7% [+2.0 +13.9] | against the start +4.2%
+     first set winner    415 bets, won 35.2% needed 35.0%, return +1.0% [-12.1 +12.7] | against the start +5.3%
+     total games         232 bets, won 56.9% needed 52.7%, return +7.8% [-3.3 +23.5] | against the start +3.6%
+     games handicap      327 bets, won 57.5% needed 52.8%, return +8.8% [+0.0 +17.7] | against the start +3.8%
+     first-set games     480 bets, won 44.0% needed 46.9%, return -8.5% [-20.9 +3.4] | against the start +5.2%
+     main               1707 bets, won 50.8% needed 48.8%, return +3.6% [-1.5 +9.1] | against the start +4.3%
+     Challenger          678 bets, won 51.5% needed 49.2%, return +2.3% [-5.2 +9.3] | against the start +4.9%
+     ITF                  65 bets, won 61.5% needed 56.9%, return +16.0% [-6.6 +36.5] | against the start +5.2%
+
+TEST C: our own view against UK prices, 30 minutes before the start (C2 ranges are 99%)
+  match winner       C1 +0.0006 [-0.0012 +0.0025] on 4124: fails | C2 618 bets, -6.2% [-17.9 +4.1]: fails | halves -4.8% -7.6% | bet365 336: -8.4%, unibet 437: -3.5%, value 8%+ 153: -1.6%, fresh 145: -9.4%, main 449: -9.4%, Challenger 151: -0.9% | Pinnacle says of 578: -4.7%
+  first set winner   C1 -0.0023 [-0.0046 -0.0001] on 3648: HOLDS | C2 147 bets, +12.7% [-19.7 +46.1]: not enough | halves +32.7% -7.5% | bet365 121: +11.0%, unibet 41: +9.6%, value 8%+ 35: +14.9%, fresh 23: +35.2%, main 94: +19.9%, Challenger 43: -0.4% | Pinnacle says of 144: +1.4%
+  total games        C1 +0.0012 [-0.0009 +0.0034] on 3048: fails | C2 367 bets, -9.0% [-23.2 +6.2]: fails | halves +1.0% -13.3% | bet365 120: -4.5%, unibet 307: -6.7%, value 8%+ 151: -12.1%, fresh 56: -12.8%, main 295: -7.2%, Challenger 71: -17.9% | Pinnacle says of 207: -3.7%
+  games handicap     C1 -0.0004 [-0.0027 +0.0024] on 2973: fails | C2 495 bets, +3.0% [-11.2 +16.3]: fails | halves +17.7% -7.6% | bet365 115: +1.8%, unibet 431: +3.8%, value 8%+ 188: +1.1%, fresh 81: +17.6%, main 398: +2.0%, Challenger 96: +6.3% | Pinnacle says of 305: -3.3%
+  first-set games    C1 -0.0000 [-0.0021 +0.0021] on 2894: fails | C2 491 bets, -7.6% [-22.3 +10.5]: fails | halves -3.9% -9.9% | bet365 337: -5.9%, unibet 248: -10.4%, value 8%+ 217: -11.8%, fresh 68: -7.6%, main 402: -8.1%, Challenger 88: -4.2% | Pinnacle says of 308: -3.6%
+  one player's aces  C1 14 lines: not enough | C2 11 bets: not enough
+  the match's aces   C1 +0.0119 [-0.0136 +0.0381] on 206: fails | C2 61 bets, -1.7% [-26.7 +31.8]: not enough

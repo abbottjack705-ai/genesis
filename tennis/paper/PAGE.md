@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 11:11 UTC: 2576 prices read, 31 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 11:22 UTC: 2566 prices read, 33 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -15,6 +15,7 @@ Last round Wed 30 Dec 11:11 UTC: 2576 prices read, 31 matches priced, 62 matches
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | **Carlos Alcaraz to win** | 1.47 | smarkets | yes | 71% | 67% | 71% | +3.7% | GAP |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | **Carlos Alcaraz to win** | 1.45 | polymarket | no | 71% | 67% | 71% | +2.1% | GAP |
 | Wed 30 Dec 18:00 | Novak Djokovic v Lorenzo Musetti | **Novak Djokovic to win** | 1.76 | kalshi | no | 59% | 56% | 59% | +4.5% | GAP |
+| Thu 31 Dec 04:30 | Elina Nepliy v Shihomi Li Xuan Leong | **Shihomi Li Xuan Leong to win** | 2.16 | pinnacle | no | 43% | - | 47% | +2.2% | OPEN |
 
 `OPEN` is the rule that was tested on past seasons. `GAP` is a price better than the sharp one, after fees: it lost 14.7% on 165 past bets at Kalshi, so since 30 December it is only watched. `MODEL` is our own view and is unproved. Where the other venues say less than the sharp price, the bet is only right if the sharp price is.
 
@@ -24,7 +25,7 @@ Nothing has been settled yet.
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 5 waiting, 0 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 6 waiting, 0 settled.
 
 ## How the forecasts have done, bet or no bet
 
@@ -35,22 +36,24 @@ No finished matches yet.
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
 | Wed 30 Dec 12:30 | Peter Alam v Cedric Stanke | UTR PTT Arnhem Men 01 | 67% | 69% | **69%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 15:00 | Taly Licht v Noelle Dai | UTR Boca Raton W01 | 77% | 78% | **78%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 12:30 | Diana Marcinkevica v Nelly Knezkova | UTR PTT Arnhem Women 01 | 86% | 82% | **82%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 15:00 | Taly Licht v Noelle Dai | UTR Boca Raton W01 | 77% | 76% | **76%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | Exhibition Six Kings Slam | 29% | 29% | **29%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 92% | **92%** | 91% |  |
+| Wed 30 Dec 17:10 | Cadence Benchetrit v Cole Henceroth | UTR PTT Philadelphia Men 01 | 39% | 39% | **39%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 18:00 | Novak Djokovic v Lorenzo Musetti | Exhibition Six Kings Slam | 59% | 56% | **56%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 18:10 | Ritesh Patil v Lincoln Battle | UTR PTT Waco Men 01 | 47% | 48% | **48%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 00:30 | Aziz Dougaz v Alexander Chang | M25 Bali | 80% | 72% | **77%** | 84% |  |
 | Thu 31 Dec 00:30 | Mukund Sasikumar v Arthur Weber | M25 Bali | 29% | 31% | **32%** | 38% |  |
 | Thu 31 Dec 01:30 | Muhamad Rifqi Fitriadi v Riku Takahata | M25 Bali | 89% | 89% | **88%** | 88% |  |
-| Thu 31 Dec 01:30 | Sam Ryan Ziegann v Pawit Sornlaksup | M25 Bali | 22% | 22% | **23%** | 38% |  |
 | Thu 31 Dec 01:30 | Moez Echargui v Azuma Visaya | M25 Bali | 87% | 87% | **85%** | 81% |  |
+| Thu 31 Dec 01:30 | Sam Ryan Ziegann v Pawit Sornlaksup | M25 Bali | 22% | 22% | **23%** | 38% |  |
 | Thu 31 Dec 03:00 | Robert Strombachs v Calvin Mueller | M25 Bali | 82% | 86% | **87%** | 89% |  |
-| Thu 31 Dec 04:30 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 72% | **70%** | 65% |  |
 | Thu 31 Dec 04:30 | Elina Nepliy v Shihomi Li Xuan Leong | W35 Pune | 57% | 57% | **53%** | 47% |  |
+| Thu 31 Dec 04:30 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 72% | **70%** | 65% |  |
 | Thu 31 Dec 10:00 | Walid Ahouda v Yassine Dlimi | M25 Marrakech | 47% | 47% | **47%** | 49% |  |
-| Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M25 Bali | 74% | 74% | **72%** | 63% |  |
 | Thu 31 Dec 15:00 | Ryuki Matsuda v Gunawan Trismuwantara | M25 Bali | 84% | 84% | **82%** | 73% |  |
+| Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M25 Bali | 74% | 74% | **72%** | 63% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 61% | **60%** | 50% |  |
@@ -66,6 +69,6 @@ No finished matches yet.
 | Sun 03 Jan 01:00 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 93% |  |
 | Sun 03 Jan 02:00 | Yannick Hanfmann v Jerome Kym | United Cup - Australia | 46% | 45% | **44%** | 39% |  |
 
-Chances are for the first-named player. 31 matches in all.
+Chances are for the first-named player. 33 matches in all.
 
-Ledger: 423 lines, last fingerprint `df143229b417149f`.
+Ledger: 430 lines, last fingerprint `0f714887db738d08`.

@@ -1,10 +1,13 @@
-"""Live prices from four public, keyless sources. Read only: nothing here can log in, place, or pay.
+"""Live prices from seven public, keyless sources. Read only: nothing here can log in, place, or pay.
 
 Every reply is kept unchanged (compressed) with its SHA-256, so any paper bet can be traced to the bytes it came from.
 Each source becomes the same plain row, a Quote: who plays, what the bet is, the price after that venue's fees, the money available.
 
     pinnacle    the sharpest price; does not take UK customers      evidence
-    smarkets    UK exchange, 2% of winnings                         the only one the owner could take
+    smarkets    UK exchange, 2% of winnings                         could be taken in the UK
+    unibet      UK bookmaker, prices made by Kambi                  could be taken in the UK (UK_RULES.md)
+    ladbrokes   UK bookmaker; Coral shows the same prices           could be taken in the UK
+    matchbook   UK exchange, 2% of winnings, often empty            could be taken in the UK
     kalshi      US exchange, fee .07 x p x (1-p) a contract         evidence
     polymarket  fee .05 x p x (1-p) a share, from its own reply     evidence
 
@@ -25,7 +28,7 @@ import data
 
 LIVE = data.STORE / 'live'
 HEAD = {'User-Agent': 'private-research/1', 'Accept-Encoding': 'gzip'}
-UK = {'smarkets'}
+UK = {'smarkets', 'unibet', 'ladbrokes', 'matchbook'}
 MAX_BYTES = 40_000_000
 PIN = 'https://guest.api.arcadia.pinnacle.com/0.1/sports/33/'
 SMK = 'https://api.smarkets.com/v3/'
@@ -286,14 +289,155 @@ def polymarket(hours=96, pages=4):
     return out
 
 
-SOURCES = {'pinnacle': pinnacle, 'smarkets': smarkets, 'kalshi': kalshi, 'polymarket': polymarket}
+# ---------------------------------------------------------------- UK bookmakers: Unibet (prices made by Kambi), Ladbrokes (Coral shows the same), and Matchbook, an exchange
+UNI = 'https://eu-offering-api.kambicdn.com/offering/v2018/ubuk/'
+UNQ = '.json?lang=en_GB&market=GB&client_id=2&channel_id=1&ncid=1'
+LAD = 'https://ss-aka-ori.ladbrokes.com/openbet-ssviewer/Drilldown/2.31/EventToOutcomeForClass/266?translationLang=en&responseFormat=json&simpleFilter=event.isStarted:isFalse&simpleFilter=market.isActive:isTrue'
+MBK = 'https://api.matchbook.com/edge/rest/events?sport-ids=9&per-page=50&offset=%d&include-prices=true&states=open&odds-type=DECIMAL&exchange-type=back-lay&currency=GBP&price-depth=1'
+NO_SIZE = 100.                                                  # a bookmaker does not say how much it would take
+
+
+def _tour(s):
+    s = s.lower()
+    return 'wta' if re.search(r'\b(women|womens|wta|ladies)\b', s) else 'atp' if re.search(r'\b(men|mens|atp|challenger)\b', s) else ''
+
+
+def _soon(start, hours):
+    return 0 < (when(start) - now()).total_seconds() < hours * 3600
+
+
+def _uni_bet(o, z, a, b):
+    """o: one Unibet market, z: one side of it -> our words for the bet, or None"""
+    k, side, ou = o['criterion'].get('englishLabel') or '', {'OT_ONE': 1, 'OT_TWO': 2}.get(z.get('type')), {'OT_OVER': 'over', 'OT_UNDER': 'under'}.get(z.get('type'))
+    line = z['line'] / 1000 if isinstance(z.get('line'), int) else None
+    if side and z.get('participant') not in (None, (a, b)[side - 1]):
+        return None
+    if k == 'Match Odds' and side:
+        return ('win', side)
+    if re.fullmatch(r'Set [1-5]', k) and side:
+        return ('set', int(k[-1]), side)
+    if k == 'Set Betting' and str(z.get('homeScore', '')).isdigit() and str(z.get('awayScore', '')).isdigit():
+        return ('score', int(z['homeScore']), int(z['awayScore']))
+    if line is None:
+        return None
+    if k in ('Game Handicap', 'Set Handicap') and side:
+        return ('hcap' if k[0] == 'G' else 'sethcap', side, line)
+    if k in ('Total Games', 'Total Sets', 'Total Games - Set 1') and ou:
+        return ({'Total Games': 'total', 'Total Sets': 'sets'}.get(k, 'set1total'), ou, line)
+    if k.startswith('Total games won by ') and ou and k[19:] in (a, b) and a != b:
+        return ('player', 1 if k[19:] == a else 2, ou, line)
+    return None
+
+
+def unibet(hours=96):
+    e, _, _ = ask(UNI + 'listView/tennis' + UNQ + '&useCombined=true', 'unibet_events')
+    ids = [str(x['event']['id']) for x in e['events'] if x['event'].get('state') == 'NOT_STARTED' and x['event'].get('homeName') and x['event'].get('awayName') and '/' not in x['event']['name'] and _soon(x['event']['start'], hours)]
+    out = []
+    for some in _chunks(ids, 20):
+        time.sleep(1)
+        r, sha, seen = ask(UNI + 'betoffer/event/%s' % ','.join(some) + UNQ + '&includeParticipants=true', 'unibet_prices')
+        ev = {x['id']: x for x in r['events'] if x.get('state') == 'NOT_STARTED'}
+        for o in r['betOffers']:
+            x = ev.get(o['eventId'])
+            if x is None or o.get('suspended'):
+                continue
+            a, b, comp = x['homeName'], x['awayName'], ' '.join(p.get('englishName') or p['name'] for p in x.get('path', [])[1:])
+            for z in o['outcomes']:
+                bet = _uni_bet(o, z, a, b) if z.get('status') == 'OPEN' and isinstance(z.get('odds'), int) and z['odds'] > 1000 else None
+                if bet:
+                    out.append(Quote('unibet', str(x['id']), a.strip(), b.strip(), x['start'], bet, z['odds'] / 1000, z['odds'] / 1000, NO_SIZE, _tour(comp), comp, '%s|%s' % (o['id'], z['id']), sha, seen, {'size_is_a_guess': True}))
+    return out
+
+
+def _lad_bet(k, o, p, a, b):
+    """k: one Ladbrokes market, o: one side of it, p: its price -> our words for the bet, or None"""
+    t, n, minor = k.get('templateMarketName'), o['name'].strip(), o.get('outcomeMeaningMinorCode')
+    side = {a: 1, b: 2}.get(n) if a != b else None
+    if side and minor in ('H', 'A') and side != {'H': 1, 'A': 2}[minor]:
+        return None                                             # the name and the code disagree: left alone
+    ou = {'Over': 'over', 'Under': 'under'}.get(n)
+    line = re.fullmatch(r'([-+]?\d+(?:\.\d+)?),?', str(p.get('handicapValueDec', '')))
+    line = float(line[1]) if line else None
+    nth = re.match(r'Set (\d)\b', k.get('name', ''))
+    if t == 'Match Betting' and side:
+        return ('win', side)
+    if t == 'Current Set Winner' and side and nth:
+        return ('set', int(nth[1]), side)
+    if t == 'Correct score' and k.get('name') == 'Set Betting' and re.fullmatch(r'\d,\d,?', o.get('outcomeMeaningScores') or ''):
+        return ('score', *(int(z) for z in o['outcomeMeaningScores'].strip(',').split(',')))
+    if t == 'Total Sets' and n in ('2 Sets', '3 Sets') and {z['outcome']['name'].strip() for z in k['children'] if 'outcome' in z} == {'2 Sets', '3 Sets'}:
+        return ('sets', 'under' if n[0] == '2' else 'over', 2.5)
+    if line is None:
+        return None
+    if t in ('Games Handicap', 'Set Handicap') and side:
+        return ('hcap' if t[0] == 'G' else 'sethcap', side, line)
+    if t == 'Games Total' and ou:
+        return ('total', ou, line)
+    if t == 'Set 1 Games Total' and ou:
+        return ('set1total', ou, line)
+    if t in ('Player 1 Total Games', 'Player 2 Total Games') and ou:
+        return ('player', int(t[7]), ou, line)
+    return None
+
+
+def ladbrokes(hours=96):
+    r, sha, seen = ask(LAD, 'ladbrokes')
+    out = []
+    for x in (c['event'] for c in r['SSResponse']['children'] if 'event' in c):
+        if x.get('eventSortCode') != 'MTCH' or x['name'].count(' v ') != 1 or '/' in x['name'] or x.get('eventStatusCode') != 'A' or not _soon(x['startTime'], hours):
+            continue
+        a, b = (z.strip() for z in x['name'].split(' v '))
+        comp = x.get('typeName', '')
+        for k in (c['market'] for c in x.get('children', []) if 'market' in c):
+            if k.get('marketStatusCode') != 'A':
+                continue
+            for o in (c['outcome'] for c in k.get('children', []) if 'outcome' in c):
+                p = next((c['price'] for c in o.get('children', []) if 'price' in c and c['price'].get('priceType') == 'LP'), None)
+                bet = _lad_bet(k, o, p, a, b) if p and o.get('outcomeStatusCode') == 'A' and float(p['priceDec']) > 1 else None
+                if bet:
+                    odds = 1 + int(p['priceNum']) / int(p['priceDen'])      # the fraction is the real price; the decimal beside it is rounded
+                    out.append(Quote('ladbrokes', x['id'], a, b, x['startTime'], bet, odds, odds, NO_SIZE, _tour(comp), comp, '%s|%s' % (k['id'], o['id']), sha, seen, {'size_is_a_guess': True}))
+    return out
+
+
+def matchbook(hours=96, commission=.02):
+    out, at, total = [], 0, 1
+    while at < min(total, 200):
+        r, sha, seen = ask(MBK % at, 'matchbook')
+        total, at = r['total'], at + 50
+        for x in r['events']:
+            if x['name'].count(' vs ') != 1 or '/' in x['name'] or x.get('in-running-flag') or not _soon(x['start'], hours):
+                continue
+            a, b = (z.strip() for z in x['name'].split(' vs '))
+            comp = ' '.join(t['name'] for t in x.get('meta-tags', []) if t.get('type') == 'COMPETITION')
+            for k in x['markets']:
+                if k.get('status') != 'open' or k.get('in-running-flag'):
+                    continue
+                for u in k['runners']:
+                    n, line = u['name'].strip(), u.get('handicap')
+                    bet = ('win', {a: 1, b: 2}[n]) if k['market-type'] == 'money_line' and n in (a, b) and a != b else \
+                        ('total', n.split()[0].lower(), float(line)) if k['market-type'] == 'total' and line and line > 12 and n.split()[0] in ('OVER', 'UNDER') else None
+                    if bet is None or u.get('status') != 'open':
+                        continue
+                    for p in u['prices']:
+                        o, qty = p['odds'], p['available-amount']
+                        if p['side'] == 'back':
+                            out.append(Quote('matchbook', str(x['id']), a, b, x['start'], bet, 1 + (o - 1) * (1 - commission), o, round(qty, 2), _tour(comp), comp, '%s|buy' % u['id'], sha, seen))
+                        elif o > 1.001:                         # laying one side is backing the other
+                            o2 = o / (o - 1)
+                            out.append(Quote('matchbook', str(x['id']), a, b, x['start'], _other(bet), 1 + (o2 - 1) * (1 - commission), o2, round(qty * (o - 1), 2), _tour(comp), comp, '%s|sell' % u['id'], sha, seen))
+        time.sleep(.5)
+    return out
+
+
+SOURCES = {'pinnacle': pinnacle, 'smarkets': smarkets, 'kalshi': kalshi, 'polymarket': polymarket, 'unibet': unibet, 'ladbrokes': ladbrokes, 'matchbook': matchbook}
 
 
 def capture(names=SOURCES):
     """Everything on offer now. One source failing never stops the others; the failure is reported."""
     from concurrent.futures import ThreadPoolExecutor
     out, failed = [], {}
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(len(names)) as pool:
         jobs = {n: pool.submit(SOURCES[n]) for n in names}
         for n, j in jobs.items():
             try:

@@ -179,3 +179,20 @@ market where our chance beat a venue's in both periods, on few lines and with to
 
 **First-set games on Polymarket, both periods together (already scored; a look, not a mark).** 1,888 lines: ours minus venue -0.0112 [-0.0198, -0.0027]. Bets at 2% and more: +5.9% on 267 [-9.6, +19.3], so not told apart from luck.
 The prices beaten were thin: about $5 a trade, 145 minutes old in the middle. Beating those is not beating a sharp book; the comparison with Pinnacle's own first-set prices (`duel`) is the test that matters.
+
+**The ITF question on Kalshi: failed, dropped (30 December 2026; `results/backtest/kalshi_itf_question.txt`).** 4,940 ITF matches with a price. I2, all ITF bets: -12.4% on 159 [-28.7, +3.7]. I1, only where Pinnacle hardly moved: -6.6% on 87 [-28.5, +14.5]
+(short of the 100 bets asked for, and the wrong sign). Neither mark holds, so what looked good on Polymarket (+13.6% on 202) was luck or Pinnacle being later, as the doubt written beforehand said.
+
+**UK bookmakers' prices, first look (30 December 2026, 08:35 UTC, prices only, one moment).** Average worth of one unit against Pinnacle's fair chance, odds 1.20 to 5.00:
+
+| | Unibet | Ladbrokes | Smarkets | Matchbook | best of the four |
+|---|---|---|---|---|---|
+| match winner | .929 | .911 | .893 | .896 | .933 (3 of 56 above fair) |
+| total games | .936 | .931 | .885 | | .945 (3 of 76) |
+| games handicap | .934 | .929 | .890 | | .938 (1 of 78) |
+| set winner | .939 | .926 | .897 | | .940 (0 of 30) |
+| first-set games | .906 | .905 | | | .920 (9 of 65) |
+| set handicap | .925 | .914 | .853 | | .934 (1 of 50) |
+
+So a UK bettor gives away about 6 to 8% on an ordinary line even at the best of four firms. Most of the lines above fair were on two or three big matches at Unibet, by 0.1 to 4.5%. Ladbrokes had none on 293. The exchanges look worst only because their order books are nearly empty this far out.
+bet365 refuses programs; William Hill and Betfred did not answer; no past UK prices are given away, so all this can only be proved forward. The desk now keeps every reply.

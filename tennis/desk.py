@@ -79,7 +79,7 @@ def recognise(quotes, people, cache):
         r['bet'] = tuple(price.mirror(q.bet) if turned else q.bet)
         m['quotes'].append(r)
     for m in out.values():
-        m['start'] = feeds.when(next(m['starts'][v] for v in ('pinnacle', 'smarkets', 'kalshi', 'polymarket') if v in m['starts'])).isoformat(timespec='seconds')
+        m['start'] = feeds.when(next(m['starts'][v] for v in ('pinnacle', 'smarkets', 'kalshi', 'polymarket', 'unibet', 'ladbrokes', 'matchbook') if v in m['starts'])).isoformat(timespec='seconds')
     return out, lost
 
 
@@ -278,7 +278,9 @@ def round_once(b, people, events, say=print):
         if not a and m['bo'] == 3 and total is None:
             facts['source'] = 'none' if m['source'] != 'pinnacle' else 'pinnacle'
         others = [price.fair(x, y) for x, y in ((max([q['raw'] for q in m['quotes'] if q['venue'] == v and q['bet'] == ('win', s2)], default=0) for s2 in (1, 2)) for v in feeds.SOURCES if v != m['source']) if x and y and .97 < 1 / x + 1 / y < 1.09]
-        judged = decide.choose([decide.judge(q, facts) for q in m['quotes']], taken.get(k, ()), watched.get(k, ()))
+        judged = [decide.judge(q, facts) for q in m['quotes']]
+        s['uk'] = decide.twice(judged, s.get('uk') or {}, now)
+        judged = decide.choose(judged, taken.get(k, ()), watched.get(k, ()))
         for j in judged:
             why[j['why']] = why.get(j['why'], 0) + 1
         # every match is forecast in writing: at first sight, and again when the view has moved
@@ -296,7 +298,7 @@ def round_once(b, people, events, say=print):
         if last is None or abs(decide.L(final) - decide.L(last['final'])) > .08 or go:
             write.append(('forecast', row))
         for j in go:
-            kind, j = j['decision'].lower(), {x: y for x, y in j.items() if x != 'decision' and (x != 'why' or j['decision'] == 'WATCH')}
+            kind, j = j['decision'].lower(), {x: y for x, y in j.items() if x not in ('decision', 'uk_firm') and (x != 'why' or j['decision'] == 'WATCH')}
             write.append((kind, {'match': k, 'names': m['names'], 'start': m['start'], 'words': price.words(j['bet'], *m['names']), 'uk': j['venue'] in feeds.UK, 'stake': int(kind == 'bet'), **j, 'other_venues_say': round(sum(others) / len(others), 4) if others else None, 'code': code()}))
             bets_open.setdefault(k, []).append({'bet': list(j['bet'])})
         view.append(dict(row, judged=judged, ace=ace))
@@ -373,13 +375,13 @@ def settle_all(book, settled, people, now):
             continue
         bets, wait = [], False
         for r in (r for r in book if r['kind'] in ('bet', 'watch') and r['match'] == k):
-            own = results.verdict(r) if r['venue'] != 'pinnacle' else None
-            if own is None and r['venue'] != 'pinnacle' and late < 48:
+            own = results.verdict(r) if r['venue'] in results.SETTLES else None
+            if own is None and r['venue'] in results.SETTLES and late < 48:
                 wait = True
                 break
             v = own if own is not None else price.settle(tuple(r['bet']), [tuple(z) for z in res['sets']], res['status'], first[k]['best_of'], res['winner'])
             f = c['fair'].get(json.dumps(tuple(r['bet'])))
-            bets.append({**({'watch': True} if r['kind'] == 'watch' else {}), 'n': r.get('n'), 'words': r['words'], 'group': r['group'], 'rule': r['rule'], 'uk': r['uk'], 'odds': r['odds'], 'outcome': v, 'profit': round(r['odds'] - 1 if v == 1 else -1. if v == -1 else v * r['odds'] - 1 if v else 0., 4), 'settled_by': r['venue'] if own is not None else 'score',
+            bets.append({**({'watch': True} if r['kind'] == 'watch' else {}), 'n': r.get('n'), 'words': r['words'], 'group': r['group'], 'venue': r['venue'], 'rule': r['rule'], 'uk': r['uk'], 'odds': r['odds'], 'outcome': v, 'profit': round(r['odds'] - 1 if v == 1 else -1. if v == -1 else v * r['odds'] - 1 if v else 0., 4), 'settled_by': r['venue'] if own is not None else 'score',
                          'against_close': round((1 - f[1]) * (f[0] * r['odds'] - 1), 4) if f else None})
         if not wait:
             out.append(('result', {'match': k, 'names': c['names'], 'status': res['status'], 'winner': res['winner'], 'sets': res['sets'], 'source': res['source'], 'bets': bets}))

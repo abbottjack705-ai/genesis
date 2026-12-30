@@ -1,0 +1,4 @@
+ITF matches of the first 5,000 with a price: 4940; bets 159, of them Pinnacle hardly moved 87
+I1 Pinnacle hardly moved: 87 bets, return -0.0658 [-0.2845 +0.1451], won 57.5% needed 61.1%
+I2 all ITF bets: 159 bets, return -0.1243 [-0.2868 +0.0374], won 52.2% needed 58.5%
+   Pinnacle moved: 72 bets, return -0.1949 [-0.4065 +0.0656], won 45.8% needed 55.3%

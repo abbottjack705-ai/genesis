@@ -17,6 +17,7 @@ import ledger
 import players
 import price
 import proof
+import results
 
 B = price.Book(.62, .63, .07)
 ALL = [('win', 1), ('win', 2), ('set', 1, 1), ('set', 2, 2), ('score', 2, 0), ('score', 1, 2), ('sets', 'over', 2.5), ('sethcap', 1, -1.5), ('sethcap', 2, 1.5), ('total', 'over', 21.5), ('total', 'under', 22.0), ('hcap', 1, -3.5), ('hcap', 2, 3.0), ('player', 1, 'over', 12.5),
@@ -374,3 +375,54 @@ def test_the_duel_uses_the_sharp_books_most_even_line(corrected):
     G = proof.gather([row, {'kind': 'result', 'match': 'x', 'status': 'done', 'winner': 1, 'bets': [], 'sets': [[6, 4], [6, 4]]}])
     d = proof.duels({**G, 'sharp': {'x': row}})
     assert d['total'][0][0] == pytest.approx(-math.log(.6)) and d['total'][0][1] == pytest.approx(-math.log(.53)) and 'set1total' not in d      # ten games on a line of ten: stake back, not scored
+
+
+def test_unibet_lines_are_read_from_the_right_side():
+    k = lambda label, **z: feeds._uni_bet({'criterion': {'englishLabel': label}}, z, 'Ann One', 'Bea Two')
+    assert k('Match Odds', type='OT_TWO', participant='Bea Two') == ('win', 2) and k('Set 2', type='OT_ONE', participant='Ann One') == ('set', 2, 1)
+    assert k('Match Odds', type='OT_ONE', participant='Bea Two') is None                          # the name and the side disagree: left alone
+    assert k('Game Handicap', type='OT_ONE', participant='Ann One', line=-1500) == ('hcap', 1, -1.5) and k('Set Handicap', type='OT_TWO', participant='Bea Two', line=1500) == ('sethcap', 2, 1.5)
+    assert k('Total Games', type='OT_OVER', line=23500) == ('total', 'over', 23.5) and k('Total Sets', type='OT_UNDER', line=2500) == ('sets', 'under', 2.5)
+    assert k('Total Games - Set 1', type='OT_UNDER', line=9500) == ('set1total', 'under', 9.5) and k('Total games won by Bea Two', type='OT_OVER', line=11500) == ('player', 2, 'over', 11.5)
+    assert k('Set Betting', type='OT_UNTYPED', homeScore='1', awayScore='2') == ('score', 1, 2)
+    for label in ('Correct Score - Set 1', 'Most Games', 'Total Break Points', 'Total Games - Set 2', 'Tie Winner', 'Ann One to win their first Service Game'):
+        assert k(label, type='OT_ONE', homeScore='6', awayScore='1', line=1500) is None, label
+
+
+def test_ladbrokes_lines_are_read_from_the_right_side():
+    def k(template, name, minor=None, line=None, title='', scores=None, sides=()):
+        return feeds._lad_bet({'templateMarketName': template, 'name': title, 'children': [{'outcome': {'name': n}} for n in sides]}, {'name': name, 'outcomeMeaningMinorCode': minor, 'outcomeMeaningScores': scores}, {'handicapValueDec': line} if line else {}, 'Ann One', 'Bea Two')
+    assert k('Match Betting', 'Bea Two', 'A') == ('win', 2) and k('Match Betting', 'Bea Two', 'H') is None and k('Match Betting', 'Cat Three', 'A') is None
+    assert k('Current Set Winner', 'Ann One', 'H', title='Set 1 Result') == ('set', 1, 1)
+    assert k('Games Handicap', 'Bea Two', 'A', '2.5,') == ('hcap', 2, 2.5) and k('Set Handicap', 'Ann One', 'H', '-1.5,') == ('sethcap', 1, -1.5)
+    assert k('Games Total', 'Under', 'L', '21.5,') == ('total', 'under', 21.5) and k('Set 1 Games Total', 'Over', 'H', '8.5,') == ('set1total', 'over', 8.5) and k('Games Total', 'Over', 'H') is None
+    assert k('Player 2 Total Games', 'Over', 'H', '12.5,') == ('player', 2, 'over', 12.5)
+    assert k('Correct score', 'Bea Two 2-1', 'S', title='Set Betting', scores='1,2,') == ('score', 1, 2) and k('Correct score', 'x', 'S', title='Set 1 Correct score', scores='6,2,') is None
+    assert k('Total Sets', '2 Sets', sides=('2 Sets', '3 Sets')) == ('sets', 'under', 2.5) and k('Total Sets', '3 Sets', sides=('3 Sets', '4 Sets', '5 Sets')) is None
+
+
+def test_the_uk_rule_needs_the_sharp_books_own_line_and_two_looks():
+    from datetime import datetime, timedelta, timezone
+    s1, t = ('set1total', 'under', 9.5), datetime(2026, 12, 30, 9, tzinfo=timezone.utc)
+    for v in ('unibet', 'ladbrokes'):
+        j = decide.judge(quote(v, ('win', 1), 2.05), facts())
+        assert (j['decision'], j['rule'], j['group'], v in feeds.UK) == ('BET', 'UK', 'uk', True)
+        assert decide.judge(quote(v, s1, 2.1), facts(exact={s1: .5}))['rule'] == 'UK' and decide.judge(quote(v, s1, 2.04), facts(exact={s1: .5}))['decision'] == 'PASS'
+        far = price.Book(.5, .63, .07).chance(('total', 'over', 22.5))[0]
+        assert decide.judge(quote(v, ('total', 'over', 22.5), 1.07 / far), facts())['decision'] == 'PASS'                   # never from our own table alone
+        assert decide.judge(quote(v, ('win', 1), 2.05), facts(.48))['decision'] == 'PASS'                                 # our own view is against it
+        assert decide.judge(quote(v, ('win', 1), 2.05), facts(source='smarkets', final=.49))['decision'] == 'PASS'      # no sharp price, no rule
+    assert decide.judge(quote('matchbook', ('win', 1), 2.05), facts())['decision'] == 'WATCH'                              # an exchange: that is GAP
+    look = lambda odds, before, at: (lambda j: (decide.twice(j, before, at), j[0]))([decide.judge(quote('unibet', ('win', 1), odds), facts())])
+    seen, j = look(2.05, {}, t)
+    assert (j['decision'], j['why']) == ('PASS', 'SEEN_ONCE') and list(seen) == ['unibet|win|1']
+    assert look(2.05, seen, t + timedelta(minutes=2))[1]['why'] == 'SEEN_ONCE' and look(2.05, seen, t + timedelta(minutes=9))[1]['decision'] == 'BET'
+    assert look(2.0, seen, t + timedelta(minutes=9))[0] == {}                                                              # gone at the second look: it starts again
+    a = decide.choose([decide.judge(quote(v, ('win', 1), o), facts()) for v, o in (('unibet', 2.05), ('ladbrokes', 2.10))])
+    assert [x['decision'] for x in a] == ['PASS', 'BET']                                                                   # the best UK price, once
+
+
+def test_bookmakers_bets_are_settled_from_the_score(monkeypatch):
+    assert not {'unibet', 'ladbrokes', 'matchbook', 'pinnacle'} & results.SETTLES and set(feeds.SOURCES) == set(decide.GROUP) and feeds.UK == {v for v, g in decide.GROUP.items() if g == 'uk'}
+    monkeypatch.setattr(feeds, 'ask', lambda *a, **k: 1 / 0)
+    assert results.verdict(dict(venue='unibet', ref='1|2')) is None

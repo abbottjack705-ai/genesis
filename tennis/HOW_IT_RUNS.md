@@ -6,7 +6,7 @@ Paper only. It cannot log in anywhere, place a bet or move money. Written 29 Dec
 `paper/PAGE.md`. Bets waiting, how past bets did, how the forecasts did, matches ahead. Nothing else is needed.
 
 ## What it does by itself, every ten minutes
-1. **Reads every price** at Pinnacle, Smarkets, Kalshi and Polymarket. No keys, no accounts.
+1. **Reads every price** at Pinnacle, Smarkets, Kalshi and Polymarket, and at the UK firms Unibet, Ladbrokes and Matchbook (`UK_RULES.md`). No keys, no accounts.
 2. **Works out who is playing** and where. A player or place it is not sure of gets no view of ours.
 3. **Forecasts** from every match since 2009: ratings, serve and return, surface, rest, travel through an event, and how the market
    has treated each player. Then it asks where the price will settle.

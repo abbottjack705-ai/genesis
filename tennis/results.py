@@ -78,6 +78,9 @@ def find(match, rows, tab, people):
     return None
 
 
+SETTLES = {'smarkets', 'kalshi', 'polymarket'}                  # these say in public how they settled a bet; Pinnacle and the bookmakers do not, so theirs are settled from the score
+
+
 def verdict(bet):
     """The exchange's own settlement of this very bet: 1 won, -1 lost, 0 returned, or what one share paid (between 0 and 1) if it was settled in between; None if not settled yet."""
     ref, side = bet['ref'].rsplit('|', 1)

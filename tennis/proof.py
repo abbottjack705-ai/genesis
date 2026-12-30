@@ -140,6 +140,27 @@ def duels(G):
     return out
 
 
+def uk_look(view):
+    """How far UK prices are from paying: every line a UK firm and the sharp book both quote now. Worth 1.00 would be a fair price; what is missing is the firm's cut."""
+    kinds = {'win': 'match winner', 'set': 'set winner', 'total': 'total games', 'hcap': 'games handicap', 'set1total': 'first-set games', 'sets': 'total sets', 'sethcap': 'set handicap', 'player': "one player's games"}
+    rows, best = {}, {}
+    for r in view:
+        for j in r['judged']:
+            if j.get('uk_firm') and j.get('basis') in ('win', 'exact') and r['source'] == 'pinnacle' and 1.2 <= j['odds'] <= 5 and abs(j['edge_market']) < .3:
+                rows.setdefault((j['bet'][0], j['venue']), []).append(j['edge_market'])
+                k = (r['match'], tuple(j['bet']))
+                best[k] = max(best.get(k, -9), j['edge_market'])
+    for (_, bet), e in best.items():
+        rows.setdefault((bet[0], 'the best of them'), []).append(e)
+    if not rows:
+        return []
+    firms = [f for f in ('unibet', 'ladbrokes', 'smarkets', 'matchbook', 'the best of them') if any(k[1] == f for k in rows)]
+    cell = lambda v: '%.3f (%d of %d)' % (1 + np.mean(v), sum(x > 0 for x in v), len(v)) if v else ''
+    out = ['', '## UK prices now, measured by the sharp price', '', 'What one unit is worth on average at each firm, on lines Pinnacle quotes too, odds 1.20 to 5.00: 1.000 would be fair, less is the cut. In brackets: how many pay more than fair. Prices only; no result is used.', '',
+           '| | ' + ' | '.join(firms) + ' |', '|---' * (len(firms) + 1) + '|']
+    return out + ['| %s | %s |' % (n, ' | '.join(cell(rows.get((k, f))) for f in firms)) for k, n in kinds.items() if any((k, f) in rows for f in firms)]
+
+
 def ace_page(view, page):
     """fair odds only: no public source shows a bookmaker's ace prices, so nothing here is a bet or can be proved against a price"""
     o = lambda p: '-' if p < .02 else '%.2f' % (1 / p)
@@ -171,20 +192,21 @@ def publish(view, beat, book=None, page=PAGE):
         out += ['| %s | %s v %s | **%s** | %.2f | %s | %s | %.0f%% | %s | %.0f%% | %s | %s |' % (UKT(b['start']), *b['names'], b['words'], b['odds'], b['venue'], 'yes' if b['uk'] else 'no', 100 * b['market'], elsewhere(b), 100 * b['ours'], pct(b['edge']), b['rule']) for b in sorted(waiting, key=lambda b: b['start'])]
     else:
         out.append('None. No price beats the marks right now.')
-    out += ['', '`OPEN` is the rule that was tested on past seasons. `GAP` is a price better than the sharp one, after fees: it lost 14.7% on 165 past bets at Kalshi, so since 30 December it is only watched. `MODEL` is our own view and is unproved. Where the other venues say less than the sharp price, the bet is only right if the sharp price is.', '', '## How the bets have done', '']
+    out += ['', '`OPEN` is the rule that was tested on past seasons. `GAP` is a price better than the sharp one, after fees: it lost 14.7% on 165 past bets at Kalshi, so since 30 December it is only watched. `UK` is the same idea at a UK bookmaker, seen at two looks running: a separate claim, unproved (`UK_RULES.md`). `MODEL` is our own view and is unproved. Where the other venues say less than the sharp price, the bet is only right if the sharp price is.', '', '## How the bets have done', '']
     if G['done']:
         out += ['| Group | Settled | Won | Units | Return | Against the closing price | Bets with a true closing price |', '|---|---|---|---|---|---|---|']
-        for n, f in [('**Could be taken in the UK**', lambda b: b['uk']), ('Everything else (evidence only)', lambda b: not b['uk'])] + [('rule ' + r, lambda b, r=r: b['rule'] == r) for r in ('OPEN', 'GAP', 'MODEL')]:
+        for n, f in [('**Could be taken in the UK**', lambda b: b['uk']), ('Everything else (evidence only)', lambda b: not b['uk'])] + [('rule ' + r, lambda b, r=r: b['rule'] == r) for r in ('OPEN', 'UK', 'GAP', 'MODEL')] + [('rule UK at ' + v, lambda b, v=v: b['rule'] == 'UK' and b.get('venue') == v) for v in ('unibet', 'ladbrokes')]:
             z = [b for b in G['done'] if f(b)]
             if z:
                 out.append(group_line(n, z))
         out += ['', 'Verdict, UK-takeable bets: %s.' % verdict([b for b in G['done'] if b['uk']]), '', 'Verdict, everything else: %s.' % verdict([b for b in G['done'] if not b['uk']])]
     else:
         out.append('Nothing has been settled yet.')
+    out += uk_look(view)
     if G['watching'] or G['watched']:
         out += ['', '## Watched, not bet', '', 'What failed the backtest. No stake: written down and settled only to see whether it goes on failing. %d waiting, %d settled.' % (len(G['watching']), len(G['watched']))]
         if G['watched']:
-            out += ['', '| Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |', '|---|---|---|---|---|---|---|'] + [group_line('rule ' + r, z) for r in ('OPEN', 'GAP', 'MODEL') if (z := [b for b in G['watched'] if b['rule'] == r])]
+            out += ['', '| Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |', '|---|---|---|---|---|---|---|'] + [group_line('rule ' + r, z) for r in ('OPEN', 'UK', 'GAP', 'MODEL') if (z := [b for b in G['watched'] if b['rule'] == r])]
     out += ['', '## How the forecasts have done, bet or no bet', '']
     M = G['marks']
     if M:

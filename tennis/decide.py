@@ -3,16 +3,19 @@ Paper bets, singles, one unit.
 
 OPEN   the tested rule: a winner bet at a price just put up, when our final chance makes it worth 2% or more
 GAP    a venue's price is better than the sharp price says it should be, after fees; our own view must not be against it
+UK     the same at a UK bookmaker, on the very line the sharp book quotes, seen at two looks running (UK_RULES.md)
 MODEL  our view moves the fair chance enough to make the price worth taking; an untested claim, kept apart to be proved or not"""
 import math
+from datetime import datetime
 
 import mend
 import price
 
-NEED = {'OPEN': .02, ('GAP', 'win'): .02, ('GAP', 'exact'): .03, ('GAP', 'table'): .06, ('MODEL', 'win'): .03, ('MODEL', 'exact'): .04, ('MODEL', 'table'): .08}
+NEED = {'OPEN': .02, ('GAP', 'win'): .02, ('GAP', 'exact'): .03, ('GAP', 'table'): .06, ('UK', 'win'): .02, ('UK', 'exact'): .03, ('MODEL', 'win'): .03, ('MODEL', 'exact'): .04, ('MODEL', 'table'): .08}
 ODDS, SIZE, TOO_GOOD, FAR = (1.2, 5.0), 20., .15, .10          # odds range; least money on offer; an edge this big is more often a mistake than a gift; largest gap from the market without a researched reason
 OWNER_ODDS = (1.5, 2.5)
-GROUP = {'smarkets': 'uk', 'pinnacle': 'pinnacle', 'kalshi': 'us', 'polymarket': 'us'}
+BOOKS = {'unibet', 'ladbrokes'}                                # bookmakers set their own prices; the others are markets of traders
+GROUP = {'smarkets': 'uk', 'unibet': 'uk', 'ladbrokes': 'uk', 'matchbook': 'uk', 'pinnacle': 'pinnacle', 'kalshi': 'us', 'polymarket': 'us'}
 FAMILY = lambda bet: 'winner' if bet[0] in ('win', 'set', 'sets', 'sethcap', 'score') else 'games'
 NO_VIEW = {'itf'}                                              # the exam: our own bets at ITF level did 2.7% worse than the last price, whole range below zero
 NOT_BET = {'nil', 'odd'}                                       # 6-0 sets are said too steeply and odd/even is a coin: priced, shown, never bet
@@ -34,7 +37,7 @@ def judge(q, m):
     """q: a quote whose bet is written from side 1's view. m: one match's numbers -
     exact {bet: sharp chance}, market and ours (price.Book), final and now (chance side 1 wins), fresh, rated, level, best_of, minutes, stop."""
     bet, odds = q['bet'], q['odds']
-    out = {'venue': q['venue'], 'group': GROUP[q['venue']], 'bet': bet, 'odds': round(odds, 4), 'shown': round(q['raw'], 4), 'size': q['size'], 'ref': q['ref'], 'receipt': q['receipt'], 'seen': q['seen'], 'family': FAMILY(bet)}
+    out = {'venue': q['venue'], 'group': GROUP[q['venue']], 'bet': bet, 'odds': round(odds, 4), 'shown': round(q['raw'], 4), 'size': q['size'], 'ref': q['ref'], 'receipt': q['receipt'], 'seen': q['seen'], 'family': FAMILY(bet), **({'uk_firm': True} if GROUP[q['venue']] == 'uk' else {})}
     no = lambda why, **k: dict(out, decision='PASS', why=why, **k)
     if price.quarter(bet):
         return no('QUARTER_LINE')
@@ -56,10 +59,11 @@ def judge(q, m):
     e_mk, e_us = (1 - push) * (mk * odds - 1), (1 - push) * (us * odds - 1)
     out.update(market=round(mk, 4), ours=round(us, 4), push=round(push, 4), edge_market=round(e_mk, 4), edge=round(e_us, 4), basis=how)
     own = m['rated'] and m['level'] not in NO_VIEW
+    better = 'UK' if q['venue'] in BOOKS else 'GAP'
     rule = 'OPEN' if win and m['fresh'] >= 1 and own and e_us >= NEED['OPEN'] else \
-           'GAP' if q['venue'] != 'pinnacle' and m['source'] == 'pinnacle' and e_mk >= NEED['GAP', how] and (e_us >= 0 or not own) else \
+           better if q['venue'] != 'pinnacle' and m['source'] == 'pinnacle' and e_mk >= NEED.get((better, how), 9) and (e_us >= 0 or not own) else \
            'MODEL' if own and e_us >= NEED['MODEL', how] else None
-    sick = bet[0] in m.get('failed', ()) and not (rule == 'GAP' and how == 'exact')      # a kind our table gets wrong may still be bet when the sharp book quotes the very same line
+    sick = bet[0] in m.get('failed', ()) and not (rule in ('GAP', 'UK') and how == 'exact')      # a kind our table gets wrong may still be bet when the sharp book quotes the very same line
     why = ('NOT_ENOUGH_VALUE' if rule is None else
            'STOPPED_BY_RESEARCH' if m['stop'] else
            'ODDS_OUTSIDE_RANGE' if not ODDS[0] <= odds <= ODDS[1] else
@@ -77,9 +81,23 @@ def judge(q, m):
     return dict(out, rule=rule, decision='PASS' if why else 'WATCH' if watch else 'BET', why=why or watch or 'ALL_TESTS_MET', owner_range=OWNER_ODDS[0] <= odds <= OWNER_ODDS[1])
 
 
+
+def twice(judged, before, now, least=4):
+    """A bookmaker's price counts only if the same value was there at the look before, at least 4 minutes ago: a person has to be able to type it in.
+    before: {line: when its value was first seen without a break}. Changes `judged`; returns the same for the next look."""
+    seen = {}
+    for j in judged:
+        if j.get('rule') == 'UK' and j['decision'] == 'BET':
+            k = '%s|%s' % (j['venue'], '|'.join(map(str, j['bet'])))
+            seen[k] = before.get(k, now.isoformat(timespec='seconds'))
+            if (now - datetime.fromisoformat(seen[k])).total_seconds() < least * 60:
+                j.update(decision='PASS', why='SEEN_ONCE')
+    return seen
+
+
 def choose(judged, taken=(), watched=()):
     """The best bet for each venue group and family in one match, those with a sharp price of their own before those resting on our table; never the same one twice. taken: {(group, family)} already in the ledger; watched: the same for the watch list, which never stands in the way of a bet."""
-    order = {'OPEN': 0, 'GAP': 1, 'MODEL': 2}
+    order = {'OPEN': 0, 'GAP': 1, 'UK': 1, 'MODEL': 2}
     for kind, had in (('BET', set(taken)), ('WATCH', set(watched) | set(taken))):
         for j in sorted((j for j in judged if j['decision'] == kind), key=lambda j: (order[j['rule']], j['basis'] == 'table', -j['edge'])):
             k = (j['group'], j['family'])

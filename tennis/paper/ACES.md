@@ -70,14 +70,14 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 12:30 | Kasra Rahmani | Essa Qabazard | 2.5 | 2.44 | 6.80 | 22.77 | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Giovanni Ciocca | Sam Olszakowski | 1.6 | 4.90 | 23.51 | - | - | - | 20.44 | - | - |
 | Thu 31 Dec 12:30 | Sam Olszakowski | Giovanni Ciocca | 2.8 | 2.07 | 5.01 | 14.93 | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Jialin Tian | Ma RuoXi | 1.2 | 6.16 | 33.36 | - | - | - | - | - | - |
+| Thu 31 Dec 12:30 | Jialin Tian | Ma RuoXi | 1.2 | 6.18 | 33.54 | - | - | - | - | - | - |
 | Thu 31 Dec 12:30 | Ma RuoXi | Jialin Tian | 0.3 | - | - | - | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Aya El Sayed | Mia Wainwright | 1.4 | 5.04 | 23.67 | - | - | - | - | - | - |
-| Thu 31 Dec 12:30 | Mia Wainwright | Aya El Sayed | 0.6 | 25.49 | - | - | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Katerina Mandelikova | Maria Sholokhova | 0.9 | 11.46 | - | - | - | - | - | - | - |
-| Thu 31 Dec 12:30 | Maria Sholokhova | Katerina Mandelikova | 1.0 | 9.25 | - | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Aya El Sayed | Mia Wainwright | 1.4 | 5.06 | 23.81 | - | - | - | - | - | - |
+| Thu 31 Dec 12:30 | Mia Wainwright | Aya El Sayed | 0.6 | 25.64 | - | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Katerina Mandelikova | Maria Sholokhova | 0.9 | 11.91 | - | - | - | - | - | - | - |
+| Thu 31 Dec 12:30 | Maria Sholokhova | Katerina Mandelikova | 1.0 | 9.47 | - | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Barbora Michalkova | Ada Kumru | 0.4 | - | - | - | - | - | - | - | - |
-| Thu 31 Dec 12:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.41 | - | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.53 | - | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.05 | 4.91 | 14.25 | - | - | 15.66 | - | - |
 | Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.87 | 15.36 | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Sandro Kopp | Egor Khotchenkov | 2.0 | 3.23 | 11.26 | 46.52 | - | - | 47.98 | - | - |

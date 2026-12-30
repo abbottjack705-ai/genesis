@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 11:38 UTC: 2508 prices read, 32 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 11:49 UTC: 2456 prices read, 33 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -36,7 +36,8 @@ No finished matches yet.
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
 | Wed 30 Dec 12:35 | Peter Alam v Cedric Stanke | UTR PTT Arnhem Men 01 | 67% | 69% | **69%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 15:00 | Monika Wojcik v Lucia Donnelly | UTR Boca Raton W01 | 60% | 54% | **54%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 15:00 | Shachf Lieberman v Emily Morgan | UTR Boca Raton W01 | 69% | 78% | **78%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 15:00 | Monika Wojcik v Lucia Donnelly | UTR Boca Raton W01 | 60% | 52% | **52%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 15:00 | Taly Licht v Noelle Dai | UTR Boca Raton W01 | 77% | 77% | **77%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | Exhibition Six Kings Slam | 29% | 29% | **29%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 92% | **92%** | 91% |  |
@@ -68,6 +69,6 @@ No finished matches yet.
 | Sun 03 Jan 01:00 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 93% |  |
 | Sun 03 Jan 02:00 | Yannick Hanfmann v Jerome Kym | United Cup - Australia | 46% | 45% | **44%** | 39% |  |
 
-Chances are for the first-named player. 32 matches in all.
+Chances are for the first-named player. 33 matches in all.
 
-Ledger: 433 lines, last fingerprint `521f318c9398344c`.
+Ledger: 435 lines, last fingerprint `fa991d7911322ea1`.

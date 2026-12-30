@@ -351,3 +351,13 @@ def test_our_own_view_of_the_winner_is_not_bet_where_it_failed():
     assert see('smarkets', **ours)['why'] != 'FAILED_THE_BACKTEST'
     gap = see('polymarket', **dict(ours, now=.53))
     assert gap['rule'] == 'GAP' and gap['why'] != 'FAILED_THE_BACKTEST'
+
+
+def test_the_duel_uses_the_sharp_books_most_even_line(corrected):
+    exact = {('total', 'over', 21.5): .47, ('total', 'under', 21.5): .53, ('total', 'over', 22.5): .40, ('total', 'over', 30.5): .5, ('hcap', 1, -3.5): .52, ('hcap', 2, 3.5): .48, ('set1total', 'over', 9.5): .51, ('set', 1, 1): .58, ('set', 2, 1): .6, ('win', 1): .63, ('player', 1, 'over', 12.5): .5}
+    z = desk.duel(exact, corrected(.63))
+    assert sorted((b[0], b[-1], p) for b, p, _ in z) == [('hcap', -3.5, .52), ('set', 1, .58), ('set1total', 9.5, .51), ('total', 21.5, .47)] and all(abs(o - p) < .15 for _, p, o in z)
+    row = {'kind': 'forecast', 'match': 'x', 'at': '2026-12-30T04:00:00+00:00', 'start': '2026-12-30T05:00:00+00:00', 'sport': .5, 'source': 'pinnacle', 'says': [], 'duel': [[['total', 'over', 21.5], .47, .40], [['set1total', 'over', 10.0], .5, .6]]}
+    G = proof.gather([row, {'kind': 'result', 'match': 'x', 'status': 'done', 'winner': 1, 'bets': [], 'sets': [[6, 4], [6, 4]]}])
+    d = proof.duels({**G, 'sharp': {'x': row}})
+    assert d['total'][0][0] == pytest.approx(-math.log(.6)) and d['total'][0][1] == pytest.approx(-math.log(.53)) and 'set1total' not in d      # ten games on a line of ten: stake back, not scored

@@ -152,6 +152,20 @@ def said_of(t):
     return out
 
 
+def duel(exact, own):
+    """The sharp book's own fair chance on its most even line of each market, beside ours. own: the corrected table built from the winner price and our own
+    serve strength only, so that it has seen none of the prices it is compared with."""
+    out, best = [], {}
+    for b, p in exact.items():
+        if (b[:3] == ('set', 1, 1) or (b[0] in ('total', 'set1total') and b[1] == 'over') or (b[0] == 'hcap' and b[1] == 1)) and mend.tested(b) and not price.quarter(b):
+            if b[0] not in best or abs(p - .5) < abs(best[b[0]][1] - .5):
+                best[b[0]] = (b, p)
+    for b, p in best.values():
+        t = own.chance(b)
+        out.append([list(b), round(p, 4), round(t[0] / (1 - t[1]), 4)])
+    return out
+
+
 def round_once(b, people, events, say=print):
     t0, now = time.time(), feeds.now()
     st = json.loads(STATE.read_text()) if STATE.exists() else {'matches': {}, 'names': {}, 'polls': {}}
@@ -249,11 +263,12 @@ def round_once(b, people, events, say=print):
         s_mk, market = books(m, m['now'], serve, total)
         sd = brain.spread(m['tour'], m['comp']['level'])
         ours = price.Book(final, .75 * s_mk + .25 * serve, sd, m['bo'])
-        fix, ace, bad = None, None, proof.failed_kinds()
+        fix, ace, own, bad = None, None, None, proof.failed_kinds()
         if k in extra:
             try:
                 x, fr = extra[k]
                 fix = mended(m, a, final, .75 * s_mk + .25 * serve, market, ours, s_mk, x, sg, s['open'], total)
+                own = mend.Mended(price.Book(m['now'], serve, sd, m['bo']), m['now'], serve, x, sg, m['tour'], s['open'])
                 if 'ace1_base' in fr and fr[['ace1_base', 'ace2_base']].notna().all():
                     ace = mend.aces(market, m['now'], s_mk, x, sg, fr, *({c[5:]: fr[c] for c in fr.index if c.startswith('ace%d_' % i)} for i in (1, 2)))
                 market, ours, bad = *fix, bad - {'set1total'}      # the corrected set-one totals passed the mark the plain ones failed
@@ -273,6 +288,8 @@ def round_once(b, people, events, say=print):
                'assumed': m['comp']['guess'], 'brain': b['made'], 'code': code()}
         if fix:
             row.update(says=said_of(market), model=mend.models()['id'])
+            if m['source'] == 'pinnacle':
+                row['duel'] = duel(exact, own)
         if ace:
             row['aces'] = [round(ace[1][0], 2), round(ace[1][1], 2), round(ace[0]['1'][5], 4), round(ace[0]['2'][5], 4), round(ace[0]['both'][10], 4)]      # expected for each; five or more for each; ten or more in the match
         go = [j for j in judged if j['decision'] == 'BET']

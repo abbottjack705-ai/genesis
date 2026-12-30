@@ -42,3 +42,5 @@ at the bottom with a date and never applied to bets already written.
   the money is unproved. Smarkets has no public past prices, so nothing is known there; Kalshi's are still being collected.
 - **30 December 2026, 05:43 UTC, before any bet had settled.** The match winner was scored on Polymarket's past prices: our own view (rules OPEN and MODEL) did worse than its price, so there it is watched, not bet.
   GAP is "not proved on the past" on Polymarket and stays on paper; Kalshi's result decides the rest.
+- **30 December 2026, 06:02 UTC.** Every forecast that rests on Pinnacle now also holds `duel`: Pinnacle's own fair chance on its most even line for first set, total games, handicap and first-set games, beside ours made
+  without seeing those prices. `paper/PAGE.md` scores them against results. It places no bet. It is there because it proves or disproves the models on every match, not only on the few we bet.

@@ -125,6 +125,21 @@ def others(G):
     return out
 
 
+def duels(G):
+    """Ours against the sharp book's own price for the same line at the same moment"""
+    import price
+    out = {}
+    for k, r in G['res'].items():
+        f = G['sharp'].get(k)
+        if r['status'] == 'done' and f and f.get('duel'):
+            for bet, theirs, ours in f['duel']:
+                v = price.settle(tuple(bet), [tuple(z) for z in r['sets']], 'done', 3, r['winner'])
+                if v:
+                    y = lambda p: -np.log(max(p if v == 1 else 1 - p, 1e-6))
+                    out.setdefault(bet[0], []).append((y(ours), y(theirs), week(f['start'])))
+    return out
+
+
 def ace_page(view, page):
     """fair odds only: no public source shows a bookmaker's ace prices, so nothing here is a bet or can be proved against a price"""
     o = lambda p: '-' if p < .02 else '%.2f' % (1 / p)
@@ -183,6 +198,12 @@ def publish(view, beat, book=None, page=PAGE):
         for k, z in Z.items():
             d = boot([a - b for a, b, *_ in z], [x[4] for x in z])
             out.append('| %s | %d | %.4f | %.4f | %+.5f%s | %.1f%% | %.1f%% |' % (NAMES[k], len(z), np.mean([x[0] for x in z]), np.mean([x[1] for x in z]), d[0], '' if d[1] is None else ' (%+.5f to %+.5f)' % d[1:], 100 * np.mean([x[2] for x in z]), 100 * np.mean([x[3] for x in z])))
+    D = duels(G)
+    if D:
+        out += ['', '## Sets and games: ours against Pinnacle\'s own price', '', 'Same line, same moment; ours is made without seeing the price it is compared with. Below zero is good: only that would mean an edge.', '', '| Market | Matches | Ours | Pinnacle | Ours minus Pinnacle |', '|---|---|---|---|---|']
+        for k, z in D.items():
+            d = boot([a - b for a, b, _ in z], [x[2] for x in z])
+            out.append('| %s | %d | %.4f | %.4f | %+.5f%s |' % (NAMES[k], len(z), np.mean([x[0] for x in z]), np.mean([x[1] for x in z]), d[0], '' if d[1] is None else ' (%+.5f to %+.5f)' % d[1:]))
     out += ['', '## Matches ahead', '', '| Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |', '|---|---|---|---|---|---|---|---|']
     for r in view[:40]:
         out.append('| %s | %s v %s | %s | %.0f%% | %.0f%% | **%.0f%%** | %s | %s |' % (UKT(r['start']), *r['names'], r['event'][:28], 100 * r['open'], 100 * r['now'], 100 * r['final'], '-' if r['sport'] is None else '%.0f%%' % (100 * r['sport']), '' if r['sport'] is not None else 'price only: not a match our data can judge'))

@@ -48,8 +48,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 10:00 | Alexandre Aubriot | Ryan Nijboer | 2.5 | 2.41 | 6.61 | 22.06 | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Gabriele Bosio | Nicolas Robert | 2.2 | 2.78 | 8.58 | 32.62 | - | - | 21.96 | - | - |
 | Thu 31 Dec 11:30 | Nicolas Robert | Gabriele Bosio | 2.1 | 3.13 | 10.65 | 44.52 | - | - |  |  |  |
-| Thu 31 Dec 11:30 | Jiangxue Han | Eva Zabolotnaia | 0.5 | 45.00 | - | - | - | - | - | - | - |
-| Thu 31 Dec 11:30 | Eva Zabolotnaia | Jiangxue Han | 0.7 | 19.10 | - | - | - | - |  |  |  |
+| Thu 31 Dec 11:30 | Jiangxue Han | Eva Zabolotnaia | 0.5 | 45.24 | - | - | - | - | - | - | - |
+| Thu 31 Dec 11:30 | Eva Zabolotnaia | Jiangxue Han | 0.7 | 19.24 | - | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Amarni Banks | Charlotte Pikkaart | 1.3 | 5.90 | 30.95 | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Charlotte Pikkaart | Amarni Banks | 0.4 | - | - | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 4.16 | 17.11 | - | - | - | - | - | - |
@@ -58,16 +58,16 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 11:30 | Louna Zoppas | Ke Ren | 1.6 | 4.01 | 16.15 | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Essa Qabazard | Kasra Rahmani | 1.1 | 10.50 | - | - | - | - | 49.65 | - | - |
 | Thu 31 Dec 12:30 | Kasra Rahmani | Essa Qabazard | 2.5 | 2.44 | 6.80 | 22.77 | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Giovanni Ciocca | Sam Olszakowski | 1.6 | 4.90 | 23.50 | - | - | - | 20.44 | - | - |
+| Thu 31 Dec 12:30 | Giovanni Ciocca | Sam Olszakowski | 1.6 | 4.90 | 23.51 | - | - | - | 20.44 | - | - |
 | Thu 31 Dec 12:30 | Sam Olszakowski | Giovanni Ciocca | 2.8 | 2.07 | 5.01 | 14.93 | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Jialin Tian | Ma RuoXi | 1.2 | 6.16 | 33.36 | - | - | - | - | - | - |
 | Thu 31 Dec 12:30 | Ma RuoXi | Jialin Tian | 0.3 | - | - | - | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Aya El Sayed | Mia Wainwright | 1.4 | 5.00 | 23.41 | - | - | - | - | - | - |
-| Thu 31 Dec 12:30 | Mia Wainwright | Aya El Sayed | 0.6 | 25.07 | - | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Aya El Sayed | Mia Wainwright | 1.4 | 5.02 | 23.53 | - | - | - | - | - | - |
+| Thu 31 Dec 12:30 | Mia Wainwright | Aya El Sayed | 0.6 | 25.33 | - | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Katerina Mandelikova | Maria Sholokhova | 0.9 | 11.46 | - | - | - | - | - | - | - |
 | Thu 31 Dec 12:30 | Maria Sholokhova | Katerina Mandelikova | 1.0 | 9.25 | - | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Barbora Michalkova | Ada Kumru | 0.4 | - | - | - | - | - | - | - | - |
-| Thu 31 Dec 12:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.36 | - | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.41 | - | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.05 | 4.91 | 14.25 | - | - | 15.66 | - | - |
 | Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.87 | 15.36 | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Alex Marti Pujolras | Karim Bennani | 1.9 | 3.60 | 13.68 | - | - | - | - | - | - |
@@ -80,6 +80,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 15:00 | Ryotaro Taguchi | Manas Dhamne | 2.1 | 3.04 | 10.10 | 41.37 | - | - |  |  |  |
 | Thu 31 Dec 15:00 | Ryuki Matsuda | Gunawan Trismuwantara | 1.8 | 3.92 | 15.69 | - | - | - | 16.40 | - | - |
 | Thu 31 Dec 15:00 | Gunawan Trismuwantara | Ryuki Matsuda | 2.8 | 2.08 | 5.06 | 14.90 | - | - |  |  |  |
+| Thu 31 Dec 15:00 | Yassine Dlimi | Tiago Pereira | 3.4 | 1.67 | 3.33 | 8.13 | 43.73 | - | 11.54 | - | - |
+| Thu 31 Dec 15:00 | Tiago Pereira | Yassine Dlimi | 1.6 | 4.64 | 21.40 | - | - | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.06 | 8.90 | - | 1.86 | 5.02 | 16.90 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.1 | 1.25 | 1.85 | 3.25 | 9.85 | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.61 | 13.57 | - | - | - | 15.74 | - | - |

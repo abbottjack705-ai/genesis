@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 10:47 UTC: 2632 prices read, 44 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 10:51 UTC: 2544 prices read, 44 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -34,31 +34,31 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 11:00 | Ke Ren v Mirjana Jovanovic | W15 Monastir | 62% | 58% | **59%** | 61% |  |
-| Wed 30 Dec 11:00 | Youssef Kadiri Hassani v Ali Missoum | M25 Marrakech | 65% | 62% | **62%** | 56% |  |
-| Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | W15 Monastir | 64% | 55% | **56%** | 74% |  |
-| Wed 30 Dec 11:00 | Jiangxue Han v Ela Plosnik | W15 Monastir | 87% | 86% | **86%** | 79% |  |
-| Wed 30 Dec 11:00 | Egor Khotchenkov v Amine Fahim | M25 Marrakech | 88% | 83% | **83%** | 64% |  |
 | Wed 30 Dec 11:00 | Tiago Pereira v Juan Esteban Inostroza Alfaro | M25 Marrakech | 97% | 96% | **96%** | 97% |  |
+| Wed 30 Dec 11:00 | Youssef Kadiri Hassani v Ali Missoum | M25 Marrakech | 65% | 62% | **62%** | 56% |  |
 | Wed 30 Dec 11:00 | Astrid Cirotte v Gloria Levinsky | W15 Monastir | 95% | 94% | **94%** | 87% |  |
-| Wed 30 Dec 11:00 | Kylian Collignon v Ivan Dorokhov | M15 Monastir | 86% | 85% | **86%** | 88% |  |
-| Wed 30 Dec 11:00 | Vaal Urankar v Sam Olszakowski | M15 Monastir | 26% | 27% | **26%** | 34% |  |
-| Wed 30 Dec 11:00 | Maria Sholokhova v Nehir Dogan | W15 Monastir | 97% | 95% | **95%** | 98% |  |
+| Wed 30 Dec 11:00 | Egor Khotchenkov v Amine Fahim | M25 Marrakech | 88% | 83% | **83%** | 64% |  |
 | Wed 30 Dec 11:00 | Kasra Rahmani v Sebastian Heinrich | M15 Monastir | 98% | 97% | **96%** | 94% |  |
-| Wed 30 Dec 11:00 | Amarni Banks v Aleksandra Iankovskaia | W15 Monastir | 97% | 97% | **97%** | 95% |  |
 | Wed 30 Dec 11:00 | Taha Baadi v Alex Marti Pujolras | M25 Marrakech | 14% | 15% | **14%** | 13% |  |
-| Wed 30 Dec 11:00 | Alexia-Shara Iancu v Eva Zabolotnaia | W15 Monastir | 28% | 38% | **37%** | 44% |  |
+| Wed 30 Dec 11:00 | Jiangxue Han v Ela Plosnik | W15 Monastir | 87% | 86% | **86%** | 79% |  |
+| Wed 30 Dec 11:00 | Ke Ren v Mirjana Jovanovic | W15 Monastir | 62% | 58% | **59%** | 61% |  |
+| Wed 30 Dec 11:00 | Amarni Banks v Aleksandra Iankovskaia | W15 Monastir | 97% | 97% | **97%** | 95% |  |
+| Wed 30 Dec 11:00 | Maria Sholokhova v Nehir Dogan | W15 Monastir | 97% | 95% | **95%** | 98% |  |
+| Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | W15 Monastir | 64% | 55% | **56%** | 74% |  |
+| Wed 30 Dec 11:00 | Vaal Urankar v Sam Olszakowski | M15 Monastir | 26% | 27% | **26%** | 34% |  |
+| Wed 30 Dec 11:00 | Kylian Collignon v Ivan Dorokhov | M15 Monastir | 86% | 85% | **86%** | 88% |  |
+| Wed 30 Dec 11:00 | Alexia-Shara Iancu v Eva Zabolotnaia | W15 Monastir | 28% | 39% | **38%** | 44% |  |
 | Wed 30 Dec 12:00 | Peter Alam v Cedric Stanke | UTR PTT Arnhem Men 01 | 67% | 69% | **69%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 15:00 | Shachf Lieberman v Emily Morgan | UTR Boca Raton W01 | 69% | 68% | **68%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 15:00 | Shachf Lieberman v Emily Morgan | UTR Boca Raton W01 | 69% | 69% | **69%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | Exhibition Six Kings Slam | 29% | 29% | **29%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 92% | **92%** | 91% |  |
 | Wed 30 Dec 18:00 | Novak Djokovic v Lorenzo Musetti | Exhibition Six Kings Slam | 59% | 55% | **55%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 18:10 | Ritesh Patil v Lincoln Battle | UTR PTT Waco Men 01 | 47% | 48% | **48%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 00:30 | Aziz Dougaz v Alexander Chang | M25 Bali | 80% | 72% | **77%** | 84% |  |
 | Thu 31 Dec 00:30 | Mukund Sasikumar v Arthur Weber | M25 Bali | 29% | 31% | **32%** | 38% |  |
+| Thu 31 Dec 00:30 | Aziz Dougaz v Alexander Chang | M25 Bali | 80% | 72% | **77%** | 84% |  |
+| Thu 31 Dec 01:30 | Moez Echargui v Azuma Visaya | M25 Bali | 87% | 87% | **85%** | 81% |  |
 | Thu 31 Dec 01:30 | Muhamad Rifqi Fitriadi v Riku Takahata | M25 Bali | 89% | 89% | **88%** | 88% |  |
 | Thu 31 Dec 01:30 | Sam Ryan Ziegann v Pawit Sornlaksup | M25 Bali | 22% | 22% | **23%** | 38% |  |
-| Thu 31 Dec 01:30 | Moez Echargui v Azuma Visaya | M25 Bali | 87% | 87% | **85%** | 81% |  |
 | Thu 31 Dec 03:00 | Robert Strombachs v Calvin Mueller | M25 Bali | 82% | 86% | **87%** | 89% |  |
 | Thu 31 Dec 04:30 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 72% | **70%** | 65% |  |
 | Thu 31 Dec 10:00 | Walid Ahouda v Yassine Dlimi | M25 Marrakech | 47% | 47% | **47%** | 49% |  |
@@ -77,4 +77,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 44 matches in all.
 
-Ledger: 401 lines, last fingerprint `03cc50d03d934783`.
+Ledger: 403 lines, last fingerprint `d92507d67ae2ec8e`.

@@ -64,7 +64,7 @@ def test_reads_the_files_this_computers_learner_writes(tmp_path, monkeypatch):
     (tmp_path / 'live' / 'season').mkdir(parents=True)
     monkeypatch.setattr(data, 'STORE', tmp_path)
     monkeypatch.setattr(lean, 'live', lambda: tmp_path / 'live')
-    row = dict(tour='wta', level='tour', event='X', surface='hard', code=4, best_of=3, status='done', winner_hand='R', loser_hand='L', minutes=90.)
+    row = dict(tour='wta', level='tour', event='X', surface='hard', code=4, best_of=3, status='done', winner_hand='R', loser_hand='L', minutes=90., w_close=np.nan, l_close=np.nan)
     d = pd.DataFrame([dict(row, id=1, day='2026-05-01', w=10, l=11, w_name='Iga Swiatek', l_name='Coco Gauff', sets=((6, 4), (3, 6), (6, 2)), w_open=1.5, l_open=2.6, w_ace=3., l_ace=5., w_svpt=70., l_svpt=80.),
                       dict(row, id=2, day='2026-05-01', w=10, l=12, w_name='Iga Swiatek', l_name='Ann Li', sets=((6, 4), (6, 2)), w_open=1.2, l_open=4.6, w_ace=np.nan, l_ace=np.nan, w_svpt=np.nan, l_svpt=np.nan),
                       dict(row, id=3, day='2026-05-20', w=11, l=10, w_name='Coco Gauff', l_name='Iga Swiatek', sets=((7, 5), (6, 2)), w_open=2., l_open=1.8, w_ace=1., l_ace=2., w_svpt=70., l_svpt=80.),

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 06:18 UTC: 2941 prices read, 63 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 06:32 UTC: 2923 prices read, 61 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -30,10 +30,9 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 06:30 | Alyssa Reguer v Anya Arora | W35 Pune | 47% | 47% | **46%** | 50% |  |
-| Wed 30 Dec 07:00 | Shrivalli Rashmikaa Bhamidipaty v Vaidehee Chaudhari | W35 Pune | 63% | 65% | **65%** | 62% |  |
 | Wed 30 Dec 07:02 | Anchisa Chanta v Ella Seidel | W35 Pune | 15% | 15% | **15%** | 16% |  |
-| Wed 30 Dec 07:17 | Yashaswini Panwar v Maria Golovina | W35 Pune | 6% | 5% | **5%** | 3% |  |
+| Wed 30 Dec 07:31 | Shrivalli Rashmikaa Bhamidipaty v Vaidehee Chaudhari | W35 Pune | 63% | 65% | **65%** | 62% |  |
+| Wed 30 Dec 07:34 | Yashaswini Panwar v Maria Golovina | W35 Pune | 6% | 5% | **5%** | 3% |  |
 | Wed 30 Dec 08:30 | Toufik Sahtali v Pierre Ngijol Carre | M15 Monastir | 92% | 92% | **92%** | 91% |  |
 | Wed 30 Dec 08:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 92% | 92% | **92%** | 83% |  |
 | Wed 30 Dec 08:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 31% | 32% | **32%** | 44% |  |
@@ -53,7 +52,7 @@ No finished matches yet.
 | Wed 30 Dec 10:30 | Jay Clarke v Gabriele Pennaforti | M25 Marrakech | 76% | 76% | **76%** | 80% |  |
 | Wed 30 Dec 10:30 | Sean Cuenin v Zangar Nurlanuly | M25 Marrakech | 90% | 90% | **90%** | 98% |  |
 | Wed 30 Dec 10:30 | Ryan Nijboer v Bruno Pujol Navarro | M25 Marrakech | 80% | 80% | **80%** | 84% |  |
-| Wed 30 Dec 10:30 | Edward Etty v Timo de Visser | UTR PTT Arnhem Men 01 | 65% | 62% | **62%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 10:30 | Edward Etty v Timo de Visser | UTR PTT Arnhem Men 01 | 65% | 64% | **64%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 11:00 | Taha Baadi v Alex Marti Pujolras | M25 Marrakech | 14% | 15% | **14%** | 13% |  |
 | Wed 30 Dec 11:00 | Charlotte Pikkaart v Jiyun Oh | W15 Monastir | 40% | 40% | **40%** | 49% |  |
 | Wed 30 Dec 11:00 | Kasra Rahmani v Sebastian Heinrich | M15 Monastir | 98% | 97% | **96%** | 94% |  |
@@ -70,7 +69,8 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Jiangxue Han v Ela Plosnik | W15 Monastir | 87% | 87% | **86%** | 79% |  |
 | Wed 30 Dec 11:00 | Egor Khotchenkov v Amine Fahim | M25 Marrakech | 88% | 88% | **87%** | 64% |  |
 | Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | W15 Monastir | 64% | 59% | **60%** | 74% |  |
+| Wed 30 Dec 11:00 | Astrid Cirotte v Gloria Levinsky | W15 Monastir | 95% | 94% | **94%** | 87% |  |
 
-Chances are for the first-named player. 63 matches in all.
+Chances are for the first-named player. 61 matches in all.
 
-Ledger: 280 lines, last fingerprint `c3342abcec6d8aa8`.
+Ledger: 282 lines, last fingerprint `c6b5abe20d105463`.

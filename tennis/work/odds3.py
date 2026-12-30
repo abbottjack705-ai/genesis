@@ -1,5 +1,5 @@
 """Polymarket's past tennis markets: the list, then every trade in the set, games and handicap markets. Public, keyless. Of a trade only its time, price, size, side and outcome are kept: nothing about who made it.
-usage: odds3.py list | trades"""
+usage: odds3.py list | trades | winner     (winner: match-winner markets that bt_poly.py placed on our matches, only trades from 6 hours before the start to 15 minutes after)"""
 import gzip, json, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -60,6 +60,26 @@ if __name__ == '__main__':
         f['month'] = f.start.str[:7]
         f['traded'] = f.volume > 0
         print(f.pivot_table(index='type', columns='month', values='traded', aggfunc='sum', fill_value=0).to_string(), '\n%d markets, %.0f s' % (len(f), time.time() - t0))
+    elif sys.argv[1] == 'winner':
+        f = pd.read_parquet(OUT / 'poly_placed.parquet')
+        f = f[(f.volume > 0) & f.type.eq('moneyline') & f.id.isin(pd.read_parquet(data.OUT / 'mk_f.parquet', columns=['id']).id)].sort_values('volume')
+        at = {c: min(a, b).timestamp() for c, a, b in zip(f.cid, f['when'], f.poly_when)}
+        p = OUT / 'poly_win.jsonl'
+        have = {i for x in open(p) for i in json.loads(x)['ids']} if p.exists() else set()
+        ids = [i for i in f.cid if i not in have]
+        n1 = int((f.volume < 20000).sum()) - len(have)                 # quiet markets ten at a time, busy ones alone
+        z = [ids[i:i + 10] for i in range(0, max(n1, 0), 10)]
+        z += [[i] for i in ids[sum(map(len, z)):]]
+        import random
+        random.Random(3).shuffle(z)                                   # so that a part of the download is a fair sample
+        print(len(f), 'markets,', len(z), 'requests or more to go', flush=True)
+        with ThreadPoolExecutor(6) as ex, open(p, 'a') as h:
+            for n, (i, r) in enumerate(ex.map(trades, z)):
+                h.write(json.dumps({'ids': i, 't': [q for q in r if -21600 <= q[1] - at[q[0]] <= 900]}) + '\n')
+                if n % 200 == 0:
+                    h.flush()
+                    print(n, '%.0f s' % (time.time() - t0), flush=True)
+        print('done %.0f s' % (time.time() - t0))
     else:
         f = pd.read_parquet(OUT / 'poly_list.parquet')
         f = f[(f.volume > 0) & f.type.ne('moneyline') & f.type.ne('tennis_completed_match')]

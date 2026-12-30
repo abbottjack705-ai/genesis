@@ -34,3 +34,20 @@ The forecast made only from earlier seasons, resting on Pinnacle's winner price 
 
 All three: "proved on past odds", still paper until live bets agree. K alone: the forecast is good, the market is too dear. M without K: luck until shown otherwise.
 Neither: that market is watched, not bet. Ranges draw whole weeks. Fewer than 150 bets: "not enough", never "nearly".
+
+## Added 30 December 2026, 05:15 UTC: the choices, fixed before the shut period is opened
+The open period on Polymarket has been studied (all of it in `EXPERIMENTS.md`). No result from 1 September on has been read, on any venue.
+
+- **One way of choosing bets for every market and both venues: our raw *strict* chance, value from 2% to 15% after fees, odds 1.20 to 5.00.** Mixing our
+  chance with the venue's was tried three ways on the open period and did not pay better, so it is not used. No level, line, month or price age is left out,
+  although some looked worse: leaving out what lost is how a backtest fools its maker.
+- Total sets and set handicap are scored too, though the open period already says they lose. They were not improved, so they are expected to fail.
+- The desk's own bar for these markets is 8%, not 2%. The 8% result is shown beside the mark as information; there will be too few bets to judge it.
+- Kalshi is scored by the same code when its download is complete. Nothing about the method changes after Polymarket's result has been seen.
+- A family with fewer than 60 lines is not scored.
+
+**The match winner on Polymarket** (about 31,000 matches, trades still being fetched, none compared with a result yet):
+- *Ours*: the winner chance of the finished model resting on Pinnacle's **first** price (`final` in the locked exam: taught on seasons before 2025). Marks K, M and C as above.
+- *GAP, a second venue*: the live rule. Pinnacle's fair **last** price against the last Polymarket trade that bought that side, no older than 30 minutes at 5 minutes before
+  the start, 2% to 15%, odds 1.20 to 5.00. Marks G1, G2 and G3 of `GAP_RULES.md` unchanged, on the shut period, with its consequence: if both venues say the same, that settles it.
+  If they differ, GAP is "not proved on the past". The same trap applies: Pinnacle's last price may be the later one, so a pass is not proof.

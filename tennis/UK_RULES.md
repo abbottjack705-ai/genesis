@@ -62,3 +62,6 @@ The averages in `EXPERIMENTS.md` were made before the stop. No single price from
 
 ## What the past says (30 December 2026, `EXPERIMENTS.md`)
 On 4,922 past matches at bet365 and Unibet the rule's bets were worth +4.5% against Pinnacle's last price [+4.2, +4.7], also on fresh prices (+4.6%), and returned +3.5% on 2,450 bets [-0.9, +8.4]. Not proved: luck is not ruled out. It stays switched off live until there is a permitted source of live UK prices, and on paper after that.
+
+**What OddsPapi's free plan allows (documents read 30 December 2026).** Past prices of finished matches are not counted against the 250 requests a month; prices of matches not yet played are (one bookmaker, up to five tournaments a request). So checking the rule on more past matches costs nothing,
+while running it live would be about eight requests a day, shared with Darts: a small check, not a desk. Neither is approved yet.

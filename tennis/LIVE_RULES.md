@@ -56,3 +56,5 @@ at the bottom with a date and never applied to bets already written.
   handicap and first-set games: ours added nothing to it on about 3,900 matches each. (2) Bets on our own view (MODEL) are watched, not made, everywhere, except first-set games at the exchanges. What may still be bet on paper: OPEN at Pinnacle, first-set games at the
   exchanges, and UK once there is a permitted source of UK prices. The bets already made stay and settle as bets. (3) A season file from Valuebetennis that ends earlier than the copy we had no longer wipes the newer days (`keep.py`): on 30 December it was published six days short,
   so that evening's learning went back to 23 December.
+- **30 December 2026, 20:25 UTC. An exchange's own verdict settles its bets at once.** Until now a bet waited until the score was known too, and the score source had stopped at 23 December, so nothing had settled although the exchanges had spoken. Such bets are now written down
+  as `settled`; the score, when it comes, still makes the `result` line that the forecasts are scored on. No bet is settled twice, and none by hand.

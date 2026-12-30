@@ -250,7 +250,22 @@ def test_close_and_settlement(monkeypatch):
     monkeypatch.setattr(results, 'espn', lambda days, tour: [dict(a='Alexander Zverev', b='Carlos Alcaraz', sets=[(6, 4), (6, 4)], status='done', winner=1, when=start, source='espn', receipt='r')])
     monkeypatch.setattr(results, 'table', lambda: pd.DataFrame())
     monkeypatch.setattr(results, 'verdict', lambda b: None if b['venue'] == 'smarkets' else .5)
-    assert desk.settle_all(book, set(), people(), now) == []                 # the exchange has not spoken yet: wait
+    (kind, r), = desk.settle_all(book, set(), people(), now)                 # one exchange has spoken: its bet is settled; the rest waits for the other
+    assert kind == 'settled' and [x['n'] for x in r['bets']] == [4] and abs(r['bets'][0]['profit'] - .1) < 1e-9
+    then = book + [dict(r, kind='settled')]
+    assert desk.settle_all(then, set(), people(), now) == []                 # once
+    G = proof.gather([dict(book[0], source='pinnacle', start=start), *then[1:]])
+    assert [x['n'] for x in G['done']] == [4] and G['known'] == {4} and not G['res']
+    monkeypatch.setattr(results, 'verdict', lambda b: 1 if b['venue'] == 'smarkets' else .5)
+    (kind, r), = desk.settle_all(then, set(), people(), now)
+    assert kind == 'result' and sorted(x['n'] for x in r['bets']) == [1, 2, 3]      # never settled twice
+    scores = results.espn
+    monkeypatch.setattr(results, 'espn', lambda days, tour: [])              # nobody knows the score: the exchanges are enough for their own bets
+    (kind, r), = desk.settle_all(book, set(), people(), now)
+    assert kind == 'settled' and [x['n'] for x in r['bets']] == [2, 4] and desk.settle_all(book + [dict(r, kind='settled')], set(), people(), now) == []
+    (kind, r), = desk.settle_all(book, set(), people(), now + timedelta(days=13))
+    assert kind == 'result' and r['status'] == 'never found' and [x['n'] for x in r['bets']] == [2, 4]
+    monkeypatch.setattr(results, 'espn', scores)
     monkeypatch.setattr(results, 'verdict', lambda b: 1 if b['venue'] == 'smarkets' else .5)
     (kind, r), = desk.settle_all(book, set(), people(), now)
     assert kind == 'result' and r['winner'] == 2 and r['sets'] == [[4, 6], [4, 6]]      # turned to our own order of players

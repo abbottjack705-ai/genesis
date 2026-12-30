@@ -47,7 +47,7 @@ def true_close(c):
 
 
 def gather(book):
-    first, last, sharp, bets, close, res = {}, {}, {}, [], {}, {}
+    first, last, sharp, bets, close, res, early = {}, {}, {}, [], {}, {}, []
     for r in book:
         if r['kind'] == 'forecast':
             if r.get('at') and datetime.fromisoformat(r['at'].replace('Z', '+00:00')) >= datetime.fromisoformat(r['start'].replace('Z', '+00:00')):                             # written seconds after the start (30 December 2026, twice): kept in the ledger, never scored
@@ -62,7 +62,10 @@ def gather(book):
             close[r['match']] = r
         elif r['kind'] == 'result':
             res[r['match']] = r
-    every = [dict(b, start=close[r['match']]['start'] if r['match'] in close else first[r['match']]['start'], match=r['match'], against_close=b['against_close'] if true_close(close.get(r['match'])) else None) for r in res.values() for b in r['bets']]      # the ledger keeps every figure; only the scoring leaves the old ones out
+        elif r['kind'] == 'settled':                              # by the exchange, before the score was known
+            early.append(r)
+    every = [dict(b, start=close[r['match']]['start'] if r['match'] in close else first[r['match']]['start'], match=r['match'], against_close=b['against_close'] if true_close(close.get(r['match'])) else None) for r in [*early, *res.values()] for b in r['bets']]      # the ledger keeps every figure; only the scoring leaves the old ones out
+    known = {b.get('n') for b in every} - {None}
     marks = []
     for k, r in res.items():
         if r['status'] != 'done' or k not in close or k not in first or first[k]['sport'] is None or close[k]['now'] is None:
@@ -70,7 +73,7 @@ def gather(book):
         f, c = first[k], close[k]
         y = lambda p: -np.log(max(p if r['winner'] == 1 else 1 - p, 1e-6))
         marks.append({'week': week(c['start']), 'open': y(f['open']), 'ours': y(f['final']), 'close': y(c['now']), 'sport': y(f['sport']), 'fresh': f['fresh'], 'sharp': true_close(c)})
-    return dict(first=first, last=last, sharp=sharp, bets=bets, close=close, res=res, done=[b for b in every if not b.get('watch')], watched=[b for b in every if b.get('watch')], watching=[r for r in book if r['kind'] == 'watch' and r['match'] not in res], marks=marks)
+    return dict(first=first, last=last, sharp=sharp, bets=bets, close=close, res=res, done=[b for b in every if not b.get('watch')], watched=[b for b in every if b.get('watch')], watching=[r for r in book if r['kind'] == 'watch' and r['match'] not in res and r.get('n') not in known], known=known, marks=marks)
 
 
 def pct(x):
@@ -185,7 +188,7 @@ def publish(view, beat, book=None, page=PAGE):
            'Last round %s UTC: %d prices read, %d matches priced, %d matches with a player we do not know. Learnt from results up to %s.' % (UKT(beat['at']), beat['prices'], beat['matches_priced'], sum(beat['matches_unknown'].values()), str(beat['learnt_through'])[:10])]
     if beat['failed']:
         out.append('**Failed this round (tried again next round):** ' + ', '.join(beat['failed']) + '.')
-    waiting = [b for b in G['bets'] if b['match'] not in G['res']]
+    waiting = [b for b in G['bets'] if b['match'] not in G['res'] and b.get('n') not in G['known']]
     out += ['', '## Bets waiting', '']
     if waiting:
         out += ['| Starts (UTC) | Match | Bet | Odds after fees | Where | Can be taken in the UK | Sharp price says | Other venues say | We say | Worth | Rule |', '|---|---|---|---|---|---|---|---|---|---|---|']

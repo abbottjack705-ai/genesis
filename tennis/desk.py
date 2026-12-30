@@ -355,12 +355,13 @@ def closes(matches, said, closed, now):
 
 
 def settle_all(book, settled, people, now):
-    """Results for matches that should be over. A bet is settled by the exchange that took it; if it says nothing within two days, by the score."""
+    """Results for matches that should be over. A bet is settled by the exchange that took it as soon as it speaks (a line of kind `settled` if the score is not known yet); if it says nothing within two days, by the score."""
     closes = {r['match']: r for r in book if r['kind'] == 'close'}
     due = {k: r for k, r in closes.items() if k not in settled and hours(now, feeds.when(r['start'])) > 1.25}
     if not due:
         return []
     first = {r['match']: r for r in book if r['kind'] == 'forecast'}
+    early = {b.get('n') for r in book if r['kind'] == 'settled' for b in r['bets']} - {None}      # settled by its exchange before the score was known
     days = sorted({(feeds.when(r['start']) + timedelta(days=x)).date() for r in due.values() for x in (0, 1)} & {(now - timedelta(days=x)).date() for x in range(12)})
     rows = [r for t in {k.split(':')[0] for k in due if first[k]['level'] in ('tour', 'masters', 'slam')} for r in results.espn(days, t)]
     tab = results.table() if any(hours(now, feeds.when(r['start'])) > 5 for r in due.values()) else pd.DataFrame()
@@ -369,22 +370,22 @@ def settle_all(book, settled, people, now):
         tour, a, b, _ = k.split(':')
         res = results.find({'tour': tour, 'a': int(a), 'b': int(b), 'start': c['start']}, rows, tab, people)
         late = hours(now, feeds.when(c['start']))
-        if res is None:
-            if late > 24 * 12:
-                out.append(('result', {'match': k, 'names': c['names'], 'status': 'never found', 'winner': None, 'sets': [], 'source': None, 'bets': []}))
-            continue
-        bets, wait = [], False
-        for r in (r for r in book if r['kind'] in ('bet', 'watch') and r['match'] == k):
-            own = results.verdict(r) if r['venue'] in results.SETTLES else None
-            if own is None and r['venue'] in results.SETTLES and late < 48:
-                wait = True
-                break
-            v = own if own is not None else price.settle(tuple(r['bet']), [tuple(z) for z in res['sets']], res['status'], first[k]['best_of'], res['winner'])
+        def line(r, v):
             f = c['fair'].get(json.dumps(tuple(r['bet'])))
-            bets.append({**({'watch': True} if r['kind'] == 'watch' else {}), 'n': r.get('n'), 'words': r['words'], 'group': r['group'], 'venue': r['venue'], 'rule': r['rule'], 'uk': r['uk'], 'odds': r['odds'], 'outcome': v, 'profit': round(r['odds'] - 1 if v == 1 else -1. if v == -1 else v * r['odds'] - 1 if v else 0., 4), 'settled_by': r['venue'] if own is not None else 'score',
-                         'against_close': round((1 - f[1]) * (f[0] * r['odds'] - 1), 4) if f else None})
-        if not wait:
-            out.append(('result', {'match': k, 'names': c['names'], 'status': res['status'], 'winner': res['winner'], 'sets': res['sets'], 'source': res['source'], 'bets': bets}))
+            return {**({'watch': True} if r['kind'] == 'watch' else {}), 'n': r.get('n'), 'words': r['words'], 'group': r['group'], 'venue': r['venue'], 'rule': r['rule'], 'uk': r['uk'], 'odds': r['odds'], 'outcome': v, 'profit': round(r['odds'] - 1 if v == 1 else -1. if v == -1 else v * r['odds'] - 1 if v else 0., 4), 'settled_by': r['venue'] if own is not None else 'score',
+                         'against_close': round((1 - f[1]) * (f[0] * r['odds'] - 1), 4) if f else None}
+        mine = [r for r in book if r['kind'] in ('bet', 'watch') and r['match'] == k and r.get('n') not in early]
+        own = {id(r): results.verdict(r) if r['venue'] in results.SETTLES else None for r in mine}
+        silent = [r for r in mine if own[id(r)] is None and r['venue'] in results.SETTLES]
+        if res is None and late <= 24 * 12 or res and silent and late < 48:
+            said = [line(r, own[id(r)]) for r in mine if own[id(r)] is not None]
+            if said:                                              # the exchange has spoken; the score may take days or never come
+                out.append(('settled', {'match': k, 'names': c['names'], 'source': 'the exchange that took it', 'bets': said}))
+        elif res is None:
+            out.append(('result', {'match': k, 'names': c['names'], 'status': 'never found', 'winner': None, 'sets': [], 'source': None, 'bets': [line(r, own[id(r)]) for r in mine if own[id(r)] is not None]}))
+        else:
+            out.append(('result', {'match': k, 'names': c['names'], 'status': res['status'], 'winner': res['winner'], 'sets': res['sets'], 'source': res['source'],
+                                   'bets': [line(r, own[id(r)] if own[id(r)] is not None else price.settle(tuple(r['bet']), [tuple(z) for z in res['sets']], res['status'], first[k]['best_of'], res['winner'])) for r in mine]}))
     return out
 
 

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 07:35 UTC: 2867 prices read, 61 matches priced, 63 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 07:45 UTC: 2883 prices read, 61 matches priced, 63 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -30,7 +30,6 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 07:41 | Yashaswini Panwar v Maria Golovina | W35 Pune | 6% | 5% | **5%** | 3% |  |
 | Wed 30 Dec 08:30 | Ruslan Serazhetdinov v Aleksander Konstantin | M15 Monastir | 66% | 69% | **69%** | 68% |  |
 | Wed 30 Dec 08:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 31% | 33% | **32%** | 44% |  |
 | Wed 30 Dec 08:30 | Nicolas Robert v Hugo Maurice | M15 Monastir | 84% | 83% | **83%** | 79% |  |
@@ -51,7 +50,6 @@ No finished matches yet.
 | Wed 30 Dec 10:30 | Ryan Nijboer v Bruno Pujol Navarro | M25 Marrakech | 80% | 80% | **80%** | 84% |  |
 | Wed 30 Dec 10:30 | Adrian Andreev v Federico Guarducci | M25 Marrakech | 98% | 98% | **98%** | 99% |  |
 | Wed 30 Dec 10:30 | David Eichenseher v Cas De Ruiter | UTR PTT Arnhem Men 01 | 76% | 71% | **71%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 10:30 | Edward Etty v Timo de Visser | UTR PTT Arnhem Men 01 | 65% | 63% | **63%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 11:00 | Ke Ren v Mirjana Jovanovic | W15 Monastir | 62% | 54% | **55%** | 61% |  |
 | Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | W15 Monastir | 64% | 59% | **59%** | 74% |  |
 | Wed 30 Dec 11:00 | Sarafina Olivia Hansen v Louna Zoppas | W15 Monastir | 34% | 32% | **31%** | 24% |  |
@@ -70,7 +68,9 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Alexia-Shara Iancu v Eva Zabolotnaia | W15 Monastir | 28% | 30% | **30%** | 44% |  |
 | Wed 30 Dec 11:00 | Amarni Banks v Aleksandra Iankovskaia | W15 Monastir | 97% | 97% | **97%** | 95% |  |
 | Wed 30 Dec 11:00 | Ma Ruoxi v Polina Skopintseva | W15 Monastir | 89% | 89% | **88%** | 80% |  |
+| Wed 30 Dec 12:00 | Peter Alam v Cedric Stanke | UTR PTT Arnhem Men 01 | 67% | 67% | **67%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 15:00 | Monika Wojcik v Lucia Donnelly | UTR Boca Raton W01 | 60% | 60% | **60%** | - | price only: not a match our data can judge |
 
 Chances are for the first-named player. 61 matches in all.
 
-Ledger: 296 lines, last fingerprint `028070f29778327a`.
+Ledger: 298 lines, last fingerprint `ef95a2290093f524`.

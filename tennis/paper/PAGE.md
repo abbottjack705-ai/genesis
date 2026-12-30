@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 08:40 UTC: 2755 prices read, 56 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 08:44 UTC: 2755 prices read, 56 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -22,6 +22,10 @@ Last round Wed 30 Dec 08:40 UTC: 2755 prices read, 56 matches priced, 62 matches
 
 Nothing has been settled yet.
 
+## Watched, not bet
+
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 1 waiting, 0 settled.
+
 ## How the forecasts have done, bet or no bet
 
 No finished matches yet.
@@ -30,8 +34,6 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 08:41 | Yoana Moneva v Margot Phanthala | W15 Monastir | 6% | 4% | **4%** | 2% |  |
-| Wed 30 Dec 08:41 | Nicolas Robert v Hugo Maurice | M15 Monastir | 84% | 83% | **83%** | 79% |  |
 | Wed 30 Dec 09:00 | Branko Djuric v Reda El Aouni | M25 Marrakech | 96% | 96% | **96%** | 98% |  |
 | Wed 30 Dec 09:00 | Michiel De Krom v Sandro Kopp | M25 Marrakech | 18% | 18% | **18%** | 20% |  |
 | Wed 30 Dec 09:00 | Kirill Kivattsev v Gerard Campana Lee | M25 Marrakech | 23% | 22% | **22%** | 18% |  |
@@ -49,6 +51,7 @@ No finished matches yet.
 | Wed 30 Dec 10:30 | Ryan Nijboer v Bruno Pujol Navarro | M25 Marrakech | 80% | 80% | **80%** | 84% |  |
 | Wed 30 Dec 10:30 | Jay Clarke v Gabriele Pennaforti | M25 Marrakech | 76% | 76% | **76%** | 80% |  |
 | Wed 30 Dec 10:30 | David Eichenseher v Cas De Ruiter | UTR PTT Arnhem Men 01 | 76% | 71% | **71%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 10:30 | Edward Etty v Timo de Visser | UTR PTT Arnhem Men 01 | 65% | 62% | **62%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 11:00 | Kylian Collignon v Ivan Dorokhov | M15 Monastir | 86% | 85% | **86%** | 88% |  |
 | Wed 30 Dec 11:00 | Taha Baadi v Alex Marti Pujolras | M25 Marrakech | 14% | 15% | **14%** | 13% |  |
 | Wed 30 Dec 11:00 | Sarafina Olivia Hansen v Louna Zoppas | W15 Monastir | 34% | 31% | **31%** | 24% |  |
@@ -66,6 +69,7 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Kasra Rahmani v Sebastian Heinrich | M15 Monastir | 98% | 97% | **96%** | 94% |  |
 | Wed 30 Dec 11:00 | Jiangxue Han v Ela Plosnik | W15 Monastir | 87% | 86% | **86%** | 79% |  |
 | Wed 30 Dec 11:00 | Egor Khotchenkov v Amine Fahim | M25 Marrakech | 88% | 85% | **85%** | 64% |  |
+| Wed 30 Dec 12:00 | Diana Marcinkevica v Nelly Knezkova | UTR PTT Arnhem Women 01 | 86% | 86% | **86%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | Exhibition Six Kings Slam | 29% | 29% | **29%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 92% | **92%** | 91% |  |
 | Wed 30 Dec 18:00 | Novak Djokovic v Lorenzo Musetti | Exhibition Six Kings Slam | 59% | 55% | **55%** | - | price only: not a match our data can judge |
@@ -73,4 +77,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 56 matches in all.
 
-Ledger: 308 lines, last fingerprint `b9fba1e7a2fdf858`.
+Ledger: 313 lines, last fingerprint `9ff7936333e3b394`.

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 06:50 UTC: 2919 prices read, 62 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 06:58 UTC: 2933 prices read, 64 matches priced, 63 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -71,6 +71,6 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Alexia-Shara Iancu v Eva Zabolotnaia | W15 Monastir | 28% | 30% | **30%** | 44% |  |
 | Wed 30 Dec 11:00 | Amarni Banks v Aleksandra Iankovskaia | W15 Monastir | 97% | 97% | **97%** | 95% |  |
 
-Chances are for the first-named player. 62 matches in all.
+Chances are for the first-named player. 64 matches in all.
 
-Ledger: 283 lines, last fingerprint `ec3a588d471c5875`.
+Ledger: 284 lines, last fingerprint `b450fd3a6453e273`.

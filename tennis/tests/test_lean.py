@@ -110,3 +110,17 @@ def test_the_loop_stops_when_the_ledger_has_moved(tmp_path, monkeypatch):
     (tmp_path / 'desk.lock').write_text('1')
     with pytest.raises(SystemExit):
         loop.main()
+
+
+def test_a_lock_left_by_a_reset_does_not_hold_up_the_desk(tmp_path, monkeypatch):
+    import time
+    monkeypatch.setattr(loop, 'LOCK', tmp_path / 'desk.lock')
+    assert 0 < loop.booted() < time.time() and abs(loop.booted() - loop.booted()) < 1 and not loop.busy()
+    loop.LOCK.write_text('1')
+    monkeypatch.setattr(loop, 'booted', lambda: time.time() - 3600)
+    assert loop.busy()                                            # written while this computer was running: a loop is at work
+    monkeypatch.setattr(loop, 'booted', lambda: time.time() + 60)
+    assert not loop.busy()                                        # written before it started
+    monkeypatch.setattr(loop, 'booted', lambda: 0.)
+    os.utime(loop.LOCK, (time.time() - 1600,) * 2)
+    assert not loop.busy()                                        # or not kept young

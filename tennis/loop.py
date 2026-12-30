@@ -15,8 +15,20 @@ LOCK, NEXT, LOG = LIVE / 'desk.lock', LIVE / 'next.txt', LIVE / 'desk.log'
 OVER, HIDDEN = 3, 0x08000000 if os.name == 'nt' else 0          # desk.py's word for "another desk has the ledger"
 
 
+def booted():
+    """When this computer last started. Both clocks also run while it sleeps, so waking up is never taken for a start"""
+    if os.name == 'nt':
+        import ctypes
+        up = ctypes.windll.kernel32.GetTickCount64
+        up.restype = ctypes.c_ulonglong
+        return time.time() - up() / 1000
+    return time.time() - time.clock_gettime(time.CLOCK_BOOTTIME)
+
+
 def busy():
-    return LOCK.exists() and time.time() - LOCK.stat().st_mtime < 1500
+    """Is a loop running? A lock from before the computer started belongs to one that died with it"""
+    t = LOCK.stat().st_mtime if LOCK.exists() else 0
+    return time.time() - t < 1500 and t > booted() - 10
 
 
 def one(flags, log):

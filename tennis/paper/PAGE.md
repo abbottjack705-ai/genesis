@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 10:22 UTC: 2721 prices read, 52 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 10:28 UTC: 2719 prices read, 49 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -34,7 +34,6 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 10:24 | Charlotte Pikkaart v Jiyun Oh | W15 Monastir | 40% | 40% | **40%** | 49% |  |
 | Wed 30 Dec 10:30 | Sean Cuenin v Zangar Nurlanuly | M25 Marrakech | 90% | 89% | **90%** | 98% |  |
 | Wed 30 Dec 10:30 | Jay Clarke v Gabriele Pennaforti | M25 Marrakech | 76% | 76% | **76%** | 80% |  |
 | Wed 30 Dec 10:30 | Ryan Nijboer v Bruno Pujol Navarro | M25 Marrakech | 80% | 79% | **79%** | 84% |  |
@@ -53,10 +52,8 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Maria Sholokhova v Nehir Dogan | W15 Monastir | 97% | 95% | **95%** | 98% |  |
 | Wed 30 Dec 11:00 | Tiago Pereira v Juan Esteban Inostroza Alfaro | M25 Marrakech | 97% | 96% | **96%** | 97% |  |
 | Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | W15 Monastir | 64% | 55% | **56%** | 74% |  |
-| Wed 30 Dec 11:00 | Alexia-Shara Iancu v Eva Zabolotnaia | W15 Monastir | 28% | 28% | **28%** | 44% |  |
-| Wed 30 Dec 12:00 | Amadatus Admiraal v Jurriaan Bol | UTR PTT Arnhem Men 01 | 58% | 58% | **58%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 11:00 | Alexia-Shara Iancu v Eva Zabolotnaia | W15 Monastir | 28% | 39% | **37%** | 44% |  |
 | Wed 30 Dec 12:00 | Peter Alam v Cedric Stanke | UTR PTT Arnhem Men 01 | 67% | 69% | **69%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 15:00 | Taly Licht v Noelle Dai | UTR Boca Raton W01 | 77% | 76% | **76%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | Exhibition Six Kings Slam | 29% | 29% | **29%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 92% | **92%** | 91% |  |
 | Wed 30 Dec 18:00 | Novak Djokovic v Lorenzo Musetti | Exhibition Six Kings Slam | 59% | 55% | **55%** | - | price only: not a match our data can judge |
@@ -74,7 +71,10 @@ No finished matches yet.
 | Thu 31 Dec 15:00 | Ryuki Matsuda v Gunawan Trismuwantara | M25 Bali | 84% | 84% | **82%** | 73% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
+| Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 61% | **60%** | 50% |  |
+| Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 66% |  |
+| Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 30% |  |
 
-Chances are for the first-named player. 52 matches in all.
+Chances are for the first-named player. 49 matches in all.
 
-Ledger: 391 lines, last fingerprint `f2b02e2ce1c89f93`.
+Ledger: 393 lines, last fingerprint `1c2d7778537ec2d5`.

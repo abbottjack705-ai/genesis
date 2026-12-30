@@ -42,20 +42,20 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 09:30 | Ruslan Serazhetdinov | Kris Van Wyk | 1.9 | 3.63 | 14.10 | - | - | - |  |  |  |
 | Thu 31 Dec 09:30 | Toufik Sahtali | Omar Knani | 0.9 | 17.06 | - | - | - | - | - | - | - |
 | Thu 31 Dec 09:30 | Omar Knani | Toufik Sahtali | 1.2 | 8.39 | - | - | - | - |  |  |  |
-| Thu 31 Dec 11:30 | Gabriele Bosio | Nicolas Robert | 2.2 | 2.80 | 8.69 | 33.25 | - | - | 21.71 | - | - |
-| Thu 31 Dec 11:30 | Nicolas Robert | Gabriele Bosio | 2.1 | 3.08 | 10.32 | 42.60 | - | - |  |  |  |
+| Thu 31 Dec 11:30 | Gabriele Bosio | Nicolas Robert | 2.2 | 2.78 | 8.57 | 32.58 | - | - | 21.53 | - | - |
+| Thu 31 Dec 11:30 | Nicolas Robert | Gabriele Bosio | 2.1 | 3.09 | 10.38 | 42.93 | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Jiangxue Han | Eva Zabolotnaia | 0.5 | 45.00 | - | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Eva Zabolotnaia | Jiangxue Han | 0.7 | 19.10 | - | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Amarni Banks | Charlotte Pikkaart | 1.3 | 5.90 | 30.95 | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Charlotte Pikkaart | Amarni Banks | 0.4 | - | - | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 4.15 | 16.99 | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Margot Phanthala | Astrid Cirotte | 0.7 | 17.32 | - | - | - | - |  |  |  |
-| Thu 31 Dec 11:30 | Ke Ren | Louna Zoppas | 0.8 | 13.89 | - | - | - | - | - | - | - |
-| Thu 31 Dec 11:30 | Louna Zoppas | Ke Ren | 1.6 | 4.00 | 16.16 | - | - | - |  |  |  |
+| Thu 31 Dec 11:30 | Ke Ren | Louna Zoppas | 0.8 | 14.39 | - | - | - | - | - | - | - |
+| Thu 31 Dec 11:30 | Louna Zoppas | Ke Ren | 1.6 | 4.01 | 16.15 | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Essa Qabazard | Kasra Rahmani | 1.1 | 10.50 | - | - | - | - | 49.65 | - | - |
 | Thu 31 Dec 12:30 | Kasra Rahmani | Essa Qabazard | 2.5 | 2.44 | 6.80 | 22.77 | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Giovanni Ciocca | Sam Olszakowski | 1.5 | 5.01 | 24.45 | - | - | - | 18.59 | - | - |
-| Thu 31 Dec 12:30 | Sam Olszakowski | Giovanni Ciocca | 2.9 | 1.97 | 4.58 | 13.07 | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Giovanni Ciocca | Sam Olszakowski | 1.5 | 5.00 | 24.39 | - | - | - | 19.65 | - | - |
+| Thu 31 Dec 12:30 | Sam Olszakowski | Giovanni Ciocca | 2.9 | 2.02 | 4.78 | 13.96 | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Aya El Sayed | Mia Wainwright | 1.4 | 5.12 | 24.33 | - | - | - | - | - | - |
 | Thu 31 Dec 12:30 | Mia Wainwright | Aya El Sayed | 0.6 | 26.28 | - | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Katerina Mandelikova | Maria Sholokhova | 0.9 | 11.48 | - | - | - | - | - | - | - |

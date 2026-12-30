@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 20:57 UTC: 2430 prices read, 53 matches priced, 54 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Wed 30 Dec 21:07 UTC: 2408 prices read, 52 matches priced, 51 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -34,8 +34,8 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 |---|---|---|
 | match winner | 0.887 (1 of 42) | 0.898 (1 of 21) |
 | set winner | 0.903 (0 of 36) | 0.906 (0 of 18) |
-| total games | 0.912 (0 of 4) | 0.912 (0 of 2) |
-| games handicap | 0.908 (0 of 4) | 0.912 (0 of 2) |
+| total games | 0.906 (0 of 6) | 0.903 (0 of 4) |
+| games handicap | 0.900 (0 of 6) | 0.898 (0 of 4) |
 | set handicap | 0.892 (0 of 4) | 0.893 (0 of 2) |
 | one player's games | 0.905 (0 of 4) | 0.907 (0 of 2) |
 
@@ -59,8 +59,7 @@ No finished matches yet.
 | Thu 31 Dec 00:00 | Junri Namigata v Mua Shigeta | UTR PTT Saitama Women 01 | 84% | 84% | **84%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 00:30 | Aziz Dougaz v Alexander Chang | M15 Bali | 80% | 73% | **78%** | 84% |  |
 | Thu 31 Dec 00:30 | Mukund Sasikumar v Arthur Weber | M15 Bali | 29% | 30% | **30%** | 28% |  |
-| Thu 31 Dec 01:10 | Kurumi Tamura v Moka Ito | UTR PTT Saitama Women 01 | 88% | 92% | **92%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 01:10 | Michiru Furuya v Azusa Ishii | UTR PTT Saitama Women 01 | 43% | 56% | **56%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 01:10 | Michiru Furuya v Azusa Ishii | UTR PTT Saitama Women 01 | 43% | 58% | **58%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 01:30 | Sam Ryan Ziegann v Pawit Sornlaksup | M15 Bali | 22% | 23% | **24%** | 39% |  |
 | Thu 31 Dec 01:30 | Moez Echargui v Azuma Visaya | M15 Bali | 87% | 87% | **85%** | 82% |  |
 | Thu 31 Dec 01:30 | Muhamad Rifqi Fitriadi v Riku Takahata | M15 Bali | 89% | 89% | **88%** | 87% |  |
@@ -78,13 +77,13 @@ No finished matches yet.
 | Thu 31 Dec 08:30 | Amir Omarkhanov v Ivan Dorokhov | M15 Monastir | 98% | 98% | **98%** | 86% |  |
 | Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 91% |  |
 | Thu 31 Dec 09:30 | Toufik Sahtali v Omar Knani | M15 Monastir | 98% | 98% | **97%** | 90% |  |
-| Thu 31 Dec 11:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 63% | 63% | **63%** | 72% |  |
+| Thu 31 Dec 11:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 63% | 64% | **64%** | 72% |  |
 | Thu 31 Dec 11:30 | Jiangxue Han v Eva Zabolotnaia | W15 Monastir | 80% | 82% | **82%** | 84% |  |
 | Thu 31 Dec 11:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 89% | 93% | **92%** | 88% |  |
 | Thu 31 Dec 11:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 73% | 77% | **76%** | 73% |  |
-| Thu 31 Dec 11:30 | Ke Ren v Louna Zoppas | W15 Monastir | 44% | 41% | **42%** | 48% |  |
+| Thu 31 Dec 11:30 | Ke Ren v Louna Zoppas | W15 Monastir | 44% | 39% | **40%** | 48% |  |
 | Thu 31 Dec 12:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 8% | 5% | **5%** | 3% |  |
-| Thu 31 Dec 12:30 | Giovanni Ciocca v Sam Olszakowski | M15 Monastir | 42% | 45% | **44%** | 63% |  |
+| Thu 31 Dec 12:30 | Giovanni Ciocca v Sam Olszakowski | M15 Monastir | 42% | 47% | **45%** | 63% |  |
 | Thu 31 Dec 12:30 | Aya El Sayed v Mia Wainwright | W15 Monastir | 86% | 83% | **83%** | 78% |  |
 | Thu 31 Dec 12:30 | Katerina Mandelikova v Maria Sholokhova | W15 Monastir | 12% | 14% | **15%** | 18% |  |
 | Thu 31 Dec 12:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 18% | 17% | **17%** | 16% |  |
@@ -95,7 +94,8 @@ No finished matches yet.
 | Thu 31 Dec 15:00 | Ryuki Matsuda v Gunawan Trismuwantara | M15 Bali | 84% | 85% | **83%** | 75% |  |
 | Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M15 Bali | 74% | 64% | **64%** | 69% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
+| Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 
-Chances are for the first-named player. 53 matches in all.
+Chances are for the first-named player. 52 matches in all.
 
-Ledger: 613 lines, last fingerprint `b41ecc8556894f90`.
+Ledger: 614 lines, last fingerprint `4770c92a3fcc4cd1`.

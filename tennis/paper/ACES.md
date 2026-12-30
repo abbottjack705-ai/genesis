@@ -46,14 +46,14 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 11:30 | Nicolas Robert | Gabriele Bosio | 2.1 | 3.08 | 10.32 | 42.58 | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Jiangxue Han | Eva Zabolotnaia | 0.5 | 45.00 | - | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Eva Zabolotnaia | Jiangxue Han | 0.7 | 19.10 | - | - | - | - |  |  |  |
-| Thu 31 Dec 11:30 | Amarni Banks | Charlotte Pikkaart | 1.3 | 5.75 | 29.60 | - | - | - | - | - | - |
+| Thu 31 Dec 11:30 | Amarni Banks | Charlotte Pikkaart | 1.3 | 5.86 | 30.53 | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Charlotte Pikkaart | Amarni Banks | 0.4 | - | - | - | - | - |  |  |  |
-| Thu 31 Dec 11:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 4.16 | 17.11 | - | - | - | - | - | - |
-| Thu 31 Dec 11:30 | Margot Phanthala | Astrid Cirotte | 0.7 | 16.84 | - | - | - | - |  |  |  |
+| Thu 31 Dec 11:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 4.14 | 16.95 | - | - | - | - | - | - |
+| Thu 31 Dec 11:30 | Margot Phanthala | Astrid Cirotte | 0.7 | 17.21 | - | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Essa Qabazard | Kasra Rahmani | 1.1 | 10.41 | - | - | - | - | 48.73 | - | - |
 | Thu 31 Dec 12:30 | Kasra Rahmani | Essa Qabazard | 2.5 | 2.43 | 6.74 | 22.47 | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Giovanni Ciocca | Sam Olszakowski | 1.5 | 5.13 | 25.47 | - | - | - | 18.33 | - | - |
-| Thu 31 Dec 12:30 | Sam Olszakowski | Giovanni Ciocca | 3.0 | 1.95 | 4.47 | 12.60 | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Giovanni Ciocca | Sam Olszakowski | 1.5 | 5.12 | 25.40 | - | - | - | 18.33 | - | - |
+| Thu 31 Dec 12:30 | Sam Olszakowski | Giovanni Ciocca | 3.0 | 1.95 | 4.47 | 12.61 | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Aya El Sayed | Mia Wainwright | 1.4 | 5.10 | 24.11 | - | - | - | - | - | - |
 | Thu 31 Dec 12:30 | Mia Wainwright | Aya El Sayed | 0.6 | 26.04 | - | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Katerina Mandelikova | Maria Sholokhova | 0.9 | 11.48 | - | - | - | - | - | - | - |

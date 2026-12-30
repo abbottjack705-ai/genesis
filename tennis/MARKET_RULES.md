@@ -28,3 +28,10 @@ Lines: total sets 2.5; total games 18.5 to 26.5; handicap -6.5 to +6.5; first-se
 
 **What none of this can show.** There are no past prices here for anything but the winner. A better forecast is not a profit. Whether any of these
 beats a bookmaker can only be learnt from live paper prices, and no public source we may use shows ace or total-point prices.
+
+## Added 30 December 2026, 04:45 UTC, before the second look: the handicap mended
+The handicap model failed mark H on 2025-26 by 0.01 points (1.51 at -6.5). The cause was found on 2022-24 alone (`work/hc1.py`): in every one of those
+seasons the engine made big wins by the favourite 1 to 1.6 points too likely, mostly for men and strong servers. The mend, chosen on 2023-24 among six
+ways (`work/hc2.py dev`): the same trees, then every line straightened, men and women apart, on the season just before. It is what the ace model
+already does. **This is a second look at 2025-26 for this market**, so a pass counts for less than a first-time pass, and is to be written so
+wherever it is shown. Same marks B, H and Y. There will be no third look: if it fails, the handicap stays off until live results can judge it.

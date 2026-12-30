@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 19:41 UTC: 2410 prices read, 52 matches priced, 53 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Wed 30 Dec 19:46 UTC: 2374 prices read, 52 matches priced, 53 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -52,10 +52,10 @@ No finished matches yet.
 | Wed 30 Dec 20:10 | Zechariah Hamrouni v Cyrus Mahjoob | utr men utr ptt philadelphia | 48% | 44% | **44%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 20:45 | Yerassyl Yerdilda v Prathinav Chunduru | UTR PTT Waco Men 01 | 65% | 65% | **65%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 23:30 | Jack Bruce-Smith v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 78% | 77% | **77%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 00:00 | Junri Namigata v Mua Shigeta | UTR PTT Saitama Women 01 | 84% | 85% | **85%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 00:00 | Junri Namigata v Mua Shigeta | UTR PTT Saitama Women 01 | 84% | 84% | **84%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 00:30 | Mukund Sasikumar v Arthur Weber | M15 Bali | 29% | 31% | **30%** | 28% |  |
 | Thu 31 Dec 00:30 | Aziz Dougaz v Alexander Chang | M15 Bali | 80% | 73% | **78%** | 84% |  |
-| Thu 31 Dec 01:10 | Kurumi Tamura v Moka Ito | UTR PTT Saitama Women 01 | 88% | 87% | **87%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 01:10 | Kurumi Tamura v Moka Ito | UTR PTT Saitama Women 01 | 88% | 89% | **89%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 01:30 | Moez Echargui v Azuma Visaya | M15 Bali | 87% | 87% | **85%** | 82% |  |
 | Thu 31 Dec 01:30 | Muhamad Rifqi Fitriadi v Riku Takahata | M15 Bali | 89% | 89% | **88%** | 87% |  |
 | Thu 31 Dec 01:30 | Sam Ryan Ziegann v Pawit Sornlaksup | M15 Bali | 22% | 23% | **24%** | 39% |  |
@@ -76,15 +76,15 @@ No finished matches yet.
 | Thu 31 Dec 11:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 63% | 63% | **63%** | 72% |  |
 | Thu 31 Dec 11:30 | Jiangxue Han v Eva Zabolotnaia | W15 Monastir | 80% | 82% | **82%** | 84% |  |
 | Thu 31 Dec 11:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 89% | 92% | **91%** | 88% |  |
-| Thu 31 Dec 11:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 73% | 73% | **73%** | 73% |  |
+| Thu 31 Dec 11:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 73% | 75% | **74%** | 73% |  |
 | Thu 31 Dec 12:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 8% | 5% | **5%** | 3% |  |
-| Thu 31 Dec 12:30 | Giovanni Ciocca v Sam Olszakowski | M15 Monastir | 42% | 43% | **42%** | 63% |  |
+| Thu 31 Dec 12:30 | Giovanni Ciocca v Sam Olszakowski | M15 Monastir | 42% | 44% | **43%** | 63% |  |
 | Thu 31 Dec 12:30 | Aya El Sayed v Mia Wainwright | W15 Monastir | 86% | 83% | **83%** | 78% |  |
-| Thu 31 Dec 12:30 | Katerina Mandelikova v Maria Sholokhova | W15 Monastir | 12% | 13% | **14%** | 18% |  |
-| Thu 31 Dec 12:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 18% | 15% | **15%** | 16% |  |
+| Thu 31 Dec 12:30 | Katerina Mandelikova v Maria Sholokhova | W15 Monastir | 12% | 14% | **15%** | 18% |  |
+| Thu 31 Dec 12:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 18% | 16% | **15%** | 16% |  |
 | Thu 31 Dec 13:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 54% | 58% | **57%** | 52% |  |
 | Thu 31 Dec 14:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 44% | 45% | **46%** | 54% |  |
-| Thu 31 Dec 14:00 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 93% | 94% | **94%** | 94% |  |
+| Thu 31 Dec 14:00 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 93% | 95% | **95%** | 94% |  |
 | Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M15 Bali | 74% | 64% | **64%** | 69% |  |
 | Thu 31 Dec 15:00 | Ryuki Matsuda v Gunawan Trismuwantara | M15 Bali | 84% | 86% | **83%** | 75% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
@@ -92,4 +92,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 52 matches in all.
 
-Ledger: 585 lines, last fingerprint `8df8a89d67ad901c`.
+Ledger: 588 lines, last fingerprint `5a5f59e2f4df4324`.

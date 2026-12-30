@@ -19,7 +19,7 @@ def table():
         n0 = [data.name_key(z) for z in json.loads(x.names)][0]; hit = [q for q in (x.a, x.b) if n0 and (n0 == q or set(n0.split()) <= set(q.split()))]
         if len(hit) != 1 or y.status == 'wo': continue
         one, s = hit[0] == y.key1, min(x.when, x.poly_when).timestamp(); tr = sorted(T[x.cid]); before = [q for q in tr if -21600 <= q[0] - s <= -300]; u = lambda p: p if one else 1 - p
-        row = {'id': x.id, 'when': x.when, 'level': y.level, 'tour': y.tour, 'fee': bool(x.fee), 'y': float((y.win == 1) == one), 'open': u(y.p_open), 'close': u(y.p_close), 'ours': u(S(y.final)), 'sport': u(S(y.sport)), 'all': [((q[0] - s) / 60, q[2] if q[1] == 0 else 1 - q[2]) for q in tr] if part == 'guard' else None}
+        row = {'id': x.id, 'cid': x.cid, 'when': x.when, 'level': y.level, 'tour': y.tour, 'fee': bool(x.fee), 'y': float((y.win == 1) == one), 'open': u(y.p_open), 'close': u(y.p_close), 'ours': u(S(y.final)), 'sport': u(S(y.sport)), 'all': [((q[0] - s) / 60, q[2] if q[1] == 0 else 1 - q[2]) for q in tr] if part == 'guard' else None}
         if before:
             q = before[-1]; row['mid'] = q[2] if q[1] == 0 else 1 - q[2]; row['old'] = (s - 300 - q[0]) / 60
             for side in (0, 1):
@@ -36,14 +36,22 @@ def bets(z, p, oldest=1e9, need=.02):
     return z[k].assign(e=np.where(side == 0, e[0], e[1])[k], o=od[k], won=won[k], ret=(won * od - 1)[k], money=np.where(side == 0, z.money0, z.money1)[k])
 
 
+
+def wide(v, g, n=4000):
+    """(mean, low, high) at 99%, whole weeks"""
+    t = pd.DataFrame({'v': np.asarray(v, float), 'g': np.asarray(g)}).groupby('g').v.agg(['sum', 'size']).to_numpy(float); s = t[np.random.default_rng(4).integers(0, len(t), (n, len(t)))].sum(1); return (float(np.mean(v)), *np.quantile(s[:, 0] / s[:, 1], [.005, .995]))
+
+
 if __name__ == '__main__':
     d = table()
     if part == 'guard':
         x = pd.DataFrame([(m, abs(L(min(max(p, .01), .99)) - L(c)), abs(L(min(max(p, .01), .99)) - L(o))) for a, c, o in zip(d['all'], d.close, d.open) if np.isfinite(c) for m, p in a], columns=['m', 'last', 'first']); z = x.groupby(pd.cut(x.m, [-361, -180, -60, -30, -15, -5, 0, 5, 10, 15])); print(z.agg(trades=('m', 'size'), to_pinnacle_last=('last', 'median'), to_pinnacle_first=('first', 'median')).round(3).T.to_string()); raise SystemExit
+    if part == 'open':
+        w = pd.read_parquet(O / 'poly_list.parquet', columns=['id', 'ended']).set_index('id').ended; c = d[d.when < CUT]; v = np.array([float(json.loads(w[k])[0]) if isinstance(w.get(k), str) else np.nan for k in c.cid]); k = np.isin(v, [0, 1]); print('settled the same as Polymarket: %d of %d' % ((v[k] == c.y[k]).sum(), k.sum()), '| not settled 0 or 1:', (~k).sum())
     z = d[((d.when < CUT) if part == 'open' else (d.when >= CUT)) & d.mid.between(.02, .98) & d.open.notna()].copy(); half = z.when < z.when.quantile(.5)
     print(part, len(z), 'matches', z.level.value_counts().to_dict(), 'middle age of price %.0f min' % z.old.median())
     print('log loss: Polymarket %.5f, Pinnacle first %.5f, ours from first %.5f, Pinnacle last %.5f, ours without prices %.5f' % (ll(z.mid, z.y).mean(), ll(z.open, z.y).mean(), ll(z.ours, z.y).mean(), ll(z.close.fillna(z.open), z.y).mean(), ll(z.sport, z.y).mean()))
-    print('K ours from first minus Polymarket', r(ll(z.ours, z.y) - ll(z.mid, z.y), z.week)); b = bets(z, z.ours); m, lo, hi = boot(b.ret.to_numpy(), b.week, 2000, 99) if 'q' in boot.__code__.co_varnames else (b.ret.mean(), np.nan, np.nan)
+    print('K ours from first minus Polymarket', r(ll(z.ours, z.y) - ll(z.mid, z.y), z.week)); b = bets(z, z.ours); print('M mark, 2%%+: %d bets, return %+.4f, 99%% range [%+.4f %+.4f]' % (len(b), *wide(b.ret, b.week)))
     for n in (.02, .04, .06, .08): v = bets(z, z.ours, need=n); print('M ours, %d%%+: %d bets, return %s, won %.1f%%, needed %.1f%%, middle stake seen $%.0f' % (100 * n, len(v), r(v.ret, v.week), 100 * v.won.mean(), 100 * (1 / v.o).mean(), v.money.median()))
     print('C halves: %+.3f (%d), %+.3f (%d)' % (b[b.when < b.when.median()].ret.mean(), (b.when < b.when.median()).sum(), b[b.when >= b.when.median()].ret.mean(), (b.when >= b.when.median()).sum()))
     for g, v in b.groupby('level'): print('   %-8s %4d bets %s' % (g, len(v), r(v.ret, v.week)))

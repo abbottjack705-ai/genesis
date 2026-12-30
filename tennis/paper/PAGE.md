@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 16:56 UTC: 2487 prices read, 37 matches priced, 64 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 17:01 UTC: 2441 prices read, 37 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -30,7 +30,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.894 (1 of 46) | 0.905 (1 of 23) |
+| match winner | 0.895 (1 of 46) | 0.905 (1 of 23) |
 | set winner | 0.903 (0 of 38) | 0.905 (0 of 20) |
 | total games | 0.909 (0 of 8) | 0.910 (0 of 4) |
 | games handicap | 0.907 (0 of 8) | 0.908 (0 of 4) |
@@ -49,7 +49,6 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 85% | **86%** | 91% |  |
 | Wed 30 Dec 18:00 | Novak Djokovic v Lorenzo Musetti | Exhibition Six Kings Slam | 59% | 57% | **57%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 18:10 | Ritesh Patil v Lincoln Battle | UTR PTT Waco Men 01 | 47% | 51% | **51%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 20:00 | Yerassyl Yerdilda v Prathinav Chunduru | UTR PTT Waco Men 01 | 65% | 65% | **65%** | - | price only: not a match our data can judge |
@@ -66,6 +65,7 @@ No finished matches yet.
 | Thu 31 Dec 04:00 | Ikumi Yamazaki v Ella Seidel | W35 Pune | 13% | 14% | **14%** | 17% |  |
 | Thu 31 Dec 04:00 | Ekaterina Yashina v Ksenia Zaytseva | W35 Pune | 5% | 5% | **5%** | 8% |  |
 | Thu 31 Dec 04:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 50% | 49% | **50%** | 53% |  |
+| Thu 31 Dec 04:10 | Kazuki Aihara v Shion Yamada | UTR PTT Saitama Men 01 | 19% | 19% | **19%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty v Parthsarthi Arun Mundhe | W35 Pune | 90% | 90% | **89%** | 82% |  |
 | Thu 31 Dec 05:00 | Alyssa Reguer v Zuzanna Pawlikowska | W35 Pune | 16% | 16% | **16%** | 20% |  |
 | Thu 31 Dec 05:00 | Sandeepti Singh Rao v Victoria Milovanova | W35 Pune | 7% | 7% | **8%** | 11% |  |
@@ -89,4 +89,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 37 matches in all.
 
-Ledger: 528 lines, last fingerprint `0942de98f18a0b7d`.
+Ledger: 531 lines, last fingerprint `a03fcc8e5333d3ba`.

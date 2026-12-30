@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 12:48 UTC: 2416 prices read, 35 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 12:59 UTC: 2344 prices read, 36 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -30,9 +30,9 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.887 (1 of 50) | 0.899 (1 of 25) |
+| match winner | 0.880 (0 of 50) | 0.892 (0 of 25) |
 | set winner | 0.900 (0 of 40) | 0.901 (0 of 22) |
-| total games | 0.898 (0 of 8) | 0.899 (0 of 4) |
+| total games | 0.899 (0 of 8) | 0.900 (0 of 4) |
 | games handicap | 0.899 (0 of 8) | 0.900 (0 of 4) |
 | set handicap | 0.869 (0 of 8) | 0.870 (0 of 4) |
 
@@ -62,13 +62,14 @@ No finished matches yet.
 | Thu 31 Dec 01:30 | Muhamad Rifqi Fitriadi v Riku Takahata | M25 Bali | 89% | 89% | **88%** | 88% |  |
 | Thu 31 Dec 01:30 | Sam Ryan Ziegann v Pawit Sornlaksup | M25 Bali | 22% | 22% | **23%** | 38% |  |
 | Thu 31 Dec 03:00 | Robert Strombachs v Calvin Mueller | M25 Bali | 82% | 86% | **87%** | 89% |  |
-| Thu 31 Dec 04:00 | Elina Nepliy v Shihomi Li Xuan Leong | W35 Pune | 57% | 63% | **56%** | 47% |  |
+| Thu 31 Dec 04:00 | Elina Nepliy v Shihomi Li Xuan Leong | W35 Pune | 57% | 61% | **55%** | 47% |  |
 | Thu 31 Dec 05:00 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 72% | **70%** | 65% |  |
-| Thu 31 Dec 07:00 | Ekaterina Yashina v Ksenia Zaytseva | W35 Pune | 10% | 8% | **8%** | 8% |  |
-| Thu 31 Dec 07:00 | Ikumi Yamazaki v Ella Seidel | W35 Pune | 14% | 14% | **14%** | 17% |  |
+| Thu 31 Dec 07:00 | Ekaterina Yashina v Ksenia Zaytseva | W35 Pune | 10% | 9% | **8%** | 8% |  |
+| Thu 31 Dec 07:00 | Ikumi Yamazaki v Ella Seidel | W35 Pune | 14% | 15% | **15%** | 17% |  |
+| Thu 31 Dec 07:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 55% | 53% | **53%** | 53% |  |
 | Thu 31 Dec 10:00 | Walid Ahouda v Yassine Dlimi | M25 Marrakech | 47% | 47% | **47%** | 49% |  |
-| Thu 31 Dec 15:00 | Ryuki Matsuda v Gunawan Trismuwantara | M25 Bali | 84% | 86% | **83%** | 73% |  |
 | Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M25 Bali | 74% | 65% | **64%** | 63% |  |
+| Thu 31 Dec 15:00 | Ryuki Matsuda v Gunawan Trismuwantara | M25 Bali | 84% | 86% | **83%** | 73% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 61% | **60%** | 50% |  |
@@ -84,6 +85,6 @@ No finished matches yet.
 | Sun 03 Jan 01:00 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 93% |  |
 | Sun 03 Jan 02:00 | Yannick Hanfmann v Jerome Kym | United Cup - Australia | 46% | 45% | **44%** | 39% |  |
 
-Chances are for the first-named player. 35 matches in all.
+Chances are for the first-named player. 36 matches in all.
 
-Ledger: 451 lines, last fingerprint `28e0fad066c37607`.
+Ledger: 452 lines, last fingerprint `43a4ce8a15977c1e`.

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 14:42 UTC: 2224 prices read, 41 matches priced, 63 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 14:47 UTC: 2224 prices read, 41 matches priced, 63 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -48,18 +48,18 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 15:15 | Taly Licht v Noelle Dai | UTR Boca Raton W01 | 77% | 79% | **79%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 15:15 | Taly Licht v Noelle Dai | UTR Boca Raton W01 | 77% | 80% | **80%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | Exhibition Six Kings Slam | 29% | 29% | **29%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 93% | **93%** | 91% |  |
 | Wed 30 Dec 18:00 | Novak Djokovic v Lorenzo Musetti | Exhibition Six Kings Slam | 59% | 56% | **56%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 18:10 | Ritesh Patil v Lincoln Battle | UTR PTT Waco Men 01 | 47% | 52% | **52%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 19:00 | Colson Wells v Leo Pade | UTR PTT Philadelphia Men 01 | 53% | 52% | **52%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 19:00 | Alexander Aney v Kase Schinnerer | UTR PTT Philadelphia Men 01 | 36% | 38% | **38%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 19:00 | Alexander Aney v Kase Schinnerer | UTR PTT Philadelphia Men 01 | 36% | 37% | **37%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 20:00 | Yerassyl Yerdilda v Prathinav Chunduru | UTR PTT Waco Men 01 | 65% | 66% | **66%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 20:10 | Zechariah Hamrouni v Cyrus Mahjoob | UTR PTT Philadelphia Men 01 | 48% | 44% | **44%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 00:30 | Mukund Sasikumar v Arthur Weber | M25 Bali | 29% | 31% | **32%** | 38% |  |
 | Thu 31 Dec 00:30 | Aziz Dougaz v Alexander Chang | M25 Bali | 80% | 72% | **77%** | 84% |  |
-| Thu 31 Dec 01:10 | Kurumi Tamura v Moka Ito | UTR PTT Saitama Women 01 | 88% | 94% | **94%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 01:10 | Kurumi Tamura v Moka Ito | UTR PTT Saitama Women 01 | 88% | 95% | **95%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 01:30 | Sam Ryan Ziegann v Pawit Sornlaksup | M25 Bali | 22% | 22% | **23%** | 38% |  |
 | Thu 31 Dec 01:30 | Muhamad Rifqi Fitriadi v Riku Takahata | M25 Bali | 89% | 89% | **88%** | 88% |  |
 | Thu 31 Dec 01:30 | Moez Echargui v Azuma Visaya | M25 Bali | 87% | 87% | **85%** | 81% |  |
@@ -69,10 +69,10 @@ No finished matches yet.
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty v Parthsarthi Arun Mundhe | W35 Pune | 90% | 90% | **89%** | 82% |  |
 | Thu 31 Dec 05:00 | Sandeepti Singh Rao v Victoria Milovanova | W35 Pune | 7% | 7% | **8%** | 11% |  |
 | Thu 31 Dec 05:00 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 71% | **70%** | 65% |  |
-| Thu 31 Dec 07:00 | Ikumi Yamazaki v Ella Seidel | W35 Pune | 14% | 15% | **15%** | 17% |  |
+| Thu 31 Dec 07:00 | Ikumi Yamazaki v Ella Seidel | W35 Pune | 14% | 14% | **14%** | 17% |  |
 | Thu 31 Dec 07:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 55% | 50% | **51%** | 53% |  |
-| Thu 31 Dec 08:00 | Alyssa Reguer v Zuzanna Pawlikowska | W35 Pune | 14% | 16% | **16%** | 20% |  |
-| Thu 31 Dec 10:00 | Walid Ahouda v Yassine Dlimi | M25 Marrakech | 47% | 62% | **62%** | 49% |  |
+| Thu 31 Dec 08:00 | Alyssa Reguer v Zuzanna Pawlikowska | W35 Pune | 14% | 17% | **18%** | 20% |  |
+| Thu 31 Dec 10:00 | Walid Ahouda v Yassine Dlimi | M25 Marrakech | 47% | 70% | **70%** | 49% |  |
 | Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M25 Bali | 74% | 65% | **64%** | 63% |  |
 | Thu 31 Dec 15:00 | Ryuki Matsuda v Gunawan Trismuwantara | M25 Bali | 84% | 86% | **83%** | 73% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
@@ -91,4 +91,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 41 matches in all.
 
-Ledger: 492 lines, last fingerprint `6acd66706e122652`.
+Ledger: 494 lines, last fingerprint `66c3cad3a3a86c1f`.

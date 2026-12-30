@@ -22,7 +22,7 @@ STORE = data.STORE / 'oddspapi'
 BASE = 'https://api.oddspapi.io/v4/'
 CAP, LEAVE = 50, 60                                             # the owner's limit on counted requests; and stop when the month has fewer than this left for his other projects
 FREE = ('historical-odds', 'account')                           # the provider does not count these
-WAIT = {'historical-odds': 3.8, 'fixtures': 2.2}
+WAIT = {'historical-odds': 3.2, 'fixtures': 2.2}
 MAX_BYTES = 80_000_000
 FIRMS = ['bet365', 'ladbrokes', 'coral', 'unibet', 'unibet.uk', 'williamhill', 'paddypower', 'skybet', 'betfred', 'betvictor', 'betway', 'smarkets', 'matchbook', 'pinnacle']       # not betfair-ex: it can only be asked for alone, one outcome at a time
 
@@ -290,9 +290,9 @@ def written(m):
     return {}
 
 
-def draw():
+def draw(name='uk_said'):
     import numpy as np
-    z = np.load(data.HERE / 'past' / 'uk_said.npz')
+    z = np.load(data.HERE / 'past' / (name + '.npz'))
     return {k: z[k] for k in z.files}
 
 
@@ -313,12 +313,12 @@ def slim(v, x, wanted):
     return out
 
 
-def fetch(which, minutes, want=WANT):
-    """Goes down the draw until `want` matches are in or the time is up. What is in is not asked for again; a match the provider has no prices for is remembered as empty. Free calls only."""
+def fetch(which, minutes, want=WANT, name='uk_said'):
+    """name: which list of matches in past/, uk_said (first test) or uk_rest (second). Goes down the draw until `want` matches are in or the time is up. What is in is not asked for again; a match the provider has no prices for is remembered as empty. Free calls only."""
     plan()
     firms, at = CALLS[which], STORE / 'uk'
     at.mkdir(parents=True, exist_ok=True)
-    said = draw()
+    said = draw(name)
     found, why = match(said, list(year().values()))
     print('of the %d drawn:' % len(said['id']), dict(why))
     _, mk = ask('markets', 'markets')
@@ -352,7 +352,7 @@ def fetch(which, minutes, want=WANT):
         done, new = done + 1, new + 1
         if new % 100 == 0:
             print('%s  %d of %d in' % (datetime.now(timezone.utc).strftime('%H:%M'), done, len(todo)), flush=True)
-        time.sleep(WAIT['historical-odds'])                          # counted from the end of a reply: from its start was refused once as too quick
+        time.sleep(WAIT['historical-odds'])                          # the provider's limit is 3 s; counted from the end of a reply, as from its start was refused once as too quick
     print('call %s: %d of %d in, %d new; %.0f MB on the disk' % (which, done, len(todo), new, sum(f.stat().st_size for f in at.glob('*.gz')) / 1e6))
 
 

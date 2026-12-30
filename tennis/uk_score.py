@@ -149,14 +149,11 @@ def starts(said):
     return fair(o[:, 0], o[:, 1])
 
 
-def load(which='a'):
-    """the matches that are in: [(row of the draw, {firm: {bet from our side 1's view: entries}})], and why others are not"""
-    said = past_uk.draw()
-    said['start'] = starts(said)
-    mk = {str(m['marketId']): m for m in past_uk.ask('markets', 'markets')[1] if m.get('sportId') == 12}
+def each(said, which='a'):
+    """one match after another, so that thousands fit a small memory: (row of the draw, {firm: {bet from our side 1's view: entries}})"""
+    words = {str(m['marketId']): past_uk.written(m) for m in past_uk.ask('markets', 'markets')[1] if m.get('sportId') == 12}
     found, why = past_uk.match(said, list(past_uk.year().values()))
-    words = {k: past_uk.written(m) for k, m in mk.items()}
-    out = []
+    said['why'] = why
     for i, (x, ours_first) in found.items():
         f = past_uk.STORE / 'uk' / ('%s_%s.json.gz' % (x['fixtureId'], which))
         if not f.exists():
@@ -168,8 +165,42 @@ def load(which='a'):
                     bet = (words.get(m) or {}).get(n)
                     if bet:
                         firms.setdefault(firm, {})[bet if ours_first else turned(bet)] = e
-        out.append((i, firms))
-    return said, out, why
+        yield i, firms
+
+
+def load(which='a'):
+    """the matches that are in, and why others are not"""
+    said = past_uk.draw()
+    said['start'] = starts(said)
+    rows = list(each(said, which))
+    return said, rows, said.pop('why')
+
+
+def gifts(firms, uk, meta, n, looks):
+    """Test B for one match: the bets where a UK firm pays more than Pinnacle says is fair, at two looks running. looks(bet): Pinnacle's fair chance at every look"""
+    pin = firms.get('pinnacle', {})
+    hit = {}
+    for b in pin:
+        if b[0] not in FAMS or b[0] == 'set' and b[1] != 1 or other(b) not in pin or price.quarter(b):
+            continue
+        here = [f for f in uk if b in firms.get(f, ())]
+        if not here:
+            continue
+        q = looks(b)
+        for f in here:
+            o = standing(firms[f][b], LOOKS)
+            v = q * o - 1
+            good = (v >= NEED_B.get(b[0], .03)) & (v <= TOP) & (o >= ODDS[0]) & (o <= ODDS[1])
+            j = np.flatnonzero(good[1:] & good[:-1]) + 1
+            n['lines above the mark at a single look'] += bool(good.any())
+            if len(j):
+                j = int(j[0])
+                close = float(fair(last_standing(pin[b]), last_standing(pin[other(b)])))
+                for who in (f, 'both'):
+                    g = (who, 'winner' if b[0] in ('win', 'set') else 'games')
+                    if g not in hit or (j, -v[j]) < hit[g][0]:
+                        hit[g] = ((j, -v[j]), dict(meta, who=who, kind=g[1], fam=b[0], bet=b, odds=float(o[j]), fair=float(q[j]), value=float(v[j]), before=int(LOOKS[j]), age=age(firms[f][b], LOOKS[j]), firm=f, close=close * float(o[j]) - 1))
+    return [h[1] for h in hit.values()]
 
 
 def work(said, rows, uk=UK):
@@ -220,28 +251,7 @@ def work(said, rows, uk=UK):
                             if ODDS[0] <= o <= ODDS[1] and NEED_C.get(fam, .04) <= v <= TOP and v > best.get(who, (-1,))[0]:
                                 best[who] = (v, b, o, p, firm, sharp.get(b, np.nan))
             C += [dict(meta, fam=fam, who=who, value=v, bet=b, odds=o, ours=p, firm=f, sharp=s, age=age(firms[f][b], AT)) for who, (v, b, o, p, f, s) in best.items()]
-        hit = {}                                                  # test B
-        for b in pin:
-            if b[0] not in FAMS or b[0] == 'set' and b[1] != 1 or other(b) not in pin or price.quarter(b):
-                continue
-            here = [f for f in uk if b in firms.get(f, ())]
-            if not here:
-                continue
-            q = two('pinnacle', b, 'looks')
-            for f in here:
-                o = standing(firms[f][b], LOOKS)
-                v = q * o - 1
-                good = (v >= NEED_B.get(b[0], .03)) & (v <= TOP) & (o >= ODDS[0]) & (o <= ODDS[1])
-                j = np.flatnonzero(good[1:] & good[:-1]) + 1
-                n['lines above the mark at a single look'] += bool(good.any())
-                if len(j):
-                    j = int(j[0])
-                    close = float(fair(last_standing(pin[b]), last_standing(pin[other(b)])))
-                    for who in (f, 'both'):
-                        g = (who, 'winner' if b[0] in ('win', 'set') else 'games')
-                        if g not in hit or (j, -v[j]) < hit[g][0]:
-                            hit[g] = ((j, -v[j]), dict(meta, who=who, kind=g[1], fam=b[0], bet=b, odds=float(o[j]), fair=float(q[j]), value=float(v[j]), before=int(LOOKS[j]), age=age(firms[f][b], LOOKS[j]), firm=f, close=close * float(o[j]) - 1))
-        B += [h[1] for h in hit.values()]
+        B += gifts(firms, uk, meta, n, lambda b: two('pinnacle', b, 'looks'))      # test B
     return n, *(pd.DataFrame(x) for x in (A, B, C, K))
 
 

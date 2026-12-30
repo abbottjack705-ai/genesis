@@ -99,7 +99,7 @@ def test_the_large_download_keeps_only_what_was_there_before_the_start(fake, mon
     reply['markets'] = [{'marketId': 121, 'sportId': 12, 'marketType': 'moneyline', 'period': 'result', 'handicap': 0., 'outcomes': [{'outcomeId': 121, 'outcomeName': '1'}, {'outcomeId': 122, 'outcomeName': '2'}]}]
     monkeypatch.setattr(past_uk, 'year', lambda: {x['fixtureId']: x for x in fx})
     monkeypatch.setattr(past_uk, 'match', lambda said, f: ({0: (fx[0], True), 1: (fx[1], False)}, {'found': 2}))
-    monkeypatch.setattr(past_uk, 'draw', lambda: {'id': [1, 2]})
+    monkeypatch.setattr(past_uk, 'draw', lambda name: {'id': [1, 2]})
     monkeypatch.setattr(past_uk, 'WANT', 2)
     past_uk.fetch('a', 1, 1)
     asked = lambda: [c for c in calls if c[0] == 'historical-odds']

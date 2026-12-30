@@ -81,3 +81,37 @@ def test_reads_the_files_this_computers_learner_writes(tmp_path, monkeypatch):
     assert np.isfinite(u.starts(said)[0])                                          # counting works before the aces are there
     with pytest.raises(FileNotFoundError):                                        # scoring does not
         u.outcomes(said, range(4))
+
+
+def test_the_second_test_on_known_worlds(tmp_path, monkeypatch, capsys):
+    import uk_confirm as c
+    monkeypatch.setattr(c, 'NEED', 600)
+    a, b = ('win', 1), ('win', 2)
+    firms = {'pinnacle': {a: [[3000., 2.0], [500., 1.8]], b: [[3000., 1.9], [500., 2.1]]}, 'bet365': {a: [[1500., 1.95]], b: [[1500., 1.95]]}, 'unibet': {a: [[1200., 2.05], [1100., None]]}}
+    (o,) = c.opening(firms, .53, {'i': 0})
+    assert (o['bet'], o['firm'], o['odds'], o['before']) == (a, 'bet365', 1.95, 1490) and abs(o['value'] - (.53 * 1.95 - 1)) < 1e-9      # the second look at which it was there
+    assert c.opening(firms, .49, {'i': 0}) == [] and c.opening({'bet365': firms['bet365']}, .53, {'i': 0}) == []
+    late = {**firms, 'bet365': {a: [[480., 1.95]]}, 'unibet': {}}
+    assert c.opening(late, .53, {'i': 0}) == []                                    # Pinnacle had moved away from its first price by then
+    for gift, want in ((.12, 'PROVED ON PAST PRICES'), (0, '0 bets')):
+        said, rows, res = world(gift, 700)
+        monkeypatch.setattr(c, 'OUT', tmp_path / ('look%s.txt' % gift))
+        monkeypatch.setattr(u, 'each', lambda s, which='a', rows=rows: s.update(why={}) or iter(rows))
+        monkeypatch.setattr(u, 'outcomes', lambda said, ids, res=res: {i: res[i] for i in ids})
+        monkeypatch.setattr(c.past_uk, 'draw', lambda name='x', said=said: dict(said))
+        c.main('count')
+        assert not c.OUT.exists() and want in (capsys.readouterr().out + want * bool(gift))
+        if gift:
+            c.main('score')
+            text = c.OUT.read_text()
+            assert 'ANSWER: ' + want in text and text.count('HOLDS') >= 4, text
+            with pytest.raises(SystemExit, match='once already'):
+                c.main('score')
+    said, rows, res = world(.12, 700)
+    rng = np.random.default_rng(3)
+    bad = {i: ([(6, 4), (6, 4)], 1, 0., 0.) if rng.random() < said['start'][i] * .8 else ([(4, 6), (4, 6)], 2, 0., 0.) for i in res}      # the price looks good, the money is not there
+    monkeypatch.setattr(u, 'outcomes', lambda said, ids: {i: bad[i] for i in ids})
+    monkeypatch.setattr(u, 'each', lambda s, which='a': s.update(why={}) or iter(rows))
+    monkeypatch.setattr(c, 'OUT', tmp_path / 'bad.txt')
+    c.main('score')
+    assert 'K1 money' in c.OUT.read_text() and 'PROVED' not in c.OUT.read_text() and 'K3 value against the start: +1' in c.OUT.read_text()

@@ -2,13 +2,14 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 03:39 UTC: 3503 prices read, 79 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 03:44 UTC: 3501 prices read, 78 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
 | Starts (UTC) | Match | Bet | Odds after fees | Where | Can be taken in the UK | Sharp price says | Other venues say | We say | Worth | Rule |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Wed 30 Dec 04:00 | Kamilla Bartone v Sahaja Yamalapalli | **Sahaja Yamalapalli to win** | 1.44 | kalshi | no | 73% | 68% | 74% | +5.7% | GAP |
+| Wed 30 Dec 04:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | **Franziska Sziedat to win** | 1.20 | kalshi | no | 86% | 82% | 86% | +3.1% | GAP |
 | Wed 30 Dec 06:30 | Shrivalli Rashmikaa Bhamidipaty v Vaidehee Chaudhari | **Shrivalli Rashmikaa Bhamidipaty to win** | 1.57 | kalshi | no | 66% | 62% | 66% | +3.6% | GAP |
 | Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | **Mia Wainwright to win** | 1.60 | kalshi | no | 64% | 61% | 65% | +3.3% | GAP |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | **Carlos Alcaraz to win** | 1.47 | smarkets | yes | 71% | 67% | 71% | +3.7% | GAP |
@@ -38,12 +39,12 @@ No finished matches yet.
 | Wed 30 Dec 04:00 | Kamilla Bartone v Sahaja Yamalapalli | W35 Pune | 33% | 29% | **29%** | 26% |  |
 | Wed 30 Dec 04:00 | Kurumi Tamura v Yui Ohwaki | UTR PTT Saitama Women 01 | 80% | 83% | **83%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 04:25 | Florent Bax v Ryuki Matsuda | M25 Bali | 64% | 63% | **63%** | 65% |  |
-| Wed 30 Dec 04:30 | Pierre Delage v Alexander Chang | M25 Bali | 48% | 48% | **49%** | 68% |  |
-| Wed 30 Dec 04:30 | Yurii Dzhavakian v Riku Takahata | M25 Bali | 55% | 48% | **50%** | 69% |  |
+| Wed 30 Dec 04:30 | Pierre Delage v Alexander Chang | M25 Bali | 48% | 56% | **56%** | 68% |  |
+| Wed 30 Dec 04:30 | Yurii Dzhavakian v Riku Takahata | M25 Bali | 55% | 27% | **31%** | 69% |  |
 | Wed 30 Dec 05:00 | Hiroko Kuwata v Shihomi Li Xuan Leong | W35 Pune | 31% | 32% | **31%** | 20% |  |
 | Wed 30 Dec 05:00 | Elina Nepliy v Madhurima Sawant | W35 Pune | 90% | 90% | **90%** | 95% |  |
 | Wed 30 Dec 05:00 | Prathyusha Rachapudi v Victoria Milovanova | W35 Pune | 5% | 4% | **4%** | 3% |  |
-| Wed 30 Dec 05:00 | M Rifqi Fitriadi v Nicholas David Ionel | M25 Bali | 74% | 55% | **57%** | 77% |  |
+| Wed 30 Dec 05:00 | M Rifqi Fitriadi v Nicholas David Ionel | M25 Bali | 74% | 72% | **72%** | 77% |  |
 | Wed 30 Dec 05:30 | Ksenia Zaytseva v Akansha Ghosh | W35 Pune | 97% | 97% | **97%** | 99% |  |
 | Wed 30 Dec 06:30 | Yashaswini Panwar v Maria Golovina | W35 Pune | 6% | 6% | **6%** | 3% |  |
 | Wed 30 Dec 06:30 | Shrivalli Rashmikaa Bhamidipaty v Vaidehee Chaudhari | W35 Pune | 63% | 66% | **66%** | 62% |  |
@@ -70,6 +71,6 @@ No finished matches yet.
 | Wed 30 Dec 10:30 | Sean Cuenin v Zangar Nurlanuly | M25 Marrakech | 90% | 90% | **90%** | 98% |  |
 | Wed 30 Dec 10:30 | Ryan Nijboer v Bruno Pujol Navarro | M25 Marrakech | 80% | 80% | **80%** | 84% |  |
 
-Chances are for the first-named player. 79 matches in all.
+Chances are for the first-named player. 78 matches in all.
 
-Ledger: 219 lines, last fingerprint `893b37dfd529f472`.
+Ledger: 224 lines, last fingerprint `1e23862b00a73e92`.

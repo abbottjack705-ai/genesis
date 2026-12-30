@@ -1,0 +1,23 @@
+fetched 31461 markets; 27756 matches usable
+shut 11342 matches {'chall': 5730, 'itf': 4482, 'tour': 685, 'masters': 374, 'slam': 71} middle age of price 20 min
+log loss: Polymarket 0.54769, Pinnacle first 0.55025, ours from first 0.54962, Pinnacle last 0.54772, ours without prices 0.56133
+K ours from first minus Polymarket +0.0019 [+0.0001 +0.0035]
+M mark, 2%+: 2315 bets, return -0.0308, 99% range [-0.0763 +0.0202]
+M ours, 2%+: 2315 bets, return -0.0308 [-0.0664 +0.0103], won 55.7%, needed 56.9%, middle stake seen $6
+M ours, 4%+: 1312 bets, return -0.0302 [-0.0808 +0.0223], won 53.6%, needed 54.1%, middle stake seen $6
+M ours, 6%+: 767 bets, return -0.0398 [-0.1351 +0.0519], won 51.1%, needed 52.0%, middle stake seen $8
+M ours, 8%+: 454 bets, return -0.0112 [-0.1085 +0.0856], won 50.4%, needed 50.8%, middle stake seen $8
+C halves: -0.067 (1157), +0.005 (1158)
+   chall    1264 bets -0.0384 [-0.0833 +0.0029]
+   itf       727 bets +0.0330 [-0.0288 +0.1038]
+   masters   113 bets -0.2079 [-0.3604 +0.0598]
+   slam       16 bets -0.7323 [-1.0000 -0.6430]
+   tour      195 bets -0.0584 [-0.1623 +0.0612]
+GAP G1: 244 bets, return -0.0135 [-0.1007 +0.0640], won 58.6%, needed 57.3%
+    G2 all 6393 with a fresh trade: Pinnacle last 0.55477 Polymarket 0.55469, difference +0.0001 [-0.0014 +0.0017]
+    G3 price hardly moved: 148 bets, return -0.1015 [-0.1975 +0.0023]
+       chall     132 bets -0.0152 [-0.2132 +0.1490]
+       itf        83 bets +0.1126 [-0.0282 +0.2723]
+       masters     6 bets -0.4738 [-1.0000 +0.2877]
+       slam        1 bets -1.0000 [-1.0000 -1.0000]
+       tour       22 bets -0.3086 [-0.5157 -0.1127]

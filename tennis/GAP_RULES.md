@@ -32,3 +32,13 @@ All three: GAP keeps its place and stays "to be proved live". G1 or G2 clearly t
 moved to a watch-only list. Anything between: GAP stays on paper, marked **not proved on the past**, and nothing is claimed for it.
 Ranges are 95%, drawing whole weeks. Levels are shown and are not extra chances to pass. Smarkets has no public past prices, so the UK
 version can only be proved live.
+
+## Added 30 December 2026, 05:43 UTC, before any Kalshi result was read: the ITF question
+On Polymarket (`results/backtest/`) the rule returned -1.4% on 244 bets in the shut period and +1.3% on 716 before it: not proved. By level, only ITF paid in both periods (+15.2% on 119,
++11.3% on 83). Two reasons to doubt it: it was found by looking at five levels, and almost all of it is where Pinnacle's price moved (+25.9% on 92; +3.3% on 110 where it hardly moved), which
+is the trap named above. Four of the seven live bets are ITF, so it gets one test of its own on a venue not yet read:
+
+- Kalshi's ITF matches in the same random order (seed 5), 5,000 of them, same price time, fees, value and odds as the main test.
+- **I1**: at least 100 bets where Pinnacle's price moved less than 0.10 log-odds, and their return above zero, whole 95% range.
+- **I2**: the return on all ITF bets above zero, whole 95% range.
+- I1 and I2: "the best lead, to be proved live". I2 without I1: the trap, not an edge. Neither: the ITF idea is dropped. The main test and its marks do not change, and are read first.

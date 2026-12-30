@@ -13,6 +13,7 @@ import ledger
 HERE = Path(__file__).resolve().parent
 PAGE = HERE / 'paper' / 'PAGE.md'
 STEPS = (100, 250, 500, 1000)
+LATE = 30                       # a last price older than this many minutes at the start is not a closing price (the computer was off, or the match moved)
 UKT = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00')).astimezone(timezone.utc).strftime('%a %d %b %H:%M')
 
 
@@ -40,6 +41,11 @@ def week(s):
     return datetime.fromisoformat(s.replace('Z', '+00:00')).strftime('%G-%V')
 
 
+def true_close(c):
+    """Was this really the closing price? Only the sharp book's, taken in the last half hour before the start."""
+    return bool(c) and c.get('now') is not None and c.get('source') == 'pinnacle' and c.get('minutes_before') is not None and 0 <= c['minutes_before'] <= LATE
+
+
 def gather(book):
     first, last, bets, close, res = {}, {}, [], {}, {}
     for r in book:
@@ -52,14 +58,14 @@ def gather(book):
             close[r['match']] = r
         elif r['kind'] == 'result':
             res[r['match']] = r
-    done = [dict(b, start=close[r['match']]['start'] if r['match'] in close else first[r['match']]['start'], match=r['match']) for r in res.values() for b in r['bets']]
+    done = [dict(b, start=close[r['match']]['start'] if r['match'] in close else first[r['match']]['start'], match=r['match'], against_close=b['against_close'] if true_close(close.get(r['match'])) else None) for r in res.values() for b in r['bets']]      # the ledger keeps every figure; only the scoring leaves the old ones out
     marks = []
     for k, r in res.items():
         if r['status'] != 'done' or k not in close or first[k]['sport'] is None or close[k]['now'] is None:
             continue
         f, c = first[k], close[k]
         y = lambda p: -np.log(max(p if r['winner'] == 1 else 1 - p, 1e-6))
-        marks.append({'week': week(c['start']), 'open': y(f['open']), 'ours': y(f['final']), 'close': y(c['now']), 'sport': y(f['sport']), 'fresh': f['fresh'], 'sharp': c['source'] == 'pinnacle' and c['minutes_before'] <= 30})
+        marks.append({'week': week(c['start']), 'open': y(f['open']), 'ours': y(f['final']), 'close': y(c['now']), 'sport': y(f['sport']), 'fresh': f['fresh'], 'sharp': true_close(c)})
     return dict(first=first, last=last, bets=bets, close=close, res=res, done=done, marks=marks)
 
 
@@ -73,7 +79,7 @@ def group_line(name, z):
     c = [b for b in z if b['against_close'] is not None]
     a, la, ha = boot([b['against_close'] for b in c], [week(b['start']) for b in c])
     rng = lambda l, h: '' if l is None else ' (%s to %s)' % (pct(l), pct(h))
-    return '| %s | %d | %d | %+.2f | %s%s | %s%s |' % (name, len(z), sum(b['outcome'] == 1 for b in z), sum(b['profit'] for b in z), pct(m), rng(lo, hi), pct(a), rng(la, ha))
+    return '| %s | %d | %d | %+.2f | %s%s | %s%s | %d of %d |' % (name, len(z), sum(b['outcome'] == 1 for b in z), sum(b['profit'] for b in z), pct(m), rng(lo, hi), pct(a), rng(la, ha), len(c), len(z))
 
 
 def verdict(z):
@@ -83,7 +89,7 @@ def verdict(z):
         return 'too early: %d of the %d settled bets needed before a first look' % (len(act), STEPS[0])
     c = [b for b in z if b['against_close'] is not None]
     a, p = boot([b['against_close'] for b in c], [week(b['start']) for b in c]), boot([b['profit'] for b in act], [week(b['start']) for b in act])
-    if len(act) >= 250 and a[1] is not None and p[1] is not None and a[1] > 0 and p[1] > 0:
+    if len(act) >= 250 and len(c) >= 250 and a[1] is not None and p[1] is not None and a[1] > 0 and p[1] > 0:
         return 'passes the live marks'
     if a[2] is not None and a[2] < 0:
         return 'losing against the closing price: this is not working'
@@ -112,7 +118,7 @@ def publish(view, beat, book=None, page=PAGE):
         out.append('None. No price beats the marks right now.')
     out += ['', '`OPEN` is the rule that was tested on past seasons. `GAP` is a price better than the sharp one, after fees. `MODEL` is our own view and is unproved. Where the other venues say less than the sharp price, the bet is only right if the sharp price is.', '', '## How the bets have done', '']
     if G['done']:
-        out += ['| Group | Settled | Won | Units | Return | Against the closing price |', '|---|---|---|---|---|---|']
+        out += ['| Group | Settled | Won | Units | Return | Against the closing price | Bets with a true closing price |', '|---|---|---|---|---|---|---|']
         for n, f in [('**Could be taken in the UK**', lambda b: b['uk']), ('Everything else (evidence only)', lambda b: not b['uk'])] + [('rule ' + r, lambda b, r=r: b['rule'] == r) for r in ('OPEN', 'GAP', 'MODEL')]:
             z = [b for b in G['done'] if f(b)]
             if z:
@@ -124,7 +130,9 @@ def publish(view, beat, book=None, page=PAGE):
     M = G['marks']
     if M:
         w = [m['week'] for m in M]
-        out.append('%d finished matches. Lower is better: first price %.4f, ours %.4f, last price %.4f, our sport model alone %.4f.' % (len(M), *(np.mean([m[k] for m in M]) for k in ('open', 'ours', 'close', 'sport'))))
+        out.append('%d finished matches. Lower is better: first price %.4f, ours %.4f, our sport model alone %.4f.' % (len(M), *(np.mean([m[k] for m in M]) for k in ('open', 'ours', 'sport'))))
+        Z = [m for m in M if m['sharp']]
+        out += ['', 'Against the closing price, on the %d of them where one was taken within %d minutes of the start%s' % (len(Z), LATE, ': closing price %.4f, ours %.4f.' % tuple(np.mean([m[k] for m in Z]) for k in ('close', 'ours')) if Z else '.')]
         d = boot([m['ours'] - m['open'] for m in M], w)
         out += ['', 'Ours minus the first price: %+.5f%s. Below zero is good.' % (d[0], '' if d[1] is None else ' (%+.5f to %+.5f)' % d[1:])]
     else:

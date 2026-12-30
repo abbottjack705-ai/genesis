@@ -19,3 +19,9 @@ at the bottom with a date and never applied to bets already written.
 - Pinnacle has no public results, so its bets are settled from the score: the winner bet stands after one full set, everything
   unfinished is returned. That is our reading of common rules, not Pinnacle's own words. Exchanges settle their own bets.
 - Fees: Smarkets 2% of winnings; Kalshi .07 x p x (1-p); Polymarket the rate in its own reply.
+
+## Changes
+- **30 December 2026, before any bet had settled.** The test against the closing price now uses true closing prices only: Pinnacle's, taken
+  within 30 minutes of the start. Until now a price hours old (the computer had been off) would have counted as the close. Money results are
+  not affected. A group also needs 250 bets with a true closing price, not only 250 settled bets, before it can be called good: stricter
+  than `TEST_RULES.md`, never easier. No line of the ledger changes; both figures stay in it.

@@ -205,6 +205,21 @@ def test_a_whole_life():
     assert proof.verdict(good) == 'passes the live marks' and proof.verdict([dict(z, against_close=-.02, profit=-.1) for z in good]).startswith('losing')
 
 
+def test_an_old_price_is_not_a_closing_price():
+    """a computer that was off leaves an hours-old last price: the bet still counts for money, never for the closing test"""
+    st = '2026-12-01T12:00:00+00:00'
+    f = dict(kind='forecast', match='atp:1:2:x', names=['A', 'B'], start=st, open=.5, final=.55, sport=.6, fresh=1., level='tour', best_of=3)
+    r = dict(kind='result', match='atp:1:2:x', status='done', winner=1, bets=[dict(uk=True, rule='GAP', outcome=1, profit=1., against_close=.12)])
+    c = lambda **k: dict(dict(kind='close', match='atp:1:2:x', start=st, now=.56, source='pinnacle', minutes_before=5), **k)
+    for close, good in ((c(), True), (c(minutes_before=30), True), (c(minutes_before=31), False), (c(minutes_before=319), False), (c(minutes_before=-3), False), (c(source='smarkets'), False), (c(now=None, minutes_before=None, source=None), False)):
+        G = proof.gather([f, close, r])
+        assert (G['done'][0]['against_close'] is not None) == good and G['done'][0]['profit'] == 1. and proof.group_line('x', G['done']).endswith('| %d of 1 |' % good)
+        assert [m['sharp'] for m in G['marks']] == ([good] if close['now'] is not None else [])
+    assert r['bets'][0]['against_close'] == .12                              # the record itself is never touched
+    z = [dict(outcome=1 if i % 5 < 3 else -1, profit=1. if i % 5 < 3 else -1., against_close=.03 if i < 240 else None, start='2026-%02d-15T00:00:00+00:00' % (1 + i % 12)) for i in range(300)]
+    assert proof.verdict(z) == 'not proved'                                  # 300 settled, but only 240 with a true closing price
+
+
 def test_close_and_settlement(monkeypatch):
     """from the last picture to the settled bet, with both sources of scores and an exchange that has its own verdict"""
     import desk

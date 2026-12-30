@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 17:22 UTC: 2385 prices read, 38 matches priced, 59 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 17:28 UTC: 2391 prices read, 38 matches priced, 61 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -30,7 +30,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.895 (3 of 46) | 0.906 (2 of 23) |
+| match winner | 0.888 (2 of 46) | 0.899 (1 of 23) |
 | set winner | 0.904 (0 of 38) | 0.905 (0 of 20) |
 | total games | 0.909 (0 of 8) | 0.910 (0 of 4) |
 | games handicap | 0.907 (0 of 8) | 0.908 (0 of 4) |
@@ -50,12 +50,12 @@ No finished matches yet.
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
 | Wed 30 Dec 18:00 | Novak Djokovic v Lorenzo Musetti | Exhibition Six Kings Slam | 59% | 54% | **54%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 20:00 | Yerassyl Yerdilda v Prathinav Chunduru | UTR PTT Waco Men 01 | 65% | 65% | **65%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 20:10 | Zechariah Hamrouni v Cyrus Mahjoob | UTR PTT Philadelphia Men 01 | 48% | 45% | **45%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 20:00 | Yerassyl Yerdilda v Prathinav Chunduru | UTR PTT Waco Men 01 | 65% | 66% | **66%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 20:10 | Zechariah Hamrouni v Cyrus Mahjoob | UTR PTT Philadelphia Men 01 | 48% | 44% | **44%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 22:00 | Adrian Arcon v Wihan van der Merwe | UTR PTT Melbourne Men 01 | 30% | 27% | **27%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 00:30 | Mukund Sasikumar v Arthur Weber | M25 Bali | 29% | 31% | **32%** | 38% |  |
 | Thu 31 Dec 00:30 | Aziz Dougaz v Alexander Chang | M25 Bali | 80% | 72% | **77%** | 84% |  |
-| Thu 31 Dec 01:10 | Kurumi Tamura v Moka Ito | UTR PTT Saitama Women 01 | 88% | 94% | **94%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 01:10 | Kurumi Tamura v Moka Ito | UTR PTT Saitama Women 01 | 88% | 93% | **93%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 01:30 | Sam Ryan Ziegann v Pawit Sornlaksup | M25 Bali | 22% | 22% | **23%** | 38% |  |
 | Thu 31 Dec 01:30 | Muhamad Rifqi Fitriadi v Riku Takahata | M25 Bali | 89% | 89% | **88%** | 88% |  |
 | Thu 31 Dec 01:30 | Moez Echargui v Azuma Visaya | M25 Bali | 87% | 88% | **86%** | 81% |  |
@@ -68,8 +68,8 @@ No finished matches yet.
 | Thu 31 Dec 05:00 | Alyssa Reguer v Zuzanna Pawlikowska | W35 Pune | 16% | 16% | **16%** | 20% |  |
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty v Parthsarthi Arun Mundhe | W35 Pune | 90% | 90% | **89%** | 82% |  |
 | Thu 31 Dec 05:00 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 71% | **70%** | 65% |  |
-| Thu 31 Dec 11:30 | Timofei Derepasko v Sydney Zick | M15 Monastir | 49% | 49% | **49%** | 56% |  |
-| Thu 31 Dec 11:30 | Hazem Naw v Facundo Grasso | M15 Monastir | 91% | 91% | **91%** | 92% |  |
+| Thu 31 Dec 11:30 | Timofei Derepasko v Sydney Zick | M15 Monastir | 49% | 53% | **53%** | 56% |  |
+| Thu 31 Dec 11:30 | Hazem Naw v Facundo Grasso | M15 Monastir | 91% | 88% | **88%** | 92% |  |
 | Thu 31 Dec 11:30 | Amir Omarkhanov v Ivan Dorokhov | M15 Monastir | 89% | 94% | **94%** | 90% |  |
 | Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M25 Bali | 74% | 65% | **64%** | 63% |  |
 | Thu 31 Dec 15:00 | Ryuki Matsuda v Gunawan Trismuwantara | M25 Bali | 84% | 86% | **83%** | 73% |  |
@@ -90,4 +90,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 38 matches in all.
 
-Ledger: 537 lines, last fingerprint `003c2eb140015f9d`.
+Ledger: 540 lines, last fingerprint `3732eedbc435fce3`.

@@ -1,0 +1,9 @@
+{
+ "schema": "GENESIS_TENNIS_PAST_PRICE_APPROVAL_1",
+ "owner_words": "Yes",
+ "given_on": "2026-12-30",
+ "in_reply_to": "Can I use the OddsPapi key already on your PC to download past tennis prices for finished 2026 matches? It would be the free plan only, using at most 50 of the 250 monthly requests, starting with a few matches to see which UK bookmakers and markets are there.",
+ "permits": ["OddsPapi free plan with the key already stored on the owner's PC", "past tennis prices", "finished matches of 2026", "at most 50 counted requests (past-price calls are not counted by the provider)"],
+ "does_not_permit": ["any spending or upgrade", "new accounts or keys", "other sports", "live prices", "moving the replies or the key off the PC, or into this public repository", "getting round a provider's limits"],
+ "record_kind": "Written by Claude from the owner's chat message. It is a record, not a signature."
+}

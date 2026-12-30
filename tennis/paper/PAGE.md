@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 18:14 UTC: 2479 prices read, 42 matches priced, 57 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 18:25 UTC: 2521 prices read, 44 matches priced, 57 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -49,7 +49,7 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 20:00 | Yerassyl Yerdilda v Prathinav Chunduru | UTR PTT Waco Men 01 | 65% | 66% | **66%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 20:00 | Yerassyl Yerdilda v Prathinav Chunduru | UTR PTT Waco Men 01 | 65% | 64% | **64%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 22:00 | Adrian Arcon v Wihan van der Merwe | UTR PTT Melbourne Men 01 | 30% | 27% | **27%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 00:30 | Aziz Dougaz v Alexander Chang | M25 Bali | 80% | 72% | **77%** | 84% |  |
 | Thu 31 Dec 00:30 | Mukund Sasikumar v Arthur Weber | M25 Bali | 29% | 31% | **32%** | 38% |  |
@@ -71,12 +71,14 @@ No finished matches yet.
 | Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 94% |  |
 | Thu 31 Dec 09:30 | Toufik Sahtali v Omar Knani | M15 Monastir | 98% | 98% | **97%** | 91% |  |
 | Thu 31 Dec 11:30 | Jiangxue Han v Eva Zabolotnaia | W15 Monastir | 80% | 82% | **82%** | 84% |  |
-| Thu 31 Dec 11:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 89% | 88% | **89%** | 93% |  |
-| Thu 31 Dec 11:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 73% | 73% | **72%** | 70% |  |
+| Thu 31 Dec 11:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 89% | 89% | **89%** | 93% |  |
+| Thu 31 Dec 11:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 73% | 71% | **71%** | 70% |  |
 | Thu 31 Dec 12:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 8% | 6% | **6%** | 3% |  |
+| Thu 31 Dec 12:30 | Giovanni Ciocca v Sam Olszakowski | M15 Monastir | 42% | 42% | **42%** | 50% |  |
 | Thu 31 Dec 12:30 | Katerina Mandelikova v Maria Sholokhova | W15 Monastir | 12% | 12% | **13%** | 16% |  |
+| Thu 31 Dec 12:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 18% | 18% | **17%** | 14% |  |
 | Thu 31 Dec 15:00 | Ryuki Matsuda v Gunawan Trismuwantara | M25 Bali | 84% | 86% | **83%** | 73% |  |
-| Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M25 Bali | 74% | 65% | **64%** | 63% |  |
+| Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M25 Bali | 74% | 64% | **63%** | 63% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 61% | **60%** | 50% |  |
@@ -87,9 +89,7 @@ No finished matches yet.
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 44% | **43%** | 47% |  |
 | Sat 02 Jan 06:30 | Maria Sakkari v Linda Noskova | United Cup - Australia | 34% | 33% | **33%** | 26% |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 35% |  |
-| Sat 02 Jan 11:00 | Alexander Shevchenko v Ben Shelton | United Cup - Australia | 13% | 13% | **13%** | 15% |  |
-| Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 40% | **39%** | 36% |  |
 
-Chances are for the first-named player. 42 matches in all.
+Chances are for the first-named player. 44 matches in all.
 
-Ledger: 558 lines, last fingerprint `60e8364a3721d530`.
+Ledger: 560 lines, last fingerprint `e7a71ff0e87331b6`.

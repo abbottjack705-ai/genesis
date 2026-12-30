@@ -246,14 +246,17 @@ def same(a, b):
 
 def match(said, fx):
     """our drawn matches -> the provider's: {row: (fixture, is our side 1 their first player)}. Both names and the day must fit, and only one of theirs may."""
-    by = defaultdict(list)
-    for x in fx:
-        by[x['startTime'][:10]].append((x, words(x['participant1Name']), words(x['participant2Name'])))
+    by = defaultdict(list)                                          # (day, a whole word of a name) -> their matches: same() needs such a word anyway
+    for n, x in enumerate(fx):
+        p, q = words(x['participant1Name']), words(x['participant2Name'])
+        for w in {w for w in p + q if len(w) > 2}:
+            by[x['startTime'][:10], w].append((n, x, p, q))
     out, why = {}, Counter()
     for i in range(len(said['id'])):
         when, a, b, hits = datetime.fromisoformat(str(said['when'][i])).replace(tzinfo=timezone.utc), words(said['side1'][i]), words(said['side2'][i]), []
         for d in (-1, 0, 1):
-            for x, p, q in by.get((when + timedelta(days=d)).strftime('%Y-%m-%d'), ()):
+            day = (when + timedelta(days=d)).strftime('%Y-%m-%d')
+            for x, p, q in {n: (x, p, q) for w in a if len(w) > 2 for n, x, p, q in by.get((day, w), ())}.values():
                 if abs((_t(x['startTime']) - when).total_seconds()) < 36 * 3600:
                     hits += [(x, True)] * (same(a, p) and same(b, q)) + [(x, False)] * (same(a, q) and same(b, p))
         if len(hits) != 1:
@@ -313,7 +316,7 @@ def slim(v, x, wanted):
 def fetch(which, minutes, want=WANT):
     """Goes down the draw until `want` matches are in or the time is up. What is in is not asked for again; a match the provider has no prices for is remembered as empty. Free calls only."""
     plan()
-    until, firms, at = time.time() + 60 * float(minutes), CALLS[which], STORE / 'uk'
+    firms, at = CALLS[which], STORE / 'uk'
     at.mkdir(parents=True, exist_ok=True)
     said = draw()
     found, why = match(said, list(year().values()))
@@ -322,6 +325,7 @@ def fetch(which, minutes, want=WANT):
     wanted = {str(m['marketId']) for m in mk if m.get('sportId') == 12 and written(m)}
     todo = list(found.items())[:int(want)]
     done = new = trouble = 0
+    until = time.time() + 60 * float(minutes)                       # getting ready does not count
     for i, (x, _) in todo:
         f = at / ('%s_%s.json.gz' % (x['fixtureId'], which))
         if f.exists():

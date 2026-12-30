@@ -104,24 +104,38 @@ class Ours:
         return np.nan
 
 
-def table(columns):
-    t = pd.read_parquet(data.STORE / 'live' / 'matches.parquet', columns=['day', 'tour', 'status', 'w_name', 'l_name', *columns])
+def table(which):
+    """Our own matches of 2026 from the season files lean.store() writes on this computer: {(tour, winner's number, loser's number): [match]} and {(tour, name key): numbers}.
+    which: 'prices' (first prices only) or 'results' (sets and aces)"""
+    at, parts, who = data.STORE / 'live' / 'season', [], defaultdict(set)
+    for y in ('2025', '2026'):
+        if not (at / ('slim_%s.parquet' % y)).exists():
+            continue
+        t = pd.read_parquet(at / ('slim_%s.parquet' % y), columns=['id', 'day', 'tour', 'status', 'w', 'l', *(['w_open', 'l_open'] if which == 'prices' else [])])
+        t = t[(t.day >= (pd.Timestamp('2025-12-30') - pd.Timestamp(0)).days) & (t.status != 2)]
+        if which == 'results':
+            t = t[t.status == 0].merge(pd.read_parquet(at / ('sets_%s.parquet' % y)), on='id').merge(pd.read_parquet(at / ('aces_%s.parquet' % y), columns=['id', 'w_ace', 'l_ace']), on='id', how='left')
+        parts.append(t)
+        n = pd.read_parquet(at / ('names_%s.parquet' % y), columns=['tour', 'id', 'name'])
+        for r in n.itertuples():
+            who[r.tour, data.name_key(r.name)].add(r.id)
     by = defaultdict(list)
-    for r in t[(t.day >= '2025-12-30') & (t.status != 'wo')].itertuples():         # by name: another computer may number the players differently
-        by[r.tour, frozenset((data.name_key(r.w_name), data.name_key(r.l_name)))].append(r)
-    return by
+    for r in pd.concat(parts).drop_duplicates('id').itertuples():
+        by[('atp', 'wta')[r.tour], r.w, r.l].append(r)
+    return by, who
 
 
-def ours_of(by, said, i):
-    """(our row of this match, is side 1 its first-named player) or None"""
-    a, b, day = data.name_key(said['side1'][i]), data.name_key(said['side2'][i]), pd.Timestamp(str(said['when'][i])[:10])
-    r = [r for r in by.get((str(said['tour'][i]), frozenset((a, b))), ()) if abs((r.day - day).days) <= 1]
-    return (r[0], data.name_key(r[0].w_name) == a) if len(r) == 1 else None
+def ours_of(tab, said, i):
+    """(our row of this match, did side 1 win it: said only by which of the two numbers is written first) or None"""
+    (by, who), tour, day = tab, str(said['tour'][i]), (pd.Timestamp(str(said['when'][i])[:10]) - pd.Timestamp(0)).days
+    one, two = (who.get((tour, data.name_key(said[k][i])), ()) for k in ('side1', 'side2'))
+    r = {r.id: (r, first) for a in one for b in two if a != b for first in (True, False) for r in by.get((tour, a, b) if first else (tour, b, a), ()) if abs(r.day - day) <= 1}
+    return next(iter(r.values())) if len(r) == 1 else None
 
 
 def starts(said):
     """Pinnacle's first winner price, cut taken out, from side 1's view: the forecasts were built around it. It stays on this computer"""
-    by, o = table(['w_open', 'l_open']), np.full((len(said['id']), 2), np.nan)
+    by, o = table('prices'), np.full((len(said['id']), 2), np.nan)
     for i in range(len(o)):
         r = ours_of(by, said, i)
         if r:
@@ -217,10 +231,10 @@ def work(said, rows, uk=UK):
 
 def outcomes(said, ids):
     """{row of the draw: (sets from side 1's view, winner, aces of side 1, aces of side 2)}: the only place a result is read"""
-    by, out = table(['sets', 'w_ace', 'l_ace']), {}
+    by, out = table('results'), {}
     for i in ids:
         r = ours_of(by, said, i)
-        if r and r[0].status == 'done':
+        if r:
             r, one = r
             out[i] = ([tuple(map(int, s)) if one else (int(s[1]), int(s[0])) for s in r.sets], 1 if one else 2, *((r.w_ace, r.l_ace) if one else (r.l_ace, r.w_ace)))
     return out

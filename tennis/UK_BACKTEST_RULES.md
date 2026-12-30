@@ -57,3 +57,4 @@ The prices stay on the owner's computer; only counts and averages come here.
 - Of each reply only the prices from before the start, in the markets named above, are kept, compressed, with the fingerprint of the whole reply. The download stops by itself if less than 25 GB is free.
 - Which player a handicap line belongs to is checked on Pinnacle's prices in the counting step, without results: the chance to cover must grow with the line in nearly every match.
 - The scoring program (`uk_score.py`) is finished and tested on made-up matches before the download. A world with nothing in it must give no bets, and one with a gift in it must find it.
+- Added 13:07 UTC after a trial of 7 matches, no price read: of the 7,000 drawn, 4,922 can be found at the provider with a true start, so "7,000 at most" means 4,922 at most.

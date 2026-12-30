@@ -54,3 +54,29 @@ def test_the_answer_on_a_known_world(gift, monkeypatch):
     else:
         assert 'TEST B' in text and '0 bets: not enough' in text
     assert 'first set winner' in text and 'A1 HOLDS' not in text
+
+
+def test_reads_the_files_this_computers_learner_writes(tmp_path, monkeypatch):
+    """Nothing but what lean.store() leaves behind may be needed: the owner's computer has no matches.parquet"""
+    import pandas as pd
+    import data
+    import lean
+    (tmp_path / 'live' / 'season').mkdir(parents=True)
+    monkeypatch.setattr(data, 'STORE', tmp_path)
+    monkeypatch.setattr(lean, 'live', lambda: tmp_path / 'live')
+    row = dict(tour='wta', level='tour', event='X', surface='hard', code=4, best_of=3, status='done', winner_hand='R', loser_hand='L', minutes=90.)
+    d = pd.DataFrame([dict(row, id=1, day='2026-05-01', w=10, l=11, w_name='Iga Swiatek', l_name='Coco Gauff', sets=((6, 4), (3, 6), (6, 2)), w_open=1.5, l_open=2.6, w_ace=3., l_ace=5., w_svpt=70., l_svpt=80.),
+                      dict(row, id=2, day='2026-05-01', w=10, l=12, w_name='Iga Swiatek', l_name='Ann Li', sets=((6, 4), (6, 2)), w_open=1.2, l_open=4.6, w_ace=np.nan, l_ace=np.nan, w_svpt=np.nan, l_svpt=np.nan),
+                      dict(row, id=3, day='2026-05-20', w=11, l=10, w_name='Coco Gauff', l_name='Iga Swiatek', sets=((7, 5), (6, 2)), w_open=2., l_open=1.8, w_ace=1., l_ace=2., w_svpt=70., l_svpt=80.),
+                      dict(row, id=4, day='2026-06-20', w=11, l=12, w_name='Coco Gauff', l_name='Ann Li', sets=((3, 1),), status='ret', w_open=2., l_open=1.8, w_ace=1., l_ace=2., w_svpt=20., l_svpt=20.)])
+    d['when'] = d['day'] = pd.to_datetime(d.day)
+    lean.store(d, '2026')
+    said = {'id': np.arange(4), 'tour': np.array(['wta'] * 4), 'when': np.array(['2026-05-02T09:00:00', '2026-05-01T09:00:00', '2026-06-20T09:00:00', '2026-07-01T09:00:00']), 'side1': np.array(['Coco Gauff', 'Iga Swiatek', 'Ann Li', 'Ann Li']), 'side2': np.array(['Iga Swiatek', 'Ann Li', 'Coco Gauff', 'Coco Gauff'])}
+    s = u.starts(said)
+    assert np.allclose(s[:3], [price.fair(2.6, 1.5), price.fair(1.2, 4.6), price.fair(1.8, 2.)]) and np.isnan(s[3])
+    r = u.outcomes(said, range(4))
+    assert set(r) == {0, 1} and r[0] == ([(4, 6), (6, 3), (2, 6)], 2, 5., 3.) and r[1][:2] == ([(6, 4), (6, 2)], 1) and np.isnan(r[1][2])      # a retired match is never settled as a finished one
+    (tmp_path / 'live' / 'season' / 'aces_2026.parquet').unlink()
+    assert np.isfinite(u.starts(said)[0])                                          # counting works before the aces are there
+    with pytest.raises(FileNotFoundError):                                        # scoring does not
+        u.outcomes(said, range(4))

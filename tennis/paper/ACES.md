@@ -42,32 +42,32 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 09:30 | Omar Knani | Toufik Sahtali | 1.2 | 8.39 | - | - | - | - |  |  |  |
 | Thu 31 Dec 09:30 | Kris Van Wyk | Ruslan Serazhetdinov | 3.5 | 1.64 | 3.30 | 8.10 | 41.77 | - | 9.85 | - | - |
 | Thu 31 Dec 09:30 | Ruslan Serazhetdinov | Kris Van Wyk | 1.9 | 3.63 | 14.10 | - | - | - |  |  |  |
-| Thu 31 Dec 11:30 | Gabriele Bosio | Nicolas Robert | 2.2 | 2.78 | 8.57 | 32.58 | - | - | 21.53 | - | - |
-| Thu 31 Dec 11:30 | Nicolas Robert | Gabriele Bosio | 2.1 | 3.09 | 10.38 | 42.93 | - | - |  |  |  |
+| Thu 31 Dec 11:30 | Gabriele Bosio | Nicolas Robert | 2.2 | 2.78 | 8.58 | 32.62 | - | - | 21.96 | - | - |
+| Thu 31 Dec 11:30 | Nicolas Robert | Gabriele Bosio | 2.1 | 3.13 | 10.65 | 44.52 | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Jiangxue Han | Eva Zabolotnaia | 0.5 | 45.00 | - | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Eva Zabolotnaia | Jiangxue Han | 0.7 | 19.10 | - | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Amarni Banks | Charlotte Pikkaart | 1.3 | 5.90 | 30.95 | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Charlotte Pikkaart | Amarni Banks | 0.4 | - | - | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 4.15 | 17.00 | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Margot Phanthala | Astrid Cirotte | 0.7 | 16.95 | - | - | - | - |  |  |  |
-| Thu 31 Dec 11:30 | Ke Ren | Louna Zoppas | 0.8 | 14.31 | - | - | - | - | - | - | - |
+| Thu 31 Dec 11:30 | Ke Ren | Louna Zoppas | 0.8 | 14.39 | - | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Louna Zoppas | Ke Ren | 1.6 | 4.01 | 16.15 | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Essa Qabazard | Kasra Rahmani | 1.1 | 10.50 | - | - | - | - | 49.65 | - | - |
 | Thu 31 Dec 12:30 | Kasra Rahmani | Essa Qabazard | 2.5 | 2.44 | 6.80 | 22.77 | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Giovanni Ciocca | Sam Olszakowski | 1.5 | 5.00 | 24.33 | - | - | - | 19.65 | - | - |
-| Thu 31 Dec 12:30 | Sam Olszakowski | Giovanni Ciocca | 2.9 | 2.02 | 4.79 | 13.98 | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Jialin Tian | Ma RuoXi | 1.2 | 6.06 | 32.54 | - | - | - | - | - | - |
-| Thu 31 Dec 12:30 | Ma RuoXi | Jialin Tian | 0.4 | - | - | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Giovanni Ciocca | Sam Olszakowski | 1.5 | 4.99 | 24.31 | - | - | - | 20.20 | - | - |
+| Thu 31 Dec 12:30 | Sam Olszakowski | Giovanni Ciocca | 2.8 | 2.04 | 4.89 | 14.44 | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Jialin Tian | Ma RuoXi | 1.2 | 6.13 | 33.15 | - | - | - | - | - | - |
+| Thu 31 Dec 12:30 | Ma RuoXi | Jialin Tian | 0.3 | - | - | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Aya El Sayed | Mia Wainwright | 1.4 | 5.00 | 23.41 | - | - | - | - | - | - |
 | Thu 31 Dec 12:30 | Mia Wainwright | Aya El Sayed | 0.6 | 25.07 | - | - | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Katerina Mandelikova | Maria Sholokhova | 0.9 | 11.55 | - | - | - | - | - | - | - |
-| Thu 31 Dec 12:30 | Maria Sholokhova | Katerina Mandelikova | 1.0 | 9.29 | - | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Katerina Mandelikova | Maria Sholokhova | 0.9 | 11.46 | - | - | - | - | - | - | - |
+| Thu 31 Dec 12:30 | Maria Sholokhova | Katerina Mandelikova | 1.0 | 9.25 | - | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Barbora Michalkova | Ada Kumru | 0.4 | - | - | - | - | - | - | - | - |
-| Thu 31 Dec 12:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.43 | - | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.36 | - | - | - | - |  |  |  |
 | Thu 31 Dec 13:00 | Jay Clarke | Branko Djuric | 1.7 | 4.25 | 18.34 | - | - | - | 5.43 | 36.34 | - |
 | Thu 31 Dec 13:00 | Branko Djuric | Jay Clarke | 4.7 | 1.33 | 2.08 | 3.91 | 13.27 | - |  |  |  |
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.07 | 4.99 | 14.58 | - | - | 16.16 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.93 | 15.78 | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.06 | 4.96 | 14.46 | - | - | 16.01 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.92 | 15.67 | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Alex Marti Pujolras | Karim Bennani | 1.9 | 3.64 | 13.94 | - | - | - | - | - | - |
 | Thu 31 Dec 14:00 | Karim Bennani | Alex Marti Pujolras | 1.0 | 11.16 | - | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Sandro Kopp | Egor Khotchenkov | 2.0 | 3.23 | 11.26 | 46.52 | - | - | 47.98 | - | - |

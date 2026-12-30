@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 08:08 UTC: 2773 prices read, 59 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 08:13 UTC: 2773 prices read, 59 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -50,7 +50,6 @@ No finished matches yet.
 | Wed 30 Dec 10:30 | Sean Cuenin v Zangar Nurlanuly | M25 Marrakech | 90% | 89% | **90%** | 98% |  |
 | Wed 30 Dec 10:30 | Ryan Nijboer v Bruno Pujol Navarro | M25 Marrakech | 80% | 80% | **80%** | 84% |  |
 | Wed 30 Dec 10:30 | David Eichenseher v Cas De Ruiter | UTR PTT Arnhem Men 01 | 76% | 71% | **71%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 10:30 | Edward Etty v Timo de Visser | UTR PTT Arnhem Men 01 | 65% | 61% | **61%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 11:00 | Taha Baadi v Alex Marti Pujolras | M25 Marrakech | 14% | 15% | **14%** | 13% |  |
 | Wed 30 Dec 11:00 | Charlotte Pikkaart v Jiyun Oh | W15 Monastir | 40% | 41% | **40%** | 49% |  |
 | Wed 30 Dec 11:00 | Kasra Rahmani v Sebastian Heinrich | M15 Monastir | 98% | 97% | **96%** | 94% |  |
@@ -70,7 +69,8 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Astrid Cirotte v Gloria Levinsky | W15 Monastir | 95% | 94% | **94%** | 87% |  |
 | Wed 30 Dec 11:00 | Yoana Moneva v Margot Phanthala | W15 Monastir | 6% | 5% | **5%** | 2% |  |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | Exhibition Six Kings Slam | 29% | 29% | **29%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 91% | **92%** | 91% |  |
 
 Chances are for the first-named player. 59 matches in all.
 
-Ledger: 300 lines, last fingerprint `8ba11452d0ca3ce6`.
+Ledger: 301 lines, last fingerprint `d17dbf07ee68d65d`.

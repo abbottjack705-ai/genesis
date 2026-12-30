@@ -389,18 +389,6 @@ def test_unibet_lines_are_read_from_the_right_side():
         assert k(label, type='OT_ONE', homeScore='6', awayScore='1', line=1500) is None, label
 
 
-def test_ladbrokes_lines_are_read_from_the_right_side():
-    def k(template, name, minor=None, line=None, title='', scores=None, sides=()):
-        return feeds._lad_bet({'templateMarketName': template, 'name': title, 'children': [{'outcome': {'name': n}} for n in sides]}, {'name': name, 'outcomeMeaningMinorCode': minor, 'outcomeMeaningScores': scores}, {'handicapValueDec': line} if line else {}, 'Ann One', 'Bea Two')
-    assert k('Match Betting', 'Bea Two', 'A') == ('win', 2) and k('Match Betting', 'Bea Two', 'H') is None and k('Match Betting', 'Cat Three', 'A') is None
-    assert k('Current Set Winner', 'Ann One', 'H', title='Set 1 Result') == ('set', 1, 1)
-    assert k('Games Handicap', 'Bea Two', 'A', '2.5,') == ('hcap', 2, 2.5) and k('Set Handicap', 'Ann One', 'H', '-1.5,') == ('sethcap', 1, -1.5)
-    assert k('Games Total', 'Under', 'L', '21.5,') == ('total', 'under', 21.5) and k('Set 1 Games Total', 'Over', 'H', '8.5,') == ('set1total', 'over', 8.5) and k('Games Total', 'Over', 'H') is None
-    assert k('Player 2 Total Games', 'Over', 'H', '12.5,') == ('player', 2, 'over', 12.5)
-    assert k('Correct score', 'Bea Two 2-1', 'S', title='Set Betting', scores='1,2,') == ('score', 1, 2) and k('Correct score', 'x', 'S', title='Set 1 Correct score', scores='6,2,') is None
-    assert k('Total Sets', '2 Sets', sides=('2 Sets', '3 Sets')) == ('sets', 'under', 2.5) and k('Total Sets', '3 Sets', sides=('3 Sets', '4 Sets', '5 Sets')) is None
-
-
 def test_the_uk_rule_needs_the_sharp_books_own_line_and_two_looks():
     from datetime import datetime, timedelta, timezone
     s1, t = ('set1total', 'under', 9.5), datetime(2026, 12, 30, 9, tzinfo=timezone.utc)
@@ -423,6 +411,10 @@ def test_the_uk_rule_needs_the_sharp_books_own_line_and_two_looks():
 
 
 def test_bookmakers_bets_are_settled_from_the_score(monkeypatch):
-    assert not {'unibet', 'ladbrokes', 'matchbook', 'pinnacle'} & results.SETTLES and set(feeds.SOURCES) == set(decide.GROUP) and feeds.UK == {v for v, g in decide.GROUP.items() if g == 'uk'}
+    assert not {'unibet', 'ladbrokes', 'matchbook', 'pinnacle'} & results.SETTLES and set(feeds.SOURCES) | set(feeds.NOT_READ) | {'ladbrokes'} == set(decide.GROUP) and feeds.UK == {v for v, g in decide.GROUP.items() if g == 'uk'}
     monkeypatch.setattr(feeds, 'ask', lambda *a, **k: 1 / 0)
     assert results.verdict(dict(venue='unibet', ref='1|2')) is None
+
+
+def test_no_uk_firm_is_read_until_the_owner_has_decided():
+    assert set(feeds.SOURCES) == {'pinnacle', 'smarkets', 'kalshi', 'polymarket'} and not hasattr(feeds, 'ladbrokes')

@@ -42,3 +42,15 @@ Both: "worth talking about", no more. U1 or U2 with the whole range below zero a
 
 ## Also kept
 Every reply is saved unchanged on the owner's computer from the first round on. In a few months that is a past record of UK prices, which nobody gives away, and the models can then be tested against it.
+
+## Stopped, 30 December 2026, 08:44 UTC: the terms came second and should have come first
+None of the three is read any more. What their published terms say:
+
+| Firm | Terms | How it is known | Now |
+|---|---|---|---|
+| Ladbrokes | General Terms clause 15 lists site scraping, by bots or other software, among what is forbidden; 19.2 bars publishing its content | read by another session; the page refused this one | reader removed |
+| Unibet UK | General Terms 19.6: odds are for personal use, passing them on is forbidden; nothing found that names scraping. Its price host refused the request for robots.txt | the same | switched off, owner decides |
+| Matchbook | robots.txt bars only `/reports/`. Fair Usage Policy 3.5(c): no redistributing without written consent. Its guide describes logging in; whether reading without an account is meant to be allowed is not said | read here too | switched off, owner decides |
+
+This repository is public and the ledger goes into it, so a bet at any of them would have published its price. If one is ever switched on, its prices must stay out of here.
+The averages in `EXPERIMENTS.md` were made before the stop. No single price from these firms is in this repository.

@@ -195,4 +195,4 @@ The prices beaten were thin: about $5 a trade, 145 minutes old in the middle. Be
 | set handicap | .925 | .914 | .853 | | .934 (1 of 50) |
 
 So a UK bettor gives away about 6 to 8% on an ordinary line even at the best of four firms. Most of the lines above fair were on two or three big matches at Unibet, by 0.1 to 4.5%. Ladbrokes had none on 293. The exchanges look worst only because their order books are nearly empty this far out.
-bet365 refuses programs; William Hill and Betfred did not answer; no past UK prices are given away, so all this can only be proved forward. The desk now keeps every reply.
+bet365 refuses programs; William Hill and Betfred did not answer. **Not repeated:** these firms were read before their terms were, and are switched off again (`UK_RULES.md`, last section).

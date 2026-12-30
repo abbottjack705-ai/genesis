@@ -111,3 +111,23 @@ and 0.53348; everything 0.53347. On 2025-26: 0.51199 to 0.51152, **-0.00047 [-0.
 
 **Match length inside the ace model, 2023-24.** Mixing over match length and straightening each line on the season before took the worst men's line from 1.6
 points to 0.2 before the one scoring on 2025-26 reported above.
+
+## 30 December 2026: the first backtest on past odds (Polymarket, sets and games)
+Marks in `BACKTEST_RULES.md`; choices locked in `work/bt_final.json` and pushed before the shut period was opened. Everything run is in `results/backtest/`.
+Forecasts taught on seasons before 2026, resting on Pinnacle's *first* price. Bets at 2% to 15% value after fees. Our settling agrees with Polymarket's own on
+all 14,239 lines of the open period.
+
+| Market | Open period, to 31 August: ours minus venue / return | **Shut period, September to 20 December: ours minus venue** | **Return after fees (99% range)** | Verdict |
+|---|---|---|---|---|
+| First-set games | **-0.0099** / +7.0% on 259 | **-0.0272 [-0.0469, -0.0032]** on 147 lines | 11 bets: not enough | forecast better than the venue twice; money unproved |
+| First set winner | -0.0034 / +2.4% on 475 | +0.0072 [-0.0033, +0.0178] | -6.0% [-24, +12] on 104 | not proved: watch |
+| Total games | +0.0000 / +1.7% on 553 | -0.0023 [-0.0088, +0.0037] | -7.4% [-28, +16] on 162 | not proved: watch |
+| Games handicap | 36 lines | +0.0034 [-0.0092, +0.0143] | -10.4% [-30, +4] on 228 | not proved: watch |
+| Total sets | -0.0002 / -2.3% on 263 | +0.0029 [-0.0052, +0.0157] | +1.2% on 88 | not proved: watch |
+| Set handicap | -0.0019 / -2.1% on 1,017 | +0.0036 [-0.0049, +0.0117] | -6.3% [-17, +7] on 407 | not proved: watch |
+
+Also tried on the open period, none of it better than our raw chance: our chance mixed with the venue's (one mix for all, or one for each market, learnt on earlier months),
+asking for 0, 2, 4, 6, 8 or 10%, and splits by age of price, level, tour, month, size and line.
+
+**What it means.** Being a better forecast than our own engine is not being better than the market. Apart from first-set games, Polymarket's prices for these markets were as good as ours
+or better, and betting them would have lost. The small profits of the open period did not come back.

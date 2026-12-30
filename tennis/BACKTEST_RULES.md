@@ -35,7 +35,7 @@ The forecast made only from earlier seasons, resting on Pinnacle's winner price 
 All three: "proved on past odds", still paper until live bets agree. K alone: the forecast is good, the market is too dear. M without K: luck until shown otherwise.
 Neither: that market is watched, not bet. Ranges draw whole weeks. Fewer than 150 bets: "not enough", never "nearly".
 
-## Added 30 December 2026, 05:15 UTC: the choices, fixed before the shut period is opened
+## Added 30 December 2026, 05:08 UTC (commit 8507789; the shut period was opened at 05:09): the choices, fixed before the shut period is opened
 The open period on Polymarket has been studied (all of it in `EXPERIMENTS.md`). No result from 1 September on has been read, on any venue.
 
 - **One way of choosing bets for every market and both venues: our raw *strict* chance, value from 2% to 15% after fees, odds 1.20 to 5.00.** Mixing our

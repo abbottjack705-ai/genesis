@@ -1,0 +1,33 @@
+polymarket open from 2026-01-03 00:00:00 to 2026-08-31 23:00:00
+
+hcap: only 36 lines, not scored
+
+s1g: 1745 lines, 1470 matches. Log loss venue 0.6095 ours 0.5996
+  K YES  -0.0099 [-0.0191 -0.0016]   (late -0.0097 [-0.0187 -0.0013])
+  M no         259 bets, return +7.0%, 99% range [-14.8 +23.3], won 61.8% needed 58.0%, said 61.2%
+  C no   halves -4.7% and +18.5%
+  desk bar 8%+: 65 bets, return +14.0%
+
+set1: 2418 lines, 2418 matches. Log loss venue 0.6397 ours 0.6362
+  K no   -0.0034 [-0.0080 +0.0008]   (late -0.0015 [-0.0061 +0.0030])
+  M no         475 bets, return +2.4%, 99% range [-5.7 +11.8], won 59.8% needed 58.3%, said 61.5%
+  C no   halves +7.6% and -2.8%
+  desk bar 8%+: 95 bets, return +9.9%
+
+sethcap: 3725 lines, 3583 matches. Log loss venue 0.6581 ours 0.6562
+  K no   -0.0019 [-0.0078 +0.0026]   (late -0.0029 [-0.0082 +0.0009])
+  M no         1017 bets, return -2.1%, 99% range [-11.1 +8.2], won 53.9% needed 54.5%, said 57.6%
+  C no   halves +0.9% and -5.1%
+  desk bar 8%+: 217 bets, return -2.9%
+
+sets: 2084 lines, 2084 matches. Log loss venue 0.6597 ours 0.6595
+  K no   -0.0002 [-0.0061 +0.0044]   (late +0.0005 [-0.0055 +0.0051])
+  M no         263 bets, return -2.3%, 99% range [-18.9 +11.6], won 55.5% needed 56.3%, said 59.0%
+  C no   halves -7.2% and +2.5%
+  desk bar 8%+: 30 bets, return +9.9%
+
+total: 4051 lines, 3013 matches. Log loss venue 0.6872 ours 0.6872
+  K no   +0.0000 [-0.0047 +0.0041]   (late +0.0005 [-0.0039 +0.0043])
+  M no         553 bets, return +1.7%, 99% range [-8.7 +12.0], won 50.8% needed 50.3%, said 53.1%
+  C YES  halves +3.0% and +0.4%
+  desk bar 8%+: 124 bets, return +12.0%

@@ -1,1 +1,1 @@
-{"fixed_at": "2026-12-30T05:25Z", "chance": "strict", "value": [0.02, 0.15], "odds": [1.2, 5.0], "one_bet_per_match_and_market": true, "shut_from": "2026-09-01", "marks": "BACKTEST_RULES.md", "also_shown": ["value 8%+ (the live desk's bar)", "late"]}
+{"fixed_at": "2026-12-30T05:08Z", "chance": "strict", "value": [0.02, 0.15], "odds": [1.2, 5.0], "one_bet_per_match_and_market": true, "shut_from": "2026-09-01", "marks": "BACKTEST_RULES.md", "also_shown": ["value 8%+ (the live desk's bar)", "late"]}

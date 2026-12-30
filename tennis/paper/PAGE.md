@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 11:22 UTC: 2566 prices read, 33 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 11:33 UTC: 2568 prices read, 33 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -35,12 +35,12 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 12:30 | Peter Alam v Cedric Stanke | UTR PTT Arnhem Men 01 | 67% | 69% | **69%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 12:30 | Diana Marcinkevica v Nelly Knezkova | UTR PTT Arnhem Women 01 | 86% | 82% | **82%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 15:00 | Taly Licht v Noelle Dai | UTR Boca Raton W01 | 77% | 76% | **76%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 12:35 | Peter Alam v Cedric Stanke | UTR PTT Arnhem Men 01 | 67% | 69% | **69%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 15:00 | Monika Wojcik v Lucia Donnelly | UTR Boca Raton W01 | 60% | 54% | **54%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 15:00 | Taly Licht v Noelle Dai | UTR Boca Raton W01 | 77% | 77% | **77%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | Exhibition Six Kings Slam | 29% | 29% | **29%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 92% | **92%** | 91% |  |
-| Wed 30 Dec 17:10 | Cadence Benchetrit v Cole Henceroth | UTR PTT Philadelphia Men 01 | 39% | 39% | **39%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 17:10 | Cadence Benchetrit v Cole Henceroth | UTR PTT Philadelphia Men 01 | 39% | 36% | **36%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 18:00 | Novak Djokovic v Lorenzo Musetti | Exhibition Six Kings Slam | 59% | 56% | **56%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 18:10 | Ritesh Patil v Lincoln Battle | UTR PTT Waco Men 01 | 47% | 48% | **48%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 00:30 | Aziz Dougaz v Alexander Chang | M25 Bali | 80% | 72% | **77%** | 84% |  |
@@ -71,4 +71,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 33 matches in all.
 
-Ledger: 430 lines, last fingerprint `0f714887db738d08`.
+Ledger: 432 lines, last fingerprint `4b91642ce734fd80`.

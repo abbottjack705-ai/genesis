@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 07:31 UTC: 2867 prices read, 62 matches priced, 63 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 07:35 UTC: 2867 prices read, 61 matches priced, 63 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -31,46 +31,46 @@ No finished matches yet.
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
 | Wed 30 Dec 07:41 | Yashaswini Panwar v Maria Golovina | W35 Pune | 6% | 5% | **5%** | 3% |  |
-| Wed 30 Dec 08:30 | Nicolas Robert v Hugo Maurice | M15 Monastir | 84% | 83% | **83%** | 79% |  |
-| Wed 30 Dec 08:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 31% | 32% | **32%** | 44% |  |
-| Wed 30 Dec 08:30 | Toufik Sahtali v Pierre Ngijol Carre | M15 Monastir | 92% | 92% | **92%** | 91% |  |
-| Wed 30 Dec 08:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 92% | 92% | **92%** | 83% |  |
 | Wed 30 Dec 08:30 | Ruslan Serazhetdinov v Aleksander Konstantin | M15 Monastir | 66% | 69% | **69%** | 68% |  |
-| Wed 30 Dec 09:00 | Branko Djuric v Reda El Aouni | M25 Marrakech | 96% | 96% | **96%** | 98% |  |
-| Wed 30 Dec 09:00 | Michiel De Krom v Sandro Kopp | M25 Marrakech | 18% | 18% | **18%** | 20% |  |
+| Wed 30 Dec 08:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 31% | 33% | **32%** | 44% |  |
+| Wed 30 Dec 08:30 | Nicolas Robert v Hugo Maurice | M15 Monastir | 84% | 83% | **83%** | 79% |  |
+| Wed 30 Dec 08:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 92% | 92% | **92%** | 83% |  |
+| Wed 30 Dec 08:30 | Toufik Sahtali v Pierre Ngijol Carre | M15 Monastir | 92% | 92% | **92%** | 91% |  |
 | Wed 30 Dec 09:00 | Ivan Gakhov v Younes Lalami Laaroussi | M25 Marrakech | 97% | 97% | **96%** | 89% |  |
-| Wed 30 Dec 09:00 | Kirill Kivattsev v Gerard Campana Lee | M25 Marrakech | 23% | 23% | **22%** | 18% |  |
+| Wed 30 Dec 09:00 | Michiel De Krom v Sandro Kopp | M25 Marrakech | 18% | 18% | **18%** | 20% |  |
 | Wed 30 Dec 09:00 | Alexandre Aubriot v Iannis Miletich | M25 Marrakech | 36% | 34% | **33%** | 33% |  |
-| Wed 30 Dec 09:30 | Samir Hamza Reguig v Giovanni Ciocca | M15 Monastir | 84% | 83% | **83%** | 67% |  |
-| Wed 30 Dec 09:30 | Mohamed Nazim Makhlouf v Omar Knani | M15 Monastir | 94% | 94% | **93%** | 86% |  |
+| Wed 30 Dec 09:00 | Kirill Kivattsev v Gerard Campana Lee | M25 Marrakech | 23% | 22% | **22%** | 18% |  |
+| Wed 30 Dec 09:00 | Branko Djuric v Reda El Aouni | M25 Marrakech | 96% | 96% | **96%** | 98% |  |
 | Wed 30 Dec 09:30 | Liviu Popirlan v Facundo Grasso | M15 Monastir | 4% | 5% | **5%** | 19% |  |
 | Wed 30 Dec 09:30 | Mohamed Ali Abibsi v Timofei Derepasko | M15 Monastir | 25% | 25% | **25%** | 28% |  |
-| Wed 30 Dec 10:30 | Sean Cuenin v Zangar Nurlanuly | M25 Marrakech | 90% | 89% | **90%** | 98% |  |
-| Wed 30 Dec 10:30 | Adrian Andreev v Federico Guarducci | M25 Marrakech | 98% | 98% | **98%** | 99% |  |
-| Wed 30 Dec 10:30 | Jay Clarke v Gabriele Pennaforti | M25 Marrakech | 76% | 76% | **76%** | 80% |  |
+| Wed 30 Dec 09:30 | Mohamed Nazim Makhlouf v Omar Knani | M15 Monastir | 94% | 94% | **93%** | 86% |  |
+| Wed 30 Dec 09:30 | Samir Hamza Reguig v Giovanni Ciocca | M15 Monastir | 84% | 83% | **83%** | 67% |  |
 | Wed 30 Dec 10:30 | Karim Bennani v Abdelaziz Guennouni | M25 Marrakech | 97% | 96% | **97%** | 98% |  |
+| Wed 30 Dec 10:30 | Sean Cuenin v Zangar Nurlanuly | M25 Marrakech | 90% | 89% | **90%** | 98% |  |
+| Wed 30 Dec 10:30 | Jay Clarke v Gabriele Pennaforti | M25 Marrakech | 76% | 76% | **76%** | 80% |  |
 | Wed 30 Dec 10:30 | Ryan Nijboer v Bruno Pujol Navarro | M25 Marrakech | 80% | 80% | **80%** | 84% |  |
+| Wed 30 Dec 10:30 | Adrian Andreev v Federico Guarducci | M25 Marrakech | 98% | 98% | **98%** | 99% |  |
 | Wed 30 Dec 10:30 | David Eichenseher v Cas De Ruiter | UTR PTT Arnhem Men 01 | 76% | 71% | **71%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 10:30 | Edward Etty v Timo de Visser | UTR PTT Arnhem Men 01 | 65% | 63% | **63%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 11:00 | Charlotte Pikkaart v Jiyun Oh | W15 Monastir | 40% | 41% | **40%** | 49% |  |
-| Wed 30 Dec 11:00 | Sarafina Olivia Hansen v Louna Zoppas | W15 Monastir | 34% | 32% | **31%** | 24% |  |
-| Wed 30 Dec 11:00 | Jiangxue Han v Ela Plosnik | W15 Monastir | 87% | 86% | **86%** | 79% |  |
-| Wed 30 Dec 11:00 | Youssef Kadiri Hassani v Ali Missoum | M25 Marrakech | 65% | 65% | **64%** | 56% |  |
-| Wed 30 Dec 11:00 | Vaal Urankar v Sam Olszakowski | M15 Monastir | 26% | 27% | **26%** | 34% |  |
-| Wed 30 Dec 11:00 | Ma Ruoxi v Polina Skopintseva | W15 Monastir | 89% | 89% | **88%** | 80% |  |
-| Wed 30 Dec 11:00 | Tiago Pereira v Juan Esteban Inostroza Alfaro | M25 Marrakech | 97% | 96% | **96%** | 97% |  |
-| Wed 30 Dec 11:00 | Kasra Rahmani v Sebastian Heinrich | M15 Monastir | 98% | 97% | **96%** | 94% |  |
-| Wed 30 Dec 11:00 | Amarni Banks v Aleksandra Iankovskaia | W15 Monastir | 97% | 97% | **97%** | 95% |  |
-| Wed 30 Dec 11:00 | Taha Baadi v Alex Marti Pujolras | M25 Marrakech | 14% | 15% | **14%** | 13% |  |
-| Wed 30 Dec 11:00 | Kylian Collignon v Ivan Dorokhov | M15 Monastir | 86% | 85% | **86%** | 88% |  |
-| Wed 30 Dec 11:00 | Egor Khotchenkov v Amine Fahim | M25 Marrakech | 88% | 88% | **87%** | 64% |  |
-| Wed 30 Dec 11:00 | Maria Sholokhova v Nehir Dogan | W15 Monastir | 97% | 95% | **95%** | 98% |  |
-| Wed 30 Dec 11:00 | Astrid Cirotte v Gloria Levinsky | W15 Monastir | 95% | 94% | **94%** | 87% |  |
-| Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | W15 Monastir | 64% | 59% | **59%** | 74% |  |
-| Wed 30 Dec 11:00 | Yoana Moneva v Margot Phanthala | W15 Monastir | 6% | 5% | **5%** | 2% |  |
-| Wed 30 Dec 11:00 | Alexia-Shara Iancu v Eva Zabolotnaia | W15 Monastir | 28% | 30% | **30%** | 44% |  |
 | Wed 30 Dec 11:00 | Ke Ren v Mirjana Jovanovic | W15 Monastir | 62% | 54% | **55%** | 61% |  |
+| Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | W15 Monastir | 64% | 59% | **59%** | 74% |  |
+| Wed 30 Dec 11:00 | Sarafina Olivia Hansen v Louna Zoppas | W15 Monastir | 34% | 32% | **31%** | 24% |  |
+| Wed 30 Dec 11:00 | Kasra Rahmani v Sebastian Heinrich | M15 Monastir | 98% | 97% | **96%** | 94% |  |
+| Wed 30 Dec 11:00 | Charlotte Pikkaart v Jiyun Oh | W15 Monastir | 40% | 41% | **40%** | 49% |  |
+| Wed 30 Dec 11:00 | Vaal Urankar v Sam Olszakowski | M15 Monastir | 26% | 27% | **26%** | 34% |  |
+| Wed 30 Dec 11:00 | Egor Khotchenkov v Amine Fahim | M25 Marrakech | 88% | 85% | **85%** | 64% |  |
+| Wed 30 Dec 11:00 | Tiago Pereira v Juan Esteban Inostroza Alfaro | M25 Marrakech | 97% | 96% | **96%** | 97% |  |
+| Wed 30 Dec 11:00 | Yoana Moneva v Margot Phanthala | W15 Monastir | 6% | 5% | **5%** | 2% |  |
+| Wed 30 Dec 11:00 | Astrid Cirotte v Gloria Levinsky | W15 Monastir | 95% | 94% | **94%** | 87% |  |
+| Wed 30 Dec 11:00 | Maria Sholokhova v Nehir Dogan | W15 Monastir | 97% | 95% | **95%** | 98% |  |
+| Wed 30 Dec 11:00 | Jiangxue Han v Ela Plosnik | W15 Monastir | 87% | 86% | **86%** | 79% |  |
+| Wed 30 Dec 11:00 | Kylian Collignon v Ivan Dorokhov | M15 Monastir | 86% | 85% | **86%** | 88% |  |
+| Wed 30 Dec 11:00 | Youssef Kadiri Hassani v Ali Missoum | M25 Marrakech | 65% | 65% | **64%** | 56% |  |
+| Wed 30 Dec 11:00 | Taha Baadi v Alex Marti Pujolras | M25 Marrakech | 14% | 15% | **14%** | 13% |  |
+| Wed 30 Dec 11:00 | Alexia-Shara Iancu v Eva Zabolotnaia | W15 Monastir | 28% | 30% | **30%** | 44% |  |
+| Wed 30 Dec 11:00 | Amarni Banks v Aleksandra Iankovskaia | W15 Monastir | 97% | 97% | **97%** | 95% |  |
+| Wed 30 Dec 11:00 | Ma Ruoxi v Polina Skopintseva | W15 Monastir | 89% | 89% | **88%** | 80% |  |
 
-Chances are for the first-named player. 62 matches in all.
+Chances are for the first-named player. 61 matches in all.
 
-Ledger: 294 lines, last fingerprint `13a13bb0aeb809dd`.
+Ledger: 296 lines, last fingerprint `028070f29778327a`.

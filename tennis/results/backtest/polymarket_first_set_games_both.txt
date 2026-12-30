@@ -1,0 +1,20 @@
+1888 lines 1605 matches; ours minus venue -0.0112 [-0.0198 -0.0027] | plain engine minus venue -0.0091 [-0.0184 +0.0003]
+said against happened (over): venue 0.540 ours 0.523 happened 0.533
+  line  8.5 n  963 venue 0.711 ours 0.703 happened 0.710
+  line  9.5 n  218 venue 0.543 ours 0.526 happened 0.541
+  line 10.5 n  707 venue 0.306 ours 0.277 happened 0.289
+ours minus venue -> happened minus venue
+                    n  venue   ours  happened
+g                                            
+(-1.0, -0.1]     71.0  0.600  0.387     0.479
+(-0.1, -0.05]   239.0  0.559  0.492     0.531
+(-0.05, -0.02]  537.0  0.511  0.478     0.441
+(-0.02, 0.02]   709.0  0.539  0.536     0.571
+(0.02, 0.05]    226.0  0.576  0.609     0.571
+(0.05, 0.1]      81.0  0.576  0.641     0.679
+(0.1, 1.0]       25.0  0.414  0.640     0.760
+value 2%+: 267 bets, +0.0591 [-0.0957 +0.1932], middle money seen at the price $5, middle age 145 min
+value 5%+: 125 bets, +0.1381 [-0.0674 +0.3415], middle money seen at the price $5, middle age 143 min
+value 8%+: 66 bets, +0.1572 [-0.1819 +0.4770], middle money seen at the price $6, middle age 148 min
+   over 202 +0.0582 [-0.0901 +0.1912]
+   under 67 +0.0554 [-0.3212 +0.4243]

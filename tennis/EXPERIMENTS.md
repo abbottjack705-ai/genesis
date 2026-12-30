@@ -176,3 +176,6 @@ price is easy to beat and impossible to bet at. First set +0.0077, +6.1% on 390.
 
 **What all of it says.** On past prices of two exchanges, September to December, nothing we have makes money that can be told from luck, and most of it lost. The prices of these venues are as good as Pinnacle's. First-set games is the only
 market where our chance beat a venue's in both periods, on few lines and with too few bets to judge money.
+
+**First-set games on Polymarket, both periods together (already scored; a look, not a mark).** 1,888 lines: ours minus venue -0.0112 [-0.0198, -0.0027]. Bets at 2% and more: +5.9% on 267 [-9.6, +19.3], so not told apart from luck.
+The prices beaten were thin: about $5 a trade, 145 minutes old in the middle. Beating those is not beating a sharp book; the comparison with Pinnacle's own first-set prices (`duel`) is the test that matters.

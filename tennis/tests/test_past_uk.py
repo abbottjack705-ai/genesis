@@ -76,3 +76,45 @@ def test_sharp_and_list_run_and_a_refusal_is_not_an_empty_shelf(fake, monkeypatc
     monkeypatch.setattr(past_uk, '_fetch', lambda *a: (400, b'{"error": {"code": "INVALID_PARAMETER"}}', None))
     with pytest.raises(SystemExit, match='INVALID_PARAMETER'):
         past_uk.prices('new', ['betfair-ex', 'pinnacle'])
+
+
+def test_names_and_sides():
+    w = past_uk.words
+    assert past_uk.same(w('Alcaraz, Carlos'), w('Carlos Alcaraz Garfia')) and past_uk.same(w('C. Alcaraz'), w('Alcaraz, Carlos'))
+    assert not past_uk.same(w('Zverev, A.'), w('Mischa Zverev')) and not past_uk.same(w('Wang Xinyu'), w('Wang Xiyu')) and not past_uk.same(w('Ma R'), w('Martina M'))
+    said = {'id': [1, 2, 3], 'when': ['2026-05-01T10:00:00', '2026-05-01T10:00:00', '2026-05-09T10:00:00'], 'side1': ['Carlos Alcaraz', 'Iga Swiatek', 'Ann Li'], 'side2': ['Jannik Sinner', 'Coco Gauff', 'Coco Gauff']}
+    x = lambda a, b, t, true='same': dict(participant1Name=a, participant2Name=b, startTime=t, trueStartTime=t if true == 'same' else true)
+    found, why = past_uk.match(said, [x('Sinner, Jannik', 'Alcaraz, Carlos', '2026-05-01T12:00:00Z'), x('Swiatek, Iga', 'Gauff, Coco', '2026-05-02T09:00:00Z', None), x('Li, Ann', 'Gauff, Coco', '2026-05-13T09:00:00Z')])
+    assert list(found) == [0] and found[0][1] is False and dict(why) == {'found': 1, 'no true start': 1, 'not listed': 1}
+    o = lambda *n: [{'outcomeId': k, 'outcomeName': v} for k, v in enumerate(n, 1)]
+    m = lambda t, z, h, *n: past_uk.written({'marketType': t, 'period': z, 'handicap': h, 'outcomes': o(*n)})
+    assert m('moneyline', 'p1', 0., '1', '2') == {'1': ('set', 1, 1), '2': ('set', 1, 2)} and m('moneyline', 'result', 0., '1', 'X', '2') == {} and m('moneyline-aces', 'result', 0., '1', '2') == {}
+    assert m('spreads-games', 'result', -3.5, '1', '2') == {'1': ('hcap', 1, -3.5), '2': ('hcap', 2, 3.5)} and m('spreads-games', 'p1', -1.5, '1', '2') == {} and m('totals-games', 'result', 21.25, 'Over', 'Under') == {}
+    assert m('teamtotals-aces-team2', 'result', 4.5, 'Over', 'Under') == {'1': ('ace', 2, 'over', 4.5), '2': ('ace', 2, 'under', 4.5)}
+
+
+def test_the_large_download_keeps_only_what_was_there_before_the_start(fake, monkeypatch, capsys):
+    calls, reply, at = fake
+    fx = [dict(reply['fixtures'][0], trueStartTime='2026-10-06T10:20:00Z'), dict(reply['fixtures'][1], trueStartTime='2026-10-06T10:20:00Z')]
+    reply['markets'] = [{'marketId': 121, 'sportId': 12, 'marketType': 'moneyline', 'period': 'result', 'handicap': 0., 'outcomes': [{'outcomeId': 121, 'outcomeName': '1'}, {'outcomeId': 122, 'outcomeName': '2'}]}]
+    monkeypatch.setattr(past_uk, 'year', lambda: {x['fixtureId']: x for x in fx})
+    monkeypatch.setattr(past_uk, 'match', lambda said, f: ({0: (fx[0], True), 1: (fx[1], False)}, {'found': 2}))
+    monkeypatch.setattr(past_uk, 'draw', lambda: {'id': [1, 2]})
+    monkeypatch.setattr(past_uk, 'WANT', 2)
+    past_uk.fetch('a', 1, 1)
+    asked = lambda: [c for c in calls if c[0] == 'historical-odds']
+    assert len(asked()) == 1 and asked()[0][1]['bookmakers'] == 'pinnacle,bet365,unibet'
+    f = next((at / 'uk').glob('*.gz'))
+    z = json.loads(past_uk.gzip.decompress(f.read_bytes()))
+    assert z['firms'] == {'bet365': {'121': {'121': [[1440., 2.0], [10., 1.9]]}}} and KEY not in json.dumps(z)      # 10:30 was after the start
+    past_uk.fetch('a', 1, 2)
+    assert len(asked()) == 2 and len(list((at / 'uk').glob('*.gz'))) == 2 and not list((at / 'uk').glob('*.part'))   # the first is not asked for again
+    monkeypatch.setattr(past_uk, 'ROOM', 1e30)
+    f.unlink()
+    with pytest.raises(SystemExit, match='free on the disk'):
+        past_uk.fetch('a', 1, 2)
+    monkeypatch.setattr(past_uk, 'ROOM', 0)
+    monkeypatch.setattr(past_uk, '_fetch', lambda *a: (429, b'{"error": "%s"}' % KEY.encode(), None) if a[0] == 'historical-odds' else (200, json.dumps(reply[a[0]]).encode(), None))
+    with pytest.raises(SystemExit, match='refused') as e:
+        past_uk.fetch('a', 1, 2)
+    assert KEY not in str(e.value) + capsys.readouterr().out

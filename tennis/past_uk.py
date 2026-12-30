@@ -4,8 +4,10 @@ so addresses are never stored, printed or logged, and a reply that holds the key
    python -X utf8 -B past_uk.py look       which firms and markets there are, from 8 matches (3 counted requests)
    python -X utf8 -B past_uk.py sharp      the same 8 at Pinnacle, how markets are written, and what is on offer half an hour before the start (free)
    python -X utf8 -B past_uk.py list       every finished singles match of 2026 (37 counted requests)"""
+import gzip
 import hashlib
 import json
+import shutil
 import sys
 import time
 import urllib.error
@@ -20,7 +22,7 @@ STORE = data.STORE / 'oddspapi'
 BASE = 'https://api.oddspapi.io/v4/'
 CAP, LEAVE = 50, 60                                             # the owner's limit on counted requests; and stop when the month has fewer than this left for his other projects
 FREE = ('historical-odds', 'account')                           # the provider does not count these
-WAIT = {'historical-odds': 3.4}
+WAIT = {'historical-odds': 3.4, 'fixtures': 2.2}
 MAX_BYTES = 80_000_000
 FIRMS = ['bet365', 'ladbrokes', 'coral', 'unibet', 'unibet.uk', 'williamhill', 'paddypower', 'skybet', 'betfred', 'betvictor', 'betway', 'smarkets', 'matchbook', 'pinnacle']       # not betfair-ex: it can only be asked for alone, one outcome at a time
 
@@ -47,12 +49,14 @@ def counted():
 
 def _fetch(path, params, key):
     """(status, bytes, trouble). Kept apart so that it can be tested without a network."""
-    q = urllib.request.Request(BASE + path + '?' + urllib.parse.urlencode({**params, 'apiKey': key}), headers={'User-Agent': 'private-research/1', 'Accept': 'application/json'})
+    q = urllib.request.Request(BASE + path + '?' + urllib.parse.urlencode({**params, 'apiKey': key}), headers={'User-Agent': 'private-research/1', 'Accept': 'application/json', 'Accept-Encoding': 'gzip'})
     try:
         with urllib.request.build_opener(NoRedirect()).open(q, timeout=60) as r:
-            return r.status, r.read(MAX_BYTES + 1), None
+            b = r.read(MAX_BYTES + 1)
+            return r.status, gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b, None
     except urllib.error.HTTPError as e:
-        return e.code, e.read(5000), None
+        b = e.read(5000)
+        return e.code, gzip.decompress(b) if b[:2] == b'\x1f\x8b' else b, None
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         return 0, b'', type(e).__name__                         # never the message: it could hold the address
 
@@ -216,6 +220,139 @@ def listing():
     print('counted requests used so far: %d of %d' % (counted(), CAP))
 
 
+# ---------------------------------------------------------------- the large download (UK_BACKTEST_RULES.md)
+CALLS = {'a': ['pinnacle', 'bet365', 'unibet'], 'b': ['ladbrokes', 'betway', 'paddypower']}
+WANT = 3000
+ROOM = 25e9                     # bytes that must stay free on the disk
+
+
+def words(s):
+    """'Alcaraz, Carlos' and 'Carlos Alcaraz' alike -> ('alcaraz', 'carlos')"""
+    return tuple(data.name_key(s).split())
+
+
+def same(a, b):
+    """The same player? a, b: words of a name. All of the shorter name must be in the longer one, an initial counting for a first name; and at least one whole word of 3 letters or more."""
+    a, b = sorted((a, b), key=len)
+    left, whole = list(b), 0
+    for w in sorted(a, key=len, reverse=True):
+        hit = w if w in left else next((z for z in left if min(len(w), len(z)) == 1 and w[0] == z[0]), None)
+        if hit is None:
+            return False
+        left.remove(hit)
+        whole += hit == w and len(w) > 2
+    return whole > 0
+
+
+def match(said, fx):
+    """our drawn matches -> the provider's: {row: (fixture, is our side 1 their first player)}. Both names and the day must fit, and only one of theirs may."""
+    by = defaultdict(list)
+    for x in fx:
+        by[x['startTime'][:10]].append((x, words(x['participant1Name']), words(x['participant2Name'])))
+    out, why = {}, Counter()
+    for i in range(len(said['id'])):
+        when, a, b, hits = datetime.fromisoformat(str(said['when'][i])).replace(tzinfo=timezone.utc), words(said['side1'][i]), words(said['side2'][i]), []
+        for d in (-1, 0, 1):
+            for x, p, q in by.get((when + timedelta(days=d)).strftime('%Y-%m-%d'), ()):
+                if abs((_t(x['startTime']) - when).total_seconds()) < 36 * 3600:
+                    hits += [(x, True)] * (same(a, p) and same(b, q)) + [(x, False)] * (same(a, q) and same(b, p))
+        if len(hits) != 1:
+            why['not listed' if not hits else 'more than one fits'] += 1
+        elif not hits[0][0].get('trueStartTime'):
+            why['no true start'] += 1
+        else:
+            out[i] = hits[0]
+            why['found'] += 1
+    return out, why
+
+
+def written(m):
+    """The provider's market -> our bets {outcome: bet}, their first player being player 1. {} for markets we do not price here."""
+    t, z, x = str(m.get('marketType')), m.get('period'), m.get('handicap')
+    o = {str(q['outcomeName']).strip().lower(): str(q['outcomeId']) for q in m.get('outcomes', [])}
+    two, ou = ('1', '2'), ('over', 'under')
+    if t == 'moneyline' and set(o) == set(two) and z in ('result', 'p1'):
+        return {o[k]: ('win', int(k)) if z == 'result' else ('set', 1, int(k)) for k in two}
+    if x is None or float(x) * 2 % 1:
+        return {}
+    x = float(x)
+    if t == 'totals-games' and set(o) == set(ou) and z in ('result', 'p1'):
+        return {o[k]: ('total' if z == 'result' else 'set1total', k, x) for k in ou}
+    if t == 'spreads-games' and set(o) == set(two) and z == 'result':
+        return {o['1']: ('hcap', 1, x), o['2']: ('hcap', 2, -x)}   # the line is their first player's; uk_score.py count checks that on Pinnacle's prices
+    if t == 'totals-aces' and set(o) == set(ou) and z == 'result':
+        return {o[k]: ('aces', k, x) for k in ou}
+    if t in ('teamtotals-aces-team1', 'teamtotals-aces-team2') and set(o) == set(ou) and z == 'result':
+        return {o[k]: ('ace', int(t[-1]), k, x) for k in ou}
+    return {}
+
+
+def draw():
+    import numpy as np
+    z = np.load(data.HERE / 'past' / 'uk_said.npz')
+    return {k: z[k] for k in z.files}
+
+
+def start_of(x):
+    return min(_t(x['startTime']), _t(x['trueStartTime']))
+
+
+def slim(v, x, wanted):
+    """Of one reply only what was set before the start, in the markets we price: {firm: {market: {outcome: [[minutes before the start, price or None when taken down], ...] oldest first}}}"""
+    s, out = start_of(x), {}
+    for b, z in ((v or {}).get('bookmakers') or {}).items():
+        for m, w in z['markets'].items():
+            if m in wanted:
+                for o, y in w['outcomes'].items():
+                    e = sorted(((s - _t(e['createdAt'])).total_seconds() / 60, e['price'] if e.get('active') else None) for p in y['players'].values() for e in (p if isinstance(p, list) else [p]) if _t(e['createdAt']) <= s) if y.get('players') else []
+                    if e:
+                        out.setdefault(b.split('+')[0], {}).setdefault(m, {})[o] = [[round(t, 2), q] for t, q in reversed(e)]
+    return out
+
+
+def fetch(which, minutes, want=WANT):
+    """Goes down the draw until `want` matches are in or the time is up. What is in is not asked for again; a match the provider has no prices for is remembered as empty. Free calls only."""
+    plan()
+    until, firms, at = time.time() + 60 * float(minutes), CALLS[which], STORE / 'uk'
+    at.mkdir(parents=True, exist_ok=True)
+    said = draw()
+    found, why = match(said, list(year().values()))
+    print('of the %d drawn:' % len(said['id']), dict(why))
+    _, mk = ask('markets', 'markets')
+    wanted = {str(m['marketId']) for m in mk if m.get('sportId') == 12 and written(m)}
+    todo = list(found.items())[:int(want)]
+    done = new = trouble = 0
+    for i, (x, _) in todo:
+        f = at / ('%s_%s.json.gz' % (x['fixtureId'], which))
+        if f.exists():
+            done += 1
+            continue
+        if time.time() > until:
+            break
+        if shutil.disk_usage(at).free < ROOM:
+            raise SystemExit('less than %.0f GB free on the disk: stopping; %d in' % (ROOM / 1e9, done))
+        t = time.time()
+        st, raw, bad = _fetch('historical-odds', {'fixtureId': x['fixtureId'], 'bookmakers': ','.join(firms)}, _key())
+        if st in (401, 402, 403, 429):
+            raise SystemExit('refused (%d %s): stopping, not trying again; %d in' % (st, raw[:160].decode('utf-8', 'replace').replace(_key(), 'REMOVED'), done))
+        if st not in (200, 404):
+            trouble += 1
+            if trouble > 5:
+                raise SystemExit('five troubles in a row (%s %s): stopping; %d in' % (st, bad, done))
+            time.sleep(10)
+            continue
+        trouble = 0
+        v = slim(json.loads(raw), x, wanted) if st == 200 else {}
+        part = f.with_suffix('.part')
+        part.write_bytes(gzip.compress(json.dumps({'fixture': x['fixtureId'], 'http': st, 'at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'firms': v}, separators=(',', ':')).encode(), mtime=0))
+        part.replace(f)
+        done, new = done + 1, new + 1
+        if new % 100 == 0:
+            print('%s  %d of %d in' % (datetime.now(timezone.utc).strftime('%H:%M'), done, len(todo)), flush=True)
+        time.sleep(max(0, WAIT['historical-odds'] - (time.time() - t)))
+    print('call %s: %d of %d in, %d new; %.0f MB on the disk' % (which, done, len(todo), new, sum(f.stat().st_size for f in at.glob('*.gz')) / 1e6))
+
+
 def look():
     """Which firms, which markets, how early and how late. No price is printed."""
     s = plan()
@@ -255,4 +392,4 @@ def look():
 
 
 if __name__ == '__main__':
-    {'look': look, 'sharp': sharp, 'list': listing}[sys.argv[1]]()
+    {'look': look, 'sharp': sharp, 'list': listing, 'fetch': fetch}[sys.argv[1]](*sys.argv[2:])

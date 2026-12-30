@@ -1,0 +1,56 @@
+"""The scoring of the UK backtest on made-up matches: sides, settling and both answers, "nothing there" and "something there", must come out right"""
+import numpy as np
+import pytest
+
+import price
+import uk_score as u
+from model import L, S
+
+
+def test_prices_at_a_moment():
+    e = [[600., 2.0], [100., 1.9], [40., None], [20., 1.8]]
+    assert np.allclose(u.standing(e, [700, 600, 101, 100, 41, 40, 21, 20, 0]), [np.nan, 2, 2, 1.9, 1.9, np.nan, np.nan, 1.8, 1.8], equal_nan=True)
+    assert u.last_standing(e) == 1.8 and u.last_standing([[600., 2.0], [300., None]]) != u.last_standing([[600., 2.0], [30., None]]) == 2.
+    assert abs(float(u.fair(1.5, 2.7)) - price.fair(1.5, 2.7)) < 1e-6
+    for b in (('win', 1), ('set', 1, 2), ('hcap', 1, -3.5), ('total', 'over', 21.5), ('ace', 1, 'over', 4.5), ('aces', 'under', 9.5)):
+        assert u.other(u.other(b)) == b and u.turned(u.turned(b)) == b
+    r = ([(6, 4), (3, 6), (6, 2)], 1, 7., 2.)                                  # side 1 won 15 games to 12
+    assert [u.settled(b, r) for b in (('win', 1), ('set', 1, 2), ('hcap', 1, -3.5), ('hcap', 2, 3.5), ('hcap', 1, -3.), ('total', 'over', 26.5), ('set1total', 'under', 10.), ('ace', 1, 'over', 4.5), ('ace', 2, 'over', 2.), ('aces', 'under', 9.5))] == [1, -1, -1, 1, 0, 1, 0, 1, 0, 1]
+    assert u.settled(('ace', 1, 'over', 4.5), (r[0], 1, np.nan, np.nan)) == 0
+
+
+def world(gift, n=900):
+    """Made-up matches: Pinnacle knows the truth, our side guesses near it; bet365 has a 5% cut, or pays `gift` more than fair on side 1 to win for some hours"""
+    rng = np.random.default_rng(1)
+    q = rng.uniform(.3, .7, n)
+    lines = np.array(['set1 0', 'total 21.5', 'hcap -2.5'])
+    move = np.array([-.9, 0, .9])
+    said = {'id': np.arange(n), 'when': np.array([str(np.datetime64('2026-01-05T12:00:00') + np.timedelta64(int(k * 350 / n), 'D')) for k in range(n)]), 'level': np.array(['tour'] * n), 'tour': np.array(['atp'] * n), 'lines': lines, 'move': move,
+            'said': S(L(q)[:, None, None] + move[None, :, None] + np.zeros(3)), 'winner': S(L(q) + rng.normal(0, .05, n)), 'start': q}
+    rows, res = [], {}
+    for i in range(n):
+        two = lambda p, cut: ([[900., 1 / (p * cut)]], [[900., 1 / ((1 - p) * cut)]])
+        firms = {f: {b: e for k, o in ((('win', 1), ('win', 2)), (('set', 1, 1), ('set', 1, 2))) for b, e in zip((k, o), two(q[i], c))} for f, c in (('pinnacle', 1.02), ('bet365', 1.05))}
+        if gift:
+            firms['bet365'][('win', 1)] = [[900., (1 + gift) / q[i]], [600., 1 / (q[i] * 1.05)]]
+        rows.append((i, firms))
+        one = rng.random() < q[i]
+        res[i] = ([(6, 4), (6, 4)] if one else [(4, 6), (4, 6)], 1 if one else 2, np.nan, np.nan)
+    return said, rows, res
+
+
+@pytest.mark.parametrize('gift', [0, .12])
+def test_the_answer_on_a_known_world(gift, monkeypatch):
+    said, rows, res = world(gift)
+    monkeypatch.setattr(u, 'outcomes', lambda said, ids: {i: res[i] for i in ids})
+    n, A, B, C, K = u.work(said, rows)
+    b = B[B.who == 'both'] if len(B) else B
+    assert len(b) == (900 if gift else 0) and n['with Pinnacle'] == 900
+    text = []
+    u.score(said, A, B, C, K, text.append)
+    text = '\n'.join(text)
+    if gift:
+        assert (b.before == 890).all() and np.allclose(b.close, gift, atol=.03) and 'B1 worth against Pinnacle at the start: +1' in text and 'on 900: HOLDS' in text
+    else:
+        assert 'TEST B' in text and '0 bets: not enough' in text
+    assert 'first set winner' in text and 'A1 HOLDS' not in text

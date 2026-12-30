@@ -50,3 +50,10 @@ Fewer than 150 bets after 7,000 matches: "not enough", never "nearly".
 ## Always
 Ranges draw whole weeks. Shown as information and never as another chance to pass: each firm alone, each level, an 8% bar for test C, and what Pinnacle's price says our bets were worth. Settled from the score; aces from the match statistics, bets returned where there are none. Winning here would still not mean money: bet365 and the others limit people who win.
 The prices stay on the owner's computer; only counts and averages come here.
+
+## Notes added 12:54 UTC, still before any price was compared with anything
+- The list of 2026 is in: 82,000 finished singles. Only one ITF match in nine has a true start, so ITF will be a small part of what is fetched; nothing is changed to make up for it.
+- Bet365 shows aces as "over" only, so C1 cannot be answered for aces there; C2 and C3 can.
+- Of each reply only the prices from before the start, in the markets named above, are kept, compressed, with the fingerprint of the whole reply. The download stops by itself if less than 25 GB is free.
+- Which player a handicap line belongs to is checked on Pinnacle's prices in the counting step, without results: the chance to cover must grow with the line in nearly every match.
+- The scoring program (`uk_score.py`) is finished and tested on made-up matches before the download. A world with nothing in it must give no bets, and one with a gift in it must find it.

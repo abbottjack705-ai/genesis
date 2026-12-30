@@ -1,5 +1,5 @@
 """Our side of the UK backtest: what we would have said about a random draw of 2026 matches, at any winner price Pinnacle might have shown when the bet was placed. Learnt from 2021-25 only.
-Writes past/uk_said.npz, from side 1's view. It holds no result and no price. usage: uk0.py"""
+Writes past/uk_said.npz, from side 1's view. It holds no result and no price (the scorer works out Pinnacle's first price from the computer's own store). usage: uk0.py"""
 import sys, time
 from pathlib import Path
 import lightgbm as lgb, numpy as np, pandas as pd
@@ -48,7 +48,7 @@ out = np.full((len(E), len(MOVE), len(KEEP)), np.nan, np.float16); h = np.flatno
 for i, (fav, _, _, N) in enumerate(ENG):               # from the favourite's view to side 1's
     N = N.copy(); N[:, s1] = np.where(fav[:, None], N[:, s1], 1 - N[:, s1]); N[:, h] = np.where(fav[:, None], N[:, h], 1 - N[:, h[::-1]]); out[have, i] = N[:, KEEP]
 (HERE / 'past').mkdir(exist_ok=True)
-np.savez_compressed(HERE / 'past' / 'uk_said.npz', id=E.id.to_numpy(), when=E.when.astype(str).to_numpy(dtype='U19'), tour=E.tour.to_numpy(dtype='U3'), level=E.level.to_numpy(dtype='U8'), side1=who[:, 0].astype('U60'), side2=who[:, 1].astype('U60'), pid=pid, lines=np.array(names)[KEEP].astype('U12'), move=MOVE, said=out, winner=E.final.to_numpy(np.float32), start=E.p_open.to_numpy(np.float32))
+np.savez_compressed(HERE / 'past' / 'uk_said.npz', id=E.id.to_numpy(), when=E.when.astype(str).to_numpy(dtype='U19'), tour=E.tour.to_numpy(dtype='U3'), level=E.level.to_numpy(dtype='U8'), side1=who[:, 0].astype('U60'), side2=who[:, 1].astype('U60'), lines=np.array(names)[KEEP].astype('U12'), move=MOVE, said=out, winner=S(E.final.to_numpy(float)).astype(np.float32))
 # our own check on results already seen: the turning round is right if what was said agrees with what happened
 y = Z['A'][new]; fv = Z['fav'][new]; y = y.copy(); y[:, s1] = np.where(fv[:, None], y[:, s1], 1 - y[:, s1]); y[:, h] = np.where(fv[:, None], y[:, h], 1 - y[:, h[::-1]]); N = out[have, 3].astype(float); Y = y[:, KEEP]
 print('said/happened, side 1 favourite then underdog:'); 

@@ -44,3 +44,6 @@ at the bottom with a date and never applied to bets already written.
   GAP is "not proved on the past" on Polymarket and stays on paper; Kalshi's result decides the rest.
 - **30 December 2026, 06:02 UTC.** Every forecast that rests on Pinnacle now also holds `duel`: Pinnacle's own fair chance on its most even line for first set, total games, handicap and first-set games, beside ours made
   without seeing those prices. `paper/PAGE.md` scores them against results. It places no bet. It is there because it proves or disproves the models on every match, not only on the few we bet.
+- **30 December 2026, 08:27 UTC, before any bet had settled. The watch list.** As `GAP_RULES.md` said beforehand, GAP is no longer bet anywhere: it lost 14.7% on 165 past bets at Kalshi, whole range below zero. Our own chances for the
+  winner, first set, total games and handicap are not bet at Kalshi either, as at Polymarket. What would have been such a bet is written as `watch`: same facts, no stake, settled the same way, shown apart on the page and never in the betting
+  totals. What may still be bet on paper: OPEN at Pinnacle, first-set games anywhere, and our own view (MODEL) where there are no past prices to test it: Smarkets and Pinnacle. The seven GAP bets already made stay in the ledger and settle as bets.

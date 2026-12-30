@@ -90,7 +90,7 @@ def test_decisions():
     j = lambda q, f: (lambda r: (r['decision'], r.get('rule'), r['why']))(decide.judge(q, f))
     assert j(quote('pinnacle', ('win', 1), 2.0), facts(.515, fresh=1.))[:2] == ('BET', 'OPEN')
     assert j(quote('pinnacle', ('win', 1), 2.0), facts(.512, fresh=.5)) == ('PASS', None, 'NOT_ENOUGH_VALUE')
-    assert j(quote('smarkets', ('win', 1), 2.05), facts())[:2] == ('BET', 'GAP')
+    assert j(quote('smarkets', ('win', 1), 2.05), facts()) == ('WATCH', 'GAP', 'RULE_FAILED_THE_BACKTEST')
     assert j(quote('smarkets', ('win', 1), 2.05), facts(.48))[0] == 'PASS'                          # a good price that our own view is against
     assert j(quote('smarkets', ('win', 1), 2.05), facts(source='smarkets', final=.49))[0] == 'PASS'   # a venue cannot be better than itself
     assert j(quote('smarkets', ('win', 1), 2.05, size=5.), facts())[2] == 'NOT_ENOUGH_MONEY_ON_OFFER'
@@ -101,13 +101,16 @@ def test_decisions():
     assert j(quote('smarkets', ('total', 'over', 21.25), 2.0), facts())[2] == 'QUARTER_LINE'
     assert j(quote('smarkets', ('odd', 'odd'), 2.2), facts())[2] == 'KIND_NOT_BET'
     assert j(quote('pinnacle', ('win', 1), 2.0), facts(.53, fresh=1., level='itf'))[0] == 'PASS'         # our own view failed the exam at ITF level
-    assert j(quote('smarkets', ('win', 1), 2.05), facts(level='itf'))[:2] == ('BET', 'GAP')              # a better price than the sharp one is not our view
+    assert j(quote('smarkets', ('win', 1), 2.05), facts(level='itf'))[:2] == ('WATCH', 'GAP')              # a better price than the sharp one is not our view
     s1 = ('set1total', 'over', 9.5)
-    assert j(quote('smarkets', s1, 2.7), facts(failed={'set1total'}))[0] == 'PASS' and j(quote('smarkets', s1, 2.1), facts(failed={'set1total'}, exact={s1: .5}))[:2] == ('BET', 'GAP')
+    assert j(quote('smarkets', s1, 2.7), facts(failed={'set1total'}))[0] == 'PASS' and j(quote('smarkets', s1, 2.1), facts(failed={'set1total'}, exact={s1: .5}))[:2] == ('WATCH', 'GAP')
     a = [decide.judge(quote(v, b, o), facts()) for v, b, o in [('smarkets', ('win', 1), 2.05), ('smarkets', ('set', 1, 1), 2.13), ('smarkets', ('total', 'over', 21.5), 2.6), ('kalshi', ('win', 1), 2.06), ('polymarket', ('win', 1), 2.07)]]
-    got = [(x['venue'], x['bet'][0]) for x in decide.choose(a) if x['decision'] == 'BET']
+    got = [(x['venue'], x['bet'][0]) for x in decide.choose(a) if x['decision'] == 'WATCH']
     assert got.count(('smarkets', 'win')) == 1 and ('smarkets', 'set') not in got and ('polymarket', 'win') in got and ('kalshi', 'win') not in got
-    assert not [x for x in decide.choose([decide.judge(quote('smarkets', ('win', 1), 2.05), facts())], {('uk', 'winner')}) if x['decision'] == 'BET']
+    assert not [x for x in decide.choose([decide.judge(quote('smarkets', ('win', 1), 2.05), facts())], {('uk', 'winner')}) if x['decision'] != 'PASS']
+    a, b = {'decision': 'WATCH', 'rule': 'GAP', 'basis': 'win', 'edge': .09, 'group': 'uk', 'family': 'winner'}, {'decision': 'BET', 'rule': 'MODEL', 'basis': 'win', 'edge': .04, 'group': 'uk', 'family': 'winner'}
+    assert [x['decision'] for x in decide.choose([dict(a), dict(b)])] == ['WATCH', 'BET'] and decide.choose([dict(b)], (), {('uk', 'winner')})[0]['decision'] == 'BET'      # watching never stands in the way of a bet
+    assert decide.choose([dict(a)], (), {('uk', 'winner')})[0]['decision'] == 'PASS'                      # and nothing is watched twice
 
 
 def test_ledger_can_only_grow(tmp_path):
@@ -335,22 +338,32 @@ def test_sets_and_games_are_scored_from_the_ledger():
 
 def test_markets_that_failed_the_backtest_are_watched_not_bet():
     far = dict(market=price.Book(.5, .70, .07), ours=price.Book(.5, .70, .07), exact={}, now=.5, final=.5)
-    for bet in (('total', 'over', 22.5), ('set', 1, 1), ('sets', 'over', 2.5)):
+    for bet, kalshi in ((('total', 'over', 22.5), 'WATCH'), (('set', 1, 1), 'WATCH'), (('sets', 'over', 2.5), 'BET')):      # total sets were not scored on Kalshi: too few
         c = price.Book(.5, .70, .07).chance(bet)[0]
-        got = {v: decide.judge(quote(v, bet, 1.10 / c), facts(**far)) for v in ('polymarket', 'smarkets')}
-        assert got['polymarket']['why'] == 'FAILED_THE_BACKTEST' and got['polymarket']['decision'] == 'PASS', got
-        assert got['smarkets']['why'] != 'FAILED_THE_BACKTEST'
-    c = price.Book(.5, .70, .07).chance(('set1total', 'over', 9.5))[0]
-    assert decide.judge(quote('polymarket', ('set1total', 'over', 9.5), 1.10 / c), facts(**far))['why'] != 'FAILED_THE_BACKTEST'
+        f = dict(far, ours=price.Book(.56, .72, .07), final=.56, source='smarkets')
+        got = {v: decide.judge(quote(v, bet, 1.10 / f['ours'].chance(bet)[0]), dict(facts(**f), source='pinnacle')) for v in ('polymarket', 'kalshi', 'smarkets')}
+        assert all(x['rule'] in ('GAP', 'MODEL') for x in got.values()), got
+        for v, x in got.items():
+            want = 'WATCH' if x['rule'] == 'GAP' or v == 'polymarket' else kalshi if v == 'kalshi' else 'BET'
+            assert x['decision'] == want, (bet, v, x)
 
 
 def test_our_own_view_of_the_winner_is_not_bet_where_it_failed():
     see = lambda v, **k: decide.judge(quote(v, ('win', 1), 2.0), facts(exact={}, **k))
     ours = dict(now=.45, final=.53, fresh=.1, source='pinnacle')
-    assert see('polymarket', **ours)['rule'] == 'MODEL' and see('polymarket', **ours)['why'] == 'FAILED_THE_BACKTEST'
-    assert see('smarkets', **ours)['why'] != 'FAILED_THE_BACKTEST'
-    gap = see('polymarket', **dict(ours, now=.53))
-    assert gap['rule'] == 'GAP' and gap['why'] != 'FAILED_THE_BACKTEST'
+    for v, d in (('polymarket', 'WATCH'), ('kalshi', 'WATCH'), ('smarkets', 'BET')):
+        assert (see(v, **ours)['rule'], see(v, **ours)['decision']) == ('MODEL', d)
+    assert see('polymarket', **ours)['why'] == 'MARKET_FAILED_THE_BACKTEST'
+    assert see('smarkets', **dict(ours, now=.53))['why'] == 'RULE_FAILED_THE_BACKTEST'
+
+
+def test_the_watch_list_is_settled_but_never_counted_as_bets():
+    f = {'kind': 'forecast', 'match': 'x', 'at': '2026-12-30T04:00:00+00:00', 'start': '2026-12-30T05:00:00+00:00', 'sport': .5}
+    row = lambda n, **k: dict({'n': n, 'words': 'w', 'group': 'us', 'rule': 'GAP', 'uk': False, 'odds': 2., 'outcome': 1, 'profit': 1., 'against_close': None}, **k)
+    G = proof.gather([f, {'kind': 'watch', 'match': 'y', 'n': 3}, {'kind': 'result', 'match': 'x', 'status': 'done', 'winner': 1, 'sets': [[6, 4], [6, 4]], 'bets': [row(1), row(2, watch=True)]}])
+    assert [b['n'] for b in G['done']] == [1] and [b['n'] for b in G['watched']] == [2] and [b['n'] for b in G['watching']] == [3] and not G['bets']
+    late = ('watch', {'start': '2026-12-30T04:30:00+00:00', 'seen': '2026-12-30T04:29:50+00:00'})
+    assert not desk.in_time([late], feeds.when('2026-12-30T04:30:08+00:00'))
 
 
 def test_the_duel_uses_the_sharp_books_most_even_line(corrected):

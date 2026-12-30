@@ -16,9 +16,9 @@ GROUP = {'smarkets': 'uk', 'pinnacle': 'pinnacle', 'kalshi': 'us', 'polymarket':
 FAMILY = lambda bet: 'winner' if bet[0] in ('win', 'set', 'sets', 'sethcap', 'score') else 'games'
 NO_VIEW = {'itf'}                                              # the exam: our own bets at ITF level did 2.7% worse than the last price, whole range below zero
 NOT_BET = {'nil', 'odd'}                                       # 6-0 sets are said too steeply and odd/even is a coin: priced, shown, never bet
-# watched, not bet: markets that failed the backtest on that venue's own past prices (BACKTEST_RULES.md, 30 December 2026). Only bets resting on our table; the sharp book quoting the very same line is another matter
-WATCH = {'polymarket': {'set', 'total', 'hcap', 'sets', 'sethcap', 'score'}}
-WATCH_WIN = {'polymarket'}                                     # our own view of the winner (OPEN, MODEL) lost there too; GAP is judged by GAP_RULES.md
+# Watched, not bet: written down and settled like a bet but with no stake, so that they can still prove themselves (LIVE_RULES.md, 30 December 2026)
+WATCH = {'polymarket': {'win', 'set', 'total', 'hcap', 'sets', 'sethcap', 'score'}, 'kalshi': {'win', 'set', 'total', 'hcap'}}     # our own chances failed the backtest on that venue's own past prices (BACKTEST_RULES.md)
+WATCH_RULE = {'GAP'}                                           # lost clearly on Kalshi's past prices, unproved on Polymarket's (GAP_RULES.md)
 L = lambda p: math.log(min(max(p, .002), .998) / (1 - min(max(p, .002), .998)))
 S = lambda x: 1 / (1 + math.exp(-x))
 
@@ -67,23 +67,24 @@ def judge(q, m):
            'KIND_NOT_BET' if bet[0] in NOT_BET or sick else
            'BEST_OF_FIVE_NOT_TESTED' if m['best_of'] == 5 and not win else
            'LINE_NOT_TESTED' if how == 'table' and m.get('mended') and not mend.tested(bet) else
-           'FAILED_THE_BACKTEST' if (how == 'table' and bet[0] in WATCH.get(q['venue'], ())) or (win and rule != 'GAP' and q['venue'] in WATCH_WIN) else
            'PRICE_TOO_GOOD' if max(e_mk, e_us) > TOO_GOOD else
            'TOO_FAR_FROM_MARKET' if abs(us - mk) > FAR and not m['reason'] else
            'NO_SHARP_PRICE' if m['source'] != 'pinnacle' and how == 'table' else
            'TOO_CLOSE_TO_START' if m['minutes'] < 3 else None)
+    watch = why is None and ('RULE_FAILED_THE_BACKTEST' if rule in WATCH_RULE else 'MARKET_FAILED_THE_BACKTEST' if how != 'exact' and bet[0] in WATCH.get(q['venue'], ()) else None)
     if how == 'table' and m.get('mended') and (bet[0] in mend.KIND or bet[:2] == ('set', 1)):
         out['model'] = m['mended']                                # which corrected model the chance came from, so its bets can be counted apart
-    return dict(out, rule=rule, decision='PASS' if why else 'BET', why=why or 'ALL_TESTS_MET', owner_range=OWNER_ODDS[0] <= odds <= OWNER_ODDS[1])
+    return dict(out, rule=rule, decision='PASS' if why else 'WATCH' if watch else 'BET', why=why or watch or 'ALL_TESTS_MET', owner_range=OWNER_ODDS[0] <= odds <= OWNER_ODDS[1])
 
 
-def choose(judged, taken=()):
-    """The best bet for each venue group and family in one match, those with a sharp price of their own before those resting on our table; never the same one twice. taken: {(group, family)} already in the ledger."""
-    taken, order = set(taken), {'OPEN': 0, 'GAP': 1, 'MODEL': 2}
-    for j in sorted((j for j in judged if j['decision'] == 'BET'), key=lambda j: (order[j['rule']], j['basis'] == 'table', -j['edge'])):
-        k = (j['group'], j['family'])
-        if k in taken:
-            j.update(decision='PASS', why='MATCH_LIMIT')
-        else:
-            taken.add(k)
+def choose(judged, taken=(), watched=()):
+    """The best bet for each venue group and family in one match, those with a sharp price of their own before those resting on our table; never the same one twice. taken: {(group, family)} already in the ledger; watched: the same for the watch list, which never stands in the way of a bet."""
+    order = {'OPEN': 0, 'GAP': 1, 'MODEL': 2}
+    for kind, had in (('BET', set(taken)), ('WATCH', set(watched) | set(taken))):
+        for j in sorted((j for j in judged if j['decision'] == kind), key=lambda j: (order[j['rule']], j['basis'] == 'table', -j['edge'])):
+            k = (j['group'], j['family'])
+            if k in had:
+                j.update(decision='PASS', why='MATCH_LIMIT')
+            else:
+                had.add(k)
     return judged

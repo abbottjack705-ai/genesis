@@ -1,0 +1,21 @@
+kalshi shut from 2026-09-01 02:20:00 to 2026-12-27 09:05:00
+
+hcap: 1311 lines, 474 matches. Log loss venue 0.5838 ours 0.5821
+  K no   -0.0017 [-0.0070 +0.0038]   (late -0.0026 [-0.0080 +0.0023])
+  M no         203 bets, return +0.7%, 99% range [-23.0 +28.1], won 45.8% needed 45.0%, said 48.3%
+  C no   halves -16.9% and +18.1%
+  desk bar 8%+: 82 bets, return +3.7%
+
+set1: 1968 lines, 1968 matches. Log loss venue 0.6146 ours 0.6087
+  K no   -0.0059 [-0.0148 +0.0019]   (late -0.0067 [-0.0140 -0.0002])
+  M no         274 bets, return -3.5%, 99% range [-17.9 +12.0], won 56.2% needed 56.9%, said 59.6%
+  C no   halves -6.9% and -0.2%
+  desk bar 8%+: 39 bets, return -0.1%
+
+sethcap: only 2 lines, not scored
+
+total: 2260 lines, 1001 matches. Log loss venue 0.6021 ours 0.6040
+  K no   +0.0020 [-0.0019 +0.0043]   (late +0.0018 [-0.0017 +0.0041])
+  M no         241 bets, return -5.9%, 99% range [-19.7 +10.6], won 46.9% needed 49.4%, said 52.2%
+  C no   halves -16.6% and +4.6%
+  desk bar 8%+: 64 bets, return -13.8%

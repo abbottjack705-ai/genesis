@@ -1,0 +1,4 @@
+shut 1237 matches {'main': 520, 'itf': 387, 'chall': 330} | log loss Kalshi 0.55970 ours 0.56555
+K +0.0059 [+0.0008 +0.0108]
+M 235 bets, return -10.3%, 99% range [-27.5 +3.8], won 48.5% needed 52.9%
+C halves -20.7% and +0.0%

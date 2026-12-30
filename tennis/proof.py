@@ -62,7 +62,7 @@ def gather(book):
             close[r['match']] = r
         elif r['kind'] == 'result':
             res[r['match']] = r
-    done = [dict(b, start=close[r['match']]['start'] if r['match'] in close else first[r['match']]['start'], match=r['match'], against_close=b['against_close'] if true_close(close.get(r['match'])) else None) for r in res.values() for b in r['bets']]      # the ledger keeps every figure; only the scoring leaves the old ones out
+    every = [dict(b, start=close[r['match']]['start'] if r['match'] in close else first[r['match']]['start'], match=r['match'], against_close=b['against_close'] if true_close(close.get(r['match'])) else None) for r in res.values() for b in r['bets']]      # the ledger keeps every figure; only the scoring leaves the old ones out
     marks = []
     for k, r in res.items():
         if r['status'] != 'done' or k not in close or k not in first or first[k]['sport'] is None or close[k]['now'] is None:
@@ -70,7 +70,7 @@ def gather(book):
         f, c = first[k], close[k]
         y = lambda p: -np.log(max(p if r['winner'] == 1 else 1 - p, 1e-6))
         marks.append({'week': week(c['start']), 'open': y(f['open']), 'ours': y(f['final']), 'close': y(c['now']), 'sport': y(f['sport']), 'fresh': f['fresh'], 'sharp': true_close(c)})
-    return dict(first=first, last=last, sharp=sharp, bets=bets, close=close, res=res, done=done, marks=marks)
+    return dict(first=first, last=last, sharp=sharp, bets=bets, close=close, res=res, done=[b for b in every if not b.get('watch')], watched=[b for b in every if b.get('watch')], watching=[r for r in book if r['kind'] == 'watch' and r['match'] not in res], marks=marks)
 
 
 def pct(x):
@@ -171,7 +171,7 @@ def publish(view, beat, book=None, page=PAGE):
         out += ['| %s | %s v %s | **%s** | %.2f | %s | %s | %.0f%% | %s | %.0f%% | %s | %s |' % (UKT(b['start']), *b['names'], b['words'], b['odds'], b['venue'], 'yes' if b['uk'] else 'no', 100 * b['market'], elsewhere(b), 100 * b['ours'], pct(b['edge']), b['rule']) for b in sorted(waiting, key=lambda b: b['start'])]
     else:
         out.append('None. No price beats the marks right now.')
-    out += ['', '`OPEN` is the rule that was tested on past seasons. `GAP` is a price better than the sharp one, after fees. `MODEL` is our own view and is unproved. Where the other venues say less than the sharp price, the bet is only right if the sharp price is.', '', '## How the bets have done', '']
+    out += ['', '`OPEN` is the rule that was tested on past seasons. `GAP` is a price better than the sharp one, after fees: it lost 14.7% on 165 past bets at Kalshi, so since 30 December it is only watched. `MODEL` is our own view and is unproved. Where the other venues say less than the sharp price, the bet is only right if the sharp price is.', '', '## How the bets have done', '']
     if G['done']:
         out += ['| Group | Settled | Won | Units | Return | Against the closing price | Bets with a true closing price |', '|---|---|---|---|---|---|---|']
         for n, f in [('**Could be taken in the UK**', lambda b: b['uk']), ('Everything else (evidence only)', lambda b: not b['uk'])] + [('rule ' + r, lambda b, r=r: b['rule'] == r) for r in ('OPEN', 'GAP', 'MODEL')]:
@@ -181,6 +181,10 @@ def publish(view, beat, book=None, page=PAGE):
         out += ['', 'Verdict, UK-takeable bets: %s.' % verdict([b for b in G['done'] if b['uk']]), '', 'Verdict, everything else: %s.' % verdict([b for b in G['done'] if not b['uk']])]
     else:
         out.append('Nothing has been settled yet.')
+    if G['watching'] or G['watched']:
+        out += ['', '## Watched, not bet', '', 'What failed the backtest. No stake: written down and settled only to see whether it goes on failing. %d waiting, %d settled.' % (len(G['watching']), len(G['watched']))]
+        if G['watched']:
+            out += ['', '| Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |', '|---|---|---|---|---|---|---|'] + [group_line('rule ' + r, z) for r in ('OPEN', 'GAP', 'MODEL') if (z := [b for b in G['watched'] if b['rule'] == r])]
     out += ['', '## How the forecasts have done, bet or no bet', '']
     M = G['marks']
     if M:

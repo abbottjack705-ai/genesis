@@ -133,7 +133,7 @@ def keep_start(m, s, known):
 def in_time(write, now):
     """A round can take minutes on a busy computer. Nothing about a match is written once it may have started, and no bet on a price seen
     more than three minutes ago: the next round will look again."""
-    ok = lambda k, r: k not in ('forecast', 'bet') or (hours(feeds.when(r['start']), now) * 3600 > 10 and (k != 'bet' or hours(now, feeds.when(r['seen'])) * 60 <= 3))
+    ok = lambda k, r: k not in ('forecast', 'bet', 'watch') or (hours(feeds.when(r['start']), now) * 3600 > 10 and (k == 'forecast' or hours(now, feeds.when(r['seen'])) * 60 <= 3))
     return [(k, r) for k, r in write if ok(k, r)]
 
 
@@ -233,14 +233,14 @@ def round_once(b, people, events, say=print):
             failed = dict(failed, corrections=str(e)[-200:])
     # ---- decide
     said = {}
-    taken, bets_open = {}, {}
+    taken, watched, bets_open = {}, {}, {}
     settled = {r['match'] for r in book if r['kind'] == 'result'}
     closed = {r['match'] for r in book if r['kind'] == 'close'}
     for r in book:
         if r['kind'] == 'forecast':
             said.setdefault(r['match'], []).append(r)
-        if r['kind'] == 'bet':
-            taken.setdefault(r['match'], set()).add((r['group'], r['family']))
+        if r['kind'] in ('bet', 'watch'):
+            (taken if r['kind'] == 'bet' else watched).setdefault(r['match'], set()).add((r['group'], r['family']))
             bets_open.setdefault(r['match'], []).append(r)
     write, view, why = [], [], {}
     used = {r['sha256'] for r in book if r['kind'] == 'research'}
@@ -278,7 +278,7 @@ def round_once(b, people, events, say=print):
         if not a and m['bo'] == 3 and total is None:
             facts['source'] = 'none' if m['source'] != 'pinnacle' else 'pinnacle'
         others = [price.fair(x, y) for x, y in ((max([q['raw'] for q in m['quotes'] if q['venue'] == v and q['bet'] == ('win', s2)], default=0) for s2 in (1, 2)) for v in feeds.SOURCES if v != m['source']) if x and y and .97 < 1 / x + 1 / y < 1.09]
-        judged = decide.choose([decide.judge(q, facts) for q in m['quotes']], taken.get(k, ()))
+        judged = decide.choose([decide.judge(q, facts) for q in m['quotes']], taken.get(k, ()), watched.get(k, ()))
         for j in judged:
             why[j['why']] = why.get(j['why'], 0) + 1
         # every match is forecast in writing: at first sight, and again when the view has moved
@@ -292,12 +292,12 @@ def round_once(b, people, events, say=print):
                 row['duel'] = duel(exact, own)
         if ace:
             row['aces'] = [round(ace[1][0], 2), round(ace[1][1], 2), round(ace[0]['1'][5], 4), round(ace[0]['2'][5], 4), round(ace[0]['both'][10], 4)]      # expected for each; five or more for each; ten or more in the match
-        go = [j for j in judged if j['decision'] == 'BET']
+        go = [j for j in judged if j['decision'] in ('BET', 'WATCH')]
         if last is None or abs(decide.L(final) - decide.L(last['final'])) > .08 or go:
             write.append(('forecast', row))
         for j in go:
-            j = {x: y for x, y in j.items() if x not in ('decision', 'why')}
-            write.append(('bet', {'match': k, 'names': m['names'], 'start': m['start'], 'words': price.words(j['bet'], *m['names']), 'uk': j['venue'] in feeds.UK, 'stake': 1, **j, 'other_venues_say': round(sum(others) / len(others), 4) if others else None, 'code': code()}))
+            kind, j = j['decision'].lower(), {x: y for x, y in j.items() if x != 'decision' and (x != 'why' or j['decision'] == 'WATCH')}
+            write.append((kind, {'match': k, 'names': m['names'], 'start': m['start'], 'words': price.words(j['bet'], *m['names']), 'uk': j['venue'] in feeds.UK, 'stake': int(kind == 'bet'), **j, 'other_venues_say': round(sum(others) / len(others), 4) if others else None, 'code': code()}))
             bets_open.setdefault(k, []).append({'bet': list(j['bet'])})
         view.append(dict(row, judged=judged, ace=ace))
         # the running picture of the close
@@ -372,14 +372,14 @@ def settle_all(book, settled, people, now):
                 out.append(('result', {'match': k, 'names': c['names'], 'status': 'never found', 'winner': None, 'sets': [], 'source': None, 'bets': []}))
             continue
         bets, wait = [], False
-        for r in (r for r in book if r['kind'] == 'bet' and r['match'] == k):
+        for r in (r for r in book if r['kind'] in ('bet', 'watch') and r['match'] == k):
             own = results.verdict(r) if r['venue'] != 'pinnacle' else None
             if own is None and r['venue'] != 'pinnacle' and late < 48:
                 wait = True
                 break
             v = own if own is not None else price.settle(tuple(r['bet']), [tuple(z) for z in res['sets']], res['status'], first[k]['best_of'], res['winner'])
             f = c['fair'].get(json.dumps(tuple(r['bet'])))
-            bets.append({'n': r.get('n'), 'words': r['words'], 'group': r['group'], 'rule': r['rule'], 'uk': r['uk'], 'odds': r['odds'], 'outcome': v, 'profit': round(r['odds'] - 1 if v == 1 else -1. if v == -1 else v * r['odds'] - 1 if v else 0., 4), 'settled_by': r['venue'] if own is not None else 'score',
+            bets.append({**({'watch': True} if r['kind'] == 'watch' else {}), 'n': r.get('n'), 'words': r['words'], 'group': r['group'], 'rule': r['rule'], 'uk': r['uk'], 'odds': r['odds'], 'outcome': v, 'profit': round(r['odds'] - 1 if v == 1 else -1. if v == -1 else v * r['odds'] - 1 if v else 0., 4), 'settled_by': r['venue'] if own is not None else 'score',
                          'against_close': round((1 - f[1]) * (f[0] * r['odds'] - 1), 4) if f else None})
         if not wait:
             out.append(('result', {'match': k, 'names': c['names'], 'status': res['status'], 'winner': res['winner'], 'sets': res['sets'], 'source': res['source'], 'bets': bets}))

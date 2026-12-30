@@ -149,3 +149,30 @@ or better, and betting them would have lost. The small profits of the open perio
 
 **K, M and C all fail: on Polymarket our own view of the winner is watched, not bet. GAP: not proved.** Polymarket's last trade is as good a forecast as Pinnacle's last price, so a gap between the two says little about
 which is right. By level only ITF paid in both periods, and nearly all of that where Pinnacle's price moved: probably the later price knowing more. One test of it on Kalshi is written in `GAP_RULES.md`.
+
+## 30 December 2026: the backtest on Kalshi's past prices
+**The GAP rule (`GAP_RULES.md`), 5,828 matches, scored once when 150 bets were reached.**
+
+| Mark | Result | |
+|---|---|---|
+| G1 money | **-14.7% [-28.8, -0.2] on 165 bets**; won 41.2%, needed 50.4%, Pinnacle said 52.9% | clearly the wrong way |
+| G2 who is right | Pinnacle 0.58199, Kalshi 0.58164: +0.0004 [-0.0015, +0.0021] | no difference |
+| G3 Pinnacle hardly moved | -12.1% on 76 bets [-36.9, +16.7] | fails |
+
+Main tour -5.6% on 102, Challenger -40.4% on 30, ITF -19.8% on 33; 2025 +17.0% on 36, 2026 -23.6% on 129. The results give both prices about the same weight (0.46 and 0.53).
+**Consequence, as written beforehand: GAP is watch-only.** It is the rule behind all seven bets placed so far.
+
+**Sets, games and our own winner view, September to 27 December, scored once** (marks in `BACKTEST_RULES.md`; every one of 8,106 open lines settles as Kalshi settled it, after a repair to 23 handicap lines and 49 unfinished scores made before the shut period was opened)
+
+| Market | Ours minus Kalshi (below zero is good) | Return after fees (99% range) | Halves | Verdict |
+|---|---|---|---|---|
+| First set winner | -0.0059 [-0.0148, +0.0019] on 1,968 | -3.5% [-17.9, +12.0] on 274 | -6.9%, -0.2% | not proved: watch |
+| Total games | +0.0020 [-0.0019, +0.0043] on 2,260 | -5.9% [-19.7, +10.6] on 241 | -16.6%, +4.6% | not proved: watch |
+| Games handicap | -0.0017 [-0.0070, +0.0038] on 1,311 | +0.7% [-23.0, +28.1] on 203 | -16.9%, +18.1% | not proved: watch |
+| Match winner, ours from Pinnacle's first price | +0.0059 [+0.0008, +0.0108] on 1,237 | -10.3% [-27.5, +3.8] on 235 | -20.7%, +0.0% | worse than the venue: watch |
+
+Before September: handicap -0.0127 and total -0.0244 against Kalshi's middle price (both ranges below zero) with returns of -10.2% on 336 and -7.3% on 315: a middle price between a far-apart buying and selling
+price is easy to beat and impossible to bet at. First set +0.0077, +6.1% on 390. Winner +0.0002, -3.8% on 807.
+
+**What all of it says.** On past prices of two exchanges, September to December, nothing we have makes money that can be told from luck, and most of it lost. The prices of these venues are as good as Pinnacle's. First-set games is the only
+market where our chance beat a venue's in both periods, on few lines and with too few bets to judge money.

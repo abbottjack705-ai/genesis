@@ -1,7 +1,9 @@
 """The only place that asks OddsPapi for past tennis prices. Free plan, finished matches of 2026 only (PAST_PRICE_APPROVAL.json). Runs on the owner's computer.
 Replies stay in tennis-data/oddspapi, outside this public repository. One request at a time, no retry. This provider takes the key only in the address,
 so addresses are never stored, printed or logged, and a reply that holds the key is cleaned before it is stored. What is printed never holds a price.
-   python -X utf8 -B past_uk.py look       which firms and markets there are, from 8 matches (3 counted requests)"""
+   python -X utf8 -B past_uk.py look       which firms and markets there are, from 8 matches (3 counted requests)
+   python -X utf8 -B past_uk.py sharp      the same 8 at Pinnacle, how markets are written, and what is on offer half an hour before the start (free)
+   python -X utf8 -B past_uk.py list       every finished singles match of 2026 (37 counted requests)"""
 import hashlib
 import json
 import sys
@@ -10,7 +12,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import data
 
@@ -20,7 +22,7 @@ CAP, LEAVE = 50, 60                                             # the owner's li
 FREE = ('historical-odds', 'account')                           # the provider does not count these
 WAIT = {'historical-odds': 3.4}
 MAX_BYTES = 80_000_000
-FIRMS = ['bet365', 'ladbrokes', 'coral', 'unibet', 'unibet.uk', 'williamhill', 'paddypower', 'skybet', 'betfred', 'betvictor', 'betway', 'betfair', 'betfair-ex', 'smarkets', 'matchbook', 'pinnacle']
+FIRMS = ['bet365', 'ladbrokes', 'coral', 'unibet', 'unibet.uk', 'williamhill', 'paddypower', 'skybet', 'betfred', 'betvictor', 'betway', 'smarkets', 'matchbook', 'pinnacle']       # not betfair-ex: it can only be asked for alone, one outcome at a time
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -100,7 +102,8 @@ def plan():
 
 def fixtures(start, end):
     """Finished singles between two dates less than ten days apart: one counted request"""
-    st, v = ask('fixtures', 'fixtures_%s_%s' % (start, end), {'sportId': 12, 'from': start + 'T00:00:00Z', 'to': end + 'T00:00:00Z', 'statusId': 2})      # not hasOdds: it seems to mean on offer now, and a finished match has none
+    full = lambda s: s if 'T' in s else s + 'T00:00:00Z'
+    st, v = ask('fixtures', 'fixtures_%s_%s' % (start.replace(':', ''), end.replace(':', '')), {'sportId': 12, 'from': full(start), 'to': full(end), 'statusId': 2})      # not hasOdds: it seems to mean on offer now, and a finished match has none
     if v is None:
         raise SystemExit('the list of matches was not given (%d %s): stopping' % (st, _log()[-1].get('reply', '')[:200]))
     return [x for x in v or [] if x.get('statusId') == 2 and '/' not in (x.get('participant1Name') or '/') + (x.get('participant2Name') or '/')]
@@ -108,7 +111,9 @@ def fixtures(start, end):
 
 def prices(fixture, firms):
     """{firm: {market number: {outcome number: [(time, price, active, limit)] oldest first}}}: a free call for up to three firms"""
-    _, v = ask('historical-odds', 'odds_%s_%s' % (fixture, '-'.join(firms)), {'fixtureId': fixture, 'bookmakers': ','.join(firms)})
+    st, v = ask('historical-odds', 'odds_%s_%s' % (fixture, '-'.join(firms)), {'fixtureId': fixture, 'bookmakers': ','.join(firms)})
+    if v is None:                                               # refused is not the same as "no prices"
+        raise SystemExit('prices were not given for %s (%d %s): stopping' % ('+'.join(firms), st, _log()[-1].get('reply', '')[:200]))
     out = {}
     for b, z in ((v or {}).get('bookmakers') or {}).items():
         out[b.split('+')[0]] = {m: {o: sorted((e['createdAt'], e.get('price'), e.get('active'), e.get('limit')) for p in y['players'].values() for e in (p if isinstance(p, list) else [p])) for o, y in w['outcomes'].items()} for m, w in z['markets'].items()}
@@ -118,6 +123,97 @@ def prices(fixture, firms):
 def kind(x):
     c = ' '.join(str(x.get(k) or '') for k in ('categoryName', 'tournamentName')).lower()
     return next((k for k in ('challenger', 'itf', 'utr', 'wta', 'atp') if k in c), 'other')
+
+
+def before(entries, cut):
+    """(price, minutes since it was set) on offer at the moment `cut`, or None if there was none or it had been taken down"""
+    old = [e for e in entries if _t(e[0]) <= cut]
+    return (old[-1][1], (cut - _t(old[-1][0])).total_seconds() / 60) if old and old[-1][2] and old[-1][1] else None
+
+
+def _t(s):
+    return datetime.fromisoformat(s.replace('Z', '+00:00'))
+
+
+def picked():
+    fx, by = fixtures('2026-10-05', '2026-10-14'), defaultdict(list)
+    for x in fx:
+        by[kind(x)].append(x)
+    return fx, by, [v[i] for k in ('atp', 'wta', 'challenger', 'itf') for v in [sorted(by.get(k, []), key=lambda x: x['fixtureId'])] for i in sorted({len(v) // 3, 2 * len(v) // 3}) if v]
+
+
+def sharp():
+    """No price is printed."""
+    _, mk = ask('markets', 'markets')
+    mk = {str(m['marketId']): m for m in mk if m.get('sportId') == 12}
+    print('how markets are written (number, name, line, outcomes):')
+    shown = Counter()
+    for m in sorted(mk.values(), key=lambda m: (str(m.get('marketType')), str(m.get('period')), abs((m.get('handicap') or 0) - 1.5))):
+        k = (m.get('marketType'), m.get('period'))
+        if k[1] in ('result', 'p1') and any(w in str(k[0]) for w in ('moneyline', 'games', 'spreads-sets', 'totals-sets', 'winaset', 'correctscore', 'exactsets', 'aces', 'handicap')) and shown[k] < 2:
+            shown[k] += 1
+            print('  ', *k, '|', m['marketId'], '|', m.get('marketName'), '|', m.get('handicap'), '|', [(o['outcomeId'], o['outcomeName']) for o in m.get('outcomes', [])][:6])
+    pick = picked()[2]
+    lines, games, both, off, still = Counter(), defaultdict(set), Counter(), Counter(), defaultdict(list)
+    for x in pick:
+        if not x.get('trueStartTime'):
+            print('no true start:', kind(x))
+            continue
+        cut = min(_t(x['startTime']), _t(x['trueStartTime'])) - timedelta(minutes=30)
+        print(kind(x), 'true start minus listed start: %.0f minutes' % ((_t(x['trueStartTime']) - _t(x['startTime'])).total_seconds() / 60))
+        for firms in (['bet365', 'ladbrokes', 'coral'], ['unibet', 'unibet.uk', 'williamhill'], ['pinnacle', 'matchbook', 'skybet']):
+            if 'unibet.uk' in firms:                            # as stored by the first look, so that nothing is asked for twice
+                firms = next(([*f.stem.split('_')[-1].split('-')] for f in STORE.glob('odds_%s_*unibet*.json' % x['fixtureId'])), ['unibet'])
+            for firm, z in prices(x['fixtureId'], firms).items():
+                for m, o in z.items():
+                    k = (firm, '%s/%s' % (mk.get(m, {}).get('marketType'), mk.get(m, {}).get('period')))
+                    p = [before(e, cut) for e in o.values()]
+                    lines[k] += any(p)
+                    both[k] += len(p) > 1 and all(p)
+                    off[k] += not any(p) and any(_t(e[0]) <= cut for q in o.values() for e in q)
+                    if any(p):
+                        games[k].add(x['fixtureId'])
+                        still[k] += [q[1] for q in p if q]
+    print('on offer 30 minutes before the start: firm market | lines (every side priced) in matches | taken down by then | middle age of the price in minutes')
+    for k in sorted(lines):
+        if lines[k] or off[k]:
+            print('  ', *k, '| %d (%d) in %d | %d | %.0f' % (lines[k], both[k], len(games[k]), off[k], sorted(still[k])[len(still[k]) // 2] if still[k] else -1))
+    print('counted requests used so far: %d of %d' % (counted(), CAP))
+
+
+def windows():
+    """2026 up to 29 December in pieces of 9 days and 23 hours: the provider allows less than ten days"""
+    a, end, out = datetime(2026, 1, 1, tzinfo=timezone.utc), datetime(2026, 12, 29, tzinfo=timezone.utc), []
+    while a < end:
+        b = min(a + timedelta(days=9, hours=23), end)
+        out.append((a.strftime('%Y-%m-%dT%H:%M:%SZ'), b.strftime('%Y-%m-%dT%H:%M:%SZ')))
+        a = b
+    return out
+
+
+def year():
+    """{fixture number: match} for the whole year; what is stored is not asked for again"""
+    return {x['fixtureId']: x for a, b in windows() for x in fixtures(a, b)}
+
+
+def listing():
+    plan()
+    n = sum(not (STORE / ('fixtures_%s_%s.json' % (a.replace(':', ''), b.replace(':', '')))).exists() for a, b in windows())
+    if counted() + n > CAP:
+        raise SystemExit('%d requests are needed and only %d are left under the limit: stopping' % (n, CAP - counted()))
+    v = year()
+    c, true, late = Counter(), Counter(), defaultdict(list)
+    for x in v.values():
+        k = kind(x)
+        c[k, x['startTime'][:7]] += 1
+        if x.get('trueStartTime'):
+            true[k] += 1
+            late[k].append((_t(x['trueStartTime']) - _t(x['startTime'])).total_seconds() / 60)
+    for k in sorted({k for k, _ in c}):
+        q = sorted(late[k])
+        print('%-10s %5d finished singles, by month %s | true start known for %d; true minus listed, minutes: %s' % (k, sum(n for (a, _), n in c.items() if a == k), [c[k, '2026-%02d' % m] for m in range(1, 13)], true[k], [round(q[int(len(q) * z)]) for z in (.05, .25, .5, .75, .95)] if q else None))
+    print('competitions, the 40 largest:', Counter('%s: %s' % (x.get('categoryName'), x.get('tournamentName')) for x in v.values()).most_common(40))
+    print('counted requests used so far: %d of %d' % (counted(), CAP))
 
 
 def look():
@@ -133,14 +229,10 @@ def look():
     _, mk = ask('markets', 'markets')
     mk = {str(m['marketId']): m for m in mk or [] if m.get('sportId') == 12}
     print('tennis markets known:', {t: ' '.join(sorted({str(m.get('period')) for m in mk.values() if str(m.get('marketType')) == t})) for t in sorted({str(m.get('marketType')) for m in mk.values()})})
-    fx = fixtures('2026-10-05', '2026-10-14')
-    by = defaultdict(list)
-    for x in fx:
-        by[kind(x)].append(x)
+    fx, by, pick = picked()
     print('finished singles 5-13 October 2026:', {k: len(v) for k, v in by.items()}, '| said to have odds: %d of %d' % (sum(bool(x.get('hasOdds')) for x in fx), len(fx)))
     if not fx:
         raise SystemExit('no match listed: stopping')
-    pick = [v[i] for k in ('atp', 'wta', 'challenger', 'itf') for v in [sorted(by.get(k, []), key=lambda x: x['fixtureId'])] for i in sorted({len(v) // 3, 2 * len(v) // 3}) if v]
     seen, mkts, first, last, after = Counter(), defaultdict(Counter), defaultdict(list), defaultdict(list), Counter()
     for x in pick:
         start = datetime.fromisoformat((x.get('trueStartTime') or x['startTime']).replace('Z', '+00:00'))
@@ -163,4 +255,4 @@ def look():
 
 
 if __name__ == '__main__':
-    {'look': look}[sys.argv[1]]()
+    {'look': look, 'sharp': sharp, 'list': listing}[sys.argv[1]]()

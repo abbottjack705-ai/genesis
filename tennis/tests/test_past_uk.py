@@ -52,3 +52,27 @@ def test_the_limits_hold(fake, monkeypatch):
     monkeypatch.setattr(past_uk, '_fetch', lambda *a: (429, b'{"error": {"code": "RATE_LIMITED"}}', None))
     with pytest.raises(SystemExit, match='refused'):
         past_uk.ask('historical-odds', 'x')
+
+
+def test_the_price_on_offer_at_a_moment():
+    from datetime import datetime, timezone
+    at = lambda h, m=0: datetime(2026, 10, 6, h, m, tzinfo=timezone.utc)
+    e = [('2026-10-06T08:00:00Z', 2.0, True, None), ('2026-10-06T09:00:00Z', 1.9, True, None), ('2026-10-06T09:40:00Z', 1.9, False, None), ('2026-10-06T10:30:00Z', 1.2, True, None)]
+    assert past_uk.before(e, at(9, 30)) == (1.9, 30) and past_uk.before(e, at(8, 30)) == (2.0, 30)
+    assert past_uk.before(e, at(9, 50)) is None and past_uk.before(e, at(7)) is None               # taken down, and not yet up
+
+
+def test_sharp_and_list_run_and_a_refusal_is_not_an_empty_shelf(fake, monkeypatch, capsys):
+    calls, reply, at = fake
+    monkeypatch.setitem(reply, 'fixtures', [dict(x, trueStartTime='2026-10-06T10:20:00Z') for x in reply['fixtures']])
+    past_uk.sharp()
+    said = capsys.readouterr().out
+    assert '1.9' not in said and 'bet365 moneyline/fulltime | 6 (0) in 2 | 0 | 1410' in said, said      # 09:50 is after the cut at 09:30, so the price of the day before counts (the pretend server answers all three calls alike)
+    past_uk.listing()
+    said = capsys.readouterr().out
+    w = past_uk.windows()
+    assert len(w) == 37 and w[0][0].startswith('2026-01-01') and all(a[1] == b[0] for a, b in zip(w, w[1:])) and past_uk.counted() <= past_uk.CAP, (len(w), said)
+    assert 'true start known for 2' in said
+    monkeypatch.setattr(past_uk, '_fetch', lambda *a: (400, b'{"error": {"code": "INVALID_PARAMETER"}}', None))
+    with pytest.raises(SystemExit, match='INVALID_PARAMETER'):
+        past_uk.prices('new', ['betfair-ex', 'pinnacle'])

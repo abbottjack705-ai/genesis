@@ -123,11 +123,11 @@ def keep_start(m, s, known):
     if s is not None:
         now = m['starts'].get('pinnacle')
         if now:
-            s['sharp_start'] = feeds.when(now).isoformat(timespec='seconds')
-        elif known and not s.get('sharp_start'):                  # a desk that was already running: the start in the ledger, unless the sharp book was still quoting after it (then it had been moved)
-            seen = s.get('last', {})
-            s['sharp_start'] = s.get('start', known) if seen.get('source') == 'pinnacle' and feeds.when(seen['at']) > feeds.when(known) else known
-        m['start'] = s.get('sharp_start') or m['start']
+            s['pin_start'] = feeds.when(now).isoformat(timespec='seconds')
+        elif known and not s.get('pin_start'):                  # a desk that was already running: the start in the ledger, or the last moment the sharp book still quoted it if that was later
+            seen = s.get('last') or {}
+            s['pin_start'] = max(known, seen['at'], key=feeds.when) if seen.get('source') == 'pinnacle' else known
+        m['start'] = s.get('pin_start') or m['start']
 
 
 def in_time(write, now):
@@ -180,7 +180,7 @@ def round_once(b, people, events, say=print):
             last = st['polls'].get(src)
             caught = src == 'pinnacle' and last is not None and hours(now, feeds.when(last)) <= CAUGHT
             ahead = hours(feeds.when(m['start']), now)
-            s = st['matches'][k] = {**({'sharp_start': m['start']} if 'pinnacle' in m['starts'] else {}), 'pair': m['pair'], 'tour': m['tour'], 'a': m['a'], 'b': m['b'], 'names': m['names'], 'start': m['start'], 'first': now.isoformat(timespec='seconds'), 'open': p, 'open_source': src, 'fresh': 1. if caught else .5 if ahead > 18 else .25}
+            s = st['matches'][k] = {**({'pin_start': m['start']} if 'pinnacle' in m['starts'] else {}), 'pair': m['pair'], 'tour': m['tour'], 'a': m['a'], 'b': m['b'], 'names': m['names'], 'start': m['start'], 'first': now.isoformat(timespec='seconds'), 'open': p, 'open_source': src, 'fresh': 1. if caught else .5 if ahead > 18 else .25}
         if s is not None:
             if s.get('open_source') != 'pinnacle' and src == 'pinnacle':    # the sharp book has just joined: its first price is the one that counts
                 last = st['polls'].get('pinnacle')

@@ -313,13 +313,13 @@ def test_only_the_sharp_book_can_move_a_start_it_has_named():
     assert gone['start'] == '2026-12-30T04:00:00+00:00'                    # taken down by the sharp book: play has begun, whatever Kalshi says
     moved = {'start': 'x', 'starts': {'pinnacle': '2026-12-30T09:30:00Z'}}
     desk.keep_start(moved, s, None)
-    assert moved['start'] == s['sharp_start'] == '2026-12-30T09:30:00+00:00'
+    assert moved['start'] == s['pin_start'] == '2026-12-30T09:30:00+00:00'
     fresh, old = {'start': '2026-12-30T07:00:00+00:00', 'starts': {'kalshi': '2026-12-30T07:00:00Z'}}, {}
     desk.keep_start(fresh, old, '2026-12-30T04:00:00+00:00')                 # a desk that was already running learns it from the ledger
     assert fresh['start'] == '2026-12-30T04:00:00+00:00'
     fresh2, old2 = {'start': '2026-12-30T07:00:00+00:00', 'starts': {'kalshi': '2026-12-30T07:00:00Z'}}, {'start': '2026-12-30T05:12:00+00:00', 'last': {'source': 'pinnacle', 'at': '2026-12-30T05:00:11+00:00'}}
     desk.keep_start(fresh2, old2, '2026-12-30T04:00:00+00:00')
-    assert fresh2['start'] == '2026-12-30T05:12:00+00:00'                    # still quoted an hour after the start in the ledger: it had been moved
+    assert fresh2['start'] == '2026-12-30T05:00:11+00:00'                    # quoted an hour after the start in the ledger, now gone: begun after that quote, whatever Kalshi says
     never = {'start': 'y', 'starts': {'kalshi': 'z'}}
     desk.keep_start(never, {}, None)
     assert never['start'] == 'y'

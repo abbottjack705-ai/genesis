@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 05:04 UTC: 3243 prices read, 66 matches priced, 61 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 05:09 UTC: 3243 prices read, 64 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -36,8 +36,7 @@ No finished matches yet.
 | Wed 30 Dec 06:30 | Yashaswini Panwar v Maria Golovina | W35 Pune | 6% | 6% | **6%** | 3% |  |
 | Wed 30 Dec 06:30 | Anchisa Chanta v Ella Seidel | W35 Pune | 15% | 15% | **15%** | 16% |  |
 | Wed 30 Dec 07:00 | Florent Bax v Ryuki Matsuda | M25 Bali | 64% | 61% | **61%** | 65% |  |
-| Wed 30 Dec 07:00 | Kamilla Bartone v Sahaja Yamalapalli | W35 Pune | 33% | 8% | **7%** | 26% |  |
-| Wed 30 Dec 07:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | W35 Pune | 86% | 57% | **56%** | 80% |  |
+| Wed 30 Dec 07:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | W35 Pune | 86% | 31% | **31%** | 80% |  |
 | Wed 30 Dec 08:30 | Ruslan Serazhetdinov v Aleksander Konstantin | M15 Monastir | 66% | 69% | **69%** | 68% |  |
 | Wed 30 Dec 08:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 92% | 92% | **92%** | 83% |  |
 | Wed 30 Dec 08:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 31% | 32% | **32%** | 44% |  |
@@ -70,7 +69,8 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Amarni Banks v Aleksandra Iankovskaia | W15 Monastir | 97% | 97% | **97%** | 95% |  |
 | Wed 30 Dec 11:00 | Charlotte Pikkaart v Jiyun Oh | W15 Monastir | 40% | 40% | **40%** | 49% |  |
 | Wed 30 Dec 11:00 | Yoana Moneva v Margot Phanthala | W15 Monastir | 6% | 5% | **5%** | 2% |  |
+| Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | W15 Monastir | 64% | 59% | **60%** | 74% |  |
 
-Chances are for the first-named player. 66 matches in all.
+Chances are for the first-named player. 64 matches in all.
 
-Ledger: 268 lines, last fingerprint `3cab2cd7d7e6a0ce`.
+Ledger: 270 lines, last fingerprint `507c3ea6bd42d03b`.

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 10:56 UTC: 2548 prices read, 45 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 11:01 UTC: 2548 prices read, 32 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -34,22 +34,9 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 11:00 | Tiago Pereira v Juan Esteban Inostroza Alfaro | M25 Marrakech | 97% | 96% | **96%** | 97% |  |
-| Wed 30 Dec 11:00 | Youssef Kadiri Hassani v Ali Missoum | M25 Marrakech | 65% | 62% | **62%** | 56% |  |
-| Wed 30 Dec 11:00 | Astrid Cirotte v Gloria Levinsky | W15 Monastir | 95% | 94% | **94%** | 87% |  |
-| Wed 30 Dec 11:00 | Egor Khotchenkov v Amine Fahim | M25 Marrakech | 88% | 83% | **83%** | 64% |  |
-| Wed 30 Dec 11:00 | Kasra Rahmani v Sebastian Heinrich | M15 Monastir | 98% | 97% | **96%** | 94% |  |
-| Wed 30 Dec 11:00 | Taha Baadi v Alex Marti Pujolras | M25 Marrakech | 14% | 15% | **14%** | 13% |  |
-| Wed 30 Dec 11:00 | Jiangxue Han v Ela Plosnik | W15 Monastir | 87% | 86% | **86%** | 79% |  |
-| Wed 30 Dec 11:00 | Ke Ren v Mirjana Jovanovic | W15 Monastir | 62% | 58% | **59%** | 61% |  |
-| Wed 30 Dec 11:00 | Amarni Banks v Aleksandra Iankovskaia | W15 Monastir | 97% | 97% | **97%** | 95% |  |
-| Wed 30 Dec 11:00 | Maria Sholokhova v Nehir Dogan | W15 Monastir | 97% | 95% | **95%** | 98% |  |
-| Wed 30 Dec 11:00 | Mia Wainwright v Abigeyle Bhopal | W15 Monastir | 64% | 55% | **56%** | 74% |  |
-| Wed 30 Dec 11:00 | Vaal Urankar v Sam Olszakowski | M15 Monastir | 26% | 27% | **26%** | 34% |  |
-| Wed 30 Dec 11:00 | Kylian Collignon v Ivan Dorokhov | M15 Monastir | 86% | 85% | **86%** | 88% |  |
-| Wed 30 Dec 11:00 | Alexia-Shara Iancu v Eva Zabolotnaia | W15 Monastir | 28% | 33% | **33%** | 44% |  |
 | Wed 30 Dec 12:20 | Peter Alam v Cedric Stanke | UTR PTT Arnhem Men 01 | 67% | 69% | **69%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 15:00 | Shachf Lieberman v Emily Morgan | UTR Boca Raton W01 | 69% | 69% | **69%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 15:00 | Monika Wojcik v Lucia Donnelly | UTR Boca Raton W01 | 60% | 55% | **55%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 15:00 | Taly Licht v Noelle Dai | UTR Boca Raton W01 | 77% | 77% | **77%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 16:30 | Alexander Zverev v Carlos Alcaraz | Exhibition Six Kings Slam | 29% | 29% | **29%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 17:00 | Calvin Hemery v Amine Jamji | M25 Marrakech | 91% | 92% | **92%** | 91% |  |
@@ -74,7 +61,12 @@ No finished matches yet.
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 60% | **61%** | 60% |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 44% | **43%** | 47% |  |
 | Sat 02 Jan 06:30 | Maria Sakkari v Linda Noskova | United Cup - Australia | 34% | 33% | **33%** | 26% |  |
+| Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 35% |  |
+| Sat 02 Jan 11:00 | Alexander Shevchenko v Ben Shelton | United Cup - Australia | 13% | 13% | **13%** | 15% |  |
+| Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 40% | **39%** | 36% |  |
+| Sun 03 Jan 01:00 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 93% |  |
+| Sun 03 Jan 02:00 | Yannick Hanfmann v Jerome Kym | United Cup - Australia | 46% | 45% | **44%** | 39% |  |
 
-Chances are for the first-named player. 45 matches in all.
+Chances are for the first-named player. 32 matches in all.
 
-Ledger: 406 lines, last fingerprint `c25a427dff3cf2d7`.
+Ledger: 422 lines, last fingerprint `293e1672730208b7`.

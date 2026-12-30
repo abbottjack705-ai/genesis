@@ -342,3 +342,12 @@ def test_markets_that_failed_the_backtest_are_watched_not_bet():
         assert got['smarkets']['why'] != 'FAILED_THE_BACKTEST'
     c = price.Book(.5, .70, .07).chance(('set1total', 'over', 9.5))[0]
     assert decide.judge(quote('polymarket', ('set1total', 'over', 9.5), 1.10 / c), facts(**far))['why'] != 'FAILED_THE_BACKTEST'
+
+
+def test_our_own_view_of_the_winner_is_not_bet_where_it_failed():
+    see = lambda v, **k: decide.judge(quote(v, ('win', 1), 2.0), facts(exact={}, **k))
+    ours = dict(now=.45, final=.53, fresh=.1, source='pinnacle')
+    assert see('polymarket', **ours)['rule'] == 'MODEL' and see('polymarket', **ours)['why'] == 'FAILED_THE_BACKTEST'
+    assert see('smarkets', **ours)['why'] != 'FAILED_THE_BACKTEST'
+    gap = see('polymarket', **dict(ours, now=.53))
+    assert gap['rule'] == 'GAP' and gap['why'] != 'FAILED_THE_BACKTEST'

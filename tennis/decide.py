@@ -18,6 +18,7 @@ NO_VIEW = {'itf'}                                              # the exam: our o
 NOT_BET = {'nil', 'odd'}                                       # 6-0 sets are said too steeply and odd/even is a coin: priced, shown, never bet
 # watched, not bet: markets that failed the backtest on that venue's own past prices (BACKTEST_RULES.md, 30 December 2026). Only bets resting on our table; the sharp book quoting the very same line is another matter
 WATCH = {'polymarket': {'set', 'total', 'hcap', 'sets', 'sethcap', 'score'}}
+WATCH_WIN = {'polymarket'}                                     # our own view of the winner (OPEN, MODEL) lost there too; GAP is judged by GAP_RULES.md
 L = lambda p: math.log(min(max(p, .002), .998) / (1 - min(max(p, .002), .998)))
 S = lambda x: 1 / (1 + math.exp(-x))
 
@@ -66,7 +67,7 @@ def judge(q, m):
            'KIND_NOT_BET' if bet[0] in NOT_BET or sick else
            'BEST_OF_FIVE_NOT_TESTED' if m['best_of'] == 5 and not win else
            'LINE_NOT_TESTED' if how == 'table' and m.get('mended') and not mend.tested(bet) else
-           'FAILED_THE_BACKTEST' if how == 'table' and bet[0] in WATCH.get(q['venue'], ()) else
+           'FAILED_THE_BACKTEST' if (how == 'table' and bet[0] in WATCH.get(q['venue'], ())) or (win and rule != 'GAP' and q['venue'] in WATCH_WIN) else
            'PRICE_TOO_GOOD' if max(e_mk, e_us) > TOO_GOOD else
            'TOO_FAR_FROM_MARKET' if abs(us - mk) > FAR and not m['reason'] else
            'NO_SHARP_PRICE' if m['source'] != 'pinnacle' and how == 'table' else

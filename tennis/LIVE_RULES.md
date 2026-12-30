@@ -40,3 +40,5 @@ at the bottom with a date and never applied to bets already written.
   market for first set winner, total games, games handicap, total sets and set handicap (exact score is the same thing said differently). As `BACKTEST_RULES.md` said beforehand, those are
   now watched on Polymarket, not bet (`FAILED_THE_BACKTEST`), unless the sharp book quotes the very same line. First-set games stay on paper: the forecast beat the venue in both periods,
   the money is unproved. Smarkets has no public past prices, so nothing is known there; Kalshi's are still being collected.
+- **30 December 2026, 05:43 UTC, before any bet had settled.** The match winner was scored on Polymarket's past prices: our own view (rules OPEN and MODEL) did worse than its price, so there it is watched, not bet.
+  GAP is "not proved on the past" on Polymarket and stays on paper; Kalshi's result decides the rest.

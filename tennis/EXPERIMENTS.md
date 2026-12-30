@@ -131,3 +131,21 @@ asking for 0, 2, 4, 6, 8 or 10%, and splits by age of price, level, tour, month,
 
 **What it means.** Being a better forecast than our own engine is not being better than the market. Apart from first-set games, Polymarket's prices for these markets were as good as ours
 or better, and betting them would have lost. The small profits of the open period did not come back.
+
+**The match winner on Polymarket, 26,377 matches** (15,035 before 1 September, 11,342 after; scored once; settled like Polymarket on 15,586 of 15,592 open matches). Log loss:
+
+| | Before 1 September | **From 1 September** |
+|---|---|---|
+| Polymarket, last trade before the start | 0.56185 | **0.54769** |
+| Pinnacle's first price | 0.56184 | 0.55025 |
+| Ours, from Pinnacle's first price | 0.56111 | 0.54962 |
+| Pinnacle's last price | 0.55989 | 0.54772 |
+| Ours, no prices | 0.57256 | 0.56133 |
+| Ours from first minus Polymarket | -0.0007 [-0.0034, +0.0015] | **+0.0019 [+0.0001, +0.0035]: worse** |
+| Our bets, 2% to 15% value | -0.1% on 4,133 | **-3.1% on 2,315, 99% range [-7.6, +2.0]** |
+| GAP, G1: Pinnacle's last price against a trade under 30 minutes old | +1.3% on 716 [-3.8, +6.7] | **-1.4% on 244 [-10.1, +6.4]** |
+| GAP, G2: Pinnacle's last minus Polymarket | -0.0002 | **+0.0001 [-0.0014, +0.0017]** |
+| GAP, G3: Pinnacle hardly moved | +4.1% on 342 | **-10.2% on 148 [-19.8, +0.2]** |
+
+**K, M and C all fail: on Polymarket our own view of the winner is watched, not bet. GAP: not proved.** Polymarket's last trade is as good a forecast as Pinnacle's last price, so a gap between the two says little about
+which is right. By level only ITF paid in both periods, and nearly all of that where Pinnacle's price moved: probably the later price knowing more. One test of it on Kalshi is written in `GAP_RULES.md`.

@@ -54,3 +54,8 @@ None of the three is read any more. What their published terms say:
 
 This repository is public and the ledger goes into it, so a bet at any of them would have published its price. If one is ever switched on, its prices must stay out of here.
 The averages in `EXPERIMENTS.md` were made before the stop. No single price from these firms is in this repository.
+
+## A source that may do instead: OddsPapi (terms read 30 December 2026, nothing downloaded; needs the owner's yes)
+- Free plan: 250 requests a month. Past prices since January 2026 "are free and never use your request quota", finished matches only, up to three bookmakers a call, at least 3 seconds between calls. Each price change comes with its time. Its guide names backtests as a use.
+- Terms, section 3: no reselling, repackaging or redistributing the data as a product. Section 4: the key is personal. Nothing said about storing. So: replies stay on the owner's computer, only our own results go in here.
+- Lists 133 bookmakers for tennis, bet365 among them; Ladbrokes, Unibet and William Hill were not in the part of the list shown. Markets listed: winner, total sets, set handicap, exact score. Total games, games handicap and first-set games were not listed. To be checked with a few calls before anything is planned on it.

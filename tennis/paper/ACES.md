@@ -55,7 +55,7 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 12:30 | Essa Qabazard | Kasra Rahmani | 1.1 | 10.50 | - | - | - | - | 49.65 | - | - |
 | Thu 31 Dec 12:30 | Kasra Rahmani | Essa Qabazard | 2.5 | 2.44 | 6.80 | 22.77 | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Giovanni Ciocca | Sam Olszakowski | 1.6 | 4.90 | 23.50 | - | - | - | 20.44 | - | - |
-| Thu 31 Dec 12:30 | Sam Olszakowski | Giovanni Ciocca | 2.8 | 2.07 | 5.00 | 14.93 | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Sam Olszakowski | Giovanni Ciocca | 2.8 | 2.07 | 5.01 | 14.93 | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Jialin Tian | Ma RuoXi | 1.2 | 6.16 | 33.36 | - | - | - | - | - | - |
 | Thu 31 Dec 12:30 | Ma RuoXi | Jialin Tian | 0.3 | - | - | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Aya El Sayed | Mia Wainwright | 1.4 | 5.00 | 23.41 | - | - | - | - | - | - |
@@ -70,8 +70,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 13:00 | Alexandre Aubriot | Ryan Nijboer | 2.4 | 2.47 | 6.91 | 23.41 | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.05 | 4.90 | 14.21 | - | - | 15.61 | - | - |
 | Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.87 | 15.32 | - | - | - |  |  |  |
-| Thu 31 Dec 14:00 | Alex Marti Pujolras | Karim Bennani | 1.9 | 3.63 | 13.91 | - | - | - | - | - | - |
-| Thu 31 Dec 14:00 | Karim Bennani | Alex Marti Pujolras | 1.0 | 11.49 | - | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Alex Marti Pujolras | Karim Bennani | 1.9 | 3.63 | 13.90 | - | - | - | - | - | - |
+| Thu 31 Dec 14:00 | Karim Bennani | Alex Marti Pujolras | 1.0 | 11.56 | - | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Kirill Kivattsev | Sean Cuenin | 3.0 | 1.95 | 4.48 | 12.49 | - | - | 13.48 | - | - |
 | Thu 31 Dec 14:00 | Sean Cuenin | Kirill Kivattsev | 1.9 | 3.65 | 13.85 | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Sandro Kopp | Egor Khotchenkov | 2.0 | 3.23 | 11.26 | 46.52 | - | - | 47.98 | - | - |
@@ -80,8 +80,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 15:00 | Ryotaro Taguchi | Manas Dhamne | 2.1 | 3.05 | 10.16 | 41.73 | - | - |  |  |  |
 | Thu 31 Dec 15:00 | Ryuki Matsuda | Gunawan Trismuwantara | 1.8 | 3.92 | 15.69 | - | - | - | 16.40 | - | - |
 | Thu 31 Dec 15:00 | Gunawan Trismuwantara | Ryuki Matsuda | 2.8 | 2.08 | 5.06 | 14.90 | - | - |  |  |  |
-| Thu 31 Dec 15:00 | Yassine Dlimi | Tiago Pereira | 3.4 | 1.69 | 3.41 | 8.40 | 45.92 | - | 11.90 | - | - |
-| Thu 31 Dec 15:00 | Tiago Pereira | Yassine Dlimi | 1.6 | 4.65 | 21.47 | - | - | - |  |  |  |
+| Thu 31 Dec 15:00 | Yassine Dlimi | Tiago Pereira | 3.4 | 1.71 | 3.47 | 8.62 | 47.74 | - | 12.19 | - | - |
+| Thu 31 Dec 15:00 | Tiago Pereira | Yassine Dlimi | 1.6 | 4.67 | 21.59 | - | - | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.06 | 8.90 | - | 1.86 | 5.02 | 16.90 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.1 | 1.25 | 1.85 | 3.25 | 9.85 | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.61 | 13.57 | - | - | - | 15.74 | - | - |

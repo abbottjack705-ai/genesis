@@ -16,6 +16,8 @@ GROUP = {'smarkets': 'uk', 'pinnacle': 'pinnacle', 'kalshi': 'us', 'polymarket':
 FAMILY = lambda bet: 'winner' if bet[0] in ('win', 'set', 'sets', 'sethcap', 'score') else 'games'
 NO_VIEW = {'itf'}                                              # the exam: our own bets at ITF level did 2.7% worse than the last price, whole range below zero
 NOT_BET = {'nil', 'odd'}                                       # 6-0 sets are said too steeply and odd/even is a coin: priced, shown, never bet
+# watched, not bet: markets that failed the backtest on that venue's own past prices (BACKTEST_RULES.md, 30 December 2026). Only bets resting on our table; the sharp book quoting the very same line is another matter
+WATCH = {'polymarket': {'set', 'total', 'hcap', 'sets', 'sethcap', 'score'}}
 L = lambda p: math.log(min(max(p, .002), .998) / (1 - min(max(p, .002), .998)))
 S = lambda x: 1 / (1 + math.exp(-x))
 
@@ -64,6 +66,7 @@ def judge(q, m):
            'KIND_NOT_BET' if bet[0] in NOT_BET or sick else
            'BEST_OF_FIVE_NOT_TESTED' if m['best_of'] == 5 and not win else
            'LINE_NOT_TESTED' if how == 'table' and m.get('mended') and not mend.tested(bet) else
+           'FAILED_THE_BACKTEST' if how == 'table' and bet[0] in WATCH.get(q['venue'], ()) else
            'PRICE_TOO_GOOD' if max(e_mk, e_us) > TOO_GOOD else
            'TOO_FAR_FROM_MARKET' if abs(us - mk) > FAR and not m['reason'] else
            'NO_SHARP_PRICE' if m['source'] != 'pinnacle' and how == 'table' else

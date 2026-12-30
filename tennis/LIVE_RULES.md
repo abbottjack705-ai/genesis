@@ -34,5 +34,9 @@ at the bottom with a date and never applied to bets already written.
   forecast, so live results judge between the two. Aces: fair odds on `paper/ACES.md`, never a bet, because no source here shows a price.
 - **Same time, two faults mended.** (1) The sharp book takes a match down when play begins; the desk then believed Kalshi's start, sometimes hours
   late, and wrote forecasts from prices in play. A start named by the sharp book can now be changed only by the sharp book. (2) A slow round could write
-  a line seconds after a start (forecasts 243 and 244, 8 seconds). Nothing is written now once a match may have started, nor a bet on a price more than three
+  a line seconds after a start (forecasts 243, 244 and 261, up to half a minute; no bet). Nothing is written now once a match may have started, nor a bet on a price more than three
   minutes old. The old lines stay in the ledger; forecasts written after a start are never scored.
+- **30 December 2026, 05:10 UTC, before any bet had settled. What failed the backtest is no longer bet there.** On Polymarket's own past prices our table did not beat the
+  market for first set winner, total games, games handicap, total sets and set handicap (exact score is the same thing said differently). As `BACKTEST_RULES.md` said beforehand, those are
+  now watched on Polymarket, not bet (`FAILED_THE_BACKTEST`), unless the sharp book quotes the very same line. First-set games stay on paper: the forecast beat the venue in both periods,
+  the money is unproved. Smarkets has no public past prices, so nothing is known there; Kalshi's are still being collected.

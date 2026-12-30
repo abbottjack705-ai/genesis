@@ -130,7 +130,7 @@ def test_the_real_ledger_is_whole():
     starts = {}
     for r in book:
         if r['kind'] in ('forecast', 'bet'):
-            assert feeds.when(r['at']) < feeds.when(r['start']) or (r['kind'] == 'forecast' and r['n'] in (243, 244)), 'written after the start'      # those two, 8 seconds late, are why desk.in_time() exists
+            assert feeds.when(r['at']) < feeds.when(r['start']) or (r['kind'] == 'forecast' and r['at'] < '2026-12-30T05:06'), 'written after the start'      # a few forecasts, seconds late, before desk.in_time() went onto the PC; never scored
             starts[r['match']] = r['start']
         if r['kind'] == 'bet':
             assert r['stake'] == 1 and r['odds'] <= r['shown'] + 1e-6 and r['receipt']
@@ -331,3 +331,14 @@ def test_sets_and_games_are_scored_from_the_ledger():
     late = dict(row, at='2026-12-30T04:30:00+00:00', source='kalshi', says=[[['set', 1, 1], .99, .99]])
     z = proof.others(proof.gather([row, late, {'kind': 'result', 'match': 'x', 'status': 'done', 'winner': 1, 'bets': [], 'sets': [[6, 4], [6, 4]]}]))
     assert z['set'][0][0] == pytest.approx(-math.log(.6)) and z['total'][0][3] is False and z['hcap'][0][3] is False and z['set1total'][0][1] == pytest.approx(-math.log(.5))
+
+
+def test_markets_that_failed_the_backtest_are_watched_not_bet():
+    far = dict(market=price.Book(.5, .70, .07), ours=price.Book(.5, .70, .07), exact={}, now=.5, final=.5)
+    for bet in (('total', 'over', 22.5), ('set', 1, 1), ('sets', 'over', 2.5)):
+        c = price.Book(.5, .70, .07).chance(bet)[0]
+        got = {v: decide.judge(quote(v, bet, 1.10 / c), facts(**far)) for v in ('polymarket', 'smarkets')}
+        assert got['polymarket']['why'] == 'FAILED_THE_BACKTEST' and got['polymarket']['decision'] == 'PASS', got
+        assert got['smarkets']['why'] != 'FAILED_THE_BACKTEST'
+    c = price.Book(.5, .70, .07).chance(('set1total', 'over', 9.5))[0]
+    assert decide.judge(quote('polymarket', ('set1total', 'over', 9.5), 1.10 / c), facts(**far))['why'] != 'FAILED_THE_BACKTEST'

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 04:48 UTC: 3321 prices read, 71 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 04:54 UTC: 3317 prices read, 70 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -41,7 +41,7 @@ No finished matches yet.
 | Wed 30 Dec 06:30 | Yashaswini Panwar v Maria Golovina | W35 Pune | 6% | 6% | **6%** | 3% |  |
 | Wed 30 Dec 06:30 | Shrivalli Rashmikaa Bhamidipaty v Vaidehee Chaudhari | W35 Pune | 63% | 65% | **65%** | 62% |  |
 | Wed 30 Dec 07:00 | Kamilla Bartone v Sahaja Yamalapalli | W35 Pune | 33% | 4% | **4%** | 26% |  |
-| Wed 30 Dec 07:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | W35 Pune | 86% | 62% | **62%** | 80% |  |
+| Wed 30 Dec 07:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | W35 Pune | 86% | 73% | **72%** | 80% |  |
 | Wed 30 Dec 08:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 31% | 32% | **32%** | 44% |  |
 | Wed 30 Dec 08:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 92% | 92% | **92%** | 83% |  |
 | Wed 30 Dec 08:30 | Nicolas Robert v Hugo Maurice | M15 Monastir | 84% | 83% | **83%** | 79% |  |
@@ -61,7 +61,7 @@ No finished matches yet.
 | Wed 30 Dec 10:30 | Adrian Andreev v Federico Guarducci | M25 Marrakech | 98% | 98% | **98%** | 99% |  |
 | Wed 30 Dec 10:30 | Ryan Nijboer v Bruno Pujol Navarro | M25 Marrakech | 80% | 80% | **80%** | 84% |  |
 | Wed 30 Dec 10:30 | Karim Bennani v Abdelaziz Guennouni | M25 Marrakech | 97% | 97% | **97%** | 98% |  |
-| Wed 30 Dec 10:30 | David Eichenseher v Cas De Ruiter | UTR PTT Arnhem Men 01 | 76% | 76% | **76%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 10:30 | Lea Fojcik v Laurie Barendse | UTR PTT Arnhem Women 01 | 45% | 45% | **45%** | - | price only: not a match our data can judge |
 | Wed 30 Dec 11:00 | Kylian Collignon v Ivan Dorokhov | M15 Monastir | 86% | 85% | **87%** | 88% |  |
 | Wed 30 Dec 11:00 | Ma Ruoxi v Polina Skopintseva | W15 Monastir | 89% | 89% | **89%** | 80% |  |
 | Wed 30 Dec 11:00 | Alexia-Shara Iancu v Eva Zabolotnaia | W15 Monastir | 28% | 28% | **28%** | 44% |  |
@@ -71,6 +71,6 @@ No finished matches yet.
 | Wed 30 Dec 11:00 | Yoana Moneva v Margot Phanthala | W15 Monastir | 6% | 5% | **5%** | 2% |  |
 | Wed 30 Dec 11:00 | Charlotte Pikkaart v Jiyun Oh | W15 Monastir | 40% | 40% | **40%** | 49% |  |
 
-Chances are for the first-named player. 71 matches in all.
+Chances are for the first-named player. 70 matches in all.
 
-Ledger: 258 lines, last fingerprint `ab58ec3c6e937071`.
+Ledger: 260 lines, last fingerprint `0aca827307bf6a0e`.

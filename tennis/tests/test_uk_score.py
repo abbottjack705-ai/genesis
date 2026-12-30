@@ -12,6 +12,7 @@ def test_prices_at_a_moment():
     assert np.allclose(u.standing(e, [700, 600, 101, 100, 41, 40, 21, 20, 0]), [np.nan, 2, 2, 1.9, 1.9, np.nan, np.nan, 1.8, 1.8], equal_nan=True)
     assert u.last_standing(e) == 1.8 and u.last_standing([[600., 2.0], [300., None]]) != u.last_standing([[600., 2.0], [30., None]]) == 2.
     assert abs(float(u.fair(1.5, 2.7)) - price.fair(1.5, 2.7)) < 1e-6
+    assert (u.age(e, 30), u.age(e, 500), u.age(e, 20)) == (10., 100., 0.) and np.isnan(u.age(e, 700))
     for b in (('win', 1), ('set', 1, 2), ('hcap', 1, -3.5), ('total', 'over', 21.5), ('ace', 1, 'over', 4.5), ('aces', 'under', 9.5)):
         assert u.other(u.other(b)) == b and u.turned(u.turned(b)) == b
     r = ([(6, 4), (3, 6), (6, 2)], 1, 7., 2.)                                  # side 1 won 15 games to 12
@@ -50,7 +51,7 @@ def test_the_answer_on_a_known_world(gift, monkeypatch):
     u.score(said, A, B, C, K, text.append)
     text = '\n'.join(text)
     if gift:
-        assert (b.before == 890).all() and np.allclose(b.close, gift, atol=.03) and 'B1 worth against Pinnacle at the start: +1' in text and 'on 900: HOLDS' in text
+        assert (b.before == 890).all() and np.allclose(b.close, gift, atol=.03) and 'B1 worth against Pinnacle at the start: +1' in text and 'on 900: HOLDS' in text and 'B3 the same for prices the firm had set in the last 60 minutes: +1' in text
     else:
         assert 'TEST B' in text and '0 bets: not enough' in text
     assert 'first set winner' in text and 'A1 HOLDS' not in text

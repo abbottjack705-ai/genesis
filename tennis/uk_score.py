@@ -15,6 +15,7 @@ import price
 from model import L, S, boot
 
 UK, AT, LOOKS = ('bet365', 'unibet'), 30, np.arange(1440, 9, -10)        # the two firms of the marks; the moment; the looks of test B, minutes before the start
+FRESH = 60
 NEED_B, NEED_C, TOP, ODDS = {'win': .02}, {'win': .03}, .15, (1.2, 5.)   # .03 and .04 on everything else
 FAMS = ('win', 'set', 'total', 'hcap', 'set1total')
 NAMES = {'win': 'match winner', 'set': 'first set winner', 'total': 'total games', 'hcap': 'games handicap', 'set1total': 'first-set games', 'ace': "one player's aces", 'aces': "the match's aces"}
@@ -39,6 +40,11 @@ def standing(entries, minutes):
     i = np.searchsorted(t, -np.asarray(minutes, float), side='right') - 1
     p = np.array([np.nan if e[1] is None or e[1] <= 1 else e[1] for e in entries])
     return np.where(i >= 0, p[np.maximum(i, 0)], np.nan)
+
+
+def age(entries, minute):
+    """Minutes since the price standing at this moment was set"""
+    return min((e[0] for e in entries if e[0] >= minute), default=np.nan) - minute
 
 
 def last_standing(entries, within=60):
@@ -176,7 +182,17 @@ def work(said, rows, uk=UK):
         for f in uk:
             n['with ' + f] += f in firms
         point = lambda firm, bet: float(standing(firms[firm][bet], [AT])[0]) if bet in firms.get(firm, ()) else np.nan
-        two = lambda firm, bet: float(fair(point(firm, bet), point(firm, other(bet))))
+        kept = {}
+        def two(firm, bet, look=None):
+            """the fair chance at the moment, or at every look of test B; both sides of a line are worked out once"""
+            k = firm, bet, look
+            if k not in kept:
+                o = other(bet)
+                a, b = (standing(firms[firm][z], LOOKS) if z in firms.get(firm, ()) else np.full(len(LOOKS), np.nan) for z in (bet, o)) if look else (point(firm, bet), point(firm, o))
+                p = fair(a, b) if np.isfinite(a + b).any() else a + b
+                kept[k] = p if look else float(p)
+                kept[firm, o, look] = 1 - kept[k]
+            return kept[k]
         now = two('pinnacle', ('win', 1))
         row = us.at(i, now) if np.isfinite(now) else None
         n['Pinnacle winner price at the moment'] += np.isfinite(now)
@@ -203,7 +219,7 @@ def work(said, rows, uk=UK):
                             v = p * o - 1
                             if ODDS[0] <= o <= ODDS[1] and NEED_C.get(fam, .04) <= v <= TOP and v > best.get(who, (-1,))[0]:
                                 best[who] = (v, b, o, p, firm, sharp.get(b, np.nan))
-            C += [dict(meta, fam=fam, who=who, value=v, bet=b, odds=o, ours=p, firm=f, sharp=s) for who, (v, b, o, p, f, s) in best.items()]
+            C += [dict(meta, fam=fam, who=who, value=v, bet=b, odds=o, ours=p, firm=f, sharp=s, age=age(firms[f][b], AT)) for who, (v, b, o, p, f, s) in best.items()]
         hit = {}                                                  # test B
         for b in pin:
             if b[0] not in FAMS or b[0] == 'set' and b[1] != 1 or other(b) not in pin or price.quarter(b):
@@ -211,7 +227,7 @@ def work(said, rows, uk=UK):
             here = [f for f in uk if b in firms.get(f, ())]
             if not here:
                 continue
-            q = fair(standing(pin[b], LOOKS), standing(pin[other(b)], LOOKS))
+            q = two('pinnacle', b, 'looks')
             for f in here:
                 o = standing(firms[f][b], LOOKS)
                 v = q * o - 1
@@ -224,7 +240,7 @@ def work(said, rows, uk=UK):
                     for who in (f, 'both'):
                         g = (who, 'winner' if b[0] in ('win', 'set') else 'games')
                         if g not in hit or (j, -v[j]) < hit[g][0]:
-                            hit[g] = ((j, -v[j]), dict(meta, who=who, kind=g[1], fam=b[0], bet=b, odds=float(o[j]), fair=float(q[j]), value=float(v[j]), before=int(LOOKS[j]), firm=f, close=close * float(o[j]) - 1))
+                            hit[g] = ((j, -v[j]), dict(meta, who=who, kind=g[1], fam=b[0], bet=b, odds=float(o[j]), fair=float(q[j]), value=float(v[j]), before=int(LOOKS[j]), age=age(firms[f][b], LOOKS[j]), firm=f, close=close * float(o[j]) - 1))
         B += [h[1] for h in hit.values()]
     return n, *(pd.DataFrame(x) for x in (A, B, C, K))
 
@@ -302,6 +318,9 @@ def score(said, A, B, C, K, say):
         b1, b2 = boot(c.close, c.week, 4000), wide(ret(d), d.week, .95)
         say('  B1 worth against Pinnacle at the start: %+.1f%% [%+.1f %+.1f] on %d: %s' % (*(100 * z for z in b1), len(c), 'HOLDS' if b1[1] > 0 else 'CLEARLY WRONG WAY' if b1[2] < 0 else 'fails'))
         say('  B2 money: %s: %s' % (line(d), 'not enough' if len(d) < 150 else 'HOLDS' if b2[1] > 0 else 'CLEARLY WRONG WAY' if b2[2] < 0 else 'fails'))
+        z = c[c.age <= FRESH]
+        b3 = boot(z.close, z.week, 4000) if len(z) >= 60 else None
+        say('  B3 the same for prices the firm had set in the last %d minutes: %s' % (FRESH, '%+.1f%% [%+.1f %+.1f] on %d: %s; money: %s' % (*(100 * q for q in b3), len(z), 'HOLDS' if b3[1] > 0 else 'fails', line(z)) if b3 else '%d bets: not enough' % len(z)))
         say('  taken in the middle %.1f hours before the start, at a value of %+.1f%%' % (d.before.median() / 60, 100 * d.value.median()))
         for n, z in [('at ' + f, B[B.who == f]) for f in UK] + [(NAMES[f], d[d.fam == f]) for f in FAMS] + [(g, d[d.grp == g]) for g in ('main', 'Challenger', 'ITF')]:
             if len(z) >= 20:
@@ -326,7 +345,7 @@ def score(said, A, B, C, K, say):
             continue
         m, half = wide(ret(z), z.week, .99), [ret(z[q]).mean() if q.any() else np.nan for q in (z.when < '2026-07-01', z.when >= '2026-07-01')]
         say('  %-18s C2 %s (99%% range): %s | C3 halves %+.1f%% %+.1f%%: %s' % ('', line(z, .99), 'not enough' if len(z) < 150 else 'HOLDS' if m[1] > 0 else 'fails', *(100 * h for h in half), 'HOLDS' if min(half) > 0 else 'fails'))
-        for n, q in [('at ' + f, d[d.who == f]) for f in UK] + [('value 8% or more', z[z.value >= .08])] + [(g, z[z.grp == g]) for g in ('main', 'Challenger', 'ITF')]:
+        for n, q in [('at ' + f, d[d.who == f]) for f in UK] + [('value 8% or more', z[z.value >= .08]), ('set in last %d min' % FRESH, z[z.age <= FRESH])] + [(g, z[z.grp == g]) for g in ('main', 'Challenger', 'ITF')]:
             if len(q) >= 20:
                 say('     information, %-18s %s' % (n, line(q)))
         s = z[np.isfinite(z.sharp.astype(float))]
@@ -348,6 +367,10 @@ def main(what):
     say('test A lines: %s\ntest B bets, both firms: %s\ntest C lines: %s\ntest C bets, both firms: %s' % (c(A, 'fam'), c(B[B.who == 'both'], 'fam') if len(B) else {}, c(K, 'fam', 'firm'), c(C[C.who == 'both'], 'fam') if len(C) else {}))
     up = [p for i, firms in rows for p in [sorted((b[2], q) for b, e in firms.get('pinnacle', {}).items() if b[0] == 'hcap' and b[1] == 1 and ('hcap', 2, -b[2]) in firms['pinnacle'] for q in [float(fair(standing(e, [AT])[0], standing(firms['pinnacle'][('hcap', 2, -b[2])], [AT])[0]))] if np.isfinite(q))] if len(p) > 1]
     say('handicaps are read the right way round if side 1 is likelier to cover the larger line at Pinnacle: %d of %d matches' % (sum(p[-1][1] > p[0][1] for p in up), len(up)))
+    for t, d in (('B', B), ('C', C)):
+        if len(d):
+            d = d[d.who == 'both']
+            say('test %s: middle age of the price taken %.0f minutes; set in the last %d minutes: %d of %d bets' % (t, d.age.median(), FRESH, (d.age <= FRESH).sum(), len(d)))
     if len(A):
         say('how far ours is from Pinnacle, middle distance in points: %s' % {f: round(100 * float((d.ours - d.theirs).abs().median()), 1) for f, d in A.groupby('fam')})
     if what == 'score':

@@ -22,7 +22,7 @@ STORE = data.STORE / 'oddspapi'
 BASE = 'https://api.oddspapi.io/v4/'
 CAP, LEAVE = 50, 60                                             # the owner's limit on counted requests; and stop when the month has fewer than this left for his other projects
 FREE = ('historical-odds', 'account')                           # the provider does not count these
-WAIT = {'historical-odds': 3.4, 'fixtures': 2.2}
+WAIT = {'historical-odds': 3.8, 'fixtures': 2.2}
 MAX_BYTES = 80_000_000
 FIRMS = ['bet365', 'ladbrokes', 'coral', 'unibet', 'unibet.uk', 'williamhill', 'paddypower', 'skybet', 'betfred', 'betvictor', 'betway', 'smarkets', 'matchbook', 'pinnacle']       # not betfair-ex: it can only be asked for alone, one outcome at a time
 
@@ -335,7 +335,6 @@ def fetch(which, minutes, want=WANT):
             break
         if shutil.disk_usage(at).free < ROOM:
             raise SystemExit('less than %.0f GB free on the disk: stopping; %d in' % (ROOM / 1e9, done))
-        t = time.time()
         st, raw, bad = _fetch('historical-odds', {'fixtureId': x['fixtureId'], 'bookmakers': ','.join(firms)}, _key())
         if st in (401, 402, 403, 429):
             raise SystemExit('refused (%d %s): stopping, not trying again; %d in' % (st, raw[:160].decode('utf-8', 'replace').replace(_key(), 'REMOVED'), done))
@@ -353,7 +352,7 @@ def fetch(which, minutes, want=WANT):
         done, new = done + 1, new + 1
         if new % 100 == 0:
             print('%s  %d of %d in' % (datetime.now(timezone.utc).strftime('%H:%M'), done, len(todo)), flush=True)
-        time.sleep(max(0, WAIT['historical-odds'] - (time.time() - t)))
+        time.sleep(WAIT['historical-odds'])                          # counted from the end of a reply: from its start was refused once as too quick
     print('call %s: %d of %d in, %d new; %.0f MB on the disk' % (which, done, len(todo), new, sum(f.stat().st_size for f in at.glob('*.gz')) / 1e6))
 
 

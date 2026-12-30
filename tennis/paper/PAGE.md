@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 23:42 UTC: 2646 prices read, 57 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Wed 30 Dec 23:48 UTC: 2647 prices read, 56 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,7 +31,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.882 (0 of 41) | 0.897 (0 of 21) |
+| match winner | 0.889 (1 of 41) | 0.904 (1 of 21) |
 | set winner | 0.904 (0 of 36) | 0.907 (0 of 18) |
 | total games | 0.905 (0 of 10) | 0.904 (0 of 6) |
 | games handicap | 0.903 (0 of 10) | 0.901 (0 of 6) |
@@ -54,7 +54,7 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Thu 31 Dec 00:00 | Junri Namigata v Mua Shigeta | UTR PTT Saitama Women 01 | 84% | 90% | **90%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 00:00 | Junri Namigata v Mua Shigeta | UTR PTT Saitama Women 01 | 84% | 91% | **91%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 01:30 | Aziz Dougaz v Alexander Chang | M15 Bali | 80% | 76% | **79%** | 84% |  |
 | Thu 31 Dec 01:30 | Ryuki Matsuda v Gunawan Trismuwantara | M15 Bali | 84% | 85% | **83%** | 75% |  |
 | Thu 31 Dec 01:30 | Muhamad Rifqi Fitriadi v Riku Takahata | M15 Bali | 89% | 88% | **88%** | 87% |  |
@@ -72,7 +72,6 @@ No finished matches yet.
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty v Parthsarthi Arun Mundhe | W35 Pune | 90% | 91% | **89%** | 75% |  |
 | Thu 31 Dec 05:00 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 71% | **68%** | 57% |  |
 | Thu 31 Dec 05:00 | Sandeepti Singh Rao v Victoria Milovanova | W35 Pune | 7% | 8% | **9%** | 13% |  |
-| Thu 31 Dec 08:00 | Cedric Stanke v Philipp Bosse | UTR PTT Arnhem Men 01 | 40% | 36% | **36%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 08:30 | Hazem Naw v Facundo Grasso | M15 Monastir | 89% | 90% | **90%** | 90% |  |
 | Thu 31 Dec 08:30 | Amir Omarkhanov v Ivan Dorokhov | M15 Monastir | 98% | 98% | **98%** | 86% |  |
 | Thu 31 Dec 08:30 | Timofei Derepasko v Sydney Zick | M15 Monastir | 54% | 57% | **58%** | 64% |  |
@@ -80,7 +79,7 @@ No finished matches yet.
 | Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 91% |  |
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 56% | **55%** | 52% |  |
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 82% | **81%** | 78% |  |
-| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 45% | **45%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 43% | **43%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 50% | **50%** | 54% |  |
 | Thu 31 Dec 11:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 63% | 64% | **64%** | 72% |  |
 | Thu 31 Dec 11:30 | Jiangxue Han v Eva Zabolotnaia | W15 Monastir | 80% | 83% | **82%** | 84% |  |
@@ -94,7 +93,8 @@ No finished matches yet.
 | Thu 31 Dec 12:30 | Jialin Tian v Ma RuoXi | W15 Monastir | 79% | 80% | **80%** | 84% |  |
 | Thu 31 Dec 12:30 | Aya El Sayed v Mia Wainwright | W15 Monastir | 86% | 82% | **82%** | 78% |  |
 | Thu 31 Dec 12:30 | Katerina Mandelikova v Maria Sholokhova | W15 Monastir | 12% | 14% | **15%** | 18% |  |
+| Thu 31 Dec 12:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 18% | 17% | **16%** | 16% |  |
 
-Chances are for the first-named player. 57 matches in all.
+Chances are for the first-named player. 56 matches in all.
 
-Ledger: 659 lines, last fingerprint `4aee854691b1fd73`.
+Ledger: 660 lines, last fingerprint `73cac4342d602c7c`.

@@ -63,3 +63,42 @@ tie-breaks were within 1.5 points. Failed: three-set matches (said 2.5 points to
 | Are some first prices plain data errors? | Prices that turned right round: 7 bets of 2,762. Not what drives the result. |
 | Trial round of the live desk, scratch ledger | Found a fault before anything counted: average serve strengths s and 1 - s give the same scores exactly, and women's matches had been learnt on the wrong side of one half. Harmless in the exam, nonsense once averaged with the market's own figure; it had produced one false bet. Fixed (`brain.Strength`), exact scores slightly better for it (-4.41483 against -4.41566). |
 | Learning in small steps (`lean.py`) against learning all at once (`brain.teach`) | Fed the same table, all 348 questions got identical facts and identical forecasts (gap 0). Building the table season by season as well, under 100 of 1,057,574 matches picked a different, equally good, archive row; final chances then moved by 0.13 points on average, 0.8 at most. Memory 0.9 GB instead of 4. `work/same.py` |
+
+## 30 December 2026: is the model good enough, and better models for the other markets
+Marks written first (`MARKET_RULES.md`, `GAP_RULES.md`); finished code recorded in `results/markets_locked.txt` before 2025-26 was scored, once.
+
+**The winner model against others, 2025-26, 87,133 matches with both Pinnacle prices** (log loss, and how often the favourite named was right)
+
+| | All | Main tour | Challenger | ITF |
+|---|---|---|---|---|
+| Plain Elo | 0.5953, 67.9% | 0.6171 | 0.6038 | 0.5775 |
+| Ours, no prices | 0.5783, 69.0% | 0.5943 | 0.5862 | 0.5635 |
+| Pinnacle first price | 0.5671, 70.0% | 0.5898 | 0.5774 | 0.5471 |
+| Ours, starting from the first price | 0.5663, 70.1% | 0.5882 | 0.5766 | 0.5465 |
+| Pinnacle last price | 0.5645, 70.3% | 0.5858 | 0.5749 | 0.5450 |
+
+**Tried on 2023-24 to better the winner model without prices** (log loss, present 0.60783): smaller steps 0.60760, men and women apart 0.60793, recent
+seasons heavier 0.60802, every ITF match 0.60768, taught by past prices 0.60770, present and price-taught averaged **0.60687**. With the first
+price known, that average is no better: -0.00175 against the first price, the present one -0.00181. So the ceiling is what we know, not how we learn it.
+
+**Scored once on 2025-26**
+
+| Market | Present | New | Gain, 95% range | Worst line off by | Verdict |
+|---|---|---|---|---|---|
+| First set winner | 0.60670 | 0.60641 | -0.00029 [-0.00049, -0.00008] | 0.1 points | **passes** |
+| First-set games | 0.54299 | 0.54182 | -0.00116 [-0.00143, -0.00090] | 0.6 (was 3.0) | **passes** |
+| Total games | 0.60411 | 0.60347 | -0.00064 [-0.00081, -0.00046] | 0.4 (was 1.4) | **passes** |
+| Games handicap | 0.51199 | 0.51163 | -0.00036 [-0.00051, -0.00023] | **1.51** at -6.5 (was 1.63) | **fails** the honesty mark by 0.01; other lines within 0.9 |
+| Total sets | 0.6337 (2023-24) | nothing tried was better | | 0.4 | present engine stays |
+| Aces, one man | 0.38355 | 0.34398 | -0.03957 [-0.04220, -0.03675] | 0.3 | **passes** |
+| Aces, one woman | 0.25975 | 0.23501 | -0.02474 [-0.02683, -0.02286] | 0.7 | **passes** |
+| Aces, match, men / women | 0.36480 / 0.19470 | 0.32364 / 0.17338 | -0.04116 / -0.02132, both clear | 0.1 / 0.6 | **passes** |
+| Total points | 0.58390 | 0.58398 | +0.00008 [-0.00012, +0.00031] | 1.0 | no better than the simple way, but honest: a fair price only |
+| Winner, no prices | 0.57597 | 0.57526 | -0.00071 [-0.00101, -0.00039] | 1.4 | better, all of it at ITF; main tour +0.00001. Changes no bet |
+
+**Read it soberly.** The ace gain is against a player's own average, which no bookmaker uses. The other gains are small. No past prices exist here for any
+market but the winner, so none of this shows a profit. All of these start from Pinnacle's last winner price; live they start from the price of the moment.
+
+**GAP, guard one (no result read).** Kalshi and Pinnacle are closest from two hours to ten minutes before the listed start (middle distance 0.04 log-odds,
+about one point) and part once play begins, so listed starts are real and the comparison is fair. About 4% of matches offered a GAP bet.
+The score waits for 150 bets.

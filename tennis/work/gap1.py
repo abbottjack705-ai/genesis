@@ -9,7 +9,7 @@ wait = [.6]
 
 
 def get(p):
-    for t in range(8):
+    for t in range(40):
         time.sleep(wait[0])
         try:
             with urllib.request.urlopen(urllib.request.Request(B + p, headers={'User-Agent': 'private-research/1', 'Accept-Encoding': 'gzip'}), timeout=30) as r:
@@ -20,8 +20,8 @@ def get(p):
                 return None
             if e.code != 429:
                 raise
-            time.sleep(2 + 2 * t)
-    raise SystemExit('still refused after 8 tries')
+            time.sleep(min(2 + 2 * t, 30))
+    raise SystemExit('still refused after 40 tries')
 
 
 if __name__ == '__main__':

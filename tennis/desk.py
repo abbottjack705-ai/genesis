@@ -27,6 +27,7 @@ import feeds
 import lean
 import ledger
 import loop
+import mend
 import players
 import price
 import proof
@@ -37,7 +38,7 @@ STATE, BEAT = feeds.LIVE / 'state.json', feeds.LIVE / 'desk.json'
 RESEARCH = HERE / 'paper' / 'research'
 DESK, PUSH = os.environ.get('GENESIS_TENNIS_DESK', 'cloud'), os.environ.get('GENESIS_TENNIS_PUSH') == '1'
 HOURS, CAUGHT, BRAIN_AGE = 96, 3., 24                           # look this far ahead; a price first seen within this many hours of a poll without it is an opening price
-CODE = ['brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'lean.py', 'ledger.py', 'level.py', 'model.py', 'players.py', 'points.py', 'price.py', 'ratings.py', 'results.py']
+CODE = ['aces.py', 'mend.py', 'models/markets.json.gz', 'brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'lean.py', 'ledger.py', 'level.py', 'model.py', 'players.py', 'points.py', 'price.py', 'ratings.py', 'results.py']
 hours = lambda a, b: (a - b).total_seconds() / 3600
 
 
@@ -116,6 +117,41 @@ def near_total(exact):
     return min(t)[1:] if t else None
 
 
+def keep_start(m, s, known):
+    """The sharp book takes a match down when play begins, and Kalshi may still give a start hours away. Once the sharp book has named a start,
+    only the sharp book can change it; otherwise prices from a match in play would pass for prices before it."""
+    if s is not None:
+        now = m['starts'].get('pinnacle')
+        if now:
+            s['sharp_start'] = feeds.when(now).isoformat(timespec='seconds')
+        elif known and not s.get('sharp_start'):                  # a desk that was already running: the start in the ledger, unless the sharp book was still quoting after it (then it had been moved)
+            seen = s.get('last', {})
+            s['sharp_start'] = s.get('start', known) if seen.get('source') == 'pinnacle' and feeds.when(seen['at']) > feeds.when(known) else known
+        m['start'] = s.get('sharp_start') or m['start']
+
+
+def in_time(write, now):
+    """A round can take minutes on a busy computer. Nothing about a match is written once it may have started, and no bet on a price seen
+    more than three minutes ago: the next round will look again."""
+    ok = lambda k, r: k not in ('forecast', 'bet') or (hours(feeds.when(r['start']), now) * 3600 > 10 and (k != 'bet' or hours(now, feeds.when(r['seen'])) * 60 <= 3))
+    return [(k, r) for k, r in write if ok(k, r)]
+
+
+def mended(m, a, final, s_us, market, ours, s_mk, x, sg, first, total):
+    """Both tables with the learnt corrections laid over them (best of three, players we know)"""
+    anchor = total[0] if total and mend.tested(('total', 'over', total[0])) else None
+    return (mend.Mended(market, m['now'], s_mk, x, sg, m['tour'], first, anchor), mend.Mended(ours, final, s_us, x, sg, m['tour'], first, anchor))
+
+
+def said_of(t):
+    """the corrected and the plain chance of one line in each market, written down so that results can judge between them"""
+    out = []
+    for bet in (('set', 1, 1), ('total', 'over', 21.5), ('hcap', t.fav, -3.5), ('set1total', 'over', 9.5)):
+        n, o = t.chance(bet), t.book.chance(bet)
+        out.append([list(bet), round(n[0], 4), round(o[0] / (1 - o[1]), 4)])
+    return out
+
+
 def round_once(b, people, events, say=print):
     t0, now = time.time(), feeds.now()
     st = json.loads(STATE.read_text()) if STATE.exists() else {'matches': {}, 'names': {}, 'polls': {}}
@@ -123,11 +159,12 @@ def round_once(b, people, events, say=print):
     m_all, lost = recognise(quotes, people, st['names'])
     book, sealed = ledger.read(), notes()
     remember(st['matches'], book, now)
-    by_key = {}
+    by_key, sharp = {}, {r['match']: r['start'] for r in book if r['kind'] == 'forecast' and r['source'] == 'pinnacle'}
     for m in m_all.values():                                      # the same two players met again days later are another match
         old = [k for k, s in st['matches'].items() if k.startswith(m['pair'] + ':') and abs(hours(feeds.when(s['start']), feeds.when(m['start']))) < 60]
         m['key'] = old[-1] if old else '%s:%s' % (m['pair'], m['start'][:10])
         by_key[m['key']] = m
+        keep_start(m, st['matches'].get(m['key']), sharp.get(m['key']))
     # ---- first sight, and how sure we are that it was the opening price
     fresh_rows = []
     for k, m in by_key.items():
@@ -143,7 +180,7 @@ def round_once(b, people, events, say=print):
             last = st['polls'].get(src)
             caught = src == 'pinnacle' and last is not None and hours(now, feeds.when(last)) <= CAUGHT
             ahead = hours(feeds.when(m['start']), now)
-            s = st['matches'][k] = {'pair': m['pair'], 'tour': m['tour'], 'a': m['a'], 'b': m['b'], 'names': m['names'], 'start': m['start'], 'first': now.isoformat(timespec='seconds'), 'open': p, 'open_source': src, 'fresh': 1. if caught else .5 if ahead > 18 else .25}
+            s = st['matches'][k] = {**({'sharp_start': m['start']} if 'pinnacle' in m['starts'] else {}), 'pair': m['pair'], 'tour': m['tour'], 'a': m['a'], 'b': m['b'], 'names': m['names'], 'start': m['start'], 'first': now.isoformat(timespec='seconds'), 'open': p, 'open_source': src, 'fresh': 1. if caught else .5 if ahead > 18 else .25}
         if s is not None:
             if s.get('open_source') != 'pinnacle' and src == 'pinnacle':    # the sharp book has just joined: its first price is the one that counts
                 last = st['polls'].get('pinnacle')
@@ -173,6 +210,13 @@ def round_once(b, people, events, say=print):
         f = have.set_index('key', drop=False).loc[ready].reset_index(drop=True)
         z = brain.answer(b, f, [st['matches'][k]['open'] for k in ready], [by_key[k]['now'] for k in ready], [st['matches'][k]['fresh'] for k in ready])
         ans = {r.key: r for r in z.itertuples()}
+    extra = {}
+    if ready and mend.models():
+        try:                                                      # the corrections never stop a round: without them the plain table is used, and the page says so
+            X, sg = mend.facts(f)
+            extra = {k: (X[i], f.iloc[i]) for i, k in enumerate(ready) if by_key[k]['bo'] == 3}
+        except Exception as e:
+            failed = dict(failed, corrections=str(e)[-200:])
     # ---- decide
     said = {}
     taken, bets_open = {}, {}
@@ -205,7 +249,17 @@ def round_once(b, people, events, say=print):
         s_mk, market = books(m, m['now'], serve, total)
         sd = brain.spread(m['tour'], m['comp']['level'])
         ours = price.Book(final, .75 * s_mk + .25 * serve, sd, m['bo'])
-        facts = dict(exact=exact, market=market, ours=ours, now=m['now'], final=final, fresh=s['fresh'], rated=bool(a), level=m['comp']['level'], source=m['source'], best_of=m['bo'], minutes=ahead * 60, stop=bool(note and note['stop']), reason=bool(note and note['lean']), failed=proof.failed_kinds())
+        fix, ace, bad = None, None, proof.failed_kinds()
+        if k in extra:
+            try:
+                x, fr = extra[k]
+                fix = mended(m, a, final, .75 * s_mk + .25 * serve, market, ours, s_mk, x, sg, s['open'], total)
+                if 'ace1_base' in fr and fr[['ace1_base', 'ace2_base']].notna().all():
+                    ace = mend.aces(market, m['now'], s_mk, x, sg, fr, *({c[5:]: fr[c] for c in fr.index if c.startswith('ace%d_' % i)} for i in (1, 2)))
+                market, ours, bad = *fix, bad - {'set1total'}      # the corrected set-one totals passed the mark the plain ones failed
+            except Exception as e:
+                failed = dict(failed, corrections=str(e)[-200:])
+        facts = dict(exact=exact, market=market, ours=ours, now=m['now'], final=final, fresh=s['fresh'], rated=bool(a), level=m['comp']['level'], source=m['source'], best_of=m['bo'], minutes=ahead * 60, stop=bool(note and note['stop']), reason=bool(note and note['lean']), failed=bad, mended=mend.models()['id'] if fix else None)
         if not a and m['bo'] == 3 and total is None:
             facts['source'] = 'none' if m['source'] != 'pinnacle' else 'pinnacle'
         others = [price.fair(x, y) for x, y in ((max([q['raw'] for q in m['quotes'] if q['venue'] == v and q['bet'] == ('win', s2)], default=0) for s2 in (1, 2)) for v in feeds.SOURCES if v != m['source']) if x and y and .97 < 1 / x + 1 / y < 1.09]
@@ -217,6 +271,10 @@ def round_once(b, people, events, say=print):
         row = {'match': k, 'names': m['names'], 'start': m['start'], 'tour': m['tour'], 'level': m['comp']['level'], 'event': m['comp']['event'], 'surface': m['comp']['surface'], 'round': m['comp']['code'], 'best_of': m['bo'], 'source': m['source'], 'open': round(s['open'], 4), 'fresh': s['fresh'],
                'now': round(m['now'], 4), 'sport': round(a.sport, 4) if a else None, 'settle': round(a.settle, 4) if a else None, 'final': round(final, 4), 'before_research': round(plain, 4), 'serve_market': round(s_mk, 4) if total else None, 'serve_ours': round(serve, 4) if a else None,
                'assumed': m['comp']['guess'], 'brain': b['made'], 'code': code()}
+        if fix:
+            row.update(says=said_of(market), model=mend.models()['id'])
+        if ace:
+            row['aces'] = [round(ace[1][0], 2), round(ace[1][1], 2), round(ace[0]['1'][5], 4), round(ace[0]['2'][5], 4), round(ace[0]['both'][10], 4)]      # expected for each; five or more for each; ten or more in the match
         go = [j for j in judged if j['decision'] == 'BET']
         if last is None or abs(decide.L(final) - decide.L(last['final'])) > .08 or go:
             write.append(('forecast', row))
@@ -224,7 +282,7 @@ def round_once(b, people, events, say=print):
             j = {x: y for x, y in j.items() if x not in ('decision', 'why')}
             write.append(('bet', {'match': k, 'names': m['names'], 'start': m['start'], 'words': price.words(j['bet'], *m['names']), 'uk': j['venue'] in feeds.UK, 'stake': 1, **j, 'other_venues_say': round(sum(others) / len(others), 4) if others else None, 'code': code()}))
             bets_open.setdefault(k, []).append({'bet': list(j['bet'])})
-        view.append(dict(row, judged=judged))
+        view.append(dict(row, judged=judged, ace=ace))
         # the running picture of the close
         if m['source'] == 'pinnacle' or s.get('last', {}).get('source') != 'pinnacle':
             fair = {}
@@ -237,6 +295,7 @@ def round_once(b, people, events, say=print):
     ends = closes(st['matches'], said, closed, now)
     write += [('close', r) for r in ends]
     write += settle_all(book + [dict(r, kind=k) for k, r in write], settled, people, now)
+    write = in_time(write, feeds.now())
     ledger.add(write)
     for v in feeds.SOURCES:
         if v not in failed:
@@ -379,7 +438,7 @@ def push():
     if there.returncode == 0 and not here.startswith(there.stdout):
         print('push refused: GitHub has ledger lines this computer does not. Two desks have been writing.')
         return False
-    return send(up, ['paper/ledger.jsonl', 'paper/PAGE.md', 'paper/research'], 'paper(tennis): ledger and page')
+    return send(up, ['paper/ledger.jsonl', 'paper/PAGE.md', 'paper/ACES.md', 'paper/research'], 'paper(tennis): ledger and page')
 
 
 def fresh_notes():

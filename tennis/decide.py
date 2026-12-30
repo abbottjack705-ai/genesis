@@ -6,6 +6,7 @@ GAP    a venue's price is better than the sharp price says it should be, after f
 MODEL  our view moves the fair chance enough to make the price worth taking; an untested claim, kept apart to be proved or not"""
 import math
 
+import mend
 import price
 
 NEED = {'OPEN': .02, ('GAP', 'win'): .02, ('GAP', 'exact'): .03, ('GAP', 'table'): .06, ('MODEL', 'win'): .03, ('MODEL', 'exact'): .04, ('MODEL', 'table'): .08}
@@ -62,10 +63,13 @@ def judge(q, m):
            'NOT_ENOUGH_MONEY_ON_OFFER' if q['size'] < SIZE else
            'KIND_NOT_BET' if bet[0] in NOT_BET or sick else
            'BEST_OF_FIVE_NOT_TESTED' if m['best_of'] == 5 and not win else
+           'LINE_NOT_TESTED' if how == 'table' and m.get('mended') and not mend.tested(bet) else
            'PRICE_TOO_GOOD' if max(e_mk, e_us) > TOO_GOOD else
            'TOO_FAR_FROM_MARKET' if abs(us - mk) > FAR and not m['reason'] else
            'NO_SHARP_PRICE' if m['source'] != 'pinnacle' and how == 'table' else
            'TOO_CLOSE_TO_START' if m['minutes'] < 3 else None)
+    if how == 'table' and m.get('mended') and (bet[0] in mend.KIND or bet[:2] == ('set', 1)):
+        out['model'] = m['mended']                                # which corrected model the chance came from, so its bets can be counted apart
     return dict(out, rule=rule, decision='PASS' if why else 'BET', why=why or 'ALL_TESTS_MET', owner_range=OWNER_ODDS[0] <= odds <= OWNER_ODDS[1])
 
 

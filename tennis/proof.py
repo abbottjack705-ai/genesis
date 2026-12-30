@@ -47,11 +47,15 @@ def true_close(c):
 
 
 def gather(book):
-    first, last, bets, close, res = {}, {}, [], {}, {}
+    first, last, sharp, bets, close, res = {}, {}, {}, [], {}, {}
     for r in book:
         if r['kind'] == 'forecast':
+            if r.get('at') and datetime.fromisoformat(r['at'].replace('Z', '+00:00')) >= datetime.fromisoformat(r['start'].replace('Z', '+00:00')):                             # written seconds after the start (30 December 2026, twice): kept in the ledger, never scored
+                continue
             first.setdefault(r['match'], r)
             last[r['match']] = r
+            if r.get('source') == 'pinnacle' and r.get('says'):   # only a price from the sharp book is surely from before the match
+                sharp[r['match']] = r
         elif r['kind'] == 'bet':
             bets.append(r)
         elif r['kind'] == 'close':
@@ -61,12 +65,12 @@ def gather(book):
     done = [dict(b, start=close[r['match']]['start'] if r['match'] in close else first[r['match']]['start'], match=r['match'], against_close=b['against_close'] if true_close(close.get(r['match'])) else None) for r in res.values() for b in r['bets']]      # the ledger keeps every figure; only the scoring leaves the old ones out
     marks = []
     for k, r in res.items():
-        if r['status'] != 'done' or k not in close or first[k]['sport'] is None or close[k]['now'] is None:
+        if r['status'] != 'done' or k not in close or k not in first or first[k]['sport'] is None or close[k]['now'] is None:
             continue
         f, c = first[k], close[k]
         y = lambda p: -np.log(max(p if r['winner'] == 1 else 1 - p, 1e-6))
         marks.append({'week': week(c['start']), 'open': y(f['open']), 'ours': y(f['final']), 'close': y(c['now']), 'sport': y(f['sport']), 'fresh': f['fresh'], 'sharp': true_close(c)})
-    return dict(first=first, last=last, bets=bets, close=close, res=res, done=done, marks=marks)
+    return dict(first=first, last=last, sharp=sharp, bets=bets, close=close, res=res, done=done, marks=marks)
 
 
 def pct(x):
@@ -100,6 +104,42 @@ def elsewhere(b):
     """what the venues other than the sharp one think of a winner bet; when they disagree with it, the bet is only as good as the sharp price"""
     x = b.get('other_venues_say')
     return '-' if x is None or b['bet'][0] != 'win' else '%.0f%%' % (100 * (x if b['bet'][1] == 1 else 1 - x))
+
+
+NAMES = {'set': 'First set winner', 'total': 'Total games over 21.5', 'hcap': 'Favourite -3.5 games', 'set1total': 'First set over 9.5 games'}
+
+
+def others(G):
+    """The forecasts for sets and games against what happened: the corrected models beside the plain engine, on the last forecast before each match that rested on the sharp book's price"""
+    import price
+    out = {}
+    for k, r in G['res'].items():
+        f = G['sharp'].get(k)
+        if r['status'] != 'done' or f is None:
+            continue
+        for bet, new, old in f['says']:
+            v = price.settle(tuple(bet), [tuple(z) for z in r['sets']], 'done', 3, r['winner'])
+            if v:
+                y = lambda p: -np.log(max(p if v == 1 else 1 - p, 1e-6))
+                out.setdefault(bet[0], []).append((y(new), y(old), new, v == 1, week(f['start'])))
+    return out
+
+
+def ace_page(view, page):
+    """fair odds only: no public source shows a bookmaker's ace prices, so nothing here is a bet or can be proved against a price"""
+    o = lambda p: '-' if p < .02 else '%.2f' % (1 / p)
+    rows = [r for r in view if r.get('ace')]
+    out = ['# Aces: our fair odds', '', 'Not bets. A price is only interesting when it is clearly **higher** than the fair odds below. Best of three only. Tested on 2025-26: every line within 0.7 points of what happened.', '']
+    if rows:
+        out += ['| Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
+        for r in rows[:120]:
+            c, ex = r['ace']
+            for i, j in ((0, 1), (1, 0)):
+                p, t = c[str(i + 1)], c['both']
+                out.append('| %s | %s | %s | %.1f | %s | %s |' % (UKT(r['start']), r['names'][i], r['names'][j], ex[i], ' | '.join(o(p[k]) for k in (3, 5, 7, 10, 15)), ' | '.join(o(t[k]) if i == 0 else '' for k in (10, 15, 20))))
+    else:
+        out.append('No match ahead that we can judge.')
+    page.write_text('\n'.join(out) + '\n', encoding='utf-8')
 
 
 def publish(view, beat, book=None, page=PAGE):
@@ -137,12 +177,19 @@ def publish(view, beat, book=None, page=PAGE):
         out += ['', 'Ours minus the first price: %+.5f%s. Below zero is good.' % (d[0], '' if d[1] is None else ' (%+.5f to %+.5f)' % d[1:])]
     else:
         out.append('No finished matches yet.')
+    Z = others(G)
+    if Z:
+        out += ['', '## Sets and games: how the forecasts have done', '', 'Lower is better. *New* is the corrected model, *plain* the engine without it.', '', '| Market | Matches | New | Plain | New minus plain | New said | Happened |', '|---|---|---|---|---|---|---|']
+        for k, z in Z.items():
+            d = boot([a - b for a, b, *_ in z], [x[4] for x in z])
+            out.append('| %s | %d | %.4f | %.4f | %+.5f%s | %.1f%% | %.1f%% |' % (NAMES[k], len(z), np.mean([x[0] for x in z]), np.mean([x[1] for x in z]), d[0], '' if d[1] is None else ' (%+.5f to %+.5f)' % d[1:], 100 * np.mean([x[2] for x in z]), 100 * np.mean([x[3] for x in z])))
     out += ['', '## Matches ahead', '', '| Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |', '|---|---|---|---|---|---|---|---|']
     for r in view[:40]:
         out.append('| %s | %s v %s | %s | %.0f%% | %.0f%% | **%.0f%%** | %s | %s |' % (UKT(r['start']), *r['names'], r['event'][:28], 100 * r['open'], 100 * r['now'], 100 * r['final'], '-' if r['sport'] is None else '%.0f%%' % (100 * r['sport']), '' if r['sport'] is not None else 'price only: not a match our data can judge'))
     out += ['', 'Chances are for the first-named player. %d matches in all.' % len(view), '', 'Ledger: %d lines, last fingerprint `%s`.' % (len(book), book[-1]['sha'][:16] if book else '-'), '']
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text('\n'.join(out), encoding='utf-8')
+    ace_page(view, page.with_name('ACES.md'))
     return page
 
 

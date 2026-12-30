@@ -25,3 +25,14 @@ at the bottom with a date and never applied to bets already written.
   within 30 minutes of the start. Until now a price hours old (the computer had been off) would have counted as the close. Money results are
   not affected. A group also needs 250 bets with a true closing price, not only 250 settled bets, before it can be called good: stricter
   than `TEST_RULES.md`, never easier. No line of the ledger changes; both figures stay in it.
+- **30 December 2026, 05:15 UTC, before any bet had settled. The corrected models go live** (`mend.py`, `models/markets.json.gz`, proved by the marks in
+  `MARKET_RULES.md`). For best-of-three matches between players we know, first set, total games, games handicap and first-set games now come from
+  the engine plus its learnt correction. Where Pinnacle quotes a total, the total still agrees with Pinnacle exactly. Consequences: first-set
+  games totals may be bet again (they passed the mark the plain engine failed); a games line outside 17.5 to 27.5, a handicap beyond 6.5 or a first-set
+  line other than 8.5 to 12.5 is not bet on our table alone (`LINE_NOT_TESTED`). The value asked for is unchanged. Every such bet carries the
+  model's name, so it can be counted apart. **No profit has been shown for any of them.** The plain chance is written beside the corrected one in every
+  forecast, so live results judge between the two. Aces: fair odds on `paper/ACES.md`, never a bet, because no source here shows a price.
+- **Same time, two faults mended.** (1) The sharp book takes a match down when play begins; the desk then believed Kalshi's start, sometimes hours
+  late, and wrote forecasts from prices in play. A start named by the sharp book can now be changed only by the sharp book. (2) A slow round could write
+  a line seconds after a start (forecasts 243 and 244, 8 seconds). Nothing is written now once a match may have started, nor a bet on a price more than three
+  minutes old. The old lines stay in the ledger; forecasts written after a start are never scored.

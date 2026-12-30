@@ -50,3 +50,8 @@ The top of the page shows the last round and any price source that failed. The p
 ## Whose data
 Valuebetennis (CC BY 4.0), TennisMyLife, and the Jeff Sackmann archive (CC BY-NC-SA). Personal, non-commercial use. Raw files stay outside
 this repository.
+
+## Added 30 December 2026
+- `mend.py` lays learnt corrections over the scoring engine for first set, total games, games handicap and first-set games, and gives fair ace odds. It only reads `models/markets.json.gz`; it learns nothing. `work/teach_markets.py` made that file here; `work/same_markets.py` shows the live answers equal the tested ones.
+- The daily learning has one more step, `learn_aces`: every player's running ace rates, from results since 2021. `paper/ACES.md` lists our fair odds for the matches ahead.
+- Every forecast now also holds `says` (corrected and plain chance for one line of each market) and `aces`; `paper/PAGE.md` scores the first against results.

@@ -98,6 +98,15 @@ def store(d, name):
         k = d.w_open.notna() | d.w_close.notna()
         d.loc[k, ['id', 'sets']].assign(sets=[[list(x) for x in s] for s in d.sets[k]]).to_parquet(where / ('sets_%s.parquet' % name))
     slim(d).to_parquet(where / ('slim_%s.parquet' % name))
+    if 'w_open' in d:
+        ace_rows(d).to_parquet(where / ('aces_%s.parquet' % name))
+
+
+def ace_rows(d):
+    """what the running ace rates read (aces.py)"""
+    k = d.status.eq('done') & d.level.ne('team')
+    o = d.loc[k, ['id', 'when', 'day', 'tour', 'surface', 'level', 'event', 'best_of', 'w', 'l', 'w_ace', 'w_svpt', 'l_ace', 'l_svpt']].copy()
+    return o.assign(games=[sum(int(a) + int(b) for a, b in s) for s in d.sets[k]])
 
 
 def past(year, first_id):
@@ -462,6 +471,22 @@ def learn_level(folder='walk.part'):
     (where / 'level.pkl').write_bytes(pickle.dumps(v))
 
 
+def learn_aces(folder='walk.part'):
+    """the running ace rates of every player, up to the newest result. Seasons since 2021 only: a rate halves its memory every 400 days"""
+    import pandas as pd
+    import aces
+    d = pd.concat([pd.read_parquet(f) for f in sorted((live() / 'season').glob('aces_2*.parquet'))], ignore_index=True)
+    d = d.drop_duplicates('id').sort_values(['day', 'when', 'id'], kind='stable')
+    st = aces.State()
+    for r in aces.rows(d):
+        st.catch_up(r[0])
+        st.add(r)
+    for z in st.P.values():
+        while z['last'] and z['last'][0][0] < r[0] - 365:
+            z['last'].popleft()
+    (live() / folder / 'aces.pkl').write_bytes(pickle.dumps(st))
+
+
 # ---------------------------------------------------------------- questions about coming matches
 def question(folder, job):
     """brain.features(): what was known about both players by the day of each coming match"""
@@ -495,8 +520,17 @@ def question(folder, job):
         del z
     out, sh = walk(full, about, cut)
     back = np.argsort(order)[-k:]
+    ace = {}
+    if (where / 'aces.pkl').exists():
+        import aces
+        st = pickle.loads((where / 'aces.pkl').read_bytes())      # our own file, written by learn_aces
+        rows = list(zip(((n.day - pd.Timestamp('2000-01-01')) / pd.Timedelta('1D')).astype(int), n.a.astype(int), n.b.astype(int), n.tour, n.surface, n.level.map(aces.rung), n.event))
+        got = np.full((k, 2, len(aces.COLS)), nan)
+        for i in np.argsort([r[0] for r in rows], kind='stable'):
+            got[i] = st.know(rows[i])
+        ace = {'ace%d_%s' % (s + 1, c): got[:, s, j] for s in (0, 1) for j, c in enumerate(aces.COLS)}
     pd.DataFrame(np.concatenate([out[back, 0], out[back, 1], sh[back]], axis=1), columns=[x + '1' for x in ratings.NAMES] + [x + '2' for x in ratings.NAMES] + ratings.SHARED).assign(
-        **{x: n[x].to_numpy() for x in ('key', 'tour', 'level', 'code', 'surface', 'best_of')}).to_parquet(job.with_suffix('.parquet'))
+        **{x: n[x].to_numpy() for x in ('key', 'tour', 'level', 'code', 'surface', 'best_of')}, **ace).to_parquet(job.with_suffix('.parquet'))
 
 
 def features(new, folder='walk'):
@@ -527,12 +561,12 @@ def teach(refresh=True, patience=0):
         step('past', patience=patience)
         book['old'] = 'done'
     now = {str(y): mark(sources(y, last)) for y in range(data.FIRST_VBT, last + 1)}
-    todo = [y for y in now if book.get(y) != now[y]]
+    todo = [y for y in now if book.get(y) != now[y] or not (where / ('aces_%s.parquet' % y)).exists()]
     for stage in (1, 2, 3):
         for y in todo:
             step('recent', y, last, stage, patience=patience)
     (where / 'marks.json').write_text(json.dumps(dict(book, **now)))
-    for s in ('assemble', 'rate', 'learn_winner', 'learn_level'):
+    for s in ('assemble', 'rate', 'learn_winner', 'learn_level', 'learn_aces'):
         step(s, patience=patience)
     finish(failed)
     print('learnt again in %.0f s; seasons read again: %s; files that failed to refresh: %s' % (time.time() - t, ', '.join(todo) or 'none', failed or 'none'), flush=True)
@@ -568,7 +602,7 @@ if __name__ == '__main__':
     elif what == 'question':
         question(*rest)
     else:
-        {'assemble': assemble, 'rate': rate, 'learn_winner': learn_winner, 'learn_level': learn_level}[what](*rest)
+        {'assemble': assemble, 'rate': rate, 'learn_winner': learn_winner, 'learn_level': learn_level, 'learn_aces': learn_aces}[what](*rest)
     if os.environ.get('GENESIS_TENNIS_PEAK') and os.name != 'nt' and what != 'teach':
         import resource
         print('   %s %s: peak %d MB' % (what, ' '.join(rest), resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024))

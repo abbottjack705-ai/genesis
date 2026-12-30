@@ -102,3 +102,12 @@ market but the winner, so none of this shows a profit. All of these start from P
 **GAP, guard one (no result read).** Kalshi and Pinnacle are closest from two hours to ten minutes before the listed start (middle distance 0.04 log-odds,
 about one point) and part once play begins, so listed starts are real and the comparison is fair. About 4% of matches offered a GAP bet.
 The score waits for 150 bets.
+
+**The handicap mended (second look at 2025-26, said so beforehand in `MARKET_RULES.md`).** Cause, found on 2022-24: the engine makes big wins by the
+favourite 1.0 to 1.6 points too likely every season. Six mends tried on 2023-24 (0.53399 plain): trees alone 0.53352, worst line off by 1.64;
+with lines straightened by tour on one season 0.53346, 0.30; on two seasons 0.53346, 0.45; **by tour with slope, one season 0.53342, 0.45 (chosen)**; with serve and price 0.53352
+and 0.53348; everything 0.53347. On 2025-26: 0.51199 to 0.51152, **-0.00047 [-0.00061, -0.00035]**, both years, every line within **0.14** points (it was 1.51).
+**Passes**, on a second look.
+
+**Match length inside the ace model, 2023-24.** Mixing over match length and straightening each line on the season before took the worst men's line from 1.6
+points to 0.2 before the one scoring on 2025-26 reported above.

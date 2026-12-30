@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 04:23 UTC: 3319 prices read, 74 matches priced, 61 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 04:29 UTC: 3323 prices read, 74 matches priced, 62 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -30,22 +30,22 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 04:30 | Pierre Delage v Alexander Chang | M25 Bali | 48% | 73% | **73%** | 68% |  |
-| Wed 30 Dec 04:30 | Yurii Dzhavakian v Riku Takahata | M25 Bali | 55% | 12% | **15%** | 69% |  |
+| Wed 30 Dec 04:30 | Pierre Delage v Alexander Chang | M25 Bali | 48% | 54% | **54%** | 68% |  |
+| Wed 30 Dec 04:30 | Yurii Dzhavakian v Riku Takahata | M25 Bali | 55% | 4% | **6%** | 69% |  |
 | Wed 30 Dec 04:52 | Gunawan Trismuwantara v Nathan Anthony Barki | M25 Bali | 48% | 48% | **49%** | 60% |  |
 | Wed 30 Dec 04:52 | Pierre Yves Bailly v Ryotaro Taguchi | M25 Bali | 66% | 67% | **67%** | 71% |  |
 | Wed 30 Dec 05:00 | Elina Nepliy v Madhurima Sawant | W35 Pune | 90% | 90% | **90%** | 95% |  |
 | Wed 30 Dec 05:00 | Hiroko Kuwata v Shihomi Li Xuan Leong | W35 Pune | 31% | 32% | **31%** | 20% |  |
 | Wed 30 Dec 05:00 | Prathyusha Rachapudi v Victoria Milovanova | W35 Pune | 5% | 4% | **4%** | 3% |  |
-| Wed 30 Dec 05:00 | M Rifqi Fitriadi v Nicholas David Ionel | M25 Bali | 74% | 88% | **88%** | 77% |  |
+| Wed 30 Dec 05:00 | M Rifqi Fitriadi v Nicholas David Ionel | M25 Bali | 74% | 87% | **87%** | 77% |  |
 | Wed 30 Dec 05:12 | Florent Bax v Ryuki Matsuda | M25 Bali | 64% | 63% | **63%** | 65% |  |
 | Wed 30 Dec 05:30 | Ksenia Zaytseva v Akansha Ghosh | W35 Pune | 97% | 97% | **97%** | 99% |  |
 | Wed 30 Dec 06:30 | Yashaswini Panwar v Maria Golovina | W35 Pune | 6% | 6% | **6%** | 3% |  |
 | Wed 30 Dec 06:30 | Shrivalli Rashmikaa Bhamidipaty v Vaidehee Chaudhari | W35 Pune | 63% | 66% | **66%** | 62% |  |
 | Wed 30 Dec 06:30 | Anchisa Chanta v Ella Seidel | W35 Pune | 15% | 15% | **15%** | 16% |  |
 | Wed 30 Dec 06:30 | Alyssa Reguer v Anya Arora | W35 Pune | 47% | 47% | **46%** | 50% |  |
-| Wed 30 Dec 07:00 | Kamilla Bartone v Sahaja Yamalapalli | W35 Pune | 33% | 32% | **32%** | 26% |  |
-| Wed 30 Dec 07:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | W35 Pune | 86% | 71% | **71%** | 80% |  |
+| Wed 30 Dec 07:00 | Kamilla Bartone v Sahaja Yamalapalli | W35 Pune | 33% | 33% | **33%** | 26% |  |
+| Wed 30 Dec 07:00 | Franziska Sziedat v Parthsarthi Arun Mundhe | W35 Pune | 86% | 56% | **55%** | 80% |  |
 | Wed 30 Dec 08:30 | Alaa Trifi v Amir Omarkhanov | M15 Monastir | 31% | 31% | **32%** | 44% |  |
 | Wed 30 Dec 08:30 | Nicolas Robert v Hugo Maurice | M15 Monastir | 84% | 84% | **83%** | 79% |  |
 | Wed 30 Dec 08:30 | Sydney Zick v Malek El-Qurneh | M15 Monastir | 92% | 92% | **92%** | 83% |  |
@@ -73,4 +73,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 74 matches in all.
 
-Ledger: 242 lines, last fingerprint `ab20ca48e5d4930b`.
+Ledger: 246 lines, last fingerprint `93db027b047f699a`.

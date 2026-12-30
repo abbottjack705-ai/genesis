@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Wed 30 Dec 18:03 UTC: 2501 prices read, 40 matches priced, 57 matches with a player we do not know. Learnt from results up to 2026-12-29.
+Last round Wed 30 Dec 18:14 UTC: 2479 prices read, 42 matches priced, 57 matches with a player we do not know. Learnt from results up to 2026-12-29.
 
 ## Bets waiting
 
@@ -49,32 +49,34 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Wed 30 Dec 20:10 | Zechariah Hamrouni v Cyrus Mahjoob | UTR PTT Philadelphia Men 01 | 48% | 46% | **46%** | - | price only: not a match our data can judge |
-| Wed 30 Dec 22:00 | Adrian Arcon v Wihan van der Merwe | UTR PTT Melbourne Men 01 | 30% | 26% | **26%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 20:00 | Yerassyl Yerdilda v Prathinav Chunduru | UTR PTT Waco Men 01 | 65% | 66% | **66%** | - | price only: not a match our data can judge |
+| Wed 30 Dec 22:00 | Adrian Arcon v Wihan van der Merwe | UTR PTT Melbourne Men 01 | 30% | 27% | **27%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 00:30 | Aziz Dougaz v Alexander Chang | M25 Bali | 80% | 72% | **77%** | 84% |  |
 | Thu 31 Dec 00:30 | Mukund Sasikumar v Arthur Weber | M25 Bali | 29% | 31% | **32%** | 38% |  |
-| Thu 31 Dec 01:30 | Muhamad Rifqi Fitriadi v Riku Takahata | M25 Bali | 89% | 89% | **88%** | 88% |  |
 | Thu 31 Dec 01:30 | Sam Ryan Ziegann v Pawit Sornlaksup | M25 Bali | 22% | 22% | **23%** | 38% |  |
 | Thu 31 Dec 01:30 | Moez Echargui v Azuma Visaya | M25 Bali | 87% | 87% | **85%** | 81% |  |
+| Thu 31 Dec 01:30 | Muhamad Rifqi Fitriadi v Riku Takahata | M25 Bali | 89% | 89% | **88%** | 88% |  |
 | Thu 31 Dec 03:00 | Robert Strombachs v Calvin Mueller | M25 Bali | 82% | 86% | **87%** | 89% |  |
-| Thu 31 Dec 04:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 50% | 49% | **50%** | 53% |  |
-| Thu 31 Dec 04:00 | Ekaterina Yashina v Ksenia Zaytseva | W35 Pune | 5% | 5% | **5%** | 8% |  |
 | Thu 31 Dec 04:00 | Ikumi Yamazaki v Ella Seidel | W35 Pune | 13% | 14% | **14%** | 17% |  |
 | Thu 31 Dec 04:00 | Elina Nepliy v Shihomi Li Xuan Leong | W35 Pune | 57% | 61% | **55%** | 47% |  |
-| Thu 31 Dec 05:00 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 71% | **70%** | 65% |  |
-| Thu 31 Dec 05:00 | Sandeepti Singh Rao v Victoria Milovanova | W35 Pune | 7% | 8% | **8%** | 11% |  |
+| Thu 31 Dec 04:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 50% | 49% | **50%** | 53% |  |
+| Thu 31 Dec 04:00 | Ekaterina Yashina v Ksenia Zaytseva | W35 Pune | 5% | 5% | **5%** | 8% |  |
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty v Parthsarthi Arun Mundhe | W35 Pune | 90% | 90% | **89%** | 82% |  |
 | Thu 31 Dec 05:00 | Alyssa Reguer v Zuzanna Pawlikowska | W35 Pune | 16% | 16% | **16%** | 20% |  |
-| Thu 31 Dec 08:30 | Amir Omarkhanov v Ivan Dorokhov | M15 Monastir | 98% | 98% | **98%** | 90% |  |
-| Thu 31 Dec 08:30 | Hazem Naw v Facundo Grasso | M15 Monastir | 89% | 89% | **90%** | 92% |  |
+| Thu 31 Dec 05:00 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 71% | **70%** | 65% |  |
+| Thu 31 Dec 05:00 | Sandeepti Singh Rao v Victoria Milovanova | W35 Pune | 7% | 8% | **8%** | 11% |  |
+| Thu 31 Dec 08:30 | Hazem Naw v Facundo Grasso | M15 Monastir | 89% | 90% | **90%** | 92% |  |
 | Thu 31 Dec 08:30 | Timofei Derepasko v Sydney Zick | M15 Monastir | 54% | 52% | **53%** | 56% |  |
+| Thu 31 Dec 08:30 | Amir Omarkhanov v Ivan Dorokhov | M15 Monastir | 98% | 98% | **98%** | 90% |  |
 | Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 94% |  |
 | Thu 31 Dec 09:30 | Toufik Sahtali v Omar Knani | M15 Monastir | 98% | 98% | **97%** | 91% |  |
-| Thu 31 Dec 11:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 89% | 89% | **90%** | 93% |  |
+| Thu 31 Dec 11:30 | Jiangxue Han v Eva Zabolotnaia | W15 Monastir | 80% | 82% | **82%** | 84% |  |
+| Thu 31 Dec 11:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 89% | 88% | **89%** | 93% |  |
 | Thu 31 Dec 11:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 73% | 73% | **72%** | 70% |  |
-| Thu 31 Dec 12:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 8% | 5% | **5%** | 3% |  |
-| Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M25 Bali | 74% | 65% | **64%** | 63% |  |
+| Thu 31 Dec 12:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 8% | 6% | **6%** | 3% |  |
+| Thu 31 Dec 12:30 | Katerina Mandelikova v Maria Sholokhova | W15 Monastir | 12% | 12% | **13%** | 16% |  |
 | Thu 31 Dec 15:00 | Ryuki Matsuda v Gunawan Trismuwantara | M25 Bali | 84% | 86% | **83%** | 73% |  |
+| Thu 31 Dec 15:00 | Manas Dhamne v Ryotaro Taguchi | M25 Bali | 74% | 65% | **64%** | 63% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 61% | **60%** | 50% |  |
@@ -87,9 +89,7 @@ No finished matches yet.
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 35% |  |
 | Sat 02 Jan 11:00 | Alexander Shevchenko v Ben Shelton | United Cup - Australia | 13% | 13% | **13%** | 15% |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 40% | **39%** | 36% |  |
-| Sun 03 Jan 01:00 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 93% |  |
-| Sun 03 Jan 02:00 | Yannick Hanfmann v Jerome Kym | United Cup - Australia | 46% | 45% | **44%** | 39% |  |
 
-Chances are for the first-named player. 40 matches in all.
+Chances are for the first-named player. 42 matches in all.
 
-Ledger: 554 lines, last fingerprint `32c5137967fbb4c1`.
+Ledger: 558 lines, last fingerprint `60e8364a3721d530`.

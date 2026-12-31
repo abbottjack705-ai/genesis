@@ -8,8 +8,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 01:30 | Gunawan Trismuwantara | Ryuki Matsuda | 2.8 | 2.09 | 5.07 | 14.94 | - | - |  |  |  |
 | Thu 31 Dec 01:30 | Manas Dhamne | Ryotaro Taguchi | 1.7 | 4.44 | 19.82 | - | - | - | 38.57 | - | - |
 | Thu 31 Dec 01:30 | Ryotaro Taguchi | Manas Dhamne | 2.1 | 2.96 | 9.68 | 39.05 | - | - |  |  |  |
-| Thu 31 Dec 01:30 | Aziz Dougaz | Alexander Chang | 5.0 | 1.27 | 1.90 | 3.38 | 10.35 | - | 3.29 | 14.53 | - |
-| Thu 31 Dec 01:30 | Alexander Chang | Aziz Dougaz | 2.7 | 2.17 | 5.45 | 16.89 | - | - |  |  |  |
+| Thu 31 Dec 01:30 | Aziz Dougaz | Alexander Chang | 5.0 | 1.27 | 1.90 | 3.37 | 10.29 | - | 3.30 | 14.54 | - |
+| Thu 31 Dec 01:30 | Alexander Chang | Aziz Dougaz | 2.7 | 2.18 | 5.52 | 17.18 | - | - |  |  |  |
 | Thu 31 Dec 01:30 | Sasikumar Mukund | Arthur Weber | 2.9 | 1.98 | 4.61 | 13.15 | - | - | 15.16 | - | - |
 | Thu 31 Dec 01:30 | Arthur Weber | Sasikumar Mukund | 1.8 | 3.93 | 15.93 | - | - | - |  |  |  |
 | Thu 31 Dec 01:55 | Sam Ryan Ziegann | Pawit Sornlaksup | 3.5 | 1.67 | 3.31 | 8.01 | 42.08 | - | 6.23 | 44.64 | - |

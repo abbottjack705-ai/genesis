@@ -1,5 +1,6 @@
 """The AI layer: what it may ask, what an answer must look like, when it steps aside, and that it cannot touch rule LATE. No AI is started here"""
 import json
+import os
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -30,47 +31,120 @@ def match(key='wta:1:2:2027-01-05', level='tour', minutes=100, now=.5, c=.2, odd
             'quotes': [{'venue': venue, 'bet': ('win', side), 'odds': odds, 'size': 100.}]}
 
 
-def test_the_nfl_goes_first():
+def test_the_nfl_goes_first(root, monkeypatch):
     t = lambda *a: datetime(*a, tzinfo=timezone.utc)
     assert think.order(T) == ('claude', 'gpt')
-    for x in (t(2026, 12, 31, 18), t(2027, 1, 1, 4), t(2027, 1, 2, 10), t(2027, 1, 3, 3), t(2027, 1, 3, 12), t(2027, 1, 4, 4), t(2027, 1, 4, 20)):       # Thursday night, Saturday, Sunday, Monday night
+    for x in (t(2026, 12, 31, 18), t(2027, 1, 1, 4), t(2027, 1, 2, 10), t(2027, 1, 3, 3), t(2027, 1, 3, 12), t(2027, 1, 4, 4), t(2027, 1, 4, 20)):       # its list missing: Thursday night, Saturday, Sunday, Monday night
         assert think.order(x) == ('gpt',), x
     for x in (t(2026, 12, 31, 16), t(2027, 1, 1, 12), t(2027, 1, 2, 7), t(2027, 1, 4, 10), t(2027, 3, 7, 12)):
         assert think.order(x)[0] == 'claude', x
+    k = think.kickoffs('next: nothing\n2026_17_BAL_CIN Fri 01:15 note 29 h old\n2026_17_WAS_JAX Sat 21:30 note none\nx Sun 9\n', t(2026, 12, 31, 14))
+    assert k == [t(2027, 1, 1, 1, 15), t(2027, 1, 2, 21, 30)] and think.kickoffs('a_b_c Fri 01:15 z', t(2027, 1, 1, 3)) == k[:1]
+    need = lambda x: think.nfl_needs_it(x, False, k)
+    assert need(t(2026, 12, 31, 19, 15)) and need(t(2027, 1, 1, 1, 30)) and not need(t(2026, 12, 31, 19, 14)) and not need(t(2027, 1, 1, 1, 31)) and not need(t(2027, 1, 2, 10))
+    assert think.nfl_needs_it(T, True, []) and think.nfl_needs_it(t(2027, 1, 3, 12), False, [])
 
 
-def test_the_programs_get_no_files_and_no_commands(monkeypatch):
+def test_it_reads_the_nfl_desk(root, tmp_path, monkeypatch):
+    n = tmp_path / 'nfl'
+    (n / 'live').mkdir(parents=True)
+    (think.ROOT / 'settings.json').write_text(json.dumps({'nfl': str(n), 'nfl_python': 'py'}))
+    ran = []
+    monkeypatch.setattr(think.subprocess, 'run', lambda c, **k: (ran.append(c), type('R', (), {'returncode': 0, 'stdout': 'a_b_c Sat 21:30 note none'}))[1])
+    now = think.now_()
+    beat = lambda **k: (n / 'live' / 'desk.json').write_text(json.dumps({'at': now.isoformat(), 'researching': [], 'reading': False, 'ai': 'claude', **k}))
+    beat()
+    busy, games, on_gpt = think.nfl(now)
+    assert (busy, on_gpt) == (False, False) and len(games) == 1 and ran == [['py', '-B', '-X', 'utf8', 'desk.py', 'plan']]
+    beat(researching=['x'])
+    assert think.nfl(now)[0] and len(ran) == 1 and think.order(now) == ('gpt',)     # its list is asked once in three hours
+    beat(reading=True, ai='gpt')
+    assert think.order(now) == ()                                                   # it needs one and lives on the other: tennis waits
+    assert think.nfl(now + timedelta(hours=1))[::2] == (False, False)               # an old sign of life counts for nothing
+
+
+def test_the_programs_get_no_files_and_no_commands(root, monkeypatch, tmp_path):
     monkeypatch.setattr(think.shutil, 'which', lambda n: '/x/' + n)
-    c, g = think.command('claude', 'o'), think.command('gpt', 'o')
-    assert c[c.index('--tools') + 1] == 'WebSearch,WebFetch' == c[c.index('--allowedTools') + 1] and {'--restricted', '--strict-mcp-config', '--no-session-persistence'} <= set(c) and not any('dangerous' in x or 'bypass' in x for x in c + g)
-    assert g[g.index('--sandbox') + 1] == 'read-only'
+    c, g = think.command('claude', 'against', tmp_path, tmp_path), think.command('gpt', 'brief', tmp_path, tmp_path)
+    assert c[c.index('--tools') + 1] == 'WebSearch,WebFetch' == c[c.index('--allowedTools') + 1] and {'--safe-mode', '--strict-mcp-config', '--no-session-persistence'} <= set(c) and c[c.index('--permission-mode') + 1] == 'dontAsk' and 'WebFetch(domain:bet365.com)' in c[c.index('--disallowedTools') + 1]
+    assert not any('dangerous' in x or 'bypass' in x for x in c + g) and g[g.index('--sandbox') + 1] == 'read-only' and {'shell_tool', 'unified_exec', 'computer_use', 'apps'} <= {g[i + 1] for i, x in enumerate(g) if x == '--disable'} and '--model' not in c and '-m' not in g
+    (think.ROOT / 'settings.json').write_text(json.dumps({'models': {'claude': {'against': 'strong'}, 'gpt': 'other'}}))
+    assert think.command('claude', 'against', tmp_path, tmp_path)[-1] and 'strong' in think.command('claude', 'against', tmp_path, tmp_path) and 'strong' not in think.command('claude', 'brief', tmp_path, tmp_path) and 'other' in think.command('gpt', 'brief', tmp_path, tmp_path)
+    for k in ('ODDSPAPI_KEY', 'ANTHROPIC_API_KEY', 'claude_x', 'GENESIS_TENNIS_LEDGER', 'MY_PASSWORD'):
+        assert think.PRIVATE.search(k)
+    assert not think.PRIVATE.search('PATH') and not think.PRIVATE.search('USERPROFILE')
     monkeypatch.setattr(think.shutil, 'which', lambda n: None)
     with pytest.raises(FileNotFoundError):
-        think.command('gpt', 'o')
+        think.command('gpt', 'brief', tmp_path, tmp_path)
 
 
-def test_a_refused_ai_hands_over(monkeypatch):
+def program(monkeypatch, lines, answer=None, code=0):
+    """a stand-in for either program"""
+    class P:
+        returncode, pid = code, 1
+
+        def __init__(self, c, **k):
+            self.c, self.env = c, k['env']
+
+        def communicate(self, text, timeout):
+            if answer is not None:
+                think.Path(self.c[self.c.index('-o') + 1]).write_text(answer)
+            return '\n'.join(x if isinstance(x, str) else json.dumps(x) for x in lines), ''
+    monkeypatch.setattr(think.subprocess, 'Popen', P)
+    monkeypatch.setattr(think.shutil, 'which', lambda n: '/x/' + n)
+
+
+def test_reading_claude(root, monkeypatch):
+    use = lambda i, name, u: {'type': 'assistant', 'message': {'content': [{'type': 'tool_use', 'id': i, 'name': name, 'input': {'url': u} if u else {'query': 'q'}}]}}
+    back = lambda i, c, **k: {'type': 'user', 'message': {'content': [{'type': 'tool_result', 'tool_use_id': i, 'content': c, **k}]}}
+    lines = ['not json', {'type': 'user', 'message': 'a string'}, use(1, 'WebFetch', 'https://www.a.com/x/'), back(1, 'see https://evil.com/z'), use(2, 'WebFetch', 'https://b.com/y'), back(2, 'gone', is_error=True), use(3, 'WebSearch', ''), back(3, [{'type': 'text', 'text': '{"url":"https://c.com/w"}'}])]
+    program(monkeypatch, lines + [{'type': 'result', 'subtype': 'success', 'structured_output': {'facts': []}, 'total_cost_usd': .2}])
+    assert think.ask('claude', 'brief', 'q') == ({'facts': []}, {'a.com/x'}, {'c.com/w'}, .2)
+    program(monkeypatch, [{'type': 'result', 'subtype': 'success', 'is_error': True, 'result': "You've hit your 5-hour limit"}])
+    with pytest.raises(think.Spent):
+        think.ask('claude', 'brief', 'q')
+    program(monkeypatch, [{'type': 'result', 'result': 'I found the usual'}])
+    with pytest.raises(RuntimeError):
+        think.ask('claude', 'brief', 'q')
+
+
+def test_reading_chatgpt(root, monkeypatch):
+    item = lambda **k: {'type': 'item.completed', 'item': k}
+    good = [item(type='reasoning'), item(type='web_search', action={'type': 'open_page', 'url': 'https://a.com/x'}), item(type='web_search', results=[{'ref_id': 'turn1search4', 'url': 'https://b.com/y'}, {'ref_id': 'turn3view0', 'url': 'https://c.com/w'}]), {'type': 'turn.completed'}]
+    program(monkeypatch, good, '{"facts": []}')
+    assert think.ask('gpt', 'brief', 'q') == ({'facts': []}, {'a.com/x', 'c.com/w'}, {'b.com/y'}, None)
+    program(monkeypatch, good + [item(type='command_execution')], '{"facts": []}')
+    with pytest.raises(RuntimeError, match='may not'):
+        think.ask('gpt', 'brief', 'q')
+    program(monkeypatch, [{'type': 'turn.failed', 'error': {'message': 'You have reached your usage limit'}}], '')
+    with pytest.raises(think.Spent):
+        think.ask('gpt', 'brief', 'q')
+
+
+def test_a_refused_ai_hands_over(root, monkeypatch):
     def ask(who, *a):
         if who == 'claude':
             raise think.Spent()
-        return 'answer', None
+        return {}, set(), set(), None
     monkeypatch.setattr(think, 'ask', ask)
-    assert think.either('q', 1, T) == ('gpt', 'answer', None)
+    assert think.either('brief', 'q', T)[0] == 'gpt'
     monkeypatch.setattr(think, 'ask', lambda who, *a: (_ for _ in ()).throw(think.Spent()))
     with pytest.raises(think.Spent):
-        think.either('q', 1, T)
+        think.either('brief', 'q', T)
 
 
 def test_an_answer_is_cut_to_the_agreed_form():
-    v = lambda **k: think.verdict({'verdict': 'LEAVE', 'lean': 0, 'why': 'w', 'facts': [FACT], **k})
+    seen = {'wtatennis.com/news/1', 'wtatennis.com/other', 'bbc.co.uk/sport/1'}
+    v = lambda opened=seen, shown=(), **k: think.verdict({'verdict': 'LEAVE', 'lean': 0, 'why': 'w', 'facts': [FACT], **k}, opened, shown)
     two = [FACT, {**FACT, 'source': 'https://www.bbc.co.uk/sport/1'}]
+    assert v(opened=(), shown=seen)['verdict'] == 'FINE' and len(v(opened=(), shown=seen)['facts']) == 1 and v(verdict='LEAN', lean=float('nan'), facts=two)['verdict'] == 'FINE'
     assert v()['verdict'] == 'LEAVE' and v(facts=[])['verdict'] == 'FINE' and v(facts=[{**FACT, 'kind': 'OPINION'}])['cut_from'] == 'LEAVE'
     assert v(verdict='LEAN', lean=.9, facts=two)['lean'] == .3 and v(verdict='LEAN', lean=-.1, facts=two)['lean'] == -.1
     assert v(verdict='LEAN', lean=.1)['verdict'] == 'FINE' and v(verdict='LEAN', lean=.1, facts=[FACT, {**FACT, 'source': 'https://wtatennis.com/other'}])['lean'] == 0. and v(verdict='LEAN', lean='x', facts=two)['verdict'] == 'FINE'
     assert v(verdict='FINE', lean=.2)['lean'] == 0.
     for bad in ({'source': 'ftp://x.y/z'}, {'source': 'somewhere'}, {'published': 'last week'}, {'kind': 'RUMOUR'}, {'fact': ''}):
-        assert think.facts([{**FACT, **bad}]) == []
-    assert think.facts([FACT], {'bbc.co.uk/sport/1'}) == [] and think.facts([FACT], {'wtatennis.com/news/1'}) and think.facts('no') == []
+        assert think.facts([{**FACT, **bad}], seen) == []
+    assert think.facts([FACT], {'bbc.co.uk/sport/1'}) == [] and think.facts([FACT], {'wtatennis.com/news/1'})[0]['read'] and think.facts('no', seen) == []
     assert '|' not in v(why='a|b\n`c` <script>')['why'] and len(v(why='x' * 999)['why']) == 240
     with pytest.raises(ValueError):
         v(verdict='BET')
@@ -111,19 +185,26 @@ def test_a_day_of_the_desk(root):
 
 def test_a_failed_job_says_nothing(root, monkeypatch):
     (think.ROOT / 'on').write_text('x')
-    monkeypatch.setattr(think, 'ask', lambda *a: ('I could not find anything.', None))
-    f = think.start('check_x', {'job': 'check', 'match': {**{k: v for k, v in match().items() if k not in ('quotes', 'c')}, 'side': 1, 'ours': .55, 'market': .5}, 'brief': []}, T)
+    monkeypatch.setattr(think, 'order', lambda t: ('claude', 'gpt'))
+    monkeypatch.setattr(think, 'ask', lambda *a: (_ for _ in ()).throw(RuntimeError('broken')))
+    m = {**{k: v for k, v in match().items() if k not in ('quotes', 'c')}, 'side': 1, 'ours': .55, 'market': .5}
+    f = think.start('check_x', {'job': 'check', 'match': m, 'brief': []}, T)
     think.run(f)
-    assert 'ValueError' in json.loads(f.with_suffix('.out').read_text())['failed'] and think.turn([], late, set(), set(), T) == []
-    answers = iter([json.dumps({'facts': [FACT], 'summary': 's'}), json.dumps({'verdict': 'LEAVE', 'why': 'hurt', 'facts': [FACT]})])
-    asked = []
-    monkeypatch.setattr(think, 'ask', lambda who, prompt, minutes: (asked.append(prompt), (next(answers), None))[1])
+    assert 'broken' in json.loads(f.with_suffix('.out').read_text())['failed'] and think.turn([], late, set(), set(), T) == [] and think.used(f)
+    answers, asked = iter([{'facts': [FACT], 'summary': 's'}, {'verdict': 'LEAVE', 'why': 'hurt', 'facts': [FACT]}]), []
+    monkeypatch.setattr(think, 'ask', lambda who, what, prompt: (asked.append(prompt), (next(answers), {'wtatennis.com/news/1'}, set(), .1))[1])
     think.run(f)
     r = json.loads(f.with_suffix('.out').read_text())
     assert r['verdict'] == 'LEAVE' and len(r['by']) == 2 and '55%' not in asked[0] and 'bet on Ann Bee' in asked[1] and 'She retired hurt.' in asked[1]
+    monkeypatch.setattr(think, 'ask', lambda *a: (_ for _ in ()).throw(think.Spent()))
+    think.run(f)
+    o = f.with_suffix('.out')
+    assert think.used(f)
+    os.utime(o, (time.time() - 3700,) * 2)
+    assert not think.used(f)                                                        # a spent allowance does not use up a check
+    o.unlink()
     f.touch()
-    f.with_suffix('.out').unlink()
-    assert think.running() == [f] and (time.sleep(0) or True)
+    assert think.running() == [f]
 
 
 def book(stopped_wins, others_win, n=1200, true=0.):

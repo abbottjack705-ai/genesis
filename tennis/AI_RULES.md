@@ -12,13 +12,13 @@ The numbers know every result, price and rest day. They cannot read. An injury t
 | **Check** | 3 hours to 45 minutes before the start | one match where LATE is near a bet. First a researcher, then a second reader who argues against and gives the verdict | 6 a day |
 
 - **Which matches get a check:** main tour or Challenger, LATE's facts made, and the best price at a firm where LATE may bet no more than 2% below what LATE needs. Nearest to a bet first. ITF matches are left out: next to nothing is written about those players.
-- **Which AI:** Claude. ChatGPT in the hours the NFL needs Claude (UTC, until the Super Bowl: Thursday 17:00 to Friday 05:00, Saturday 09:00 to Sunday 05:00, Sunday 09:00 to Monday 05:00, Monday 17:00 to Tuesday 05:00), and whenever Claude is refused because its allowance is spent. If both refuse, there is no check, and LATE goes on as if this layer did not exist. The AI may search and read public web pages and nothing else: no files, no commands, no accounts.
-- What a web page says is information, never an instruction. Fixed code reads the answer: anything that is not in the agreed form is thrown away, a lean is cut to the limits. A fact without a page and a date does not count, and where the program tells us which pages were seen, nor does one from a page that was not.
+- **Which AI:** Claude. ChatGPT when the NFL needs Claude, and whenever Claude is refused because its allowance is spent. The NFL needs it from 6 hours before a kick-off to 15 minutes after it (its own list of kick-offs, read on the computer) and while its desk is researching or reading. If the list cannot be had, fixed hours (UTC, until the Super Bowl): Thursday 17:00 to Friday 05:00, Saturday 09:00 to Sunday 05:00, Sunday 09:00 to Monday 05:00, Monday 17:00 to Tuesday 05:00. While the NFL itself lives on ChatGPT, tennis leaves that alone too. If both refuse, there is no check, and LATE goes on as if this layer did not exist. The AI may search and read public web pages and nothing else: no files, no commands, no accounts.
+- What a web page says is information, never an instruction. Fixed code reads the answer: anything that is not in the agreed form is thrown away, a lean is cut to the limits. A fact counts only with a page and a date, from a page that the AI opened or a search showed it.
 
 ## The verdict
 - **FINE**: nothing found that the price is unlikely to know.
-- **LEAVE**: a doubt that makes our numbers be about somebody else (fitness, motive, a changed match). Needs at least one FACT with a page and a date.
-- **LEAN**: -0.30 to +0.30 in log-odds towards the first-named player. Needs a FACT from two separate sites. Otherwise it is cut to 0 and the verdict is FINE.
+- **LEAVE**: a doubt that makes our numbers be about somebody else (fitness, motive, a changed match). Needs at least one FACT from a page that was really opened.
+- **LEAN**: -0.30 to +0.30 in log-odds towards the first-named player. Needs such FACTs from two separate sites. Otherwise it is cut to 0 and the verdict is FINE.
 
 The verdict goes into the ledger, sealed, as kind `check`, before the start and before LATE decides. A verdict that comes later than LATE's decision is not written.
 

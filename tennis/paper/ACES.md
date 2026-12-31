@@ -4,8 +4,6 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 04:16 | Ekaterina Yashina | Ksenia Zaytseva | 2.1 | 2.87 | 9.02 | 34.64 | - | - | 9.23 | - | - |
-| Thu 31 Dec 04:16 | Ksenia Zaytseva | Ekaterina Yashina | 3.3 | 1.73 | 3.56 | 8.76 | 47.67 | - |  |  |  |
 | Thu 31 Dec 05:00 | Sahaja Yamalapalli | Reina Goto | 1.1 | 7.92 | - | - | - | - | - | - | - |
 | Thu 31 Dec 05:00 | Reina Goto | Sahaja Yamalapalli | 1.3 | 5.54 | 28.29 | - | - | - |  |  |  |
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty | Parthsarthi Arun Mundhe | 3.3 | 1.78 | 3.71 | 9.23 | - | - | 17.27 | - | - |
@@ -14,8 +12,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 05:00 | Zuzanna Pawlikowska | Alyssa Reguer | 1.6 | 3.98 | 15.80 | - | - | - |  |  |  |
 | Thu 31 Dec 05:00 | Sandeepti Singh Rao | Victoria Milovanova | 1.0 | 9.28 | - | - | - | - | - | - | - |
 | Thu 31 Dec 05:00 | Victoria Milovanova | Sandeepti Singh Rao | 1.2 | 6.73 | 38.67 | - | - | - |  |  |  |
-| Thu 31 Dec 05:00 | Thasaporn Naklo | Maria Golovina | 2.8 | 2.00 | 4.64 | 13.09 | - | - | 13.98 | - | - |
-| Thu 31 Dec 05:00 | Maria Golovina | Thasaporn Naklo | 1.9 | 3.22 | 11.03 | 47.64 | - | - |  |  |  |
+| Thu 31 Dec 05:00 | Thasaporn Naklo | Maria Golovina | 2.8 | 2.00 | 4.64 | 13.09 | - | - | 13.99 | - | - |
+| Thu 31 Dec 05:00 | Maria Golovina | Thasaporn Naklo | 1.9 | 3.22 | 11.04 | 47.64 | - | - |  |  |  |
 | Thu 31 Dec 08:30 | Timofei Derepasko | Sydney Zick | 3.2 | 1.78 | 3.76 | 9.75 | - | - | 7.88 | - | - |
 | Thu 31 Dec 08:30 | Sydney Zick | Timofei Derepasko | 2.4 | 2.50 | 7.09 | 24.82 | - | - |  |  |  |
 | Thu 31 Dec 08:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 4.08 | 16.54 | - | - | - | - | - | - |

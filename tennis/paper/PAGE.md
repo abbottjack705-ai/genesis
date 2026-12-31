@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 04:13 UTC: 2358 prices read, 45 matches priced, 54 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 04:18 UTC: 2358 prices read, 45 matches priced, 54 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,7 +31,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.909 (1 of 38) | 0.919 (1 of 20) |
+| match winner | 0.910 (1 of 40) | 0.920 (1 of 20) |
 | set winner | 0.896 (0 of 40) | 0.899 (0 of 21) |
 | total games | 0.911 (0 of 24) | 0.913 (0 of 12) |
 | games handicap | 0.908 (0 of 28) | 0.910 (0 of 14) |
@@ -54,12 +54,11 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Thu 31 Dec 04:16 | Ekaterina Yashina v Ksenia Zaytseva | W35 Pune | 5% | 5% | **5%** | 9% |  |
 | Thu 31 Dec 05:00 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 71% | **68%** | 57% |  |
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty v Parthsarthi Arun Mundhe | W35 Pune | 90% | 90% | **89%** | 75% |  |
 | Thu 31 Dec 05:00 | Alyssa Reguer v Zuzanna Pawlikowska | W35 Pune | 16% | 16% | **17%** | 20% |  |
 | Thu 31 Dec 05:00 | Sandeepti Singh Rao v Victoria Milovanova | W35 Pune | 7% | 9% | **9%** | 13% |  |
-| Thu 31 Dec 05:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 50% | 50% | **51%** | 52% |  |
+| Thu 31 Dec 05:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 50% | 52% | **52%** | 52% |  |
 | Thu 31 Dec 08:00 | Cedric Stanke v Philipp Bosse | UTR PTT Arnhem Men 01 | 40% | 38% | **38%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 08:30 | Timofei Derepasko v Sydney Zick | M15 Monastir | 54% | 57% | **58%** | 64% |  |
 | Thu 31 Dec 08:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 77% | 77% | **75%** | 73% |  |
@@ -70,7 +69,7 @@ No finished matches yet.
 | Thu 31 Dec 08:30 | Amir Omarkhanov v Ivan Dorokhov | M15 Monastir | 98% | 98% | **98%** | 86% |  |
 | Thu 31 Dec 08:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 67% | 64% | **67%** | 72% |  |
 | Thu 31 Dec 09:10 | Rein Koenders v Cas De Ruiter | UTR PTT Arnhem Men 01 | 51% | 51% | **51%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 09:10 | Timo de Visser v Raul Clarijs | UTR PTT Arnhem Men 01 | 46% | 47% | **47%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 09:10 | Timo de Visser v Raul Clarijs | UTR PTT Arnhem Men 01 | 46% | 46% | **46%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 91% |  |
 | Thu 31 Dec 09:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 1% | 1% | **1%** | 3% |  |
 | Thu 31 Dec 09:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 15% | 15% | **14%** | 16% |  |
@@ -81,6 +80,7 @@ No finished matches yet.
 | Thu 31 Dec 09:30 | Tian Jialin v Ma Ruoxi | W15 Monastir | 80% | 80% | **81%** | 84% |  |
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 81% | **81%** | 78% |  |
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 54% | **54%** | 52% |  |
+| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 36% | **36%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 47% | **49%** | 54% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 99% | **98%** | 94% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **14%** | 13% |  |
@@ -97,4 +97,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 45 matches in all.
 
-Ledger: 733 lines, last fingerprint `79aac7e4cc6d4445`.
+Ledger: 735 lines, last fingerprint `f244dea77e79ad0d`.

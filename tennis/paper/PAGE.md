@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 01:58 UTC: 2590 prices read, 50 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 02:09 UTC: 2704 prices read, 52 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -63,11 +63,13 @@ No finished matches yet.
 | Thu 31 Dec 04:00 | Ekaterina Yashina v Ksenia Zaytseva | W35 Pune | 5% | 5% | **5%** | 9% |  |
 | Thu 31 Dec 04:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 50% | 48% | **50%** | 52% |  |
 | Thu 31 Dec 04:00 | Ikumi Yamazaki v Ella Seidel | W35 Pune | 13% | 14% | **14%** | 19% |  |
+| Thu 31 Dec 04:10 | Kazuki Aihara v Shion Yamada | UTR PTT Saitama Men 01 | 19% | 27% | **27%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 05:00 | Alyssa Reguer v Zuzanna Pawlikowska | W35 Pune | 16% | 17% | **17%** | 20% |  |
 | Thu 31 Dec 05:00 | Sandeepti Singh Rao v Victoria Milovanova | W35 Pune | 7% | 9% | **9%** | 13% |  |
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty v Parthsarthi Arun Mundhe | W35 Pune | 90% | 90% | **89%** | 75% |  |
 | Thu 31 Dec 05:00 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 71% | **68%** | 57% |  |
-| Thu 31 Dec 08:00 | Cedric Stanke v Philipp Bosse | UTR PTT Arnhem Men 01 | 40% | 38% | **38%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 08:00 | Jip van Assendelft v Stijn Paardekooper | UTR PTT Arnhem Men 01 | 34% | 34% | **34%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 08:00 | Cedric Stanke v Philipp Bosse | UTR PTT Arnhem Men 01 | 40% | 40% | **40%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 08:30 | Hazem Naw v Facundo Grasso | M15 Monastir | 89% | 90% | **90%** | 90% |  |
 | Thu 31 Dec 08:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 98% | 98% | **97%** | 88% |  |
 | Thu 31 Dec 08:30 | Amir Omarkhanov v Ivan Dorokhov | M15 Monastir | 98% | 98% | **98%** | 86% |  |
@@ -86,15 +88,13 @@ No finished matches yet.
 | Thu 31 Dec 09:30 | Giovanni Ciocca v Sam Olszakowski | M15 Monastir | 44% | 51% | **47%** | 63% |  |
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 55% | **54%** | 52% |  |
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 82% | **81%** | 78% |  |
-| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 40% | **40%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 42% | **42%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 47% | **49%** | 54% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 99% | **98%** | 94% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **14%** | 13% |  |
 | Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 37% | **39%** | 46% |  |
-| Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 89% | **89%** | 95% |  |
-| Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
-| Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
+| Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 89% | **90%** | 95% |  |
 
-Chances are for the first-named player. 50 matches in all.
+Chances are for the first-named player. 52 matches in all.
 
-Ledger: 691 lines, last fingerprint `6aba47300303d268`.
+Ledger: 693 lines, last fingerprint `5f96233313cd7792`.

@@ -72,8 +72,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 11:30 | Sean Cuenin | Kirill Kivattsev | 1.8 | 3.70 | 14.18 | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Yassine Dlimi | Tiago Pereira | 3.4 | 1.68 | 3.37 | 8.28 | 44.98 | - | 11.82 | - | - |
 | Thu 31 Dec 12:30 | Tiago Pereira | Yassine Dlimi | 1.6 | 4.69 | 21.82 | - | - | - |  |  |  |
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.05 | 4.91 | 14.25 | - | - | 15.66 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.87 | 15.36 | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.07 | 4.99 | 14.58 | - | - | 16.16 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.93 | 15.78 | - | - | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.06 | 8.90 | - | 1.86 | 5.02 | 16.90 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.1 | 1.25 | 1.85 | 3.25 | 9.85 | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.58 | 13.41 | - | - | - | 15.63 | - | - |

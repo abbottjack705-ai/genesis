@@ -12,8 +12,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 05:00 | Zuzanna Pawlikowska | Alyssa Reguer | 1.6 | 3.97 | 15.75 | - | - | - |  |  |  |
 | Thu 31 Dec 05:00 | Sandeepti Singh Rao | Victoria Milovanova | 1.0 | 9.28 | - | - | - | - | - | - | - |
 | Thu 31 Dec 05:00 | Victoria Milovanova | Sandeepti Singh Rao | 1.2 | 6.73 | 38.67 | - | - | - |  |  |  |
-| Thu 31 Dec 05:00 | Thasaporn Naklo | Maria Golovina | 2.9 | 1.95 | 4.39 | 11.97 | - | - | 15.53 | - | - |
-| Thu 31 Dec 05:00 | Maria Golovina | Thasaporn Naklo | 1.6 | 3.92 | 15.54 | - | - | - |  |  |  |
+| Thu 31 Dec 05:00 | Thasaporn Naklo | Maria Golovina | 3.0 | 1.93 | 4.35 | 11.88 | - | - | 13.26 | - | - |
+| Thu 31 Dec 05:00 | Maria Golovina | Thasaporn Naklo | 1.9 | 3.29 | 11.48 | - | - | - |  |  |  |
 | Thu 31 Dec 08:30 | Timofei Derepasko | Sydney Zick | 3.2 | 1.78 | 3.76 | 9.75 | - | - | 7.88 | - | - |
 | Thu 31 Dec 08:30 | Sydney Zick | Timofei Derepasko | 2.4 | 2.50 | 7.09 | 24.82 | - | - |  |  |  |
 | Thu 31 Dec 08:30 | Hazem Naw | Facundo Grasso | 1.9 | 3.57 | 13.24 | - | - | - | 34.25 | - | - |

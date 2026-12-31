@@ -4,14 +4,12 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 12:30 | Yassine Dlimi | Tiago Pereira | 3.6 | 1.61 | 3.08 | 7.22 | 36.35 | - | 10.01 | - | - |
-| Thu 31 Dec 12:30 | Tiago Pereira | Yassine Dlimi | 1.7 | 4.39 | 19.46 | - | - | - |  |  |  |
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 1.97 | 4.54 | 12.74 | - | - | 14.79 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.99 | 16.20 | - | - | - |  |  |  |
-| Fri 01 Jan 00:00 | Aliaksandra Sasnovich | Maddison Inglis | 3.9 | 1.53 | 2.79 | 5.98 | 26.14 | - | 4.86 | 28.62 | - |
-| Fri 01 Jan 00:00 | Maddison Inglis | Aliaksandra Sasnovich | 2.8 | 2.02 | 4.72 | 13.40 | - | - |  |  |  |
-| Fri 01 Jan 00:00 | Lizette Cabrera | Kristina Liutova | 2.8 | 2.01 | 4.68 | 13.08 | - | - | 30.02 | - | - |
-| Fri 01 Jan 00:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 9.36 | - | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 1.99 | 4.66 | 13.20 | - | - | 15.64 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.7 | 4.13 | 17.18 | - | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Aliaksandra Sasnovich | Maddison Inglis | 3.9 | 1.54 | 2.82 | 6.07 | 26.65 | - | 5.04 | 30.04 | - |
+| Fri 01 Jan 00:00 | Maddison Inglis | Aliaksandra Sasnovich | 2.8 | 2.07 | 4.93 | 14.22 | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Lizette Cabrera | Kristina Liutova | 2.8 | 2.01 | 4.69 | 13.11 | - | - | 30.12 | - | - |
+| Fri 01 Jan 00:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 9.38 | - | - | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.5 | 1.21 | 1.70 | 2.86 | 7.79 | - | 2.97 | 11.71 | - |
 | Fri 01 Jan 00:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.6 | 2.24 | 5.85 | 18.46 | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Moez Echargui | Muhamad Rifqi Fitriadi | 3.3 | 1.73 | 3.55 | 8.94 | - | - | 18.15 | - | - |

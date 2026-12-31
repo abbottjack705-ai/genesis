@@ -73,7 +73,7 @@ def gather(book):
         f, c = first[k], close[k]
         y = lambda p: -np.log(max(p if r['winner'] == 1 else 1 - p, 1e-6))
         marks.append({'week': week(c['start']), 'open': y(f['open']), 'ours': y(f['final']), 'close': y(c['now']), 'sport': y(f['sport']), 'fresh': f['fresh'], 'sharp': true_close(c)})
-    return dict(first=first, last=last, sharp=sharp, bets=bets, close=close, res=res, done=[b for b in every if not b.get('watch')], watched=[b for b in every if b.get('watch')], watching=[r for r in book if r['kind'] == 'watch' and r['match'] not in res and r.get('n') not in known], known=known, marks=marks)
+    return dict(first=first, last=last, sharp=sharp, bets=bets, close=close, res=res, done=[b for b in every if not b.get('watch') and b['rule'] != 'LATE'], watched=[b for b in every if b.get('watch')], watching=[r for r in book if r['kind'] == 'watch' and r['match'] not in res and r.get('n') not in known], known=known, marks=marks)
 
 
 def pct(x):
@@ -205,11 +205,12 @@ def publish(view, beat, book=None, page=PAGE):
         out += ['', 'Verdict, UK-takeable bets: %s.' % verdict([b for b in G['done'] if b['uk']]), '', 'Verdict, everything else: %s.' % verdict([b for b in G['done'] if not b['uk']])]
     else:
         out.append('Nothing has been settled yet.')
-    out += uk_look(view)
+    import late
+    out += late.page(book) + uk_look(view)
     if G['watching'] or G['watched']:
         out += ['', '## Watched, not bet', '', 'What failed the backtest. No stake: written down and settled only to see whether it goes on failing. %d waiting, %d settled.' % (len(G['watching']), len(G['watched']))]
         if G['watched']:
-            out += ['', '| Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |', '|---|---|---|---|---|---|---|'] + [group_line('rule ' + r, z) for r in ('OPEN', 'UK', 'GAP', 'MODEL') if (z := [b for b in G['watched'] if b['rule'] == r])]
+            out += ['', '| Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |', '|---|---|---|---|---|---|---|'] + [group_line('rule ' + r, z) for r in ('OPEN', 'UK', 'GAP', 'MODEL', 'LATE') if (z := [b for b in G['watched'] if b['rule'] == r])]
     out += ['', '## How the forecasts have done, bet or no bet', '']
     M = G['marks']
     if M:

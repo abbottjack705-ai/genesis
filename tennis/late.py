@@ -13,6 +13,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 FROM, TO, AHEAD = 30, 3, 180.                                  # minutes before the start: the one decision; how early the facts are made
 NEED, TOP, ODDS, SIZE = .02, .15, (1.2, 5.), 20.
+L1_AT, L2_AT, L3_EACH = 4000, 2000, 500                        # when each mark is read (LATE_RULES.md)
 BET, WATCH = {'pinnacle', 'smarkets', 'matchbook'}, {'kalshi', 'polymarket'}
 FIRST = '2016-01-01'
 L = lambda p: np.log(p / (1 - p))
@@ -102,7 +103,7 @@ def answer(where, job):
     Path(job).with_suffix('.out.json').write_text(json.dumps({r['key']: [round(float(v), 5), day(a), day(b)] for r, v, a, b in zip(q['new'], c, x.last1, x.last2)}))
 
 
-def decide(quotes, now, c, minutes, group):
+def decide(quotes, now, c, group, stop=False):
     """(the forecast, the bets). quotes: this match's prices from side 1's view; now: Pinnacle's fair chance of side 1. The best bet in each group of sellers"""
     p, best = float(S(L(now) + c)), {}
     for q in quotes:
@@ -112,7 +113,84 @@ def decide(quotes, now, c, minutes, group):
         e = ours * q['odds'] - 1
         if NEED <= e <= TOP:
             j = {'venue': q['venue'], 'group': group[q['venue']], 'bet': q['bet'], 'odds': round(q['odds'], 4), 'shown': round(q['raw'], 4), 'size': q['size'], 'ref': q['ref'], 'receipt': q['receipt'], 'seen': q['seen'], 'family': 'late', 'rule': 'LATE', 'basis': 'win',
-                 'market': round(theirs, 4), 'ours': round(ours, 4), 'push': 0., 'edge_market': round(theirs * q['odds'] - 1, 4), 'edge': round(e, 4), 'kind': 'bet' if q['venue'] in BET else 'watch', 'why': 'ALL_TESTS_MET' if q['venue'] in BET else 'MARKET_FAILED_THE_BACKTEST'}
+                 'market': round(theirs, 4), 'ours': round(ours, 4), 'push': 0., 'edge_market': round(theirs * q['odds'] - 1, 4), 'edge': round(e, 4), 'decision': 'BET' if q['venue'] in BET and not stop else 'WATCH', 'why': 'STOPPED_BY_L3' if stop else 'ALL_TESTS_MET' if q['venue'] in BET else 'MARKET_FAILED_THE_BACKTEST'}
             if j['group'] not in best or e > best[j['group']]['edge']:
                 best[j['group']] = j
     return p, list(best.values())
+
+
+# ---------------------------------------------------------------- the marks, counted from the ledger only
+def record(book):
+    """(finished matches with a forecast: chance now, correction, did side 1 win, week; settled bets at Pinnacle in the order they were made)"""
+    from datetime import datetime
+    said, res, bets = {}, {}, []
+    week = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00')).strftime('%G-%V')
+    for r in book:
+        if r['kind'] == 'late':
+            said.setdefault(r['match'], r)
+        elif r['kind'] == 'result':
+            res[r['match']] = r
+        if r['kind'] in ('result', 'settled'):
+            bets += [(b['n'], b['profit'], r['match']) for b in r['bets'] if b['rule'] == 'LATE' and b['venue'] == 'pinnacle' and not b.get('watch') and b['outcome'] != 0]
+    rows = [(r['now'], r['correction'], float(res[k]['winner'] == 1), week(r['start'])) for k, r in said.items() if k in res and res[k]['status'] == 'done' and res[k]['winner'] in (1, 2)]
+    return rows, [(p, week(said[k]['start'])) for _, p, k in sorted(bets) if k in said], len(said)
+
+
+def draws(g, n=4000):
+    """whole weeks drawn with replacement: how often each row counts"""
+    u, k = np.unique(np.asarray(g), return_inverse=True)
+    w = np.random.default_rng(8).multinomial(len(u), np.full(len(u), 1 / len(u)), n)
+    return w[:, k], len(u)
+
+
+def weight(rows):
+    """(weight of the correction next to the price, its low end at 99% one way, gain in log loss per 10,000 matches)"""
+    p, c, y = (np.array([r[i] for r in rows], float) for i in range(3))
+    X, off = np.c_[L(p), c], L(p)
+    def fit(w):
+        b = np.zeros(2)
+        for _ in range(8):
+            q = S(off + X @ b)
+            b += np.linalg.solve((X * (w * q * (1 - q))[:, None]).T @ X + 1e-9 * np.eye(2), X.T @ (w * (y - q)))
+        return b[1]
+    W, weeks = draws([r[3] for r in rows], 400)
+    b = fit(np.ones(len(y)))
+    ll = lambda q: -np.log(np.where(y == 1, q, 1 - q))
+    return b, b - 2.326 * float(np.std([fit(w.astype(float)) for w in W])) if weeks >= 3 else None, 1e4 * float((ll(p) - ll(S(off + c))).mean())
+
+
+def money(bets):
+    v = np.array([b[0] for b in bets], float)
+    W, weeks = draws([b[1] for b in bets])
+    if len(v) < 20 or weeks < 3:
+        return (float(v.mean()) if len(v) else None, None, None)
+    r = (W @ v) / W.sum(1)
+    return float(v.mean()), float(np.quantile(r, .025)), float(np.quantile(r, .975))
+
+
+def stopped(book):
+    """L3: at 500 bets and every 500 after, on the bets made up to there"""
+    bets = record(book)[1]
+    for n in range(L3_EACH, len(bets) + 1, L3_EACH):
+        hi = money(bets[:n])[2]
+        if hi is not None and hi < 0:
+            return n
+    return 0
+
+
+def page(book):
+    rows, bets, said = record(book)
+    if not said:
+        return []
+    out = ['', '## Rule LATE: the new model, on trial', '', 'Counted apart from everything above. One forecast a match, 30 to 3 minutes before the start; rules and marks in `LATE_RULES.md`. **Not proven.**', '',
+           '%d forecasts written, %d of them on finished matches (first mark at %d). %d settled bets at Pinnacle (money mark at %d).' % (said, len(rows), L1_AT, len(bets), L2_AT)]
+    if len(rows) >= L1_AT:
+        w, lo, gain = weight(rows[:L1_AT])
+        out += ['', 'L1, does it know something the price does not, on the first %d: weight %+.2f, low end %s, gain %+.1f: **%s**.' % (L1_AT, w, '-' if lo is None else '%+.2f' % lo, gain, 'holds' if lo is not None and lo > 0 and gain > 0 else 'fails')]
+    if len(bets) >= L2_AT:
+        m, lo, hi = money(bets[:L2_AT])
+        out += ['', 'L2, money at Pinnacle on the first %d bets: %+.1f%% (%+.1f%% to %+.1f%%): **%s**.' % (L2_AT, 100 * m, 100 * lo, 100 * hi, 'holds' if lo > 0 else 'fails')]
+    elif bets:
+        out += ['', 'So far at Pinnacle: %+.2f units. Far too early to mean anything.' % sum(b[0] for b in bets)]
+    n = stopped(book)
+    return out + (['', '**Stopped by its own rule L3 after %d bets: clearly losing.**' % n] if n else [])

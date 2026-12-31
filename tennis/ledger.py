@@ -1,7 +1,8 @@
 """The paper ledger: a text file that can only grow. Each line carries the fingerprint of the line before it, so an edit or a
 deletion anywhere breaks every line after it, and each push to GitHub dates it from outside.
 
-kinds: forecast (every match we price, bet or not), bet, close (last sharp price before the start), result, research, note"""
+kinds: forecast (every match we price, bet or not), bet, close (last sharp price before the start), result, research, note,
+late (rule LATE's one forecast of a match, bet or not)"""
 import hashlib
 import json
 import os

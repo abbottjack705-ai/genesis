@@ -44,8 +44,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 06:00 | Victoria Milovanova | Maria Golovina | 0.9 | 11.70 | - | - | - | - |  |  |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty | Ella Seidel | 5.4 | 1.28 | 1.91 | 3.27 | 9.54 | - | 2.99 | 11.75 | - |
 | Fri 01 Jan 06:00 | Ella Seidel | Shrivalli Rashmikaa Bhamidipaty | 3.0 | 1.90 | 4.23 | 11.34 | - | - |  |  |  |
-| Fri 01 Jan 08:00 | Ekaterina Yashina | Elina Nepliy | 2.3 | 2.46 | 6.75 | 22.69 | - | - | 6.25 | 43.71 | - |
-| Fri 01 Jan 08:00 | Elina Nepliy | Ekaterina Yashina | 3.8 | 1.58 | 2.94 | 6.49 | 29.62 | - |  |  |  |
+| Fri 01 Jan 08:00 | Ekaterina Yashina | Elina Nepliy | 2.3 | 2.48 | 6.87 | 23.27 | - | - | 6.35 | 44.56 | - |
+| Fri 01 Jan 08:00 | Elina Nepliy | Ekaterina Yashina | 3.8 | 1.58 | 2.96 | 6.54 | 29.89 | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.2 | 2.58 | 7.47 | 26.79 | - | - | 49.29 | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.39 | 36.60 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.7 | 1.01 | 1.03 | 1.09 | 1.28 | 2.20 | 1.02 | 1.12 | 1.40 |

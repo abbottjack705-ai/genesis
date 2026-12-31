@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 16:17 UTC: 3117 prices read, 36 matches priced, 69 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 16:29 UTC: 3090 prices read, 36 matches priced, 69 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -50,10 +50,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.937 (4 of 78) | 0.946 (3 of 40) |
+| match winner | 0.934 (3 of 76) | 0.943 (2 of 39) |
 | set winner | 0.888 (0 of 82) | 0.893 (0 of 41) |
-| total games | 0.904 (0 of 102) | 0.907 (0 of 54) |
-| games handicap | 0.907 (0 of 112) | 0.910 (0 of 60) |
+| total games | 0.905 (0 of 102) | 0.907 (0 of 54) |
+| games handicap | 0.908 (0 of 112) | 0.910 (0 of 60) |
 | set handicap | 0.876 (0 of 70) | 0.878 (0 of 35) |
 | one player's games | 0.912 (0 of 20) | 0.913 (0 of 10) |
 
@@ -82,7 +82,7 @@ No finished matches yet.
 | Fri 01 Jan 00:30 | Moez Echargui v Muhamad Rifqi Fitriadi | M15 Bali | 70% | 73% | **70%** | 63% |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz v Sam Ryan Ziegann | M15 Bali | 92% | 92% | **91%** | 90% |  |
 | Fri 01 Jan 00:30 | Ryuki Matsuda v Manas Dhamne | M15 Bali | 30% | 30% | **30%** | 33% |  |
-| Fri 01 Jan 01:00 | Chase Ferguson v Flynn Caruana | UTR PTT Melbourne Men 01 | 82% | 87% | **87%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 01:00 | Chase Ferguson v Flynn Caruana | UTR PTT Melbourne Men 01 | 82% | 89% | **89%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 01:00 | Stefan Vujic v Corey Gaal | UTR PTT Melbourne Men 01 | 74% | 65% | **65%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | United Cup - Australia | 75% | 75% | **72%** | 65% |  |
 | Fri 01 Jan 01:30 | Anastasiya Sobolieva v Noma Noha Akugue | United Cup - Australia | 36% | 32% | **31%** | 37% |  |
@@ -99,7 +99,7 @@ No finished matches yet.
 | Fri 01 Jan 05:10 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 82% | **82%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 51% | **51%** | 50% |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 26% | **26%** | 29% |  |
-| Fri 01 Jan 08:00 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 20% | 23% | **23%** | 26% |  |
+| Fri 01 Jan 08:00 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 20% | 21% | **22%** | 26% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 63% | **61%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 69% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **34%** | 33% |  |
@@ -113,4 +113,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 36 matches in all.
 
-Ledger: 1031 lines, last fingerprint `8c69aef609f4eb99`.
+Ledger: 1033 lines, last fingerprint `a84885cc1e4e4e03`.

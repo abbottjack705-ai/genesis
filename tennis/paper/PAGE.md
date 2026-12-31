@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 11:17 UTC: 1950 prices read, 24 matches priced, 55 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 11:22 UTC: 1940 prices read, 26 matches priced, 55 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Bets waiting
 
@@ -65,8 +65,10 @@ No finished matches yet.
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **14%** | 11% |  |
 | Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 44% | **45%** | 41% |  |
 | Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 87% | **88%** | 95% |  |
-| Thu 31 Dec 16:10 | Karl Poling v Colson Wells | UTR PTT Philadelphia Men 01 | 73% | 79% | **79%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 16:10 | Karl Poling v Colson Wells | UTR PTT Philadelphia Men 01 | 73% | 80% | **80%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 17:00 | Michael Bassem Sobhy v Saahil Gupte | UTR PTT Waco Men 01 | 78% | 81% | **81%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 18:00 | Evan Wen v Jakob Gaudreau Barnes | UTR PTT Philadelphia Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 20:00 | Ritesh Patil v Prathinav Chunduru | UTR PTT Waco Men 01 | 73% | 71% | **71%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 00:30 | Moez Echargui v Muhamad Rifqi Fitriadi | M15 Bali | 70% | 70% | **68%** | 63% |  |
 | Fri 01 Jan 00:30 | Ryuki Matsuda v Manas Dhamne | M15 Bali | 30% | 30% | **30%** | 33% |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz v Sam Ryan Ziegann | M15 Bali | 92% | 92% | **92%** | 90% |  |
@@ -86,6 +88,6 @@ No finished matches yet.
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
 | Sun 03 Jan 00:40 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 92% |  |
 
-Chances are for the first-named player. 24 matches in all.
+Chances are for the first-named player. 26 matches in all.
 
-Ledger: 896 lines, last fingerprint `73df3b556d08e6a1`.
+Ledger: 898 lines, last fingerprint `5c546b935b593093`.

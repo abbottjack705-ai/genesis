@@ -68,8 +68,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 11:00 | Giovanni Ciocca | Gabriele Bosio | 0.8 | 18.18 | - | - | - | - |  |  |  |
 | Fri 01 Jan 14:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.32 | 18.87 | - | - | - | - | - | - |
 | Fri 01 Jan 14:00 | Tiago Pereira | Ryan Nijboer | 1.8 | 3.92 | 15.92 | - | - | - |  |  |  |
-| Fri 01 Jan 14:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.40 | 6.59 | 22.39 | - | - | 39.65 | - | - |
-| Fri 01 Jan 14:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.14 | 45.19 | - | - | - |  |  |  |
+| Fri 01 Jan 14:00 | Kirill Kivattsev | Branko Djuric | 2.6 | 2.25 | 5.83 | 18.56 | - | - | 4.70 | 27.23 | - |
+| Fri 01 Jan 14:00 | Branko Djuric | Kirill Kivattsev | 4.1 | 1.45 | 2.52 | 5.28 | 21.52 | - |  |  |  |
 | Fri 01 Jan 23:30 | Diane Parry | Emma Raducanu | 3.6 | 1.61 | 3.09 | 7.02 | 34.27 | - | 3.86 | 19.02 | - |
 | Fri 01 Jan 23:30 | Emma Raducanu | Diane Parry | 3.8 | 1.57 | 2.93 | 6.48 | 30.06 | - |  |  |  |
 | Sat 02 Jan 01:00 | Arthur Fery | Arthur Fils | 3.7 | 1.57 | 2.93 | 6.69 | 31.63 | - | 1.89 | 5.10 | 16.51 |

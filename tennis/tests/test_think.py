@@ -55,7 +55,7 @@ def test_until_the_fifth_only_chatgpt_is_asked(root, monkeypatch):
     asked, day = [], think.ROOT / '20270101'
     day.mkdir()
     monkeypatch.setattr(think, 'ask', lambda who, *a: (asked.append(who), ({}, set(), set(), {}))[1])
-    for n, x, ok in ((2, t(2027, 1, 1, 12), True), (4, t(2027, 1, 1, 12), True), (5, t(2027, 1, 1, 12), False), (3, t(2027, 1, 1, 4), False)):       # five on an ordinary day, three in the NFL's hours
+    for n, x, ok in ((2, t(2027, 1, 1, 12), True), (5, t(2027, 1, 1, 12), True), (6, t(2027, 1, 1, 12), False), (3, t(2027, 1, 1, 4), False)):       # six on an ordinary day, three in the NFL's hours
         for f in day.glob('*.out'):
             f.unlink()
         for i in range(n):

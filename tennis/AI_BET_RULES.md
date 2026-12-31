@@ -23,7 +23,7 @@ Then a third reader, with this page and no web, no files, no tools, gives **a ch
 
 Which AI is asked, the NFL first, at most 3 ChatGPT jobs a day: as in `AI_RULES.md`, except as changed below.
 
-*Changed 31 December 2026, 21:10 UTC, before the first pick:* the owner's words: "use chatgpt for tennis until the 5th if youre worried about claude usage". Until 5 January 2027, 12:00 UTC, only ChatGPT is asked, for the briefing too, and Claude's week is left to the NFL. ChatGPT gets at most 5 tennis jobs a day in that time, and still 3 in the NFL's hours, because it is the NFL's reserve. So there are at most 4 checks a day until then.
+*Changed 31 December 2026, 21:10 UTC, before the first pick:* the owner's words: "use chatgpt for tennis until the 5th if youre worried about claude usage". Until 5 January 2027, 12:00 UTC, only ChatGPT is asked, for the briefing too, and Claude's week is left to the NFL. ChatGPT gets at most 6 tennis jobs a day in that time (the owner at 21:16 UTC: "yeah for sure, 6 even as tennis is higher volume"), and still 3 in the NFL's hours, because it is the NFL's reserve. So there are at most the briefing and 5 checks a day until then.
 
 ## From a pick to a paper bet, by fixed code
 - The AI names the line and its chance. The code bets **one unit** at the best price of the moment at a firm open to the UK, and one at Pinnacle as the yardstick, if that price is worth 2% to 15% by the AI's chance after fees, odds 1.20 to 5.00, enough money on offer: LATE's own limits. The strength the AI gives (1 to 3) is written down and changes no stake: at the NFL feeling surer did not win more often.

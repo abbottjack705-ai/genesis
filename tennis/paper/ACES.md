@@ -4,12 +4,12 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 1.99 | 4.66 | 13.20 | - | - | 15.64 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.7 | 4.13 | 17.18 | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.7 | 2.16 | 5.43 | 16.49 | - | - | 20.95 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.6 | 4.74 | 21.85 | - | - | - |  |  |  |
 | Fri 01 Jan 00:00 | Aliaksandra Sasnovich | Maddison Inglis | 3.9 | 1.54 | 2.82 | 6.07 | 26.65 | - | 5.04 | 30.04 | - |
 | Fri 01 Jan 00:00 | Maddison Inglis | Aliaksandra Sasnovich | 2.8 | 2.07 | 4.93 | 14.22 | - | - |  |  |  |
-| Fri 01 Jan 00:00 | Lizette Cabrera | Kristina Liutova | 2.8 | 2.01 | 4.69 | 13.11 | - | - | 30.12 | - | - |
-| Fri 01 Jan 00:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 9.38 | - | - | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Lizette Cabrera | Kristina Liutova | 2.9 | 1.99 | 4.62 | 12.82 | - | - | 29.16 | - | - |
+| Fri 01 Jan 00:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 9.23 | - | - | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.5 | 1.21 | 1.70 | 2.86 | 7.79 | - | 2.97 | 11.71 | - |
 | Fri 01 Jan 00:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.6 | 2.24 | 5.85 | 18.46 | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Moez Echargui | Muhamad Rifqi Fitriadi | 3.3 | 1.73 | 3.55 | 8.94 | - | - | 18.15 | - | - |

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 01:15 UTC: 2686 prices read, 53 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 01:22 UTC: 2686 prices read, 53 matches priced, 55 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,10 +31,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.911 (2 of 38) | 0.917 (2 of 20) |
+| match winner | 0.906 (1 of 38) | 0.916 (1 of 20) |
 | set winner | 0.896 (0 of 40) | 0.900 (0 of 21) |
 | total games | 0.906 (0 of 10) | 0.905 (0 of 6) |
-| games handicap | 0.902 (0 of 10) | 0.901 (0 of 6) |
+| games handicap | 0.903 (0 of 10) | 0.902 (0 of 6) |
 | set handicap | 0.898 (0 of 8) | 0.900 (0 of 4) |
 | one player's games | 0.914 (0 of 12) | 0.915 (0 of 6) |
 
@@ -57,12 +57,12 @@ No finished matches yet.
 | Thu 31 Dec 01:30 | Manas Dhamne v Ryotaro Taguchi | M15 Bali | 74% | 56% | **56%** | 69% |  |
 | Thu 31 Dec 01:30 | Ryuki Matsuda v Gunawan Trismuwantara | M15 Bali | 84% | 85% | **83%** | 75% |  |
 | Thu 31 Dec 01:30 | Aziz Dougaz v Alexander Chang | M15 Bali | 80% | 72% | **77%** | 84% |  |
-| Thu 31 Dec 01:30 | Sasikumar Mukund v Arthur Weber | M15 Bali | 29% | 32% | **32%** | 28% |  |
+| Thu 31 Dec 01:30 | Sasikumar Mukund v Arthur Weber | M15 Bali | 29% | 31% | **31%** | 28% |  |
 | Thu 31 Dec 01:55 | Muhamad Rifqi Fitriadi v Riku Takahata | M15 Bali | 89% | 88% | **88%** | 87% |  |
 | Thu 31 Dec 01:55 | Sam Ryan Ziegann v Pawit Sornlaksup | M15 Bali | 22% | 25% | **26%** | 39% |  |
 | Thu 31 Dec 03:00 | Robert Strombachs v Calvin Mueller | M15 Bali | 82% | 88% | **88%** | 85% |  |
 | Thu 31 Dec 03:00 | Moez Echargui v Azuma Visaya | M15 Bali | 87% | 89% | **87%** | 82% |  |
-| Thu 31 Dec 03:00 | Yuna Sugiyama v Natsuki Irokawa | UTR PTT Saitama Women 01 | 39% | 37% | **37%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 03:00 | Yuna Sugiyama v Natsuki Irokawa | UTR PTT Saitama Women 01 | 39% | 38% | **38%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 04:00 | Ikumi Yamazaki v Ella Seidel | W35 Pune | 13% | 14% | **14%** | 19% |  |
 | Thu 31 Dec 04:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 50% | 48% | **50%** | 52% |  |
 | Thu 31 Dec 04:00 | Ekaterina Yashina v Ksenia Zaytseva | W35 Pune | 5% | 5% | **5%** | 9% |  |
@@ -97,4 +97,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 53 matches in all.
 
-Ledger: 683 lines, last fingerprint `ed7adb6a5d1c18eb`.
+Ledger: 684 lines, last fingerprint `7cd6b0fd517e4e7e`.

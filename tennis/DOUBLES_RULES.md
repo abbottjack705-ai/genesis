@@ -35,3 +35,8 @@ Said beforehand: as far as we know a person in the UK cannot open an account at 
 - **The closing time is not proof of a start time.** Measured on 15,118 ITF singles: 21% had their listed start more than 3 hours before the close, 7% more than 4 hours. Doubles are shorter, but some prices at 3 hours will be from after the first ball. Results are therefore shown at 6 and 10 hours as well.
 - **Today, 31 December, no other firm we read lists doubles** (Pinnacle, Smarkets, Polymarket: none; no main-tour doubles are on). Kalshi has 11 matches open, now with full first names and gaps of 0.01 to 0.12.
 - The forecast by itself, development months, August and September, 3,377 matches: log loss 0.612 (a coin is 0.693), 66% right; ITF men 0.610, ITF women 0.573, Challenger 0.712, which is worse than a coin. With shuffled answers 0.721. How well two play together, how often they have, and the better or worse of the two add nothing.
+
+## Frozen 14:19 UTC, before any result from October on was opened
+All development prices are in: 4,741 matches, of which 468 had both sides quoted within 0.10 three hours before the close and a forecast. Weight of ours beside the price +0.12 (z 0.9); ITF women +0.72 (z 2.5), ITF men -0.16, Challenger -0.07. Mixed with the price it did not beat it (0.5447 against 0.5403) and found 18 bets.
+Frozen as `work/dbl4.py` stands: one scale for both tours, all facts, own doubles skill (tau 0.6), ridge 40, half-life 240 days. Price 3 hours before the close, gap 0.10 or less, all three series together for D1; D2 bets on the mixture learned on earlier weeks, at any value above zero after the fee. ITF women alone is shown and is not an extra chance to pass.
+Said beforehand: this is expected to fail.

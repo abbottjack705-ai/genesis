@@ -35,3 +35,5 @@ L1 fails: the model does not work on new matches; it is taken off. L1 holds and 
 **Built and checked by 10:43 UTC on 31 December 2026, before the first live decision.** Model `late/model.json`, 180,482 matches, fingerprint 27980b01b58f. The facts the PC makes were compared with the lab's on four real days of 2025 and 2026: corrections correlate at 0.999996 (`work/same_late.py`).
 Information, not a mark: walk-forward on the exam seasons, which had been read already: z 16.2, gain +11.8 [+9.6, +14.1]; at Pinnacle's last price 8,145 bets, +5.2% [+3.2, +7.3] (2025 +6.2%, 2026 +4.5%).
 L1, L2 and L3 are worked out by `late.py` from the ledger alone and shown on the paper page; L3 stops the bets by itself.
+
+**Added 14:06 UTC the same day, before any LATE bet.** The bets at UK firms are also counted alone, with marks W1 and W2: `UK_RECORD_RULES.md`. L1 to L3 are untouched. When L3 stops the rule, the UK bets stop too; W2 stops only the UK's.

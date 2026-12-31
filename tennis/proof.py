@@ -73,7 +73,7 @@ def gather(book):
         f, c = first[k], close[k]
         y = lambda p: -np.log(max(p if r['winner'] == 1 else 1 - p, 1e-6))
         marks.append({'week': week(c['start']), 'open': y(f['open']), 'ours': y(f['final']), 'close': y(c['now']), 'sport': y(f['sport']), 'fresh': f['fresh'], 'sharp': true_close(c)})
-    return dict(first=first, last=last, sharp=sharp, bets=bets, close=close, res=res, done=[b for b in every if not b.get('watch') and b['rule'] != 'LATE'], watched=[b for b in every if b.get('watch')], watching=[r for r in book if r['kind'] == 'watch' and r['match'] not in res and r.get('n') not in known], known=known, marks=marks)
+    return dict(first=first, last=last, sharp=sharp, bets=bets, close=close, res=res, done=[b for b in every if not b.get('watch') and b['rule'] != 'LATE'], watched=[b for b in every if b.get('watch')], late=[b for b in every if b['rule'] == 'LATE' and not b.get('watch')], watching=[r for r in book if r['kind'] == 'watch' and r['match'] not in res and r.get('n') not in known], known=known, marks=marks)
 
 
 def pct(x):
@@ -188,6 +188,8 @@ def publish(view, beat, book=None, page=PAGE):
            'Last round %s UTC: %d prices read, %d matches priced, %d matches with a player we do not know. Learnt from results up to %s.' % (UKT(beat['at']), beat['prices'], beat['matches_priced'], sum(beat['matches_unknown'].values()), str(beat['learnt_through'])[:10])]
     if beat['failed']:
         out.append('**Failed this round (tried again next round):** ' + ', '.join(beat['failed']) + '.')
+    import late
+    out += late.now_page(book, beat['at'], UKT) + late.uk_page(book, G['late'], group_line)
     waiting = [b for b in G['bets'] if b['match'] not in G['res'] and b.get('n') not in G['known']]
     out += ['', '## Bets waiting', '']
     if waiting:
@@ -205,7 +207,6 @@ def publish(view, beat, book=None, page=PAGE):
         out += ['', 'Verdict, UK-takeable bets: %s.' % verdict([b for b in G['done'] if b['uk']]), '', 'Verdict, everything else: %s.' % verdict([b for b in G['done'] if not b['uk']])]
     else:
         out.append('Nothing has been settled yet.')
-    import late
     out += late.page(book) + uk_look(view)
     if G['watching'] or G['watched']:
         out += ['', '## Watched, not bet', '', 'What failed the backtest. No stake: written down and settled only to see whether it goes on failing. %d waiting, %d settled.' % (len(G['watching']), len(G['watched']))]

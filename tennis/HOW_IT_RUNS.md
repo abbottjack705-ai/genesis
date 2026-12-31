@@ -58,4 +58,5 @@ this repository.
 
 ## Rule LATE (late.py)
 `lean.py` keeps one more file a season (`facts_YYYY.parquet`, from 2016) and what is known of each player (`people.parquet`). When a match comes within an hour, `lean.py late` makes the facts for the matches of the next three hours in a process of its own, from the files of just those players; the model is `late/model.json`, learned once in the cloud by `lab/late_train.py` and checked by fingerprint at every start.
+Each forecast line in the ledger carries `least`: for each of the two players the lowest and highest odds worth taking, or nothing. The page shows them at the top until the start, then the UK record (`UK_RECORD_RULES.md`).
 If that step fails or the files are missing, LATE stays silent for those matches and every other rule goes on. The first learning after the update reads all seasons again once.

@@ -4,6 +4,7 @@
     decide(...)             the forecast of a match and its bets, by fixed arithmetic"""
 import hashlib
 import json
+import math
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -15,6 +16,8 @@ FROM, TO, AHEAD = 30, 3, 180.                                  # minutes before 
 NEED, TOP, ODDS, SIZE = .02, .15, (1.2, 5.), 20.
 L1_AT, L2_AT, L3_EACH = 4000, 2000, 500                        # when each mark is read (LATE_RULES.md)
 BET, WATCH = {'pinnacle', 'smarkets', 'matchbook'}, {'kalshi', 'polymarket'}
+UK = BET - {'pinnacle'}                                          # the record that counts for the owner (UK_RECORD_RULES.md)
+W1_AT, W2_EACH = 2000, 500
 FIRST = '2016-01-01'
 L = lambda p: np.log(p / (1 - p))
 S = lambda x: 1 / (1 + np.exp(-x))
@@ -103,8 +106,19 @@ def answer(where, job):
     Path(job).with_suffix('.out.json').write_text(json.dumps({r['key']: [round(float(v), 5), day(a), day(b)] for r, v, a, b in zip(q['new'], c, x.last1, x.last2)}))
 
 
-def decide(quotes, now, c, group, stop=False):
-    """(the forecast, the bets). quotes: this match's prices from side 1's view; now: Pinnacle's fair chance of side 1. The best bet in each group of sellers"""
+def least(p):
+    """the lowest and the highest odds at which a bet on a chance of p is one of this rule's; None if there are none (UK_RECORD_RULES.md)"""
+    lo, hi = max(ODDS[0], math.ceil(100 * (1 + NEED) / p - 1e-9) / 100), min(ODDS[1], math.floor(100 * (1 + TOP) / p + 1e-9) / 100)
+    return [round(lo, 2), round(hi, 2)] if lo <= hi else None
+
+
+def halted(book):
+    """whose bets are only watched from now on: everybody's (L3), the UK's (W2), or nobody's"""
+    return {'uk', 'pinnacle'} if stopped(book) else {'uk'} if stopped(book, UK, W2_EACH) else set()
+
+
+def decide(quotes, now, c, group, stop=()):
+    """(the forecast, the bets). quotes: this match's prices from side 1's view; now: Pinnacle's fair chance of side 1. The best bet in each group of sellers. stop: groups that may not bet any more"""
     p, best = float(S(L(now) + c)), {}
     for q in quotes:
         if q['bet'][0] != 'win' or q['venue'] not in BET | WATCH or q['size'] < SIZE or not ODDS[0] <= q['odds'] <= ODDS[1]:
@@ -113,15 +127,15 @@ def decide(quotes, now, c, group, stop=False):
         e = ours * q['odds'] - 1
         if NEED <= e <= TOP:
             j = {'venue': q['venue'], 'group': group[q['venue']], 'bet': q['bet'], 'odds': round(q['odds'], 4), 'shown': round(q['raw'], 4), 'size': q['size'], 'ref': q['ref'], 'receipt': q['receipt'], 'seen': q['seen'], 'family': 'late', 'rule': 'LATE', 'basis': 'win',
-                 'market': round(theirs, 4), 'ours': round(ours, 4), 'push': 0., 'edge_market': round(theirs * q['odds'] - 1, 4), 'edge': round(e, 4), 'decision': 'BET' if q['venue'] in BET and not stop else 'WATCH', 'why': 'STOPPED_BY_L3' if stop else 'ALL_TESTS_MET' if q['venue'] in BET else 'MARKET_FAILED_THE_BACKTEST'}
+                 'market': round(theirs, 4), 'ours': round(ours, 4), 'push': 0., 'edge_market': round(theirs * q['odds'] - 1, 4), 'edge': round(e, 4), 'decision': 'BET' if q['venue'] in BET and group[q['venue']] not in stop else 'WATCH', 'why': ('STOPPED_BY_L3' if 'pinnacle' in stop else 'STOPPED_BY_W2') if group[q['venue']] in stop else 'ALL_TESTS_MET' if q['venue'] in BET else 'MARKET_FAILED_THE_BACKTEST'}
             if j['group'] not in best or e > best[j['group']]['edge']:
                 best[j['group']] = j
     return p, list(best.values())
 
 
 # ---------------------------------------------------------------- the marks, counted from the ledger only
-def record(book):
-    """(finished matches with a forecast: chance now, correction, did side 1 win, week; settled bets at Pinnacle in the order they were made)"""
+def record(book, at=('pinnacle',)):
+    """(finished matches with a forecast: chance now, correction, did side 1 win, week; settled bets at these firms in the order they were made)"""
     from datetime import datetime
     said, res, bets = {}, {}, []
     week = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00')).strftime('%G-%V')
@@ -131,7 +145,7 @@ def record(book):
         elif r['kind'] == 'result':
             res[r['match']] = r
         if r['kind'] in ('result', 'settled'):
-            bets += [(b['n'], b['profit'], r['match']) for b in r['bets'] if b['rule'] == 'LATE' and b['venue'] == 'pinnacle' and not b.get('watch') and b['outcome'] != 0]
+            bets += [(b['n'], b['profit'], r['match']) for b in r['bets'] if b['rule'] == 'LATE' and b['venue'] in at and not b.get('watch') and b['outcome'] != 0]
     rows = [(r['now'], r['correction'], float(res[k]['winner'] == 1), week(r['start'])) for k, r in said.items() if k in res and res[k]['status'] == 'done' and res[k]['winner'] in (1, 2)]
     return rows, [(p, week(said[k]['start'])) for _, p, k in sorted(bets) if k in said], len(said)
 
@@ -168,14 +182,49 @@ def money(bets):
     return float(v.mean()), float(np.quantile(r, .025)), float(np.quantile(r, .975))
 
 
-def stopped(book):
-    """L3: at 500 bets and every 500 after, on the bets made up to there"""
-    bets = record(book)[1]
-    for n in range(L3_EACH, len(bets) + 1, L3_EACH):
+def stopped(book, at=('pinnacle',), each=L3_EACH):
+    """L3 and W2: at 500 bets and every 500 after, on the bets made up to there"""
+    bets = record(book, at)[1]
+    for n in range(each, len(bets) + 1, each):
         hi = money(bets[:n])[2]
         if hi is not None and hi < 0:
             return n
     return 0
+
+
+def now_page(book, now, clock):
+    """the lowest price worth taking, for matches that have a forecast and have not started"""
+    from datetime import datetime
+    when = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00'))
+    said = {}
+    for r in book:
+        if r['kind'] == 'late' and r.get('least') and when(r['start']) > when(now):
+            said.setdefault(r['match'], r)
+    out = ['', '## Worth taking now, at any UK firm', '', 'Written 30 to 3 minutes before the start and good only until then. Bet only at the lowest price or better; above the highest, leave it: something has probably happened. At an exchange the price after commission counts. **Not proven** (`UK_RECORD_RULES.md`).', '']
+    if not said:
+        return out + ['No match is that close to its start.']
+    out += ['| Starts (UTC) | Match | The side we like more than Pinnacle does | Lowest | Highest | The other side | Lowest | Highest |', '|---|---|---|---|---|---|---|---|']
+    two = lambda z: '%.2f | %.2f' % tuple(z) if z else 'no bet | -'
+    for r in sorted(said.values(), key=lambda r: when(r['start'])):
+        i = 0 if r['correction'] >= 0 else 1
+        out.append('| %s | %s v %s | **%s** | %s | %s | %s |' % (clock(r['start']), *r['names'], r['names'][i], two(r['least'][i]), r['names'][1 - i], two(r['least'][1 - i])))
+    return out
+
+
+def uk_page(book, done, line):
+    """the record that counts for the owner, beside the yardstick"""
+    if not any(r['kind'] == 'late' for r in book):
+        return []
+    bets = record(book, UK)[1]
+    out = ['', '## The UK record: rule LATE at firms open to the UK', '', 'The one that counts (`UK_RECORD_RULES.md`). %d settled UK bets; the money mark W1 is read at %d.' % (len(bets), W1_AT)]
+    rows = [line(n, z) for n, z in (('**UK**', [b for b in done if b['venue'] in UK]), ('Pinnacle, the yardstick (not open to the UK)', [b for b in done if b['venue'] not in UK])) if z]
+    if rows:
+        out += ['', '| Group | Settled | Won | Units | Return | Against the last price | Bets with a true last price |', '|---|---|---|---|---|---|---|'] + rows
+    if len(bets) >= W1_AT:
+        m, lo, hi = money(bets[:W1_AT])
+        out += ['', 'W1, money in the UK on the first %d bets: %+.1f%% (%+.1f%% to %+.1f%%): **%s**.' % (W1_AT, 100 * m, 100 * lo, 100 * hi, 'holds' if lo > 0 else 'fails')]
+    n = stopped(book, UK, W2_EACH)
+    return out + (['', '**UK bets stopped by W2 after %d bets: clearly losing.**' % n] if n else [])
 
 
 def page(book):

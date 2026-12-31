@@ -25,7 +25,8 @@ def test_a_bet_is_what_the_rule_says():
     assert all(x['rule'] == 'LATE' and x['family'] == 'late' and abs(x['edge'] - (S(.2) * x['odds'] - 1)) < 1e-4 for x in b)
     none = lambda q, **k: late.decide([q], now, c, decide.GROUP, **k)[1]
     assert not none(quote('pinnacle', 1, 1.85)) and not none(quote('pinnacle', 1, 2.2)) and not none(quote('pinnacle', 1, 1.9, 5.)) and not none(quote('unibet', 1, 1.9)) and not none({**quote('pinnacle', 1, 1.9), 'bet': ('set', 1, 1)})
-    assert none(quote('pinnacle', 1, 1.9), stop=True)[0]['decision'] == 'WATCH'
+    assert none(quote('pinnacle', 1, 1.9), stop={'uk', 'pinnacle'})[0]['decision'] == 'WATCH' and none(quote('pinnacle', 1, 1.9), stop={'uk'})[0]['decision'] == 'BET'
+    assert (lambda x: (x['decision'], x['why']))(none(quote('smarkets', 1, 1.9), stop={'uk'})[0]) == ('WATCH', 'STOPPED_BY_W2')
     _, m = late.decide([quote('pinnacle', 2, 1.9)], 1 - now, -c, decide.GROUP)                  # the players the other way round
     assert m[0]['bet'][1] == 2 and abs(m[0]['edge'] - (S(.2) * 1.9 - 1)) < 1e-4
 
@@ -63,6 +64,46 @@ def test_the_marks_on_invented_seasons():
     assert bad.count('**fails**') == 2 and 'Stopped by its own rule L3 after' in bad and late.stopped(book(0, edge=-.12)) % 500 == 0
     few = '\n'.join(late.page(book(1, 300)))
     assert 'holds' not in few and 'Far too early' in few and late.page([]) == []
+
+
+def test_the_lowest_price_is_the_rules_own_limit():
+    r = np.random.default_rng(2)
+    for p in r.uniform(.05, .97, 400):
+        z = late.least(p)
+        bets = lambda o: bool(late.decide([quote('smarkets', 1, o)], p, 0., decide.GROUP)[1])
+        if z is None:
+            assert not any(bets(o) for o in np.arange(1.2, 5.005, .01).round(2))
+        else:
+            assert bets(z[0]) and bets(z[1]) and not bets(round(z[0] - .01, 2)) and not bets(round(z[1] + .01, 2))
+
+
+def uk_book(edge, n=1100):
+    r, t, out = np.random.default_rng(6), datetime(2027, 1, 2, tzinfo=timezone.utc), []
+    for i in range(n):
+        when = (t + timedelta(hours=3 * i)).isoformat()
+        w = r.random() < .5 * (1 + edge)
+        out.append({'kind': 'late', 'match': 'm%d' % i, 'start': when, 'now': .5, 'correction': .1})
+        out.append({'kind': 'settled', 'match': 'm%d' % i, 'bets': [{'n': 2 * i, 'rule': 'LATE', 'venue': 'smarkets', 'outcome': 1 if w else -1, 'profit': 1. if w else -1.}, {'n': 2 * i + 1, 'rule': 'LATE', 'venue': 'pinnacle', 'outcome': 1 if i % 2 else -1, 'profit': 1. if i % 2 else -1.}]})
+    return out
+
+
+def test_the_uk_record_stands_alone():
+    lose, win = uk_book(-.2), uk_book(.2, 2100)
+    assert late.halted(lose) == {'uk'} and late.halted(win) == set() == late.halted([]) and late.halted(book(0, edge=-.12)) == {'uk', 'pinnacle'}
+    line = lambda n, z: '| %s | %d |' % (n, len(z))
+    page = '\n'.join(late.uk_page(win, [{'venue': 'smarkets'}, {'venue': 'pinnacle'}, {'venue': 'pinnacle'}], line))
+    assert '2100 settled UK bets' in page and 'first 2000 bets' in page and '**holds**' in page and '| **UK** | 1 |' in page and 'yardstick (not open to the UK) | 2 |' in page
+    assert 'stopped by W2' in '\n'.join(late.uk_page(lose, [], line)) and late.uk_page([], [], line) == []
+    assert len(late.record(win, late.UK)[1]) == 2100 == len(late.record(win)[1])
+
+
+def test_only_matches_not_started_are_worth_taking():
+    row = lambda m, start, c: {'kind': 'late', 'match': m, 'names': ['Ann ' + m, 'Bea ' + m], 'start': start, 'correction': c, 'least': [late.least(.55), late.least(.45)]}
+    b = [row('x', '2027-01-05T12:20:00+00:00', .1), row('y', '2027-01-05T12:10:00Z', -.1), row('gone', '2027-01-05T11:59:00+00:00', .1), {'kind': 'late', 'match': 'old', 'start': '2027-01-05T13:00:00+00:00'}]
+    page = late.now_page(b, '2027-01-05T12:00:00+00:00', lambda s: s[11:16])
+    rows = [z for z in page if z.startswith('| 1')]
+    assert len(rows) == 2 and rows[0].startswith('| 12:10 | Ann y v Bea y | **Bea y** | 2.27 | 2.55 | Ann y | 1.86 | 2.09') and '**Ann x** | 1.86 | 2.09' in rows[1]
+    assert 'No match is that close' in '\n'.join(late.now_page(b, '2027-01-05T14:00:00+00:00', str))
 
 
 def test_nothing_is_written_after_the_start():

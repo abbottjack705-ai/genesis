@@ -233,7 +233,7 @@ def round_once(b, people, events, say=print):
         except Exception as e:
             failed = dict(failed, corrections=str(e)[-200:])
     # ---- rule LATE: its facts are made once for each match, some time before the one look that counts
-    decided, stop = {r['match'] for r in book if r['kind'] == 'late'}, late.stopped(book)
+    decided, stop = {r['match'] for r in book if r['kind'] == 'late'}, late.halted(book)
     left = {k: 60 * hours(feeds.when(m['start']), now) for k, m in by_key.items()}
     due = [k for k in ready if k not in decided and 0 < left[k] <= late.AHEAD and (st['matches'][k].get('late') or {}).get('brain') != b['made']]
     if any(left[k] <= late.AHEAD / 3 for k in due) and (feeds.LIVE / 'walk' / 'people.parquet').exists():
@@ -309,8 +309,8 @@ def round_once(b, people, events, say=print):
             row['aces'] = [round(ace[1][0], 2), round(ace[1][1], 2), round(ace[0]['1'][5], 4), round(ace[0]['2'][5], 4), round(ace[0]['both'][10], 4)]      # expected for each; five or more for each; ten or more in the match
         go = [j for j in judged if j['decision'] in ('BET', 'WATCH')]
         if k not in decided and m['source'] == 'pinnacle' and s.get('late') and late.TO <= ahead * 60 <= late.FROM:
-            p, js = late.decide(m['quotes'], m['now'], s['late']['c'], decide.GROUP, bool(stop))
-            write.append(('late', {'match': k, 'names': m['names'], 'start': m['start'], 'level': m['comp']['level'], 'now': round(m['now'], 4), 'correction': s['late']['c'], 'says': round(p, 4), 'known': s['late']['known'], 'through': b['through'], 'model': late.model()['sha'][:12], 'seen': now.isoformat(timespec='seconds')}))
+            p, js = late.decide(m['quotes'], m['now'], s['late']['c'], decide.GROUP, stop)
+            write.append(('late', {'match': k, 'names': m['names'], 'start': m['start'], 'level': m['comp']['level'], 'now': round(m['now'], 4), 'correction': s['late']['c'], 'says': round(p, 4), 'least': [late.least(p), late.least(1 - p)], 'known': s['late']['known'], 'through': b['through'], 'model': late.model()['sha'][:12], 'seen': now.isoformat(timespec='seconds')}))
             go += js
         if last is None or abs(decide.L(final) - decide.L(last['final'])) > .08 or go:
             write.append(('forecast', row))

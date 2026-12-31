@@ -62,3 +62,5 @@ at the bottom with a date and never applied to bets already written.
 ## 31 December 2026: rule LATE added
 A new model, on trial, with its own rules, marks and stop: `LATE_RULES.md`. One forecast and at most one bet per group of sellers for each match, 30 to 3 minutes before the start. Counted apart: its bets are not in the totals of the other rules, and none of their marks change. No other rule was touched.
 Also mended: a height outside 140 to 230 cm counts as unknown in the live models (one player's height was his date of birth).
+- **31 December 2026, 14:06 UTC, before any bet of rule LATE. The UK record.** `UK_RECORD_RULES.md`: LATE's bets at firms open to the UK are a record of their own with a money mark (W1) and a stop (W2) of their own. Every LATE forecast now carries the lowest and highest odds at which either player would be a bet, for comparing
+  by eye with any firm. No model, threshold or existing mark changed. Matchbook is named in LATE's list but is still switched off.

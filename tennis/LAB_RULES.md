@@ -57,3 +57,17 @@ Pinnacle, in half of the matches still at the start. So it is a real last price 
 
 **A fault in the facts, found and mended before the exam was scored (31 December 2026, 02:25 UTC).** Checking only the size of the corrections showed three far too large. Cause: in the 2026 tour file one player's birth date stands in the height column (20080331 cm); other rows have a height of 0. Heights outside 140 to 230 cm now count as unknown.
 D, S and ALL were made again for 2025-26; nothing else was touched and no result had been read. `places.py` also differs from the locked list: it only looks up towns for family G, which is not in the exam.
+
+## The exam, scored once on 31 December 2026, 02:30 UTC (86,232 matches of 2025 and 2026; `results/lab_exam.json`)
+- **X1 holds.** TEAM next to Pinnacle's last price: weight +1.48 [+1.30, +1.68], z 15.4; gain in log loss +11.5 per 10,000 [+9.4, +13.6], lower end at 98.75% +9.5.
+- **X2 holds.** TEAM next to our present forecast from the first price: weight +1.82 [+1.50, +2.16], z 10.9; gain +6.6 [+4.7, +8.4], lower end +4.4.
+- **X3 holds at the last price**: 4,410 bets, return +5.3% [+1.9, +8.5]; 2025 +3.7%, 2026 +5.9%. **X3 fails for rule OPEN**: 12,543 bets return +3.2% [+1.4, +5.0], but they are worth -1.1% against the last price where the present forecast's 3,712 bets are worth +0.9% (and returned +5.2%). So rule OPEN keeps its present forecast.
+- **X4**: at the last price S, C, F, I, D, A and B add something after Holm; E does not (p 0.27). Next to our present forecast C, F, S, A, E and D do.
+- The gain is larger than in development, not smaller. That is unusual, so it is checked against other sellers' prices before anything is built on it.
+
+## Check on another market (marks written 02:32 UTC, before any result of it was read)
+Kalshi's own buying and selling prices 10 minutes before the listed start (`work/gap3.py`: 40,086 matches drawn from June 2025 to December 2026), joined to TEAM's correction from the exam. If TEAM only repairs faults in our source's Pinnacle prices, it will add nothing here.
+- **Y1** the result explained by Kalshi's middle price, Pinnacle's last price and TEAM's correction together: weight of the correction above zero, 97.5% one way.
+- **Y2** money at the price a buyer really pays (asking price plus Kalshi's fee of 0.07 x p x (1-p)): bets where TEAM sees 2% to 15%, odds 1.20 to 5.00, gap between buying and selling price at most 0.05. Return above zero, whole 95% range. Shown beside it, with no mark: the same rule with Pinnacle's price alone (the dropped rule GAP).
+- **Y3** the same money question with TEAM's forecast from Pinnacle's **first** price, which is known many hours earlier: no reading of a late price at all.
+Said beforehand: these matches are inside the exam's two seasons, so this is a check on the prices, not a second proof on new matches.

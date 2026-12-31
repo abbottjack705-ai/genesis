@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 07:30 UTC: 2064 prices read, 42 matches priced, 53 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 07:35 UTC: 2062 prices read, 42 matches priced, 53 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -56,7 +56,6 @@ No finished matches yet.
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
 | Thu 31 Dec 08:00 | Cedric Stanke v Philipp Bosse | UTR PTT Arnhem Men 01 | 40% | 42% | **42%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 08:00 | Zejda Veljacic v Lea Fojcik | UTR PTT Arnhem Women 01 | 52% | 34% | **34%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 08:30 | Hazem Naw v Facundo Grasso | M15 Monastir | 89% | 89% | **89%** | 90% |  |
 | Thu 31 Dec 08:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 67% | 65% | **67%** | 72% |  |
 | Thu 31 Dec 08:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 98% | 97% | **97%** | 88% |  |
@@ -77,6 +76,7 @@ No finished matches yet.
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 57% | **55%** | 52% |  |
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 81% | **81%** | 78% |  |
 | Thu 31 Dec 10:30 | Liam Gavrielides v Tim Hammes | UTR PTT Arnhem Men 01 | 81% | 83% | **83%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 10:30 | Jurriaan Bol v Lars Wagenaar | UTR PTT Arnhem Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 47% | **49%** | 54% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 99% | **98%** | 94% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **14%** | 13% |  |
@@ -98,4 +98,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 42 matches in all.
 
-Ledger: 789 lines, last fingerprint `45b2aa932a66ffd2`.
+Ledger: 790 lines, last fingerprint `060d41ce58af27d3`.

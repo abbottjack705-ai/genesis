@@ -23,6 +23,7 @@ def root(tmp_path, monkeypatch):
     started = []
     monkeypatch.setattr(think.subprocess, 'Popen', lambda *a, **k: started.append(a[0]))
     monkeypatch.setattr(think.loop, 'booted', lambda: 0.)
+    monkeypatch.setattr(think, 'CLAUDE_FROM', T - timedelta(days=99))               # the ordinary days, from 5 January 2027 on
     return started
 
 
@@ -43,6 +44,29 @@ def test_the_nfl_goes_first(root, monkeypatch):
     need = lambda x: think.nfl_needs_it(x, False, k)
     assert need(t(2026, 12, 31, 19, 15)) and need(t(2027, 1, 1, 1, 30)) and not need(t(2026, 12, 31, 19, 14)) and not need(t(2027, 1, 1, 1, 31)) and not need(t(2027, 1, 2, 10))
     assert think.nfl_needs_it(T, True, []) and think.nfl_needs_it(t(2027, 1, 3, 12), False, [])
+
+
+def test_until_the_fifth_only_chatgpt_is_asked(root, monkeypatch):
+    monkeypatch.setattr(think, 'CLAUDE_FROM', think.tandem.FULL_FROM)
+    t = lambda *a: datetime(*a, tzinfo=timezone.utc)
+    for x in (t(2026, 12, 31, 16), t(2027, 1, 1, 12), t(2027, 1, 3, 12), t(2027, 1, 5, 11, 59)):
+        assert think.order(x) == ('gpt',)
+    assert think.order(t(2027, 1, 5, 12))[0] == 'claude'
+    asked, day = [], think.ROOT / '20270101'
+    day.mkdir()
+    monkeypatch.setattr(think, 'ask', lambda who, *a: (asked.append(who), ({}, set(), set(), {}))[1])
+    for n, x, ok in ((2, t(2027, 1, 1, 12), True), (4, t(2027, 1, 1, 12), True), (5, t(2027, 1, 1, 12), False), (3, t(2027, 1, 1, 4), False)):       # five on an ordinary day, three in the NFL's hours
+        for f in day.glob('*.out'):
+            f.unlink()
+        for i in range(n):
+            think.write(day / ('check_%d.out' % i), {'asked_of': ['gpt']})
+        asked.clear()
+        if ok:
+            think.either('brief', 'x', x)
+        else:
+            with pytest.raises(think.Spent):
+                think.either('brief', 'x', x)
+        assert asked == (['gpt'] if ok else [])
 
 
 def test_it_reads_the_nfl_desk(root, tmp_path, monkeypatch):

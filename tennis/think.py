@@ -26,9 +26,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = loop.LIVE / 'think'
 CHECKS, BRIEF_HOUR, BRIEF_MATCHES, FROM, TO, NEAR = 6, 6, 12, 180, 60, .02          # checks a day; the briefing's hour, UTC, and its matches; minutes before the start; how far under what LATE needs
 MINUTES = {'brief': 20, 'research': 20, 'against': 7, 'pick': 7}  # the longest one call may take
-LOOKS, LOOKS_DEEP = {'claude': 14, 'gpt': 25}, 45               # searches and pages of one research, before and after tandem.FULL_FROM: until then Claude's week is nearly spent and the NFL needs the rest
+LOOKS = {False: 25, True: 45}                                    # searches and pages of one research, before and after tandem.FULL_FROM
+CLAUDE_FROM = tandem.FULL_FROM                                   # until its week starts afresh Claude is not asked at all, by the owner's word: what is left is the NFL's
 A1_AT, A2_AT = 200, 300
-GPT_JOBS = 3                                                     # jobs a day that may go to ChatGPT: it is also the NFL's reserve, and nobody can see from outside when that is in use
+GPT_JOBS, GPT_ALONE = 3, 5                                       # jobs a day that may go to ChatGPT: it is also the NFL's reserve, and nobody can see from outside when that is in use. The second: while tennis asks nobody else, outside the NFL's hours
 KINDS, VERDICTS, LEAN = {'FACT', 'NUMBERS', 'OPINION'}, ('FINE', 'LEAVE', 'LEAN'), .3
 now_ = lambda: datetime.now(timezone.utc)
 when = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00'))
@@ -95,6 +96,8 @@ def nfl_needs_it(t, busy=False, games=None):
 
 def order(t):
     """Which AI is asked first, and who stands in when it is refused. In the NFL's hours Claude is not asked at all. When the owner has set the NFL to ChatGPT, it is the other way round"""
+    if t < CLAUDE_FROM:
+        return ('gpt',)
     busy, games, on_gpt = nfl(t)
     return ('claude',) if on_gpt else ('gpt',) if nfl_needs_it(t, busy, games) else ('claude', 'gpt')
 
@@ -240,16 +243,20 @@ def gpt_jobs(t):
     return sum('gpt' in (json.loads(f.read_text(encoding='utf-8')).get('asked_of') or []) for f in (ROOT / t.strftime('%Y%m%d')).glob('*.out'))
 
 
+def gpt_most(t):
+    return GPT_JOBS if t >= CLAUDE_FROM or nfl_needs_it(t, *nfl(t)[:2]) else GPT_ALONE
+
+
 def either(what, prompt, t=None):
-    """the first AI that answers: (who, answer, opened, shown, what it took). prompt: the question, or a function that words it for the one asked"""
+    """the first AI that answers: (who, answer, opened, shown, what it took)"""
     said, t = [], t or now_()
     for who in order(t):
-        if who == 'gpt' and gpt_jobs(t) >= GPT_JOBS:
+        if who == 'gpt' and gpt_jobs(t) >= gpt_most(t):
             said.append('gpt: enough for today')
             continue
         ASKED.append(who)
         try:
-            return (who, *ask(who, what, prompt(who) if callable(prompt) else prompt))
+            return (who, *ask(who, what, prompt))
         except (Spent, FileNotFoundError) as e:
             said.append('%s: %s' % (who, type(e).__name__))
     raise Spent('; '.join(said))
@@ -345,7 +352,7 @@ Answer with the structured form: views, %s; players, one line for each of the %d
         'at most 24, what an outside analyst, preview or rating site says about one of the matches: match, its number above; who; source; published; side, 1 for the first-named player, 2 for the other, 0 for neither; chance, that player\'s in per cent if they give one, otherwise 0; reason, their best one in a sentence' if deep else 'leave it empty', 2 * len(ms))
 
 
-def research_prompt(m, brief, t, who='claude'):
+def research_prompt(m, brief, t):
     a, b = m['names']
     return RULES + """
 Now it is %s UTC. The match: %s.
@@ -361,7 +368,7 @@ You are not told any price, any forecast of ours, or what anybody wants to bet. 
 8. Outside analysis and projections of this very match: previews, analysts, rating and forecast sites, as many as you can find. These go into views, never into facts. If one only names a pick without a reason, say so.
 At most %d searches and pages, shared fairly: most of them on the two players by name, at least one on the event and one on outside views. Open what looks important.
 Answer with the structured form: facts, at most 20, the weightiest first, also those that speak against each other; views, at most 8: who, source (the page's full address), published, side (1 for %s, 2 for %s, 0 for neither), chance (that player's in per cent if they give one, otherwise 0), reason (their best one, in a sentence); summary, what matters for this match, at most 200 words, with what you could not find out; case1, the best honest case for %s; case2, the same for %s; own, your own chance in per cent that %s wins, 2 to 98.""" % (
-        t.strftime('%A %d %B %Y %H:%M'), match_line(m), 'Found this morning: ' + json.dumps(brief, ensure_ascii=False) if brief else 'Nothing was found this morning.', LOOKS_DEEP if tandem.deep(t) else LOOKS[who], a, b, a, b, a)
+        t.strftime('%A %d %B %Y %H:%M'), match_line(m), 'Found this morning: ' + json.dumps(brief, ensure_ascii=False) if brief else 'Nothing was found this morning.', LOOKS[tandem.deep(t)], a, b, a, b, a)
 
 
 def against_prompt(m, found, t):
@@ -454,7 +461,7 @@ def run(job):
         else:
             m, names = q['match'], [text(n, 60).lower() for n in q['match']['names']]
             known = [f for f in q.get('brief') or [] if any(n and (n in f['about'].lower() or n.split()[-1] in f['about'].lower()) for n in names)]
-            one, a, opened, shown, c1 = either('research', lambda who: research_prompt(m, known, now_(), who))
+            one, a, opened, shown, c1 = either('research', research_prompt(m, known, now_()))
             opened |= {plain(f['source']) for f in known if f.get('read')}
             found = {'facts': facts(a.get('facts'), opened, shown, 20) + known, 'views': tandem.views(a.get('views'), usable(opened | shown)), 'summary': text(a.get('summary'), 1800), 'case1': text(a.get('case1'), 600), 'case2': text(a.get('case2'), 600)}
             two, b, more, also, c2 = either('against', against_prompt(m, found, now_()))

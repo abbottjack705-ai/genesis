@@ -35,3 +35,19 @@ Two prices are the start:
 8. Every family is written down in `EXPERIMENTS.md`, whatever comes out.
 
 "Where does it work" (level, tour, surface, price range) is read only for a family that passed 5, as a clue for the next family, never as a result.
+
+## What goes on to the exam (written 31 December 2026, 02:04 UTC, before any 2025 or 2026 score)
+Development, July 2022 to 2024: 17 questions asked so far (the families at K and O). Held at a false-discovery rate of 10%: at K S, C, F, I, D, A, B, E; at O C, F, S, A, E, D. Did not hold: H at K, H and B at O. The two checks on the test itself were passed first (hidden clues worth 1 and 2 points
+found at 4.2 and 9.6 standard errors; 16 shuffles: mean +0.1, spread 0.8). Hostile tests passed: every fact held back 1, 2 and 5 more days (11.3, 10.6 and 9.8 standard errors against 11.7); matches whose price hardly moved; small cuts. The gain fell from year to year (12.7, 9.4, 6.8 per 10,000).
+
+**The candidate, frozen: TEAM** = weight 1 x the correction of all facts together (ALL: families A to F and S, `bench.py`) + weight 2 x the network's (I, `sequence.py`, two seeds). The weights are learned on earlier matches only (`team.py`). Every half-year of 2025 and 2026 is forecast by models that saw only what came before it.
+
+| Mark | Holds if |
+|---|---|
+| **X1** TEAM adds to Pinnacle's **last** price | weight above zero and gain in log loss above zero, both at 98.75% one way (two main questions, so half of 2.5% each; if one holds, the other is read at 97.5%) |
+| **X2** TEAM adds to **our own present forecast** from Pinnacle's first price | the same |
+| **X3** money, only read if X1 or X2 holds | X1: bets at Pinnacle's last price where TEAM sees 2% or more, odds 1.20 to 5.00: return above zero, whole 95% range. X2: bets at Pinnacle's first price by rule OPEN with TEAM's forecast: return above zero, whole 95% range, **and** not worse against the last price than the present forecast on the same matches |
+| **X4** every family alone | weight above zero, Holm over all of them. Says which families stay on the team; saves nothing if X1 and X2 fail |
+
+Said beforehand: the present forecast has been scored on these two seasons before, the new families have not. Our data source's "closing" price is taken as it is; how late it really is, is being measured on the owner's computer without results, and if it turns out to be early, X1 is reported as "adds to an early price", whatever its size.
+If X2 holds: TEAM replaces the forecast in rule OPEN on paper. If X1 holds with X3: a paper rule at the price of the moment, with marks of its own. Whatever fails is written down and not asked again of these seasons.

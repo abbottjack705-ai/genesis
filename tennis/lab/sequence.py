@@ -65,9 +65,10 @@ class Net(nn.Module):
         return m.head(torch.cat([u, v, c], 1)) - m.head(torch.cat([v, u, c], 1))
 
 
-def main(which, seeds):
-    f = bench.base()
-    t = h.Long(first='2019-01-01', last='2024-12-31')
+def main(which, seeds, exam=False):
+    f = bench.base(2026 if exam else 2024)
+    t = h.Long(first='2019-01-01', last='2026-12-31' if exam else '2024-12-31')
+    years = (2025, 2025.5, 2026, 2026.5) if exam else bench.YEARS[which]
     X, Q = table(t), lists(t)
     ix = pd.Series(np.arange(t.n), index=t.d.id).reindex(f.id).to_numpy().astype(int)
     def side(i):
@@ -111,18 +112,20 @@ def main(which, seeds):
         # both lessons on one scale: the winner's leftover, and the games leftover turned into log-odds
         return z[:, 0] + .5 * z[:, 1] / 8 * 7, o2
     c, w, b0 = (np.full(len(f), np.nan) for _ in range(3))
-    for Y in bench.YEARS[which]:
+    for Y in years:
         s = time.time()
         tr, te = np.flatnonzero(yr < Y), np.flatnonzero(yr == Y)
         r = [teach(tr, te, k) for k in seeds]
         c[te], b0[te] = np.mean([q[0] for q in r], 0), r[0][1]
         done = np.isfinite(w)
         w[te] = .5
-        if done.any():
+        if done.any() and not exam:
             p = S(b0[done]); q = c[done]
             w[te] = np.clip((q * (y[done] - p)).sum() / ((q * q * p * (1 - p)).sum() + 40 * np.mean(q * q)), 0, 1)
         print(Y, '%.0f s' % (time.time() - s), flush=True)
-    np.savez_compressed(OUT / ('lab_c_%s_I.npz' % which), id=f.id.to_numpy(), c=c, w=w)
+    np.savez_compressed(OUT / ('lab_%s_%s_I.npz' % ('x' if exam else 'c', which)), id=f.id.to_numpy(), c=c, w=w, b0=b0)
+    if exam:
+        return                                                                          # nothing is scored here
     import json
     r = dict(family='I', price=which, mode='', **bench.judge(f, c, w, b0, which))
     print(json.dumps(r))
@@ -130,4 +133,4 @@ def main(which, seeds):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], [int(s) for s in sys.argv[2:]] or [0, 1])
+    main(sys.argv[1], [int(s) for s in sys.argv[2:] if s != 'exam'] or [0, 1], 'exam' in sys.argv)

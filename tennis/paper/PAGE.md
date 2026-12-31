@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 09:04 UTC: 1987 prices read, 34 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 09:09 UTC: 2015 prices read, 35 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -32,10 +32,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 | | smarkets | the best of them |
 |---|---|---|
 | match winner | 0.911 (1 of 39) | 0.923 (1 of 20) |
-| set winner | 0.896 (0 of 40) | 0.900 (0 of 21) |
-| total games | 0.913 (0 of 26) | 0.917 (0 of 14) |
-| games handicap | 0.911 (0 of 30) | 0.913 (0 of 16) |
-| set handicap | 0.892 (0 of 16) | 0.893 (0 of 8) |
+| set winner | 0.896 (0 of 40) | 0.899 (0 of 21) |
+| total games | 0.911 (0 of 36) | 0.914 (0 of 18) |
+| games handicap | 0.911 (0 of 36) | 0.914 (0 of 18) |
+| set handicap | 0.885 (0 of 20) | 0.886 (0 of 10) |
 | one player's games | 0.912 (0 of 16) | 0.913 (0 of 8) |
 
 ## Watched, not bet
@@ -55,9 +55,9 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Thu 31 Dec 09:10 | Rein Koenders v Cas De Ruiter | UTR PTT Arnhem Men 01 | 51% | 61% | **61%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 09:10 | Timo de Visser v Raul Clarijs | UTR PTT Arnhem Men 01 | 46% | 51% | **51%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 09:10 | Stephanie Judith Visscher v Karla Bartel | UTR PTT Arnhem Women 01 | 68% | 81% | **81%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 09:20 | Rein Koenders v Cas De Ruiter | UTR PTT Arnhem Men 01 | 51% | 61% | **61%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 09:20 | Timo de Visser v Raul Clarijs | UTR PTT Arnhem Men 01 | 46% | 51% | **51%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 09:20 | Stephanie Judith Visscher v Karla Bartel | UTR PTT Arnhem Women 01 | 68% | 81% | **81%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 09:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 15% | 15% | **14%** | 16% |  |
 | Thu 31 Dec 09:30 | Toufik Sahtali v Omar Knani | M15 Monastir | 98% | 97% | **96%** | 90% |  |
 | Thu 31 Dec 09:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 1% | 3% | **3%** | 3% |  |
@@ -77,6 +77,7 @@ No finished matches yet.
 | Thu 31 Dec 12:00 | Noah Zeiger v Maas Schotanus | UTR PTT Arnhem Men 01 | 62% | 64% | **64%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 42% | **43%** | 46% |  |
 | Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 85% | **86%** | 95% |  |
+| Thu 31 Dec 20:00 | Ritesh Patil v Prathinav Chunduru | UTR PTT Waco Men 01 | 73% | 73% | **73%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 63% | **61%** | 51% |  |
@@ -90,6 +91,6 @@ No finished matches yet.
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
 | Sun 03 Jan 01:00 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 93% |  |
 
-Chances are for the first-named player. 34 matches in all.
+Chances are for the first-named player. 35 matches in all.
 
-Ledger: 839 lines, last fingerprint `fc632ef9cf562635`.
+Ledger: 840 lines, last fingerprint `7652cfe580434a88`.

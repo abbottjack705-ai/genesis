@@ -18,8 +18,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 08:30 | Louna Zoppas | Ke Ren | 1.6 | 4.02 | 16.27 | - | - | - |  |  |  |
 | Thu 31 Dec 08:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 3.97 | 15.78 | - | - | - | - | - | - |
 | Thu 31 Dec 08:30 | Margot Phanthala | Astrid Cirotte | 0.8 | 15.66 | - | - | - | - |  |  |  |
-| Thu 31 Dec 08:30 | Amir Omarkhanov | Ivan Dorokhov | 2.2 | 2.74 | 8.67 | 33.18 | - | - | - | - | - |
-| Thu 31 Dec 08:30 | Ivan Dorokhov | Amir Omarkhanov | 0.9 | 13.97 | - | - | - | - |  |  |  |
+| Thu 31 Dec 08:30 | Amir Omarkhanov | Ivan Dorokhov | 2.3 | 2.73 | 8.55 | 32.25 | - | - | - | - | - |
+| Thu 31 Dec 08:30 | Ivan Dorokhov | Amir Omarkhanov | 0.9 | 13.83 | - | - | - | - |  |  |  |
 | Thu 31 Dec 09:30 | Barbora Michalkova | Ada Kumru | 0.4 | - | - | - | - | - | - | - | - |
 | Thu 31 Dec 09:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.78 | - | - | - | - |  |  |  |
 | Thu 31 Dec 09:30 | Kris Van Wyk | Ruslan Serazhetdinov | 3.5 | 1.64 | 3.29 | 8.07 | 41.30 | - | 9.78 | - | - |

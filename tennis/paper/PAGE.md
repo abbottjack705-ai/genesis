@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 07:49 UTC: 2108 prices read, 42 matches priced, 54 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 07:58 UTC: 2202 prices read, 44 matches priced, 54 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,7 +31,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.910 (3 of 39) | 0.920 (2 of 20) |
+| match winner | 0.917 (3 of 39) | 0.926 (2 of 20) |
 | set winner | 0.896 (0 of 40) | 0.900 (0 of 21) |
 | total games | 0.911 (0 of 24) | 0.914 (0 of 12) |
 | games handicap | 0.908 (0 of 22) | 0.909 (0 of 12) |
@@ -55,7 +55,6 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Thu 31 Dec 08:00 | Cedric Stanke v Philipp Bosse | UTR PTT Arnhem Men 01 | 40% | 42% | **42%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 08:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 67% | 65% | **67%** | 72% |  |
 | Thu 31 Dec 08:30 | Hazem Naw v Facundo Grasso | M15 Monastir | 89% | 89% | **89%** | 90% |  |
 | Thu 31 Dec 08:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 98% | 97% | **97%** | 88% |  |
@@ -64,7 +63,6 @@ No finished matches yet.
 | Thu 31 Dec 08:30 | Ke Ren v Louna Zoppas | W15 Monastir | 42% | 40% | **42%** | 48% |  |
 | Thu 31 Dec 08:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 77% | 77% | **75%** | 73% |  |
 | Thu 31 Dec 08:30 | Amir Omarkhanov v Ivan Dorokhov | M15 Monastir | 98% | 98% | **98%** | 86% |  |
-| Thu 31 Dec 09:10 | Rein Koenders v Cas De Ruiter | UTR PTT Arnhem Men 01 | 51% | 50% | **50%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 09:10 | Timo de Visser v Raul Clarijs | UTR PTT Arnhem Men 01 | 46% | 51% | **51%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 09:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 15% | 15% | **14%** | 16% |  |
 | Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 91% |  |
@@ -76,15 +74,19 @@ No finished matches yet.
 | Thu 31 Dec 09:30 | Toufik Sahtali v Omar Knani | M15 Monastir | 98% | 97% | **97%** | 90% |  |
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 57% | **55%** | 52% |  |
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 81% | **81%** | 78% |  |
-| Thu 31 Dec 10:30 | Jurriaan Bol v Lars Wagenaar | UTR PTT Arnhem Men 01 | 55% | 56% | **56%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 42% | **42%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 10:30 | Jurriaan Bol v Lars Wagenaar | UTR PTT Arnhem Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 44% | **44%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 47% | **49%** | 54% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **15%** | 13% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 98% | **98%** | 94% |  |
-| Thu 31 Dec 12:00 | Noah Zeiger v Maas Schotanus | UTR PTT Arnhem Men 01 | 62% | 61% | **61%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 12:00 | Noah Zeiger v Maas Schotanus | UTR PTT Arnhem Men 01 | 62% | 62% | **62%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 38% | **39%** | 46% |  |
 | Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 87% | **88%** | 95% |  |
-| Thu 31 Dec 17:00 | Michael Bassem Sobhy v Saahil Gupte | UTR PTT Waco Men 01 | 78% | 80% | **80%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 15:00 | Kase Schinnerer v Sean Grosman | UTR PTT Philadelphia Men 01 | 75% | 74% | **74%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 16:10 | Karl Poling v Colson Wells | UTR PTT Philadelphia Men 01 | 73% | 72% | **72%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 17:00 | Michael Bassem Sobhy v Saahil Gupte | UTR PTT Waco Men 01 | 78% | 82% | **82%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 20:00 | Ritesh Patil v Prathinav Chunduru | UTR PTT Waco Men 01 | 73% | 70% | **70%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 21:10 | Yerassyl Yerdilda v Lincoln Battle | UTR PTT Waco Men 01 | 39% | 34% | **34%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 63% | **61%** | 51% |  |
@@ -93,9 +95,7 @@ No finished matches yet.
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 61% |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 46% |  |
-| Sat 02 Jan 06:30 | Maria Sakkari v Linda Noskova | United Cup - Australia | 34% | 33% | **32%** | 27% |  |
-| Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 35% |  |
 
-Chances are for the first-named player. 42 matches in all.
+Chances are for the first-named player. 44 matches in all.
 
-Ledger: 795 lines, last fingerprint `eac0d5cf9bb9daf4`.
+Ledger: 802 lines, last fingerprint `7dbecf61461c6044`.

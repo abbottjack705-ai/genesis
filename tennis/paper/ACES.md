@@ -26,8 +26,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 03:30 | Robert Strombachs | Sasikumar Mukund | 4.1 | 1.44 | 2.46 | 5.09 | 20.06 | - |  |  |  |
 | Fri 01 Jan 03:30 | Ryuki Matsuda | Manas Dhamne | 1.2 | 8.72 | - | - | - | - | - | - | - |
 | Fri 01 Jan 03:30 | Manas Dhamne | Ryuki Matsuda | 1.7 | 4.43 | 19.55 | - | - | - |  |  |  |
-| Fri 01 Jan 03:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.8 | 1.19 | 1.64 | 2.66 | 6.83 | 46.85 | 2.76 | 10.16 | 42.65 |
-| Fri 01 Jan 03:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.7 | 2.21 | 5.66 | 17.52 | - | - |  |  |  |
+| Fri 01 Jan 03:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.7 | 1.19 | 1.65 | 2.69 | 6.98 | 48.38 | 2.80 | 10.47 | 44.24 |
+| Fri 01 Jan 03:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.6 | 2.24 | 5.77 | 18.02 | - | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.1 | 2.72 | 8.18 | 30.70 | - | - | - | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.24 | 35.18 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.8 | 1.01 | 1.03 | 1.09 | 1.27 | 2.19 | 1.02 | 1.12 | 1.40 |

@@ -16,8 +16,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.76 | 14.56 | - | - | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.06 | 8.90 | - | 1.86 | 5.02 | 16.90 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.1 | 1.25 | 1.85 | 3.25 | 9.85 | - |  |  |  |
-| Fri 01 Jan 03:00 | Lizette Cabrera | Kristina Liutova | 3.1 | 1.87 | 4.08 | 10.65 | - | - | 22.48 | - | - |
-| Fri 01 Jan 03:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 8.25 | - | - | - | - |  |  |  |
+| Fri 01 Jan 03:00 | Lizette Cabrera | Kristina Liutova | 3.1 | 1.85 | 4.02 | 10.42 | - | - | 21.81 | - | - |
+| Fri 01 Jan 03:00 | Kristina Liutova | Lizette Cabrera | 1.1 | 8.13 | - | - | - | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.58 | 13.39 | - | - | - | 15.59 | - | - |
 | Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.9 | 1.99 | 4.62 | 13.04 | - | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.1 | 2.72 | 8.18 | 30.70 | - | - | - | - | - |

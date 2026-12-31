@@ -19,7 +19,7 @@ data_here = h.data.HERE
 T = dict(num_leaves=8, min_data_in_leaf=1500, lambda_l2=100, learning_rate=.03, feature_fraction=.5, bagging_fraction=.7, bagging_freq=1, verbosity=-1, num_threads=1, seed=3, deterministic=True, force_row_wise=True, objective='binary')
 ROUNDS, RIDGE, YEARS = 150, 300., {'K': (2022.5, 2023, 2023.5, 2024, 2024.5), 'O': (2023, 2023.5, 2024, 2024.5)}      # half-years scored
 BOOT = 4000
-GROUPS = {'ALL': 'ABCDEFS', 'NEW': 'ABCDEF', 'LATE': 'ABCDF', 'LIVE': 'ABCDFS'}
+GROUPS = {'ALL': 'ABCDEFS', 'NEW': 'ABCDEF', 'LATE': 'ABCDF', 'LIVE': 'ABCDFS', 'PS': 'PS'}
 
 
 def base(last=2024):

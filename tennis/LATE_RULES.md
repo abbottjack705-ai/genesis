@@ -29,3 +29,5 @@ L1 fails: the model does not work on new matches; it is taken off. L1 holds and 
 - The desk only looks while the owner's computer is on and signed in, so it sees some matches and not others. That does not depend on results.
 - The day's facts are only as fresh as the results file. Held back 5 days in development the effect kept most of its strength (z 11.7 to 9.8). How many days old they were is written with every forecast.
 - A UK bettor cannot use Pinnacle. L2 is a test of the model, not of the owner's wallet.
+
+**Changed 10:31 UTC the same day, still before any live price.** The facts are now computed only from what the PC can know before a match (`lab/live.py`): the last rank seen, each player's own hand, height and birth date, no entry type, no hour, and without two style facts that need every opponent's own history. Learning and live use run the same code. Development: z 13.6, gain +9.3 [+6.4, +12.2], against z 13.2, gain +8.95 with the match's own file row. So nothing in the lab's result came from facts that were only known afterwards.

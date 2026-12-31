@@ -67,8 +67,9 @@ def _since(key, day, flag, nk):
 class Long:
     """rows 0..n-1: player 1's view; n..2n-1: player 2's; .o sorts them by day"""
 
-    def __init__(s, first='2016-01-01', last=None):
-        d = pd.read_parquet(OUT / 'matches_2026.parquet')
+    def __init__(s, first='2016-01-01', last=None, d=None, const=None):
+        s.const = dict(const or {})
+        d = pd.read_parquet(OUT / 'matches_2026.parquet') if d is None else d
         d = d[(d.day >= first) & d.status.isin(['done', 'ret', 'wo'])]
         if last is not None:
             d = d[d.day <= last]

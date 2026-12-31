@@ -22,6 +22,13 @@ def logit_fit(x, y):
     return b
 
 
+def fixed(t, name, make):
+    """a number learned from the whole table (a slope, a usual figure): taken from t.const when it is there, so that a small table gives the same facts as the whole one"""
+    if name not in t.const:
+        t.const[name] = make()
+    return t.const[name]
+
+
 def points(t):
     """serve and return numbers of a match from the player's side"""
     m = {}
@@ -38,12 +45,12 @@ def A(t):
     f = {}
     q = t.done & (t.g + t.ga > 0)
     x = np.where(q, t.g / np.maximum(t.g + t.ga, 1) - .5, nan)
-    b = logit_fit(x[q], t.win[q])
+    b = fixed(t, 'games', lambda: logit_fit(x[q], t.win[q]))
     f['games'] = t.win - S(b * x)
     pts = (m['1stWon'] + m['2ndWon'] + m['osvpt'] - m['o1stWon'] - m['o2ndWon']) / (m['svpt'] + m['osvpt']) - .5
     k = t.done & np.isfinite(pts)
-    f['points'] = np.where(k, t.win - S(logit_fit(pts[k], t.win[k]) * pts), nan)
-    f['gpoints'] = np.where(k, x - np.polyval(np.polyfit(pts[k], x[k], 1), pts), nan)          # more games than the points say
+    f['points'] = np.where(k, t.win - S(fixed(t, 'points', lambda: logit_fit(pts[k], t.win[k])) * pts), nan)
+    f['gpoints'] = np.where(k, x - np.polyval(fixed(t, 'gpoints', lambda: np.polyfit(pts[k], x[k], 1)), pts), nan)          # more games than the points say
     o = {}
     for n, half in (('games', 60), ('games', 365), ('points', 60), ('points', 365), ('gpoints', 60), ('gpoints', 365)):
         o['%s%d' % (n, half)] = t.pair(t.mean(f[n], half))
@@ -76,7 +83,7 @@ def B(t):
     o['role'] = t.pair(np.where(now == 1, np.r_[o['fav']], np.where(now == 2, np.r_[o['dog']], 0.)))
     x = t.g / np.maximum(t.g + t.ga, 1)
     k = t.done & np.isfinite(t.close)
-    gr = np.where(k, x - np.polyval(np.polyfit(t.close[k], x[k], 3), t.close), nan)
+    gr = np.where(k, x - np.polyval(fixed(t, 'share', lambda: np.polyfit(t.close[k], x[k], 3)), t.close), nan)
     for half in (45, 200, 800):
         o['g%d' % half] = t.pair(t.mean(gr, half, 6))
     o['gS'] = t.pair(t.mean(gr, 600, 6, key=t.surf))
@@ -113,9 +120,11 @@ def C(t):
 
 def D(t):
     m = points(t)
-    grp = t.tour * 100 + t.surf * 10 + np.minimum(t.lev, 3)
+    grp, done = t.tour * 100 + t.surf * 10 + np.minimum(t.lev, 3), set()
     def flat(v):
-        return v - pd.Series(v).groupby(grp).transform('mean').to_numpy()              # against the usual figure for tour, surface and level
+        n = 'usual%d' % sum(k.startswith('usual') and k in done for k in t.const)
+        done.add(n)
+        return v - pd.Series(grp).map(fixed(t, n, lambda: pd.Series(v).groupby(grp).mean())).to_numpy(float)              # against the usual figure for tour, surface and level
     v = {'ace': flat(m['ace'] / m['svpt']), 'df': flat(m['df'] / m['svpt']), 'in': flat(m['1stIn'] / m['svpt']), 'w1': flat(m['1stWon'] / m['1stIn']), 'w2': flat(m['2ndWon'] / (m['svpt'] - m['1stIn'])),
          'r1': flat(1 - m['o1stWon'] / m['o1stIn']), 'r2': flat(1 - m['o2ndWon'] / (m['osvpt'] - m['o1stIn'])), 'aced': flat(m['oace'] / m['osvpt']), 'dfed': flat(m['odf'] / m['osvpt'])}
     a = {k: t.mean(x, 400, 5) for k, x in v.items()}

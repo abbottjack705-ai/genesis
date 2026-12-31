@@ -4,30 +4,36 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.7 | 2.20 | 5.63 | 17.40 | - | - | 22.48 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.6 | 4.89 | 23.08 | - | - | - |  |  |  |
-| Fri 01 Jan 00:00 | Aliaksandra Sasnovich | Maddison Inglis | 3.9 | 1.55 | 2.83 | 6.10 | 26.80 | - | 5.11 | 30.72 | - |
-| Fri 01 Jan 00:00 | Maddison Inglis | Aliaksandra Sasnovich | 2.7 | 2.09 | 5.03 | 14.65 | - | - |  |  |  |
-| Fri 01 Jan 00:00 | Lizette Cabrera | Kristina Liutova | 2.9 | 2.00 | 4.63 | 12.88 | - | - | 29.36 | - | - |
-| Fri 01 Jan 00:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 9.26 | - | - | - | - |  |  |  |
-| Fri 01 Jan 00:00 | Kayla Day | Jodie Burrage | 6.0 | 1.22 | 1.73 | 2.79 | 7.28 | - | 2.07 | 5.83 | 27.16 |
-| Fri 01 Jan 00:00 | Jodie Burrage | Kayla Day | 4.4 | 1.42 | 2.38 | 4.69 | 17.68 | - |  |  |  |
-| Fri 01 Jan 00:00 | Irina-Camelia Begu | Anastasia Zakharova | 3.5 | 1.67 | 3.29 | 7.74 | 39.83 | - | 15.55 | - | - |
-| Fri 01 Jan 00:00 | Anastasia Zakharova | Irina-Camelia Begu | 1.1 | 7.75 | - | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.7 | 2.16 | 5.43 | 16.49 | - | - | 20.95 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.6 | 4.74 | 21.85 | - | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Lizette Cabrera | Kristina Liutova | 2.9 | 1.97 | 4.51 | 12.36 | - | - | 27.66 | - | - |
+| Fri 01 Jan 00:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 9.01 | - | - | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Kayla Day | Jodie Burrage | 6.0 | 1.22 | 1.73 | 2.79 | 7.30 | - | 2.07 | 5.87 | 27.42 |
+| Fri 01 Jan 00:00 | Jodie Burrage | Kayla Day | 4.4 | 1.42 | 2.40 | 4.73 | 17.89 | - |  |  |  |
+| Fri 01 Jan 00:00 | Aliaksandra Sasnovich | Maddison Inglis | 3.9 | 1.55 | 2.83 | 6.10 | 26.78 | - | 5.10 | 30.63 | - |
+| Fri 01 Jan 00:00 | Maddison Inglis | Aliaksandra Sasnovich | 2.7 | 2.09 | 5.01 | 14.58 | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Irina-Camelia Begu | Anastasia Zakharova | 3.4 | 1.70 | 3.39 | 8.08 | 42.50 | - | 16.27 | - | - |
+| Fri 01 Jan 00:00 | Anastasia Zakharova | Irina-Camelia Begu | 1.1 | 7.74 | 49.99 | - | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.5 | 1.21 | 1.70 | 2.86 | 7.79 | - | 2.97 | 11.71 | - |
 | Fri 01 Jan 00:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.6 | 2.24 | 5.85 | 18.46 | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Moez Echargui | Muhamad Rifqi Fitriadi | 3.3 | 1.73 | 3.55 | 8.94 | - | - | 18.15 | - | - |
 | Fri 01 Jan 00:30 | Muhamad Rifqi Fitriadi | Moez Echargui | 1.2 | 8.56 | - | - | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Ryuki Matsuda | Manas Dhamne | 1.1 | 8.88 | - | - | - | - | - | - | - |
 | Fri 01 Jan 00:30 | Manas Dhamne | Ryuki Matsuda | 1.7 | 4.17 | 17.56 | - | - | - |  |  |  |
-| Fri 01 Jan 01:10 | Olivia Gadecki | Oleksandra Oliynykova | 1.8 | 3.35 | 11.84 | - | - | - | - | - | - |
-| Fri 01 Jan 01:10 | Oleksandra Oliynykova | Olivia Gadecki | 1.0 | 8.58 | - | - | - | - |  |  |  |
+| Fri 01 Jan 01:10 | Rebecca Sramkova | Polina Kudermetova | 5.8 | 1.24 | 1.79 | 2.95 | 8.01 | - | 2.13 | 6.18 | 30.05 |
+| Fri 01 Jan 01:10 | Polina Kudermetova | Rebecca Sramkova | 4.4 | 1.42 | 2.37 | 4.66 | 17.48 | - |  |  |  |
+| Fri 01 Jan 01:10 | Anastasiia Sobolieva | Noma Noha Akugue | 1.2 | 6.78 | 40.29 | - | - | - | 17.79 | - | - |
+| Fri 01 Jan 01:10 | Noma Noha Akugue | Anastasiia Sobolieva | 3.3 | 1.77 | 3.69 | 9.22 | - | - |  |  |  |
+| Fri 01 Jan 01:10 | Olivia Gadecki | Oleksandra Oliynykova | 1.8 | 3.36 | 11.86 | - | - | - | - | - | - |
+| Fri 01 Jan 01:10 | Oleksandra Oliynykova | Olivia Gadecki | 1.0 | 8.57 | - | - | - | - |  |  |  |
+| Fri 01 Jan 01:10 | Lucia Bronzetti | Tahlia Kokkinis | 3.8 | 1.57 | 2.92 | 6.43 | 29.50 | - | 4.23 | 22.27 | - |
+| Fri 01 Jan 01:10 | Tahlia Kokkinis | Lucia Bronzetti | 3.3 | 1.73 | 3.52 | 8.59 | 47.35 | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.77 | 3.03 | 8.75 | - | 1.84 | 4.92 | 16.46 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.2 | 1.25 | 1.83 | 3.20 | 9.62 | - |  |  |  |
 | Fri 01 Jan 02:20 | Katarzyna Kawa | Jil Teichmann | 2.1 | 2.81 | 8.67 | 33.37 | - | - | 18.97 | - | - |
 | Fri 01 Jan 02:20 | Jil Teichmann | Katarzyna Kawa | 2.3 | 2.56 | 7.33 | 26.03 | - | - |  |  |  |
-| Fri 01 Jan 02:20 | Maria Timofeeva | Teodora Kostovic | 2.7 | 2.12 | 5.19 | 15.51 | - | - | 23.62 | - | - |
-| Fri 01 Jan 02:20 | Teodora Kostovic | Maria Timofeeva | 1.4 | 4.85 | 22.70 | - | - | - |  |  |  |
+| Fri 01 Jan 02:20 | Maria Timofeeva | Teodora Kostovic | 2.7 | 2.13 | 5.22 | 15.62 | - | - | 24.15 | - | - |
+| Fri 01 Jan 02:20 | Teodora Kostovic | Maria Timofeeva | 1.4 | 4.95 | 23.49 | - | - | - |  |  |  |
 | Fri 01 Jan 03:00 | Mukund Sasikumar | Robert Strombachs | 3.6 | 1.63 | 3.17 | 7.49 | 37.14 | - | 3.46 | 15.36 | - |
 | Fri 01 Jan 03:00 | Robert Strombachs | Mukund Sasikumar | 4.0 | 1.47 | 2.57 | 5.44 | 22.31 | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.56 | 13.24 | - | - | - | 15.88 | - | - |

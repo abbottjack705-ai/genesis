@@ -199,6 +199,24 @@ def test_only_matches_near_a_bet_get_a_check():
     assert m['side'] == 2 and abs(m['ours'] - late.S(.2)) < 1e-3 and 'quotes' not in m
 
 
+def test_half_the_checks_go_to_the_big_matches():
+    big = lambda *ms, about=lambda k: None: [m['key'] for m in think.biggest(list(ms), late, T, about)]
+    far = dict(match('far', c=-.1, odds=1.7), code=4)                               # nowhere near a bet of ours
+    assert think.nearest([far], late) == [] and big(far) == ['far']
+    m = think.biggest([far], late, T, lambda k: None)[0]
+    assert m['side'] == 2 and m['ours'] > m['market'] and 'quotes' not in m
+    for bad in (dict(far, code=2), dict(far, level='chall'), dict(far, rated=False), dict(far, source='kalshi'), dict(far, c=None), match(minutes=50), match(minutes=181), match(venue='pinnacle'), match(odds=3.2)):
+        assert big(bad) == [], bad                                                  # qualifying, small events, no price a UK bet could be made at
+    ranks = {'x': 90, 'y': 4}
+    assert big(dict(far, key='x'), dict(far, key='y'), dict(far, key='s', level='slam'), about=lambda k: {'1': {'rank': ranks.get(k, 300)}, '2': {'rank': 50}}) == ['s', 'y', 'x']
+    near, today = match('near', 'chall', odds=1.95), dict(far, key='later', minutes=300, start=(T + timedelta(minutes=300)).isoformat())
+    pick = lambda ms, had, free=lambda m: True: (lambda m: m and (m['key'], m['chosen']))(think.next_check(ms, late, T, lambda k: None, free, had))
+    assert pick([near, far], []) == ('far', 'big') and pick([near, far], ['big']) == ('near', 'near') and pick([near, far], ['big', 'near']) == ('far', 'big')
+    assert pick([near], []) == ('near', 'near') and pick([near, today], ['near'] * 3) is None and pick([near], ['near'] * 3) == ('near', 'near')
+    assert pick([near, today], ['near'] * 3, lambda m: m['key'] != 'later') == ('near', 'near')
+    assert pick([far], ['big'] * 3) is None and pick([far, near], ['big'] * 3 + ['near'] * 2) == ('near', 'near')
+
+
 def test_a_day_of_the_desk(root):
     turn = lambda ms, t=T, decided=frozenset(), done=frozenset(): think.turn(ms, late, set(decided), set(done), t)
     assert turn([match()]) == [] and not root                                      # off: nothing
@@ -253,7 +271,7 @@ def test_a_failed_job_says_nothing(root, monkeypatch):
     monkeypatch.setattr(think, 'ask', lambda who, what, prompt: (asked.append(prompt), (next(answers), {'wtatennis.com/news/1'}, set(), {'searches': 3, 'cost': .1}))[1])
     think.run(f)
     r = json.loads(f.with_suffix('.out').read_text())
-    assert r['verdict'] == 'LEAVE' and len(r['by']) == 2 and '55%' not in asked[0] and 'bet on Ann Bee' in asked[1] and 'She retired hurt.' in asked[1]
+    assert r['verdict'] == 'LEAVE' and len(r['by']) == 2 and '55%' not in asked[0] and 'like Ann Bee better' in asked[1] and 'She retired hurt.' in asked[1]
     monkeypatch.setattr(think, 'ask', lambda *a: (_ for _ in ()).throw(think.Spent()))
     think.run(f)
     o = f.with_suffix('.out')

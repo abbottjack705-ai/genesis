@@ -1,5 +1,5 @@
 """The AI layer (AI_RULES.md, AI_BET_RULES.md): one briefing a day and at most six match checks, each in a process of its own. It only reads public web pages; fixed code reads its answers.
-A check has three readers: a researcher, a sceptic, and one who sees everything on one page, without the web, and makes rule AI's picks (tandem.py).
+A check has three readers: a researcher, a sceptic, and one without the web who first gives its own opinion, sees no price and no number of ours for it, and then weighs it against both and makes rule AI's picks (tandem.py).
 
     think.py on | off | state        the switch, for the owner's computer; off is how it comes
     think.py run <job.json>          one job, started by the desk
@@ -25,10 +25,12 @@ import tandem
 HERE = Path(__file__).resolve().parent
 ROOT = loop.LIVE / 'think'
 CHECKS, BRIEF_HOUR, BRIEF_MATCHES, FROM, TO, NEAR = 6, 6, 12, 180, 60, .02          # checks a day; the briefing's hour, UTC, and its matches; minutes before the start; how far under what LATE needs
-MINUTES = {'brief': 20, 'research': 20, 'against': 7, 'pick': 7}  # the longest one call may take
+MINUTES = {'brief': 20, 'research': 20, 'against': 7, 'own': 7, 'pick': 7}  # the longest one call may take
 LOOKS = {False: 25, True: 45}                                    # searches and pages of one research, before and after tandem.FULL_FROM
 CLAUDE_FROM = tandem.FULL_FROM                                   # until its week starts afresh Claude is not asked at all, by the owner's word: what is left is the NFL's
 A1_AT, A2_AT = 200, 300
+PAGE_ONLY = ('own', 'pick')                                      # these two questions get one page and nothing else
+BIG = {'slam': 0, 'masters': 1, 'tour': 2}                       # events with proper coverage; their qualifying rounds are left out
 GPT_JOBS, GPT_ALONE = 3, 6                                       # jobs a day that may go to ChatGPT: it is also the NFL's reserve, and nobody can see from outside when that is in use. The second: while tennis asks nobody else, outside the NFL's hours
 KINDS, VERDICTS, LEAN = {'FACT', 'NUMBERS', 'OPINION'}, ('FINE', 'LEAVE', 'LEAN'), .3
 now_ = lambda: datetime.now(timezone.utc)
@@ -123,11 +125,12 @@ _VIEWS = {'type': 'array', 'items': _S(who=_T, source=_T, published=_T, side={'t
 FORM = {'brief': _S(facts=_FACTS, players={'type': 'array', 'items': _S(player=_T, result={'type': 'string', 'enum': ['FOUND', 'NOTHING', 'NOT_LOOKED']})}, views={'type': 'array', 'items': _S(match=_N, who=_T, source=_T, published=_T, side={'type': 'integer', 'enum': [0, 1, 2]}, chance=_N, reason=_T)}),
         'research': _S(facts=_FACTS, views=_VIEWS, summary=_T, case1=_T, case2=_T, own=_N),
         'against': _S(verdict={'type': 'string', 'enum': ['FINE', 'LEAVE', 'LEAN']}, lean=_N, why=_T, against=_T, doubts=_T, facts=_FACTS),
+        'own': _S(code=_T, thinking=_T, chances={'type': 'array', 'items': _S(line=_T, chance=_N)}),
         'pick': _S(code=_T, thinking=_T, chances={'type': 'array', 'items': _S(line=_T, chance=_N)}, moved=_T, picks={'type': 'array', 'items': _S(line=_T, side={'type': 'integer', 'enum': [1, 2]}, strength={'type': 'integer', 'enum': [1, 2, 3]}, why=_T, loses=_T)})}
 
 
 def effort(what, t=None):
-    return 'high' if what == 'pick' or what == 'research' and tandem.deep(t or now_()) else 'medium'
+    return 'high' if what in PAGE_ONLY or what == 'research' and tandem.deep(t or now_()) else 'medium'
 
 
 def command(who, what, box, side):
@@ -136,12 +139,12 @@ def command(who, what, box, side):
     if exe is None:
         raise FileNotFoundError(who + ' is not on this computer')
     if isinstance(mine, dict):
-        mine = mine.get(what)
+        mine = mine.get(what) or mine.get('pick' if what == 'own' else what)
     if who == 'claude':
-        web = ['--tools', ''] if what == 'pick' else ['--tools', 'WebSearch,WebFetch', '--allowedTools', 'WebSearch,WebFetch', '--disallowedTools', ','.join('WebFetch(domain:%s%s)' % (w, c) for c in CLOSED for w in ('', 'www.'))]
+        web = ['--tools', ''] if what in PAGE_ONLY else ['--tools', 'WebSearch,WebFetch', '--allowedTools', 'WebSearch,WebFetch', '--disallowedTools', ','.join('WebFetch(domain:%s%s)' % (w, c) for c in CLOSED for w in ('', 'www.'))]
         return [exe, '-p', '--safe-mode', '--strict-mcp-config', '--no-session-persistence', *web,
-                '--permission-mode', 'dontAsk', *(['--model', mine] if mine else []), '--effort', effort(what), '--max-budget-usd', '3', '--system-prompt', ALONE if what == 'pick' else SYSTEM, '--output-format', 'stream-json', '--verbose', '--json-schema', json.dumps(FORM[what])]
-    c = [exe, 'exec', '--json', '--ephemeral', '--ignore-user-config', '--ignore-rules', '--skip-git-repo-check', '--sandbox', 'read-only', '-C', str(box), '-c', 'model_reasoning_effort="%s"' % effort(what), '-c', 'web_search="%s"' % ('disabled' if what == 'pick' else 'live')]
+                '--permission-mode', 'dontAsk', *(['--model', mine] if mine else []), '--effort', effort(what), '--max-budget-usd', '3', '--system-prompt', ALONE if what in PAGE_ONLY else SYSTEM, '--output-format', 'stream-json', '--verbose', '--json-schema', json.dumps(FORM[what])]
+    c = [exe, 'exec', '--json', '--ephemeral', '--ignore-user-config', '--ignore-rules', '--skip-git-repo-check', '--sandbox', 'read-only', '-C', str(box), '-c', 'model_reasoning_effort="%s"' % effort(what), '-c', 'web_search="%s"' % ('disabled' if what in PAGE_ONLY else 'live')]
     return c + (['-m', mine] if mine else []) + [y for x in OFF for y in ('--disable', x)] + ['--output-schema', str(side / 'form.json'), '-o', str(side / 'answer.json'), '-']
 
 
@@ -208,7 +211,7 @@ def ask(who, what, prompt):
         (side / 'form.json').write_text(json.dumps(FORM[what]), encoding='utf-8')
         p = subprocess.Popen(command(who, what, box, side), cwd=box, env={k: v for k, v in os.environ.items() if not PRIVATE.search(k)}, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding='utf-8', errors='replace', creationflags=HIDDEN)
         try:
-            a, b = p.communicate(((ALONE if what == 'pick' else SYSTEM) + '\n\n' if who == 'gpt' else '') + prompt, timeout=60 * MINUTES[what])
+            a, b = p.communicate(((ALONE if what in PAGE_ONLY else SYSTEM) + '\n\n' if who == 'gpt' else '') + prompt, timeout=60 * MINUTES[what])
         except subprocess.TimeoutExpired:
             if os.name == 'nt':
                 subprocess.run(['taskkill', '/T', '/F', '/PID', str(p.pid)], capture_output=True, creationflags=HIDDEN)
@@ -374,7 +377,7 @@ Answer with the structured form: facts, at most 20, the weightiest first, also t
 def against_prompt(m, found, t):
     return RULES + """
 Now it is %s UTC. The match: %s.
-Our numbers are close to a bet on %s: they give %.0f%%, the sharpest price says %.0f%%. A researcher who did not know that found:
+Our numbers like %s better than the price does: they give %.0f%%, the sharpest price says %.0f%%. A researcher who did not know that found:
 %s
 
 Argue against the bet as well as you can. Check the one or two claims that matter most (at most 5 searches and pages). Then judge, coldly:
@@ -402,13 +405,11 @@ def prices(t):
 
 
 def last_word(m, about, found, said):
-    """The third reader of a check: Genesis, outside views and the research on one page, no web. What rule AI makes of the match (AI_BET_RULES.md)"""
+    """The third reader of a check, twice and without the web: its own opinion before any number, then Genesis, the price and that opinion on one page. What rule AI makes of the match (AI_BET_RULES.md)"""
     t = now_()
     row = prices(t).get(m['key'])
     if row is None:
         raise ValueError('no price any more')
-    g = tandem.S(tandem.L(row['now']) + m['c'])
-    x = tandem.lines(row['judged'], row['now'], g)
     try:
         _, a, b, _ = m['key'].split(':')
         story = tandem.past(loop.LIVE / 'season', int(a), int(b), m['names'])
@@ -418,14 +419,22 @@ def last_word(m, about, found, said):
         through = str(json.loads((loop.LIVE / 'desk.json').read_text(encoding='utf-8'))['learnt_through'])[:10]
     except (OSError, ValueError, KeyError):
         through = None
-    code = os.urandom(3).hex()
-    who, z, _, _, took = either('pick', tandem.ask_one(tandem.page(code, m, dict(row, genesis_late=g), x, about, story, found, said, t, through), x))
-    p, picks = tandem.answer(z, code, x)
-    return {'by': who, 'took': took, 'at': now_().isoformat(timespec='seconds'), 'matches': {m['key']: {**tandem.sealed(m, row['now'], g, found.get('own'), x, p, picks), 'thinking': text(z.get('thinking'), 2500), 'moved': text(z.get('moved'), 300)}}}
+    code, sets = os.urandom(3).hex(), row.get('best_of', 3)
+    first, z, _, _, took1 = either('own', tandem.ask_own(code, m, sets, about, story, found, said, t, through))
+    c, thought = tandem.heard(z, code, ('WIN', 'LONG'), ('WIN', 'LONG')), text(z.get('thinking'), 2000)
+    t = now_()
+    row = prices(t).get(m['key'], row)                           # the desk may have had a round since
+    g = tandem.S(tandem.L(row['now']) + m['c'])
+    x = tandem.lines(row['judged'], row['now'], g)
+    own, code = tandem.opinion(c['WIN'], c['LONG'], m, sets, x), os.urandom(3).hex()
+    who, z, _, _, took = either('pick', tandem.ask_one(tandem.page(code, m, dict(row, genesis_late=g), x, about, story, found, said, t, through, own, thought), x))
+    p, picks = tandem.answer(z, code, x, own)
+    return {'by': who, 'by_own': first, 'way': tandem.WAY, 'took': took, 'took_own': took1, 'at': now_().isoformat(timespec='seconds'),
+            'matches': {m['key']: {**tandem.sealed(m, row['now'], g, own['WIN'], x, p, picks), 'chosen': m.get('chosen'), 'opinion': thought, 'long': c['LONG'], 'thinking': text(z.get('thinking'), 2500), 'moved': text(z.get('moved'), 300)}}}
 
 
 def morning(q):
-    """The same reader on the briefing's matches, winner only"""
+    """The same reader on the briefing's matches, winner only: again its own opinion first"""
     t = now_()
     have, blocks, L_ = prices(t), [], {}
     for m in q['matches']:
@@ -439,10 +448,12 @@ def morning(q):
     if not blocks:
         raise ValueError('no match with a price')
     code = os.urandom(3).hex()
-    who, z, _, _, took = either('pick', tandem.ask_day(code, blocks, t))
-    p, picks = tandem.answer(z, code, L_, 6)
-    return {'by': who, 'took': took, 'at': now_().isoformat(timespec='seconds'), 'thinking': text(z.get('thinking'), 2500), 'moved': text(z.get('moved'), 300),
-            'matches': {m['key']: tandem.sealed(m, row['now'], row['final'], None, {i: L_[i]}, p, [y for y in picks if y['line'] == i]) for i, m, row, *_ in blocks}}
+    first, z, _, _, took1 = either('own', tandem.ask_own_day(code, blocks, t))
+    own, thought, code = tandem.heard(z, code, L_, L_), text(z.get('thinking'), 2000), os.urandom(3).hex()
+    who, z, _, _, took = either('pick', tandem.ask_day(code, blocks, t, own))
+    p, picks = tandem.answer(z, code, L_, own, 6)
+    return {'by': who, 'by_own': first, 'way': tandem.WAY, 'took': took, 'took_own': took1, 'at': now_().isoformat(timespec='seconds'), 'opinion': thought, 'thinking': text(z.get('thinking'), 2500), 'moved': text(z.get('moved'), 300),
+            'matches': {m['key']: tandem.sealed(m, row['now'], row['final'], own[i], {i: L_[i]}, p, [y for y in picks if y['line'] == i]) for i, m, row, *_ in blocks}}
 
 
 def run(job):
@@ -484,7 +495,7 @@ def is_on():
 
 def running():
     """a job that has started and neither answered nor run out of time"""
-    longest = 60 * (max(MINUTES['brief'], MINUTES['research'] + MINUTES['against'] + MINUTES['pick']) * 2 + 3)
+    longest = 60 * (max(MINUTES['brief'], MINUTES['research'] + MINUTES['against'] + MINUTES['own'] + MINUTES['pick']) * 2 + 3)
     return [f for f in ROOT.glob('*/*.json') if not f.with_suffix('.out').exists() and time.time() - f.stat().st_mtime < longest and f.stat().st_mtime > loop.booted() - 10]
 
 
@@ -535,6 +546,34 @@ def nearest(ms, late):
     return [m for _, m in sorted(out, key=lambda x: (-x[0], x[1]['key']))]
 
 
+def covered(m, t):
+    """is this a match people write about: a main draw of the tour, with a price from the sharp book"""
+    return m['level'] in BIG and m.get('code', 4) > 3 and m.get('rated', True) and m.get('source') == 'pinnacle' and when(m['start']) > t
+
+
+def biggest(ms, late, t, about):
+    """the matches worth a check for what is written about them, near a bet or not: the bigger event first, then the better known players. Only where a firm open to the UK has a price that rule AI may take. The side is the one our numbers like better than the price does"""
+    out = []
+    for m in ms:
+        if not covered(m, t) or m.get('c') is None or not TO <= m['minutes'] <= FROM or not any(q['bet'][0] == 'win' and q['venue'] in tandem.UK and q['size'] >= late.SIZE and tandem.ODDS[0] <= q['odds'] <= tandem.ODDS[1] for q in m['quotes']):
+            continue
+        p, one = float(late.S(late.L(m['now']) + m['c'])), m['c'] >= 0
+        ranks = sum(((about(m['key']) or {}).get(s) or {}).get('rank') or 999 for s in '12')
+        out.append((BIG[m['level']], ranks, m['key'], {**{k: m[k] for k in ('key', 'names', 'event', 'level', 'surface', 'start')}, 'side': 1 if one else 2, 'ours': round(p if one else 1 - p, 4), 'market': round(m['now'] if one else 1 - m['now'], 4), 'c': m['c']}))
+    return [x[-1] for x in sorted(out, key=lambda x: x[:3])]
+
+
+def next_check(ms, late, t, about, free, had):
+    """The next match to check. Half of a day's checks are for matches near a bet of ours, half for the big ones: whichever has had fewer goes first, and the big ones on a tie. No more than half for either, except for those near a bet on a day without another big match to come. had: today's checks, as they were chosen"""
+    lists = {'big': biggest(ms, late, t, about), 'near': nearest(ms, late)}
+    more = any(covered(m, t) and free(m) and m['minutes'] > TO and when(m['start']).date() == t.date() for m in ms)
+    for k in sorted(lists, key=lambda k: (had.count(k), k != 'big')):
+        z = [m for m in lists[k] if free(m)]
+        if z and (had.count(k) < CHECKS // 2 or k == 'near' and not more):
+            return dict(z[0], chosen=k)
+    return None
+
+
 def turn(ms, late, decided, done, t, about=lambda key: None):
     """One look each round: finished verdicts for the ledger, then at most one new job. decided: matches LATE has judged; done: matches with a verdict in the ledger; about(key): our own figures of its players"""
     if not is_on():
@@ -565,11 +604,11 @@ def turn(ms, late, decided, done, t, about=lambda key: None):
         if z:
             start('picks', {'job': 'picks', 'matches': z, 'brief': brief_of(t), 'views': views_of(t)}, t)
             return out
-    had = {f.stem for f in today.glob('check_*.json') if used(f)} if today.exists() else set()
+    had = {f.stem: json.loads(f.read_text(encoding='utf-8'))['match'].get('chosen', 'near') for f in today.glob('check_*.json') if used(f)} if today.exists() else {}
     name = lambda m: 'check_' + re.sub(r'[^0-9a-z]', '_', m['key'].lower())
-    todo = [m for m in nearest(ms, late) if m['key'] not in decided | done and name(m) not in had]
-    if todo and len(had) < CHECKS:
-        start(name(todo[0]), {'job': 'check', 'match': todo[0], 'brief': brief_of(t), 'about': about(todo[0]['key'])}, t)
+    m = next_check(ms, late, t, about, lambda m: m['key'] not in decided | done and name(m) not in had, list(had.values())) if len(had) < CHECKS else None
+    if m:
+        start(name(m), {'job': 'check', 'match': m, 'brief': brief_of(t), 'about': about(m['key'])}, t)
     return out
 
 

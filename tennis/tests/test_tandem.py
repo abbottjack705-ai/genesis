@@ -51,7 +51,7 @@ def reader(monkeypatch, answer):
 
     def ask(who, what, prompt):
         asked[what] = prompt
-        x = {'research': NOTE, 'against': {'verdict': 'FINE', 'lean': 0, 'why': 'nothing new', 'against': 'she may be hurt', 'doubts': 'the first is old', 'facts': []}}.get(what) or answer(prompt)
+        x = {'research': NOTE, 'own': {'code': (prompt.split('PAGE CODE ') + [''])[1][:6], 'thinking': 'secret first thought', 'chances': [{'line': i, 'chance': c} for i, c in (('WIN', 60), ('LONG', 45), ('M1', 60))]}, 'against': {'verdict': 'FINE', 'lean': 0, 'why': 'nothing new', 'against': 'she may be hurt', 'doubts': 'the first is old', 'facts': []}}.get(what) or answer(prompt)
         return x, {'wtatennis.com/news/1', 'preview.example/1', 'flashscore.com/x'}, set(), {'searches': 1, 'cost': .1}
     monkeypatch.setattr(think, 'ask', ask)
     return asked
@@ -82,22 +82,27 @@ def test_the_last_reader_sees_everything_and_the_researcher_no_number(pc, monkey
     for w in ('55%', '50%', '47', 'Genesis', '1.9'):
         assert w not in asked['research'].split('Now it is')[1], w
     assert '44' not in asked['against'].split('\n')[-1] and '"own"' not in asked['against']          # the blind chance is not shown to the sceptic
-    for w in ('She retired hurt.', 'She serves better indoors.', 'gives that player 58%', '44.0%', '61.0%', '55.0%', 'the first is old', '"rank": 33', 'over 21.5 games', 'smarkets 1.95', 'first price 47.0%, now 50.0%', 'results up to 2026-12-24', 'matchbook and smarkets, open to the UK', 'WIN, SET1, GAMES, TOTAL'):
+    first = asked['own'].split('PAGE CODE')[1]
+    for w in ('Genesis', '61.0%', '55.0%', '50.0%', '47.0%', '1.95', 'smarkets', 'our numbers like', '44.0%', 'results rating', 'bookmakers', 'over 21.5'):
+        assert w not in first, w                                                                       # no price, no number of ours, not even the researcher's chance
+    for w in ('She retired hurt.', 'She serves better indoors.', 'gives that player 58%', '"rank": 33', 'the first is old', 'more than 22.5 games', 'The two ranks alone would give Ann Bee 58%'):
+        assert w in first, w
+    for w in ('YOUR OWN OPINION, given before you saw any number: Ann Bee wins 60.0%', 'secret first thought', 'your own 60.0%, Genesis 55.0%', 'She retired hurt.', 'She serves better indoors.', 'gives that player 58%', '44.0%', '61.0%', '55.0%', 'the first is old', '"rank": 33', 'over 21.5 games', 'smarkets 1.95', 'first price 47.0%, now 50.0%', 'results up to 2026-12-24', 'matchbook and smarkets, open to the UK', 'WIN, SET1, GAMES, TOTAL'):
         assert w in asked['pick'], w
     assert len(out['found']['views']) == 1                                                            # one page was never seen, one is a site we do not read
     z = out['pick']['matches'][KEY]
-    assert (z['now'], z['genesis'], z['own'], z['p']) == (.5, round(float(late.S(.2)), 4), .44, .57) and len(z['chances']) == 4
+    assert (z['now'], z['genesis'], z['own'], z['p']) == (.5, round(float(late.S(.2)), 4), .6, .57) and len(z['chances']) == 4
     assert [(p['bet'], p['p'], p['strength']) for p in z['picks']] == [(['win', 1], .57, 3), (['total', 'under', 21.5], .43, 1)]        # one on who wins, one on how long
 
 
 def test_an_answer_that_breaks_the_form_is_no_forecast(pc, monkeypatch):
-    L_ = tandem.lines(JUDGED, .5, .55)
+    L_, OWN = tandem.lines(JUDGED, .5, .55), dict.fromkeys(('WIN', 'SET1', 'GAMES', 'TOTAL'), .6)
     good = says('PAGE CODE abc123.')
-    assert tandem.answer(good, 'abc123', L_)[0] == {'WIN': .57, 'TOTAL': .57, 'GAMES': .57, 'SET1': .57}
+    assert tandem.answer(good, 'abc123', L_, OWN)[0] == {'WIN': .57, 'TOTAL': .57, 'GAMES': .57, 'SET1': .57}
     for bad in (dict(good, code='zzz'), dict(good, chances=[]), dict(good, chances=[{'line': 'TOTAL', 'chance': 50}]), dict(good, chances=[{'line': 'WIN', 'chance': float('nan')}]), dict(good, chances=[{'line': 'WIN', 'chance': .57}]), dict(good, chances='x')):
         with pytest.raises(ValueError):
-            tandem.answer(bad, 'abc123', L_)
-    assert tandem.answer(dict(good, picks=[{'line': 'TOTAL1', 'side': 1}, {'line': 'WIN', 'side': 3}, 'x']), 'abc123', L_)[1] == []
+            tandem.answer(bad, 'abc123', L_, OWN)
+    assert tandem.answer(dict(good, picks=[{'line': 'TOTAL1', 'side': 1}, {'line': 'WIN', 'side': 3}, 'x']), 'abc123', L_, OWN)[1] == []
     reader(monkeypatch, lambda p: says(p, code='nope'))
     f = think.start('check_a', {'job': 'check', 'match': M, 'brief': []}, T)
     think.run(f)
@@ -126,6 +131,8 @@ def test_from_a_pick_to_a_bet_and_back(pc, monkeypatch):
     assert all(j['rule'] == 'AI' and j['family'] == 'ai' and j['decision'] == 'BET' and j['genesis'] == round(float(late.S(.2)), 4) for j in got)
     assert tandem.decide(picks, [dict(j, odds=1.78) for j in JUDGED]) == [] and tandem.decide(picks, [dict(j, odds=2.1) for j in JUDGED if j.get('odds')]) == [] and tandem.decide(picks, [dict(j, size=5.) for j in JUDGED if j.get('odds')]) == []
     assert [j['decision'] for j in tandem.decide(picks, JUDGED, stop=True)] == ['WATCH'] * 2
+    assert tandem.decide([dict(p, own=.52) for p in picks], JUDGED)[0]['venue'] == 'pinnacle' and tandem.decide([dict(p, own=.51) for p in picks], JUDGED) == []       # .52 x 1.95 is not worth 2% by its first opinion, .52 x 1.98 is
+    assert tandem.decide([{k: v for k, v in p.items() if k != 'own'} for p in picks], JUDGED) == [] and all(j['own'] == .6 for j in got)       # a pick of the old kind, without a first opinion, is no bet
     bets = [dict(j, kind='bet', match=KEY, n=i + 2) for i, j in enumerate(got)]
     assert tandem.decide(picks, JUDGED, tandem.taken(book + bets)[KEY]) == []                          # once a match
     over = book + bets + [{'kind': 'result', 'match': KEY, 'status': 'done', 'winner': 1, 'bets': []}]
@@ -156,6 +163,7 @@ def test_the_morning_starts_on_the_day_agreed(pc, monkeypatch):
     asked = reader(monkeypatch, lambda p: dict(says(p), chances=[{'line': 'M1', 'chance': 57}], picks=[{'line': 'M1', 'side': 1, 'strength': 2, 'why': 'w', 'loses': 'l'}]))
     think.run(day / 'picks.json')
     out = json.loads((day / 'picks.out').read_text())
+    assert 'Genesis' not in asked['own'].split('PAGE CODE')[1] and '1.95' not in asked['own'] and 'She retired hurt.' in asked['own'] and 'before any number: 60.0%' in asked['pick']
     assert not out.get('failed') and '"rank": 7' in asked['pick'] and 'She retired hurt.' in asked['pick'] and 'She serves better' in asked['pick'] and 'smarkets 1.95' in asked['pick']
     rows = tandem.new([], think.ROOT, T)
     assert [r['deep'] for _, r in rows] == [False] and out['pick']['matches'][KEY]['genesis'] == .53
@@ -168,10 +176,12 @@ def test_the_morning_starts_on_the_day_agreed(pc, monkeypatch):
 
 def test_the_last_reader_has_no_tools(pc, monkeypatch, tmp_path):
     monkeypatch.setattr(think.shutil, 'which', lambda n: n)
-    c = think.command('claude', 'pick', tmp_path, tmp_path)
-    assert c[c.index('--tools') + 1] == '' and '--allowedTools' not in c and 'WebSearch' not in ' '.join(c) and c[c.index('--effort') + 1] == 'high'
-    c = think.command('gpt', 'pick', tmp_path, tmp_path)
-    assert 'web_search="disabled"' in c and 'read-only' in c and 'web_search="live"' in think.command('gpt', 'research', tmp_path, tmp_path)
+    for what in ('own', 'pick'):
+        c = think.command('claude', what, tmp_path, tmp_path)
+        assert c[c.index('--tools') + 1] == '' and '--allowedTools' not in c and 'WebSearch' not in ' '.join(c) and c[c.index('--effort') + 1] == 'high'
+        c = think.command('gpt', what, tmp_path, tmp_path)
+        assert 'web_search="disabled"' in c and 'read-only' in c
+    assert 'web_search="live"' in think.command('gpt', 'research', tmp_path, tmp_path)
     for f in think.FORM.values():                                                                      # both programs want every field named and none added
         assert f['additionalProperties'] is False and set(f['required']) == set(f['properties'])
 
@@ -242,21 +252,45 @@ def test_only_prices_it_can_have_and_never_above_three():
     x = tandem.lines(J, .721, .7013)
     assert x['WIN']['odds'] == {'smarkets': [0., 2.9], 'pinnacle': [1.36, 0.]} and 'SET1' not in x and 'TOTAL' in x
     assert 'smarkets 2.90' in tandem.line_text('WIN', x['WIN'], M['names']) and '3.' not in tandem.line_text('WIN', x['WIN'], M['names']).split('odds after fees')[2]
-    pick = lambda p, bet=('win', 2): [{'line': 'WIN', 'bet': list(bet), 'p': p, 'genesis': .2987, 'strength': 1}]
+    pick = lambda p, bet=('win', 2): [{'line': 'WIN', 'bet': list(bet), 'p': p, 'own': .5, 'genesis': .2987, 'strength': 1}]
     assert tandem.decide(pick(.2987), J) == [] and [(j['venue'], j['odds']) for j in tandem.decide(pick(.36), J)] == [('smarkets', 2.9)]        # 3.31 at Pinnacle is above three too
     at = lambda **k: len(tandem.decide(pick(.35), [price_of(['win', 2], market=.33, **k)]))
     assert at(odds=3.) == 1 and at(odds=3.01) == 0 and at(odds=2.99, shown=3.04) == 0                  # the price as the firm shows it, before the fee
     assert late.ODDS == (1.2, 5.)                                                                      # nobody else's limit moved
-    for q in (tandem.ask_one('PAGE', x), tandem.ask_day('abc', [], T)):
-        assert 'never above 3.00' in q and "besides Genesis's number" in q and '%' not in q.split('YOUR ANSWER')[1]
+    for q in (tandem.ask_one('PAGE', x), tandem.ask_day('abc', [], T, {})):
+        assert 'never above 3.00' in q and 'before you saw a number' in q and '%' not in q.split('YOUR ANSWER')[1]
     assert 'the event and the surface' in think.research_prompt(M, [], T)
 
 
-def test_its_own_chance_and_mere_agreement_are_counted_apart():
+def test_bets_genesis_would_not_have_made_are_counted_apart():
     b = book(4, 1.)
-    ours = [.55, .505, .51, .5]
-    b += [{'kind': 'bet', 'n': 3 * i, 'match': 'wta:%d:0:x' % i, 'rule': 'AI', 'group': 'uk', 'bet': ['win', 1], 'ours': p, 'genesis': .5} for i, p in enumerate(ours)]
+    genesis = [.55, .53, .54, .5]
+    b += [{'kind': 'bet', 'n': 3 * i, 'match': 'wta:%d:0:x' % i, 'rule': 'AI', 'group': 'uk', 'bet': ['win', 1], 'odds': 1.9, 'ours': .56, 'genesis': g} for i, g in enumerate(genesis)]
     done = [{'n': 3 * i, 'rule': 'AI', 'match': 'wta:%d:0:x' % i, 'venue': 'smarkets', 'words': 'Ann Bee to win', 'uk': True, 'odds': 1.9, 'outcome': 1, 'profit': .9, 'against_close': None, 'start': T.isoformat()} for i in range(4)]
     page = '\n'.join(tandem.show(b, done, [], proof.group_line))
     row = lambda words: next(r for r in page.split('\n') if words in r).split('|')[2].strip()
-    assert row('its own chance') == '2' and row('only agreed') == '2' and row('at firms open to the UK**') == '4'
+    assert row('would not have bet') == '2' and row('would have bet too') == '2' and row('at firms open to the UK**') == '4'
+
+
+def test_the_first_question_hides_prices_and_what_our_numbers_like():
+    q = tandem.quiet
+    assert q('She won 62% of her points. Bookmakers have her at 1.40. She is fit.') == 'She won 62% of her points. She is fit.' and q('The price already knows it.') == '' and q(None) == ''
+    assert q('The clay result is stale. They give her 74%. Our numbers know that.', False) == 'The clay result is stale.'
+    about = {'1': {'rank': 80, 'results rating (100 points more is about 64% to 36%)': 700, 'more or less on this surface': 12, 'lately better (+) or worse (-) than the ratings expected, wins a match': .1, 'age': 25}, '2': {'rank': 20}, 'meetings in our files': 3}
+    found = {'facts': [FACT, dict(FACT, fact='The odds moved to 1.50.')], 'views': [dict(VIEW, chance=.58, reason='Bookmakers like her.')], 'summary': 'The market has her at 40%. She looked tired.', 'case1': '-', 'case2': '-', 'own': .44}
+    text = tandem.ask_own('abc123', M, 3, about, {'Ann Bee': ['2027-01-02 beat Eve']}, found, {'doubts': 'Old news. Your side at 55% is thin.', 'why': 'our side is right', 'verdict': 'FINE', 'against': 'x'}, T, '2026-12-24')
+    page = text.split('PAGE CODE')[1]
+    for w in ('700', 'more or less', 'lately better', '1.50', 'market', 'Bookmakers', '55%', 'our side', '44'):
+        assert w not in page, w
+    for w in ('She looked tired.', 'Old news.', '"age": 25', 'beat Eve', 'no reason but a price', 'She retired hurt.', 'would give Ann Bee 30%'):
+        assert w in page, w
+
+
+def test_its_opinion_of_who_wins_and_how_long_fits_every_line():
+    L_ = tandem.lines(JUDGED + [price_of(['sethcap', 1, -1.5], market=.3)], .5, .55)
+    one = lambda p, over, m=M, sets=3: tandem.opinion(p, over, m, sets, L_)
+    x = one(.6, .45)
+    assert set(x) == set(L_) and x['WIN'] == .6 and .5 < x['SET1'] < .6 and x['SETS'] < x['WIN'] < x['GAMES'] + .1 and x['TOTAL'] > .45      # more matches pass 21.5 games than 22.5
+    assert one(.6, .25)['TOTAL'] < one(.6, .36)['TOTAL'] < x['TOTAL'] < one(.6, .6)['TOTAL']                                               # also below the shortest match the table knows
+    assert all(.02 <= v <= .98 for p in (.02, .98) for o in (.02, .98) for v in one(p, o).values())
+    assert one(.7, .4, dict(M, key='atp:1:2:x', level='slam'), 5)['WIN'] == .7

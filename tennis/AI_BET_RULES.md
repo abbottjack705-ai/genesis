@@ -13,7 +13,7 @@ Written 31 December 2026, 20:55 UTC, before any code of it ran and before any pi
 5. **Outside analysis and projections**: what previews, analysts and rating sites say about this match, with their chance if they give one and their best reason.
 6. **The argument against**: a second reader attacks the note and the bet our numbers like.
 
-Then a third reader, with this page and no web, no files, no tools, gives **a chance for every line on the page**, says what moved it away from Genesis, and picks **at most two** bets, or none.
+Then a third reader, with no web, no files and no tools, is asked twice: first for its own opinion, without 1 and 2, our ratings in 3, and all of 6 but what the sceptic found wrong (since 23:17 UTC, see below); then, with the whole page and that opinion, it gives **a chance for every line on the page**, says what moved it away from Genesis, and picks **at most two** bets, or none.
 
 ## Which matches
 | From | What |
@@ -28,12 +28,20 @@ Which AI is asked, the NFL first, at most 3 ChatGPT jobs a day: as in `AI_RULES.
 *Changed 31 December 2026, 22:46 UTC, after the first check with a pick and before the first bet of this rule:*
 - **Never above 3.00**, the price as the firm shows it, also at Pinnacle. The owner's answer to that question at 22:45 UTC: "yes". It is for this rule only; LATE and the others keep the limits they were tested with.
 - **The AI is shown only prices it can have**: within the limits, with at least 20 on offer. Its first pick was a price of 3.45 with 0.80 behind it, so no bet could follow.
-- **A pick needs more than arithmetic.** That first pick had Genesis's chance to the decimal and no other reason, while its own research leant the other way. The question now asks for something that speaks for the pick besides Genesis's number. The code does not enforce it: it counts apart the bets where the AI's chance is a point or more from Genesis's and those where it only agreed.
+- **A pick needs more than arithmetic.** That first pick had Genesis's chance to the decimal and no other reason, while its own research leant the other way. The question now asks for something that speaks for the pick besides Genesis's number. (Replaced the same evening by the rule of two opinions, below.)
 
-*Note, 31 December 2026:* these three changes were written at 22:46 UTC and ran on the owner's computer from 22:50:41. The first bet of this rule was made at 22:49:14, so still with the old questions (Olivia Gadecki to win, Smarkets 1.42, ledger line 1118). It is within the new limits, stands, and counts like any other: among the bets where the AI only agreed with Genesis.
+*Note, 31 December 2026:* these changes were written at 22:46 UTC and ran on the owner's computer from 22:50:41. The first bet of this rule was made at 22:49:14, so still with the old questions (Olivia Gadecki to win, Smarkets 1.42, ledger line 1118). It is within the new limits, stands, and counts like any other.
+
+*Changed 31 December 2026, 23:17 UTC, before any result of this rule was known (two matches judged, one bet, all still to be played).* The owner: "ai seems to be prettybad on here, much better on NFL", and "yeah" to this plan. The fault was in our own questions: they told the AI to start from Genesis and to move little, so both times it handed Genesis's number back, although its own research leant the other way. And it was mostly shown matches where Genesis was near a bet already.
+- **Its own opinion first.** A new question before the last one: the same page without the price of the match, without any forecast or rating of ours, without the side our numbers like, and without the researcher's chance. Sentences about odds are cut out of what the web reader brought. It gives two chances: who wins, and whether the match goes over 22.5 games (38.5 in best of five; the bookmaker's own line would give his price away). Our score table turns the two into a chance for every line.
+- **Then it compares.** The last question shows its own opinion beside Genesis's and the price. It is no longer told to stay near Genesis, but to weigh the two and to name what one of them has overlooked.
+- **Two opinions have to like the price.** The code bets only if the odds are worth 2% by its final chance **and** by the opinion it gave before it saw a number. A bet that Genesis would not make is allowed, and counted apart. This would have stopped both picks made so far.
+- **Better matches.** Half of a day's checks go to main-draw matches of the main tour, the bigger event and the better known players first, near a bet of ours or not. The other half stays with the matches near a bet of rule LATE.
+
+Why it might work: an opinion formed before the number is shown is a second look, not an echo; two looks that agree by chance are rarer than one that is wrong. Why it might not: the first opinion is rough, so it will also stop good bets, and there will be fewer of them. The marks below stay, the two matches judged the old way count among the 1,000, and nothing about this could be tested on past matches.
 
 ## From a pick to a paper bet, by fixed code
-- The AI names the line and its chance. The code bets **one unit** at the best price of the moment at a firm open to the UK, and one at Pinnacle as the yardstick, if that price is worth 2% to 15% by the AI's chance after fees, odds 1.20 to 3.00, enough money on offer. All but the 3.00 are LATE's own limits. The strength the AI gives (1 to 3) is written down and changes no stake: at the NFL feeling surer did not win more often.
+- The AI names the line and its chance. If the opinion it gave before it saw a number also makes the odds worth 2%, the code bets **one unit** at the best price of the moment at a firm open to the UK, and one at Pinnacle as the yardstick, if that price is worth 2% to 15% by the AI's chance after fees, odds 1.20 to 3.00, enough money on offer. All but the 3.00 are LATE's own limits. The strength the AI gives (1 to 3) is written down and changes no stake: at the NFL feeling surer did not win more often.
 - Only in the 40 minutes after the answer, and not in the last 3 before the start. No price worth it by then: no bet.
 - In one match at most one bet on who wins, in any form, and one on how long it lasts. A match judged in the morning and again in a check: the bets already made stand.
 - No Betfair: its prices come late, and only rule LATE has the second look that makes up for it.
@@ -53,7 +61,7 @@ One forecast a match counts: the check's if there is one, otherwise the morning'
 P1 without P2: it only copies Genesis, and is not worth its allowance. P2 holds: the owner may decide that LATE should listen to it, or that the two become one list.
 Said beforehand: a typical move is small, so 1,000 matches will show only a clear skill (about z 2 if its moves are right in full). Six a day is half a year, with the morning's about two months.
 
-**Shown beside it, no marks:** LATE's bets in the same matches (a kind week flatters both); bets where LATE and the AI are on the same side; bets on its own chance and bets where it only agreed with Genesis; the blind chance against the price; how often it takes the favourite; Claude and ChatGPT apart.
+**Shown beside it, no marks:** LATE's bets in the same matches (a kind week flatters both); bets where LATE and the AI are on the same side; bets that Genesis alone would have made too and bets it would not; its first opinion against the price; how often it takes the favourite; Claude and ChatGPT apart.
 
 ## Known limits
 - It cannot be tested on past matches: an AI may remember who won.

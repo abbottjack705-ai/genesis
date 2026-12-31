@@ -21,6 +21,8 @@ The numbers know every result, price and rest day. They cannot read. An injury t
 
 *Changed 31 December 2026, 21:14 UTC, after the first real check:* it had opened an interview and passed on its headline, but missed two details further down that matter more. The researcher is now told to read an opened page to its end and to write down everything on it about body, plans and motive.
 
+*Changed 31 December 2026, 23:17 UTC, before any verdict's match was over:* half of a day's checks now go to main-draw matches of the main tour, whether LATE is near a bet or not, because more is written about them (rule AI, `AI_BET_RULES.md`); no more than half for either kind, unless no big match is left that day. The sceptic is told which side our numbers like better than the price does. A1 to A3 are unchanged, but A1 counts only matches with a LATE bet and will take about twice as long.
+
 ## The verdict
 - **FINE**: nothing found that the price is unlikely to know.
 - **LEAVE**: a doubt that makes our numbers be about somebody else (fitness, motive, a changed match). Needs at least one FACT from a page that was really opened.

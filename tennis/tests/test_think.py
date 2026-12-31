@@ -27,7 +27,7 @@ def root(tmp_path, monkeypatch):
 
 
 def match(key='wta:1:2:2027-01-05', level='tour', minutes=100, now=.5, c=.2, odds=1.9, venue='smarkets', side=1):
-    return {'key': key, 'names': ['Ann Bee', 'Cat Dee'], 'event': 'Auckland', 'level': level, 'surface': 'hard', 'start': (T + timedelta(minutes=minutes)).isoformat(), 'minutes': minutes, 'now': now, 'c': c,
+    return {'key': key, 'names': ['Ann Bee', 'Cat Dee'], 'event': 'Auckland', 'level': level, 'surface': 'hard', 'start': (T + timedelta(minutes=minutes)).isoformat(), 'minutes': minutes, 'now': now, 'c': c, 'source': 'pinnacle',
             'quotes': [{'venue': venue, 'bet': ('win', side), 'odds': odds, 'size': 100.}]}
 
 
@@ -99,7 +99,7 @@ def test_reading_claude(root, monkeypatch):
     back = lambda i, c, **k: {'type': 'user', 'message': {'content': [{'type': 'tool_result', 'tool_use_id': i, 'content': c, **k}]}}
     lines = ['not json', {'type': 'user', 'message': 'a string'}, use(1, 'WebFetch', 'https://www.a.com/x/'), back(1, 'see https://evil.com/z'), use(2, 'WebFetch', 'https://b.com/y'), back(2, 'gone', is_error=True), use(3, 'WebSearch', ''), back(3, [{'type': 'text', 'text': '{"url":"https://c.com/w"}'}])]
     program(monkeypatch, lines + [{'type': 'result', 'subtype': 'success', 'structured_output': {'facts': []}, 'total_cost_usd': .2}])
-    assert think.ask('claude', 'brief', 'q') == ({'facts': []}, {'a.com/x'}, {'c.com/w'}, .2)
+    assert think.ask('claude', 'brief', 'q') == ({'facts': []}, {'a.com/x'}, {'c.com/w'}, {'searches': 1, 'cost': .2})
     program(monkeypatch, [{'type': 'result', 'subtype': 'success', 'is_error': True, 'result': "You've hit your 5-hour limit"}])
     with pytest.raises(think.Spent):
         think.ask('claude', 'brief', 'q')
@@ -112,7 +112,7 @@ def test_reading_chatgpt(root, monkeypatch):
     item = lambda **k: {'type': 'item.completed', 'item': k}
     good = [item(type='reasoning'), item(type='web_search', action={'type': 'open_page', 'url': 'https://a.com/x'}), item(type='web_search', results=[{'ref_id': 'turn1search4', 'url': 'https://b.com/y'}, {'ref_id': 'turn3view0', 'url': 'https://c.com/w'}]), {'type': 'turn.completed'}]
     program(monkeypatch, good, '{"facts": []}')
-    assert think.ask('gpt', 'brief', 'q') == ({'facts': []}, {'a.com/x', 'c.com/w'}, {'b.com/y'}, None)
+    assert think.ask('gpt', 'brief', 'q') == ({'facts': []}, {'a.com/x', 'c.com/w'}, {'b.com/y'}, {'searches': 2, 'cost': None})
     program(monkeypatch, good + [item(type='command_execution')], '{"facts": []}')
     with pytest.raises(RuntimeError, match='may not'):
         think.ask('gpt', 'brief', 'q')
@@ -153,6 +153,12 @@ def test_an_answer_is_cut_to_the_agreed_form():
     for bad in ({'source': 'ftp://x.y/z'}, {'source': 'somewhere'}, {'published': 'last week'}, {'kind': 'RUMOUR'}, {'fact': ''}):
         assert think.facts([{**FACT, **bad}], seen) == []
     assert think.facts([FACT], {'bbc.co.uk/sport/1'}) == [] and think.facts([FACT], {'wtatennis.com/news/1'})[0]['read'] and think.facts('no', seen) == []
+    tour = {**FACT, 'source': 'https://www.atptour.com/en/news/1'}
+    assert think.facts([tour], {'atptour.com/en/news/1'}) == [] and think.closed('m.bet365.com/x') and not think.closed('notbet365.com/x')
+    for w in ('I found no injury report for him.', 'No news of an injury was found.', 'There is no evidence of a problem.', 'She did not report anything; nothing was found.'):
+        assert think.facts([{**FACT, 'fact': w}], seen) == [], w
+    for w in ('She has not played since a knee injury in October.', 'He withdrew from Brisbane with no replacement named.', 'He said he could not serve at full speed.', 'He is under treatment, the tour reports.', 'She has not recovered, says the injury report.'):
+        assert think.facts([{**FACT, 'fact': w}], seen), w
     assert '|' not in v(why='a|b\n`c` <script>')['why'] and len(v(why='x' * 999)['why']) == 240
     with pytest.raises(ValueError):
         v(verdict='BET')
@@ -163,7 +169,7 @@ def test_an_answer_is_cut_to_the_agreed_form():
 
 def test_only_matches_near_a_bet_get_a_check():
     keys = lambda *ms: [m['key'] for m in think.nearest(list(ms), late)]
-    assert keys(match()) and not keys(match(level='itf')) and not keys(match(minutes=44)) and not keys(match(minutes=181)) and not keys(match(c=None)) and not keys(match(odds=1.80)) and not keys(match(odds=2.2)) and not keys(match(venue='kalshi'))
+    assert keys(match()) and not keys({**match(), 'source': 'polymarket'}) and not keys(match(level='itf')) and not keys(match(minutes=44)) and not keys(match(minutes=181)) and not keys(match(c=None)) and not keys(match(odds=1.80)) and not keys(match(odds=2.2)) and not keys(match(venue='kalshi'))
     assert keys(match('a', odds=1.83), match('b', odds=1.95), match('c', odds=1.88)) == ['b', 'c', 'a']
     m = think.nearest([match(side=2, c=-.2)], late)[0]
     assert m['side'] == 2 and abs(m['ours'] - late.S(.2)) < 1e-3 and 'quotes' not in m
@@ -173,6 +179,15 @@ def test_a_day_of_the_desk(root):
     turn = lambda ms, t=T, decided=frozenset(), done=frozenset(): think.turn(ms, late, set(decided), set(done), t)
     assert turn([match()]) == [] and not root                                      # off: nothing
     (think.ROOT / 'on').write_text('x')
+    assert turn([{**match(), 'source': 'polymarket'}, {**match(), 'rated': False}, match(level='itf')]) == [] and not root        # nothing LATE may judge: no briefing
+    ms = [match('c%d' % i, 'chall', 60 + i) for i in range(9)] + [match('t%d' % i, 'tour', 600 + i) for i in range(9)]
+    think.start('trial', {}, T), root.clear()
+    assert turn(ms) == [] and len(root) == 0                                       # one job at a time
+    (think.ROOT / '20270105' / 'trial.json').unlink()
+    turn(ms)
+    q = json.loads((think.ROOT / '20270105' / 'brief.json').read_text())['matches']
+    assert len(q) == think.BRIEF_MATCHES and [m['level'] for m in q] == ['tour'] * 9 + ['chall'] * 3 and 'for each of the 24 players' in think.brief_prompt(q, T)
+    (think.ROOT / '20270105' / 'brief.json').unlink(), root.clear()
     assert turn([match()]) == [] and len(root) == 1                                # the briefing first
     assert turn([match()]) == [] and len(root) == 1                                # it is still at work
     day = think.ROOT / '20270105'
@@ -211,7 +226,7 @@ def test_a_failed_job_says_nothing(root, monkeypatch):
     think.run(f)
     assert 'broken' in json.loads(f.with_suffix('.out').read_text())['failed'] and think.turn([], late, set(), set(), T) == [] and think.used(f)
     answers, asked = iter([{'facts': [FACT], 'summary': 's'}, {'verdict': 'LEAVE', 'why': 'hurt', 'facts': [FACT]}]), []
-    monkeypatch.setattr(think, 'ask', lambda who, what, prompt: (asked.append(prompt), (next(answers), {'wtatennis.com/news/1'}, set(), .1))[1])
+    monkeypatch.setattr(think, 'ask', lambda who, what, prompt: (asked.append(prompt), (next(answers), {'wtatennis.com/news/1'}, set(), {'searches': 3, 'cost': .1}))[1])
     think.run(f)
     r = json.loads(f.with_suffix('.out').read_text())
     assert r['verdict'] == 'LEAVE' and len(r['by']) == 2 and '55%' not in asked[0] and 'bet on Ann Bee' in asked[1] and 'She retired hurt.' in asked[1]

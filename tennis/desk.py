@@ -262,7 +262,7 @@ def round_once(b, people, events, say=print):
             failed = dict(failed, late=str(e)[-200:])
     # ---- the AI layer: verdicts that have come in, and at most one new question. It stands beside LATE and changes nothing (AI_RULES.md)
     try:
-        checks = think.opened(book) + think.turn([dict(key=k, names=m['names'], event=m['comp']['event'], level=m['comp']['level'], surface=m['comp']['surface'], start=m['start'], minutes=left[k], now=m['now'], c=(st['matches'][k].get('late') or {}).get('c'), quotes=m['quotes'] + m.get('delayed', [])) for k, m in by_key.items() if m['now'] is not None and k in st['matches']],
+        checks = think.opened(book) + think.turn([dict(key=k, names=m['names'], event=m['comp']['event'], level=m['comp']['level'], surface=m['comp']['surface'], start=m['start'], minutes=left[k], now=m['now'], source=m['source'], rated=m['rated'], c=(st['matches'][k].get('late') or {}).get('c'), quotes=m['quotes'] + m.get('delayed', [])) for k, m in by_key.items() if m['now'] is not None and k in st['matches']],
                             late, decided, {r['match'] for r in book if r['kind'] == 'check'}, now)
     except Exception as e:
         checks, failed = [], dict(failed, think=str(e)[-200:])

@@ -22,7 +22,7 @@ import loop
 
 HERE = Path(__file__).resolve().parent
 ROOT = loop.LIVE / 'think'
-CHECKS, BRIEF_HOUR, FROM, TO, NEAR = 6, 6, 180, 45, .02          # checks a day; the briefing's hour, UTC; minutes before the start; how far under what LATE needs
+CHECKS, BRIEF_HOUR, BRIEF_MATCHES, FROM, TO, NEAR = 6, 6, 12, 180, 45, .02          # checks a day; the briefing's hour, UTC, and its matches; minutes before the start; how far under what LATE needs
 MINUTES = {'brief': 14, 'research': 9, 'against': 6}             # the longest one call may take
 A1_AT, A2_AT = 200, 300
 GPT_JOBS = 3                                                     # jobs a day that may go to ChatGPT: it is also the NFL's reserve, and nobody can see from outside when that is in use
@@ -111,7 +111,7 @@ HARMLESS = {'agent_message', 'reasoning', 'web_search', 'todo_list', 'error', 't
 
 _S = lambda **k: {'type': 'object', 'additionalProperties': False, 'required': list(k), 'properties': k}
 _FACTS = {'type': 'array', 'items': _S(about={'type': 'string'}, fact={'type': 'string'}, source={'type': 'string'}, published={'type': 'string'}, kind={'type': 'string', 'enum': ['FACT', 'NUMBERS', 'OPINION']})}
-FORM = {'brief': _S(facts=_FACTS), 'research': _S(facts=_FACTS, summary={'type': 'string'}),
+FORM = {'brief': _S(facts=_FACTS, players={'type': 'array', 'items': _S(player={'type': 'string'}, result={'type': 'string', 'enum': ['FOUND', 'NOTHING', 'NOT_LOOKED']})}), 'research': _S(facts=_FACTS, summary={'type': 'string'}),
         'against': _S(verdict={'type': 'string', 'enum': ['FINE', 'LEAVE', 'LEAN']}, lean={'type': 'number'}, why={'type': 'string'}, against={'type': 'string'}, facts=_FACTS)}
 
 
@@ -165,6 +165,12 @@ def claude_pages(lines):
     return opened - {''}, shown - {''}
 
 
+def searches(lines):
+    """how often it searched the web, from either program's events"""
+    n = sum(b.get('type') == 'tool_use' and b.get('name') == 'WebSearch' for x in lines if isinstance(x.get('message'), dict) and isinstance(x['message'].get('content'), list) for b in x['message']['content'] if isinstance(b, dict))
+    return n + sum(x.get('type') == 'item.completed' and (x.get('item') or {}).get('type') == 'web_search' for x in lines)
+
+
 def gpt_pages(x, opened, shown):
     """the same from ChatGPT's events, wherever in them an address stands"""
     if isinstance(x, dict):
@@ -179,7 +185,7 @@ def gpt_pages(x, opened, shown):
 
 
 def ask(who, what, prompt):
-    """(the answer as a dict, pages opened, pages only shown, cost as the program reports it or None). Spent when the allowance is used up"""
+    """(the answer as a dict, pages opened, pages only shown, what it took: searches, and the cost as the program reports it or None). Spent when the allowance is used up"""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         side, box = Path(d), Path(d) / 'box'
         box.mkdir()
@@ -200,7 +206,7 @@ def ask(who, what, prompt):
             if last.get('is_error') or not isinstance(x, dict):          # a refusal can call itself a success: only is_error tells
                 why = '%s %s %s' % (last.get('subtype'), last.get('result'), b[-500:])
                 raise (Spent if SPENT.search(why) else RuntimeError)(why[-300:])
-            return (x, *claude_pages(lines), last.get('total_cost_usd'))
+            return (x, *claude_pages(lines), {'searches': searches(lines), 'cost': last.get('total_cost_usd')})
         odd = {y for x in lines if str(x.get('type', '')).startswith('item.') for i in [x.get('item') or {}] for y in ['tool ' + str(i.get('tool')) if i.get('type') == 'tool_call' else str(i.get('type'))]} - HARMLESS
         if odd:
             raise RuntimeError('it did something it may not: ' + ', '.join(sorted(odd))[:200])
@@ -210,7 +216,7 @@ def ask(who, what, prompt):
             raise (Spent if SPENT.search(why) else RuntimeError)(why[-300:])
         opened, shown = set(), set()
         gpt_pages(lines, opened, shown)
-        return the_json(f.read_text(encoding='utf-8', errors='replace')), opened, shown, None
+        return the_json(f.read_text(encoding='utf-8', errors='replace')), opened, shown, {'searches': searches(lines), 'cost': None}
 
 
 ASKED = []                                                       # whom this job has asked, answered or not
@@ -222,7 +228,7 @@ def gpt_jobs(t):
 
 
 def either(what, prompt, t=None):
-    """the first AI that answers: (who, answer, opened, shown, cost)"""
+    """the first AI that answers: (who, answer, opened, shown, what it took)"""
     said, t = [], t or now_()
     for who in order(t):
         if who == 'gpt' and gpt_jobs(t) >= GPT_JOBS:
@@ -255,6 +261,15 @@ def the_json(t):
     return best
 
 
+def closed(u):
+    """a site we do not read; what a search shows of it does not count either"""
+    host = u.split('/')[0]
+    return any(host == c or host.endswith('.' + c) for c in CLOSED)
+
+
+EMPTY = re.compile(r"\b(?:no|nothing|none|without)\b[^.;]{0,40}\b(?:found|find|reports?|reported|news|information|mention\w*|evidence|indication|sign)\b|\b(?:not|never|unable to|couldn.t|didn.t)\s+(?:\w+\s+){0,2}(?:find|found|mention\w*|report\w*)\b|\b(?:found|find)\b[^.;]{0,20}\b(?:no|nothing)\b", re.I)          # "I found no injury report" is the reader's own remark, not a fact on a page
+
+
 def facts(x, opened, shown=(), most=12):
     """Only facts with a page and a date, from a page the AI opened or was shown by a search. `read` says whether it opened it"""
     out = []
@@ -262,7 +277,7 @@ def facts(x, opened, shown=(), most=12):
         if not isinstance(f, dict):
             continue
         u, day = plain(f.get('source', '')), re.match(r'20\d\d-\d\d(-\d\d)?', str(f.get('published', '')))
-        if u and day and f.get('kind') in KINDS and f.get('fact') and (u in opened or u in shown):
+        if u and day and f.get('kind') in KINDS and f.get('fact') and not closed(u) and not EMPTY.search(str(f['fact'])) and (u in opened or u in shown):
             out.append({'about': text(f.get('about'), 60), 'fact': text(f['fact'], 300), 'source': text(f['source'], 300), 'published': day.group(0), 'kind': f['kind'], 'read': u in opened})
     return out[:most]
 
@@ -305,15 +320,15 @@ def brief_prompt(ms, t):
 Today is %s. These matches start in the next day:
 %s
 
-Give each player a quick look and spend your time where something turns up. At most 25 searches and pages in all.
-Answer with the structured form: facts, at most 30, the most important first. Only facts from the last 14 days that could change how a player performs today.""" % (t.strftime('%A %d %B %Y'), '\n'.join('- ' + match_line(m) for m in ms))
+Search for every player by name, one search each at the least, with words like injury, withdraws, retires or interview and this month. Open the page when something turns up. At most 45 searches and pages in all.
+Answer with the structured form: players, one line for each of the %d players, FOUND, NOTHING or NOT_LOOKED, honestly; facts, at most 30, the most important first. A fact says what a page says. That you found nothing belongs in players, never in facts. Only facts from the last 14 days that could change how a player performs today.""" % (t.strftime('%A %d %B %Y'), '\n'.join('- ' + match_line(m) for m in ms), 2 * len(ms))
 
 
 def research_prompt(m, brief, t):
     return RULES + """
 Now it is %s UTC. The match: %s.
 %s
-Research both players equally. At most 12 searches and pages. You are not told what anybody wants to bet.
+Research both players equally: at least two searches for each, by name, and open what looks important. At most 14 searches and pages. You are not told what anybody wants to bet.
 Answer with the structured form: facts, at most 10; summary, what matters for this match, both sides, at most 120 words.""" % (t.strftime('%A %d %B %Y %H:%M'), match_line(m), 'Found this morning: ' + json.dumps(brief, ensure_ascii=False) if brief else 'Nothing was found this morning.')
 
 
@@ -345,8 +360,9 @@ def run(job):
     ASKED.clear()
     try:
         if q['job'] == 'brief':
-            who, a, opened, shown, cost = either('brief', brief_prompt(q['matches'], now_()))
-            out.update(by=[who], cost=[cost], opened=len(opened), facts=facts(a.get('facts'), opened, shown, 30))
+            who, a, opened, shown, took = either('brief', brief_prompt(q['matches'], now_()))
+            z = [p.get('result') for p in a.get('players') or [] if isinstance(p, dict)]
+            out.update(by=[who], took=[took], opened=len(opened), players={k: z.count(k) for k in ('FOUND', 'NOTHING', 'NOT_LOOKED')}, asked_about=2 * len(q['matches']), facts=facts(a.get('facts'), opened, shown, 30))
         else:
             m, names = q['match'], [text(n, 60).lower() for n in q['match']['names']]
             known = [f for f in q.get('brief') or [] if any(n and (n in f['about'].lower() or n.split()[-1] in f['about'].lower()) for n in names)]
@@ -354,7 +370,7 @@ def run(job):
             opened |= {plain(f['source']) for f in known if f.get('read')}
             found = {'facts': facts(a.get('facts'), opened, shown, 10) + known, 'summary': text(a.get('summary'), 1200)}
             two, b, more, also, c2 = either('against', against_prompt(m, found, now_()))
-            out.update(verdict(b, opened | more, shown | also), by=[one, two], cost=[c1, c2], opened=len(opened | more), match=m['key'], names=m['names'], start=m['start'], side=m['side'], found=found)
+            out.update(verdict(b, opened | more, shown | also), by=[one, two], took=[c1, c2], opened=len(opened | more), match=m['key'], names=m['names'], start=m['start'], side=m['side'], found=found)
     except Exception as e:
         out['failed'] = '%s: %s' % (type(e).__name__, text(e, 200))
     out['done'], out['asked_of'] = now_().isoformat(timespec='seconds'), sorted(set(ASKED))
@@ -392,7 +408,7 @@ def brief_of(t):
     for d in (t, t - timedelta(days=1)):
         f = ROOT / d.strftime('%Y%m%d') / 'brief.out'
         if f.exists():
-            return json.loads(f.read_text(encoding='utf-8')).get('facts') or []
+            return [x for x in json.loads(f.read_text(encoding='utf-8')).get('facts') or [] if not closed(plain(x['source'])) and not EMPTY.search(x['fact'])]
     return []
 
 
@@ -400,7 +416,7 @@ def nearest(ms, late):
     """the matches worth a check, the nearest to a bet first. ms: key, names, event, level, surface, start, minutes, now, c, quotes"""
     out = []
     for m in ms:
-        if m['level'] == 'itf' or m.get('c') is None or not TO <= m['minutes'] <= FROM:
+        if m['level'] == 'itf' or not m.get('rated', True) or m.get('source') != 'pinnacle' or m.get('c') is None or not TO <= m['minutes'] <= FROM:
             continue
         p, best = float(late.S(late.L(m['now']) + m['c'])), None
         for q in m['quotes']:
@@ -434,9 +450,9 @@ def turn(ms, late, decided, done, t):
         return out
     today = ROOT / t.strftime('%Y%m%d')
     if t.hour >= BRIEF_HOUR and not ((today / 'brief.json').exists() and used(today / 'brief.json')):
-        z = [m for m in ms if m['level'] != 'itf' and 0 < m['minutes'] < 1440]
+        z = sorted((m for m in ms if m['level'] != 'itf' and m.get('rated', True) and m.get('source') == 'pinnacle' and 0 < m['minutes'] < 1440), key=lambda m: ({'slam': 0, 'masters': 1, 'tour': 2, 'team': 2}.get(m['level'], 3), m['minutes']))      # only matches LATE may judge, the big events first
         if z:
-            start('brief', {'job': 'brief', 'matches': [{k: m[k] for k in ('names', 'event', 'level', 'surface', 'start')} for m in sorted(z, key=lambda m: m['minutes'])[:40]]}, t)
+            start('brief', {'job': 'brief', 'matches': [{k: m[k] for k in ('names', 'event', 'level', 'surface', 'start')} for m in z[:BRIEF_MATCHES]]}, t)
             return out
     had = {f.stem for f in today.glob('check_*.json') if used(f)} if today.exists() else set()
     name = lambda m: 'check_' + re.sub(r'[^0-9a-z]', '_', m['key'].lower())

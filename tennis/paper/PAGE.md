@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 10:00 UTC: 1932 prices read, 19 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 10:10 UTC: 1928 prices read, 20 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,21 +31,21 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.905 (0 of 39) | 0.917 (0 of 20) |
+| match winner | 0.911 (3 of 39) | 0.925 (2 of 20) |
 | set winner | 0.896 (0 of 40) | 0.899 (0 of 21) |
-| total games | 0.911 (0 of 36) | 0.914 (0 of 18) |
-| games handicap | 0.911 (0 of 36) | 0.914 (0 of 18) |
+| total games | 0.915 (0 of 36) | 0.918 (0 of 18) |
+| games handicap | 0.915 (0 of 36) | 0.917 (0 of 18) |
 | set handicap | 0.885 (0 of 20) | 0.886 (0 of 10) |
 | one player's games | 0.912 (0 of 16) | 0.913 (0 of 8) |
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 2 waiting, 9 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 1 waiting, 10 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
 | rule OPEN | 2 | 0 | -2.00 | -100.0% | -8.0% | 1 of 2 |
-| rule GAP | 7 | 4 | -1.79 | -25.5% | -0.6% | 5 of 7 |
+| rule GAP | 8 | 5 | -1.57 | -19.6% | -0.3% | 6 of 8 |
 
 ## How the forecasts have done, bet or no bet
 
@@ -56,12 +56,13 @@ No finished matches yet.
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 46% | **48%** | 54% |  |
-| Thu 31 Dec 11:20 | Jurriaan Bol v Lars Wagenaar | UTR PTT Arnhem Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 98% | **98%** | 94% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **15%** | 13% |  |
+| Thu 31 Dec 11:30 | Jurriaan Bol v Lars Wagenaar | UTR PTT Arnhem Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 41% | **42%** | 46% |  |
-| Thu 31 Dec 12:30 | Noah Zeiger v Maas Schotanus | UTR PTT Arnhem Men 01 | 62% | 64% | **64%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 86% | **87%** | 95% |  |
+| Thu 31 Dec 12:40 | Noah Zeiger v Maas Schotanus | UTR PTT Arnhem Men 01 | 62% | 64% | **64%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 87% | **88%** | 95% |  |
+| Thu 31 Dec 15:00 | Kase Schinnerer v Sean Grosman | UTR PTT Philadelphia Men 01 | 75% | 73% | **73%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 63% | **61%** | 51% |  |
@@ -75,6 +76,6 @@ No finished matches yet.
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
 | Sun 03 Jan 01:00 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 93% |  |
 
-Chances are for the first-named player. 19 matches in all.
+Chances are for the first-named player. 20 matches in all.
 
-Ledger: 862 lines, last fingerprint `e7a4b69a8b2b95c7`.
+Ledger: 864 lines, last fingerprint `962e890d50cb2c6d`.

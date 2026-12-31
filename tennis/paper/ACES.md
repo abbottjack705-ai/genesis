@@ -12,22 +12,22 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 11:30 | Sean Cuenin | Kirill Kivattsev | 1.9 | 3.68 | 14.05 | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Yassine Dlimi | Tiago Pereira | 3.5 | 1.65 | 3.26 | 7.88 | 41.80 | - | 11.31 | - | - |
 | Thu 31 Dec 12:30 | Tiago Pereira | Yassine Dlimi | 1.6 | 4.68 | 21.78 | - | - | - |  |  |  |
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 2.01 | 4.73 | 13.51 | - | - | 14.65 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.76 | 14.56 | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 2.02 | 4.75 | 13.59 | - | - | 14.76 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.77 | 14.65 | - | - | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.06 | 8.90 | - | 1.86 | 5.02 | 16.90 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.1 | 1.25 | 1.85 | 3.25 | 9.85 | - |  |  |  |
 | Fri 01 Jan 03:00 | Lizette Cabrera | Kristina Liutova | 3.1 | 1.85 | 4.02 | 10.42 | - | - | 21.81 | - | - |
 | Fri 01 Jan 03:00 | Kristina Liutova | Lizette Cabrera | 1.1 | 8.13 | - | - | - | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.58 | 13.39 | - | - | - | 15.59 | - | - |
 | Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.9 | 1.99 | 4.62 | 13.04 | - | - |  |  |  |
-| Fri 01 Jan 03:30 | Moez Echargui | M Rifqi Fitriadi | 3.1 | 1.87 | 4.13 | 11.15 | - | - | 23.55 | - | - |
-| Fri 01 Jan 03:30 | M Rifqi Fitriadi | Moez Echargui | 1.1 | 9.23 | - | - | - | - |  |  |  |
-| Fri 01 Jan 03:30 | Sasikumar Mukund | Robert Strombachs | 3.6 | 1.61 | 3.11 | 7.26 | 35.41 | - | 3.29 | 14.11 | - |
+| Fri 01 Jan 03:30 | Moez Echargui | M Rifqi Fitriadi | 3.1 | 1.87 | 4.12 | 11.12 | - | - | 23.45 | - | - |
+| Fri 01 Jan 03:30 | M Rifqi Fitriadi | Moez Echargui | 1.1 | 9.19 | - | - | - | - |  |  |  |
+| Fri 01 Jan 03:30 | Sasikumar Mukund | Robert Strombachs | 3.6 | 1.61 | 3.11 | 7.26 | 35.40 | - | 3.29 | 14.11 | - |
 | Fri 01 Jan 03:30 | Robert Strombachs | Sasikumar Mukund | 4.1 | 1.44 | 2.46 | 5.09 | 20.06 | - |  |  |  |
 | Fri 01 Jan 03:30 | Ryuki Matsuda | Manas Dhamne | 1.2 | 8.72 | - | - | - | - | - | - | - |
 | Fri 01 Jan 03:30 | Manas Dhamne | Ryuki Matsuda | 1.7 | 4.43 | 19.55 | - | - | - |  |  |  |
-| Fri 01 Jan 03:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.8 | 1.19 | 1.63 | 2.63 | 6.71 | 45.60 | 2.72 | 9.92 | 41.39 |
-| Fri 01 Jan 03:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.7 | 2.19 | 5.57 | 17.14 | - | - |  |  |  |
+| Fri 01 Jan 03:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.8 | 1.19 | 1.64 | 2.66 | 6.83 | 46.85 | 2.76 | 10.16 | 42.65 |
+| Fri 01 Jan 03:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.7 | 2.21 | 5.66 | 17.52 | - | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.1 | 2.72 | 8.18 | 30.70 | - | - | - | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.24 | 35.18 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.8 | 1.01 | 1.03 | 1.09 | 1.27 | 2.19 | 1.02 | 1.12 | 1.40 |

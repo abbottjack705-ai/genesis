@@ -222,3 +222,36 @@ its bets are too few (147 of the 150 asked for) and turned from +32.7% to -7.5% 
 
 **What follows.** Bets on our own view (MODEL) are watched, not made, at Pinnacle, Smarkets and UK firms, as already at Kalshi and Polymarket; first-set games stay on paper at the exchanges. OPEN stays: it passed the exam at prices just put up, which this backtest did not touch.
 The models are not the edge at these prices. If there is one, it is a bookmaker being slower than Pinnacle, and that needs (1) a second, untouched set of matches with the match winner named beforehand, and (2) a permitted source of live UK prices.
+
+## 31 December 2026: the lab. Does a model know something the price does not?
+
+The owner's question, and the better one: not "do we beat the price alone" but "do we add to it". Rules and marks in `LAB_RULES.md`, frozen before the exam seasons were scored; the reading behind it in `RESEARCH_2.md`; code in `lab/`. Every model starts from the price and learns only what is left over.
+Gain is in log loss per 10,000 matches (price alone = 0); weight is how much of the model's correction the results ask for (0 = nothing, 1 = all of it).
+
+| Family | July 2022 to 2024, last price: z, gain | **Exam 2025-26, last price: z, gain** | Exam, beside our present forecast: z, gain |
+|---|---|---|---|
+| S present sport model's facts | 9.7, +5.5 | **9.5, +4.0** | 4.2, -0.8 |
+| C load: days off, recent matches, qualifiers | 8.1, +4.1 | **9.8, +4.1** | 6.4, +2.2 |
+| F setting: venue, new surface, new level | 7.5, +3.1 | **12.4, +4.8** | 8.1, +2.8 |
+| I network over the last 24 matches | 7.4, +3.3 | **9.3, +4.5** | inside TEAM only |
+| D style: serve, return, age, fit | 4.7, +1.5 | **5.3, +1.5** | 3.6, +0.8 |
+| A luck: tie-breaks, close matches | 4.1, +0.9 | **5.4, +1.7** | 5.7, +1.9 |
+| B price memory | 2.6 | **4.7, +1.1** | not asked, failed before |
+| E common opponents, ties | 2.2 | **0.6, 0.0: fails** | 2.7, +0.3 |
+| H shape of the market | 0.2: fails, left out | not asked | not asked |
+| ALL facts as one | 13.1, +9.0 | **16.2, +11.8** | 12.3, +7.1 |
+| **TEAM (ALL and the network)** | 12.5, +9.4 | **15.4, +11.5 [+9.4, +13.6]** | **10.9, +6.6 [+4.7, +8.4]** |
+| G height, travel, conditions (made later, development only) | 3.6, +0.7 | not asked | not asked |
+
+**X1 and X2 hold, X3 holds at Pinnacle's last price, X3 fails for rule OPEN, X4 holds for all but E at the last price.**
+Money at Pinnacle's last price where TEAM saw 2% or more: 4,410 bets, +5.3% [+1.9, +8.5]; 2025 +3.7%, 2026 +5.9%.
+Rule OPEN with TEAM's forecast: 12,543 bets, +3.2% [+1.4, +5.0], but 1.1% worse than the last price; with the present forecast 3,712 bets, +5.2% [+2.5, +8.1], 0.9% better than it. OPEN keeps the present forecast.
+It holds on every level and for men and women: ITF +11.0, Challenger +13.2, main tour +10.3, men +10.0, women +14.4.
+
+**Why it was not believed at first, and what was tried against it.** A gain that grows in the exam is unusual, and a similar public project found nothing at the last price. Tried: facts held back 1, 2, 3 and 5 days (z 11.7 falls to 9.8); 16 shuffles (highest z 1.2); hidden clues found at their true size; retired matches; wrongly recorded prices; and how late the last price is (10 to 30 minutes before the start).
+**Then another market** (`lab/other_market.py`, marks first): on 7,575 matches with Kalshi's price 10 minutes before the start, the correction adds to Kalshi's and Pinnacle's prices together: weight +1.80 [+1.10, +2.48], z 5.3. **Y1 holds.** So it is not a fault in one source's prices.
+Money at Kalshi's real asking price and fee: 892 bets, +4.3% [-3.3, +12.3]: **Y2 fails**, not shown. From the first price: 1,834 bets, +1.7% [-3.9, +6.8]: **Y3 fails**. Pinnacle's price alone on the same matches: -11.6% on 230.
+
+**Found and mended on the way:** a birth date in the height column of the 2026 file (20080331 cm) and heights of 0. Found by looking at the size of the corrections before any result was read. The live models read the same column; mended there too (`lean.py`), not yet on the owner's computer.
+
+**What it does not show.** That a bettor in the UK gets these prices: that is `UK_TEAM_RULES.md`, waiting for the second UK download. That it lasts: development shrank year by year, the exam did not.

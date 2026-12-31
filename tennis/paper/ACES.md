@@ -4,26 +4,34 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.7 | 2.16 | 5.43 | 16.49 | - | - | 20.95 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.6 | 4.74 | 21.85 | - | - | - |  |  |  |
-| Fri 01 Jan 00:00 | Aliaksandra Sasnovich | Maddison Inglis | 3.9 | 1.54 | 2.82 | 6.07 | 26.65 | - | 5.04 | 30.04 | - |
-| Fri 01 Jan 00:00 | Maddison Inglis | Aliaksandra Sasnovich | 2.8 | 2.07 | 4.93 | 14.22 | - | - |  |  |  |
-| Fri 01 Jan 00:00 | Lizette Cabrera | Kristina Liutova | 2.9 | 1.99 | 4.62 | 12.82 | - | - | 29.16 | - | - |
-| Fri 01 Jan 00:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 9.23 | - | - | - | - |  |  |  |
-| Fri 01 Jan 00:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.5 | 1.21 | 1.70 | 2.86 | 7.79 | - | 2.97 | 11.71 | - |
-| Fri 01 Jan 00:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.6 | 2.24 | 5.85 | 18.46 | - | - |  |  |  |
-| Fri 01 Jan 00:30 | Moez Echargui | Muhamad Rifqi Fitriadi | 3.3 | 1.73 | 3.55 | 8.94 | - | - | 18.15 | - | - |
-| Fri 01 Jan 00:30 | Muhamad Rifqi Fitriadi | Moez Echargui | 1.2 | 8.56 | - | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.09 | 5.12 | 15.11 | - | - | 18.74 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.6 | 4.52 | 20.07 | - | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Aliaksandra Sasnovich | Maddison Inglis | 3.9 | 1.55 | 2.83 | 6.12 | 26.92 | - | 5.13 | 30.91 | - |
+| Fri 01 Jan 00:00 | Maddison Inglis | Aliaksandra Sasnovich | 2.7 | 2.09 | 5.04 | 14.72 | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Lizette Cabrera | Kristina Liutova | 2.9 | 2.00 | 4.63 | 12.88 | - | - | 29.36 | - | - |
+| Fri 01 Jan 00:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 9.26 | - | - | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Irina-Camelia Begu | Anastasia Zakharova | 3.5 | 1.67 | 3.29 | 7.71 | 39.59 | - | 15.46 | - | - |
+| Fri 01 Jan 00:00 | Anastasia Zakharova | Irina-Camelia Begu | 1.1 | 7.73 | - | - | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Ryuki Matsuda | Manas Dhamne | 1.1 | 8.88 | - | - | - | - | - | - | - |
 | Fri 01 Jan 00:30 | Manas Dhamne | Ryuki Matsuda | 1.7 | 4.17 | 17.56 | - | - | - |  |  |  |
+| Fri 01 Jan 00:30 | Moez Echargui | Muhamad Rifqi Fitriadi | 3.3 | 1.73 | 3.55 | 8.94 | - | - | 18.15 | - | - |
+| Fri 01 Jan 00:30 | Muhamad Rifqi Fitriadi | Moez Echargui | 1.2 | 8.56 | - | - | - | - |  |  |  |
+| Fri 01 Jan 00:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.5 | 1.21 | 1.70 | 2.86 | 7.79 | - | 2.97 | 11.71 | - |
+| Fri 01 Jan 00:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.6 | 2.24 | 5.85 | 18.46 | - | - |  |  |  |
+| Fri 01 Jan 01:10 | Olivia Gadecki | Oleksandra Oliynykova | 1.8 | 3.35 | 11.81 | - | - | - | - | - | - |
+| Fri 01 Jan 01:10 | Oleksandra Oliynykova | Olivia Gadecki | 1.0 | 8.50 | - | - | - | - |  |  |  |
+| Fri 01 Jan 01:10 | Lucia Bronzetti | Tahlia Kokkinis | 3.8 | 1.57 | 2.92 | 6.44 | 29.63 | - | 4.18 | 21.86 | - |
+| Fri 01 Jan 01:10 | Tahlia Kokkinis | Lucia Bronzetti | 3.4 | 1.71 | 3.46 | 8.35 | 45.40 | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.77 | 3.03 | 8.75 | - | 1.84 | 4.92 | 16.46 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.2 | 1.25 | 1.83 | 3.20 | 9.62 | - |  |  |  |
+| Fri 01 Jan 02:20 | Maria Timofeeva | Teodora Kostovic | 2.7 | 2.12 | 5.19 | 15.51 | - | - | 23.62 | - | - |
+| Fri 01 Jan 02:20 | Teodora Kostovic | Maria Timofeeva | 1.4 | 4.85 | 22.70 | - | - | - |  |  |  |
 | Fri 01 Jan 03:00 | Mukund Sasikumar | Robert Strombachs | 3.6 | 1.63 | 3.17 | 7.49 | 37.14 | - | 3.46 | 15.36 | - |
 | Fri 01 Jan 03:00 | Robert Strombachs | Mukund Sasikumar | 4.0 | 1.47 | 2.57 | 5.44 | 22.31 | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.56 | 13.24 | - | - | - | 15.88 | - | - |
 | Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.8 | 2.01 | 4.71 | 13.46 | - | - |  |  |  |
-| Fri 01 Jan 06:00 | Maria Golovina | Victoria Milovanova | 1.5 | 4.42 | 19.32 | - | - | - | - | - | - |
-| Fri 01 Jan 06:00 | Victoria Milovanova | Maria Golovina | 0.9 | 11.69 | - | - | - | - |  |  |  |
+| Fri 01 Jan 06:00 | Maria Golovina | Victoria Milovanova | 1.5 | 4.43 | 19.34 | - | - | - | - | - | - |
+| Fri 01 Jan 06:00 | Victoria Milovanova | Maria Golovina | 0.9 | 11.70 | - | - | - | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.2 | 2.58 | 7.47 | 26.79 | - | - | 49.29 | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.39 | 36.60 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.7 | 1.01 | 1.03 | 1.09 | 1.28 | 2.20 | 1.02 | 1.12 | 1.40 |
@@ -36,8 +44,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 02:00 | Elisabetta Cocciaretto | Clara Tauson | 1.7 | 3.75 | 14.53 | - | - | - |  |  |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli | Holger Rune | 6.9 | 1.11 | 1.39 | 2.01 | 4.26 | 23.32 | 1.38 | 2.67 | 6.39 |
 | Sat 02 Jan 03:30 | Holger Rune | Flavio Cobolli | 6.4 | 1.14 | 1.48 | 2.25 | 5.21 | 33.14 |  |  |  |
-| Sat 02 Jan 06:30 | Maria Sakkari | Linda Noskova | 5.9 | 1.23 | 1.75 | 2.85 | 7.57 | - | 1.62 | 3.54 | 11.31 |
-| Sat 02 Jan 06:30 | Linda Noskova | Maria Sakkari | 6.6 | 1.17 | 1.58 | 2.40 | 5.62 | 38.27 |  |  |  |
+| Sat 02 Jan 06:30 | Maria Sakkari | Linda Noskova | 5.9 | 1.23 | 1.75 | 2.86 | 7.60 | - | 1.62 | 3.55 | 11.37 |
+| Sat 02 Jan 06:30 | Linda Noskova | Maria Sakkari | 6.6 | 1.18 | 1.58 | 2.41 | 5.64 | 38.45 |  |  |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas | Jiri Lehecka | 8.0 | 1.07 | 1.25 | 1.67 | 3.03 | 12.69 | 1.21 | 1.92 | 3.75 |
 | Sat 02 Jan 08:00 | Jiri Lehecka | Stefanos Tsitsipas | 7.7 | 1.08 | 1.29 | 1.74 | 3.30 | 14.80 |  |  |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry | Alexander Blockx | 6.0 | 1.17 | 1.57 | 2.48 | 6.21 | 45.16 | 1.21 | 1.94 | 3.82 |

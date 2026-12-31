@@ -74,6 +74,7 @@ def slim(d):
     for s, side in (('w', 'winner_'), ('l', 'loser_')):
         o[s + '_n'], o[s + '_won'] = num(s + '_svpt', float), num(s + '_1stWon', float) + num(s + '_2ndWon', float)
         o[s + '_rank'], o[s + '_age'], o[s + '_ht'] = num(side + 'rank'), num(side + 'age', float), num(side + 'ht')
+        o[s + '_ht'] = o[s + '_ht'].where(o[s + '_ht'].between(140, 230))                # the files hold heights of 0 and one birth date
         o[s + '_hand'] = d[side + 'hand'].map({'L': 1., 'R': 0.}).to_numpy(float).astype(np.float32)
         o[s + '_open'], o[s + '_close'] = num(s + '_open', float), num(s + '_close', float)
     return o

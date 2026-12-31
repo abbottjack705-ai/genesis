@@ -4,10 +4,6 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 05:30 | Alyssa Reguer | Zuzanna Pawlikowska | 2.8 | 2.07 | 4.92 | 14.09 | - | - | 17.81 | - | - |
-| Thu 31 Dec 05:30 | Zuzanna Pawlikowska | Alyssa Reguer | 1.6 | 3.97 | 15.75 | - | - | - |  |  |  |
-| Thu 31 Dec 05:30 | Sahaja Yamalapalli | Reina Goto | 1.1 | 8.06 | - | - | - | - | - | - | - |
-| Thu 31 Dec 05:30 | Reina Goto | Sahaja Yamalapalli | 1.3 | 5.68 | 29.51 | - | - | - |  |  |  |
 | Thu 31 Dec 08:30 | Hazem Naw | Facundo Grasso | 1.9 | 3.63 | 13.66 | - | - | - | 36.02 | - | - |
 | Thu 31 Dec 08:30 | Facundo Grasso | Hazem Naw | 1.9 | 3.55 | 13.11 | - | - | - |  |  |  |
 | Thu 31 Dec 08:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 3.97 | 15.78 | - | - | - | - | - | - |

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 21:32 UTC: 3703 prices read, 50 matches priced, 46 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 21:43 UTC: 3683 prices read, 51 matches priced, 47 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -66,10 +66,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.948 (3 of 80) | 0.955 (2 of 40) |
+| match winner | 0.948 (3 of 80) | 0.956 (2 of 40) |
 | set winner | 0.894 (0 of 83) | 0.895 (0 of 42) |
 | total games | 0.912 (0 of 114) | 0.913 (0 of 60) |
-| games handicap | 0.917 (1 of 119) | 0.922 (1 of 62) |
+| games handicap | 0.915 (1 of 118) | 0.919 (1 of 62) |
 | set handicap | 0.880 (0 of 78) | 0.881 (0 of 39) |
 | one player's games | 0.908 (0 of 112) | 0.910 (0 of 56) |
 
@@ -104,10 +104,10 @@ No finished matches yet.
 | Fri 01 Jan 01:30 | Anastasiya Sobolieva v Noma Noha Akugue | United Cup - Australia | 36% | 31% | **30%** | 37% |  |
 | Fri 01 Jan 01:30 | Rebecca Sramkova v Polina Kudermetova | United Cup - Australia | 44% | 47% | **44%** | 36% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 40% | **40%** | 39% |  |
-| Fri 01 Jan 02:10 | Michiru Furuya v Ayane Tosaka | UTR PTT Saitama Women 01 | 62% | 63% | **63%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 02:10 | Michiru Furuya v Ayane Tosaka | UTR PTT Saitama Women 01 | 62% | 62% | **62%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:30 | Jack Bruce-Smith v Dominik Macej | UTR PTT Melbourne Men 01 | 45% | 45% | **45%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 02:30 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 67% | **67%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 02:30 | Jera Staley v Oscar Andrews | UTR PTT Melbourne Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 02:30 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 66% | **66%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 02:30 | Jera Staley v Oscar Andrews | UTR PTT Melbourne Men 01 | 55% | 57% | **57%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 03:00 | Mukund Sasikumar v Robert Strombachs | M15 Bali | 15% | 16% | **17%** | 25% |  |
 | Fri 01 Jan 03:00 | Shuai Zhang v Storm Hunter | United Cup - Australia | 70% | 62% | **61%** | 66% |  |
 | Fri 01 Jan 03:00 | Katarzyna Kawa v Jil Teichmann | United Cup - Australia | 33% | 37% | **37%** | 35% |  |
@@ -129,8 +129,8 @@ No finished matches yet.
 | Fri 01 Jan 11:00 | Astrid Cirotte v Ke Ren | W15 Monastir | 76% | 76% | **76%** | 81% |  |
 | Fri 01 Jan 11:00 | Amarni Banks v Eva Zabolotnaia | W15 Monastir | 96% | 96% | **95%** | 93% |  |
 | Fri 01 Jan 11:00 | Ada Kumru v Ma Ruoxi | W15 Monastir | 77% | 77% | **78%** | 82% |  |
-| Fri 01 Jan 14:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 48% | 49% | **48%** | 47% |  |
+| Fri 01 Jan 14:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 48% | 48% | **48%** | 47% |  |
 
-Chances are for the first-named player. 50 matches in all.
+Chances are for the first-named player. 51 matches in all.
 
-Ledger: 1107 lines, last fingerprint `627bf7dd2f3f9e03`.
+Ledger: 1108 lines, last fingerprint `c911d53176f63fea`.

@@ -66,12 +66,12 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 11:00 | Eva Zabolotnaia | Amarni Banks | 0.4 | - | - | - | - | - |  |  |  |
 | Fri 01 Jan 11:00 | Ada Kumru | Ma Ruoxi | 0.9 | 10.48 | - | - | - | - | - | - | - |
 | Fri 01 Jan 11:00 | Ma Ruoxi | Ada Kumru | 0.5 | 37.62 | - | - | - | - |  |  |  |
-| Fri 01 Jan 14:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.32 | 18.87 | - | - | - | - | - | - |
+| Fri 01 Jan 14:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.32 | 18.88 | - | - | - | - | - | - |
 | Fri 01 Jan 14:00 | Tiago Pereira | Ryan Nijboer | 1.8 | 3.92 | 15.92 | - | - | - |  |  |  |
-| Fri 01 Jan 14:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.40 | 6.60 | 22.41 | - | - | 39.67 | - | - |
-| Fri 01 Jan 14:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.14 | 45.22 | - | - | - |  |  |  |
-| Fri 01 Jan 14:00 | Kirill Kivattsev | Branko Djuric | 2.5 | 2.34 | 6.27 | 20.53 | - | - | 5.04 | 30.09 | - |
-| Fri 01 Jan 14:00 | Branko Djuric | Kirill Kivattsev | 4.0 | 1.48 | 2.60 | 5.54 | 23.08 | - |  |  |  |
+| Fri 01 Jan 14:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.41 | 6.63 | 22.57 | - | - | 39.92 | - | - |
+| Fri 01 Jan 14:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.14 | 45.17 | - | - | - |  |  |  |
+| Fri 01 Jan 14:00 | Kirill Kivattsev | Branko Djuric | 2.5 | 2.33 | 6.24 | 20.35 | - | - | 5.01 | 29.81 | - |
+| Fri 01 Jan 14:00 | Branko Djuric | Kirill Kivattsev | 4.0 | 1.47 | 2.59 | 5.52 | 22.91 | - |  |  |  |
 | Fri 01 Jan 23:30 | Diane Parry | Emma Raducanu | 3.6 | 1.61 | 3.09 | 7.02 | 34.27 | - | 3.86 | 19.02 | - |
 | Fri 01 Jan 23:30 | Emma Raducanu | Diane Parry | 3.8 | 1.57 | 2.93 | 6.48 | 30.06 | - |  |  |  |
 | Sat 02 Jan 01:00 | Arthur Fery | Arthur Fils | 3.7 | 1.57 | 2.93 | 6.69 | 31.63 | - | 1.89 | 5.10 | 16.51 |
@@ -84,6 +84,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 06:30 | Linda Noskova | Maria Sakkari | 6.6 | 1.18 | 1.58 | 2.41 | 5.66 | 38.65 |  |  |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas | Jiri Lehecka | 8.0 | 1.07 | 1.25 | 1.67 | 3.03 | 12.69 | 1.21 | 1.92 | 3.75 |
 | Sat 02 Jan 08:00 | Jiri Lehecka | Stefanos Tsitsipas | 7.7 | 1.08 | 1.29 | 1.74 | 3.30 | 14.80 |  |  |  |
+| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 22.44 | - | - | - | - | 40.26 | - | - |
+| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.95 | 4.41 | 12.02 | - | - |  |  |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry | Alexander Blockx | 6.0 | 1.17 | 1.57 | 2.48 | 6.21 | 45.16 | 1.21 | 1.94 | 3.82 |
 | Sat 02 Jan 23:30 | Alexander Blockx | Tomas Martin Etcheverry | 9.7 | 1.04 | 1.15 | 1.40 | 2.17 | 6.81 |  |  |  |
 | Sun 03 Jan 00:40 | Elise Mertens | Solana Sierra | 4.2 | 1.47 | 2.57 | 5.28 | 20.97 | - | 7.22 | - | - |

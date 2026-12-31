@@ -255,3 +255,24 @@ Money at Kalshi's real asking price and fee: 892 bets, +4.3% [-3.3, +12.3]: **Y2
 **Found and mended on the way:** a birth date in the height column of the 2026 file (20080331 cm) and heights of 0. Found by looking at the size of the corrections before any result was read. The live models read the same column; mended there too (`lean.py`), not yet on the owner's computer.
 
 **What it does not show.** That a bettor in the UK gets these prices: that is `UK_TEAM_RULES.md`, waiting for the second UK download. That it lasts: development shrank year by year, the exam did not.
+
+## 31 December 2026: the second UK test, and the new model at UK prices. Neither proves money
+
+Marks in `UK_CONFIRM_RULES.md` and `UK_TEAM_RULES.md`, both written before the prices were compared. 8,000 new matches, scored once each. All numbers: `results/backtest/uk_confirm_2026.txt` and `uk_team_2026.txt`.
+
+| Question | Bets | Return, 95% range | Answer |
+|---|---|---|---|
+| K1 a UK firm pays more than Pinnacle says is fair, new matches | 3,851 | +0.3% [-4.0, +4.9] | **fails** |
+| K2 both tests together | 6,301 | +1.6% [-1.7, +4.9] | **fails** |
+| K3 worth against Pinnacle's last price | 3,751 | +4.6% [+4.3, +4.8] | holds |
+| S1 match winner alone | 1,630 | +3.0% [-2.8, +8.2] (97.5%) | **fails** |
+| S2 our opening-price forecast at a UK price | 778 | +6.6% [-2.4, +14.9] (97.5%) | **fails** |
+| T1 TEAM at UK prices, both sets | 3,494 | +3.2% [-0.7, +7.2] | **fails** |
+| T2 only bets Pinnacle's price alone would not make | 2,341 | +2.1% [-2.3, +6.7] | **fails** |
+
+**The soft-price rule shrank from +3.5% to +0.3% on new matches.** "Good value, money still not proved"; as written, it is not tried a third time on 2026. The clue "match winner is the good market" shrank too, from +7.7% to +3.0%.
+**TEAM at UK prices is not shown either.** It said 54.2% of its bets would win, 53.7% did, 51.9% were needed. So it did about what it promised, but 3,494 bets cannot tell that from luck. Not tried again on 2026.
+**Value and money do not agree.** The soft-price bets were worth +4.6% by Pinnacle's last price and brought +0.3%. Luck can do that. So can a Pinnacle price that is less fair on total games, handicaps and sets than on the winner (a guess, not tested): those markets brought -7.0%, -1.3%, -0.8% and +0.1%, the winner +3.0%.
+**Not to be quoted as results:** price alone on the winner +5.0% [+0.6, +8.9] and TEAM at 5% value or more +7.2% [+1.2, +13.5]. Neither had a mark, and both contain matches of the first test.
+
+**What follows.** Past prices of 2026 are used up for these questions. Only live paper bets, or another season's prices, can answer them.

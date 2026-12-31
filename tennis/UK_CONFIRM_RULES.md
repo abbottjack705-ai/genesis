@@ -29,3 +29,5 @@ Information only: each firm, each market, main tour and Challenger, more or less
 
 ## Always
 Ranges draw whole weeks. Scored once; the program refuses a second look. What this cannot show: that each price could really have been taken at that minute, and how long bet365 would let a winner bet.
+
+**Scored once on 31 December 2026 (written 06:11 UTC):** K1 fails, K2 fails, K3 holds, S1 and S2 fail: "good value, money still not proved". Not tried a third time on 2026. See EXPERIMENTS.md.

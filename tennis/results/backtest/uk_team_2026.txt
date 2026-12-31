@@ -1,0 +1,11 @@
+Scored once on the owner's computer, 31 December 2026, by UK_TEAM_RULES.md, after uk_confirm. Averages and ranges only.
+first test: 4922 matches, 4810 with a correction, bets TEAM 1391, price alone 791 | second test: 8000 matches, 7757 with a correction, bets TEAM 2103, price alone 1304
+T1 money: 3494 bets, won 53.7% needed 51.9%, return +3.2% [-0.7 +7.2] (95% range): fails
+T2 only bets Pinnacle's price alone would not make: 2341 bets, won 52.9% needed 51.5%, return +2.1% [-2.3 +6.7] (95% range): fails
+TEAM said 54.2% of its bets would win; worth against Pinnacle's last price +0.4%; taken in the middle 8.2 hours before the start; middle age of the price 204 minutes
+information (95% ranges; return | against the start)
+  price alone, same looks 2095 +5.0% [+0.6 +8.9]
+  first test 1391 +3.9% [-1.1 +9.6] | +0.2%    second test 2103 +2.7% [-2.5 +7.7] | +0.6%
+  bet365 1990 +2.8% [-1.8 +7.6] | +1.4%        unibet 1504 +3.8% [-2.1 +9.4] | -0.9%
+  main tour 1834 +3.4% [-0.6 +7.5] | -0.4%     Challenger 1660 +3.0% [-2.6 +8.7] | +1.4%
+  set within the hour 1042 -0.0% [-7.9 +8.0] | +0.9%     value 5% or more 1109 +7.2% [+1.2 +13.5] | +2.3%

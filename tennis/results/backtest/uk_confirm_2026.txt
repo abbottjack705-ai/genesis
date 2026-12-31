@@ -1,0 +1,17 @@
+Scored once on the owner's computer, 31 December 2026, by UK_CONFIRM_RULES.md. Averages and ranges only.
+drawn 13000 | found 9056, no true start 3124, not listed 797, more than one fits 23 | in: matches 8000, with pinnacle 7247, bet365 5892, unibet 6340
+the rule's bets: 3851 (win 1630, set1total 712, set 642, hcap 507, total 360), 1741 at a price set within the hour | S2: 778 bets
+K1 money, new matches: 3851 bets, won 49.8% needed 49.4%, return +0.3% [-3.3 +4.3] (90% range); [-4.0 +4.9] (95% range): fails
+K2 both tests together: 6301 bets, won 50.4% needed 49.3%, return +1.6% [-1.7 +4.9] (95% range): fails
+K3 value against the start: +4.6% [+4.3 +4.8] on 3751; prices set within the hour: +4.8% [+4.4 +5.1] on 1697: HOLDS
+ANSWER: good value, money still not proved
+S1 match winner alone: 1630 bets, won 55.6% needed 54.0%, return +3.0% [-2.8 +8.2] (97.5% range); against the start +4.1%: fails
+S2 our winner forecast at a UK price while Pinnacle has not moved: 778 bets, won 55.1% needed 52.8%, return +6.6% [-2.4 +14.9] (97.5% range); against the start +0.1%: fails
+taken in the middle 11.0 hours before the start, at a value of +4.3%; middle age of the price 90 minutes
+information (95% ranges; return | against the start)
+  bet365 2885 -0.3% [-5.1 +4.5] | +5.1%        unibet 966 +2.3% [-6.4 +11.0] | +3.2%
+  winner 1630 +3.0% [-2.0 +7.6] | +4.1%        first set 642 -0.8% [-10.2 +8.8] | +5.7%       total games 360 -7.0% [-14.9 +1.0] | +3.7%
+  handicap 507 -1.3% [-9.0 +6.9] | +4.1%       first-set games 712 +0.1% [-11.1 +11.5] | +5.6%
+  main tour 1402 +0.5% [-6.2 +7.4] | +4.2%     Challenger 2449 +0.2% [-5.1 +6.1] | +4.8%
+  12 h or more 1723 +0.5% [-5.5 +7.3] | +4.4%  less than 12 h 2128 +0.2% [-5.3 +5.7] | +4.7%  set within the hour 1741 -0.6% [-7.4 +6.6] | +4.8%
+  January to June 1497 -4.9% [-10.7 +0.6] | +4.4%   July to December 2354 +3.7% [-2.4 +9.8] | +4.7%

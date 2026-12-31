@@ -4,26 +4,26 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 11:30 | Kirill Kivattsev | Sean Cuenin | 2.9 | 1.99 | 4.65 | 13.15 | - | - | 15.07 | - | - |
-| Thu 31 Dec 11:30 | Sean Cuenin | Kirill Kivattsev | 1.8 | 3.97 | 16.05 | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Sandro Kopp | Egor Khotchenkov | 1.8 | 3.73 | 14.95 | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Egor Khotchenkov | Sandro Kopp | 1.4 | 5.97 | 33.59 | - | - | - |  |  |  |
-| Thu 31 Dec 12:30 | Yassine Dlimi | Tiago Pereira | 3.6 | 1.61 | 3.08 | 7.22 | 36.33 | - | 10.32 | - | - |
-| Thu 31 Dec 12:30 | Tiago Pereira | Yassine Dlimi | 1.6 | 4.60 | 21.16 | - | - | - |  |  |  |
+| Thu 31 Dec 11:30 | Kirill Kivattsev | Sean Cuenin | 2.9 | 1.99 | 4.65 | 13.15 | - | - | 15.07 | - | - |
+| Thu 31 Dec 11:30 | Sean Cuenin | Kirill Kivattsev | 1.8 | 3.97 | 16.05 | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Yassine Dlimi | Tiago Pereira | 3.6 | 1.60 | 3.08 | 7.22 | 36.31 | - | 10.00 | - | - |
+| Thu 31 Dec 12:30 | Tiago Pereira | Yassine Dlimi | 1.7 | 4.39 | 19.44 | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 2.00 | 4.70 | 13.35 | - | - | 15.94 | - | - |
 | Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.7 | 4.18 | 17.55 | - | - | - |  |  |  |
+| Fri 01 Jan 00:30 | Moez Echargui | Muhamad Rifqi Fitriadi | 3.3 | 1.73 | 3.57 | 9.05 | - | - | 18.34 | - | - |
+| Fri 01 Jan 00:30 | Muhamad Rifqi Fitriadi | Moez Echargui | 1.2 | 8.52 | - | - | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Ryuki Matsuda | Manas Dhamne | 1.1 | 8.92 | - | - | - | - | - | - | - |
 | Fri 01 Jan 00:30 | Manas Dhamne | Ryuki Matsuda | 1.7 | 4.17 | 17.55 | - | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.6 | 1.20 | 1.69 | 2.82 | 7.60 | - | 2.91 | 11.35 | 49.18 |
 | Fri 01 Jan 00:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.6 | 2.22 | 5.74 | 17.98 | - | - |  |  |  |
-| Fri 01 Jan 00:30 | Moez Echargui | Muhamad Rifqi Fitriadi | 3.3 | 1.73 | 3.57 | 9.05 | - | - | 18.34 | - | - |
-| Fri 01 Jan 00:30 | Muhamad Rifqi Fitriadi | Moez Echargui | 1.2 | 8.52 | - | - | - | - |  |  |  |
-| Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.77 | 3.03 | 8.73 | - | 1.84 | 4.92 | 16.43 |
-| Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.2 | 1.25 | 1.83 | 3.20 | 9.61 | - |  |  |  |
+| Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.77 | 3.03 | 8.75 | - | 1.84 | 4.93 | 16.48 |
+| Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.2 | 1.25 | 1.83 | 3.20 | 9.63 | - |  |  |  |
 | Fri 01 Jan 03:00 | Mukund Sasikumar | Robert Strombachs | 3.6 | 1.62 | 3.15 | 7.43 | 36.66 | - | 3.43 | 15.19 | - |
 | Fri 01 Jan 03:00 | Robert Strombachs | Mukund Sasikumar | 4.0 | 1.46 | 2.56 | 5.41 | 22.11 | - |  |  |  |
-| Fri 01 Jan 03:00 | Lizette Cabrera | Kristina Liutova | 3.0 | 1.92 | 4.28 | 11.46 | - | - | 24.96 | - | - |
-| Fri 01 Jan 03:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 8.63 | - | - | - | - |  |  |  |
+| Fri 01 Jan 03:00 | Lizette Cabrera | Kristina Liutova | 3.0 | 1.93 | 4.35 | 11.71 | - | - | 25.74 | - | - |
+| Fri 01 Jan 03:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 8.76 | - | - | - | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.56 | 13.24 | - | - | - | 15.88 | - | - |
 | Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.8 | 2.01 | 4.71 | 13.46 | - | - |  |  |  |
 | Fri 01 Jan 04:30 | Maria Golovina | Victoria Milovanova | 1.5 | 4.38 | 19.01 | - | - | - | - | - | - |

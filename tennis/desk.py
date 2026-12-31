@@ -20,6 +20,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import betfair
 import brain
 import data
 import decide
@@ -40,7 +41,7 @@ STATE, BEAT = feeds.LIVE / 'state.json', feeds.LIVE / 'desk.json'
 RESEARCH = HERE / 'paper' / 'research'
 DESK, PUSH = os.environ.get('GENESIS_TENNIS_DESK', 'cloud'), os.environ.get('GENESIS_TENNIS_PUSH') == '1'
 HOURS, CAUGHT, BRAIN_AGE = 96, 3., 24                           # look this far ahead; a price first seen within this many hours of a poll without it is an opening price
-CODE = ['aces.py', 'mend.py', 'models/markets.json.gz', 'brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'lean.py', 'ledger.py', 'level.py', 'model.py', 'players.py', 'points.py', 'price.py', 'ratings.py', 'results.py']
+CODE = ['betfair.py', 'late.py', 'aces.py', 'mend.py', 'models/markets.json.gz', 'brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'lean.py', 'ledger.py', 'level.py', 'model.py', 'players.py', 'points.py', 'price.py', 'ratings.py', 'results.py']
 hours = lambda a, b: (a - b).total_seconds() / 3600
 
 
@@ -83,6 +84,18 @@ def recognise(quotes, people, cache):
     for m in out.values():
         m['start'] = feeds.when(next(m['starts'][v] for v in ('pinnacle', 'smarkets', 'kalshi', 'polymarket', 'unibet', 'ladbrokes', 'matchbook') if v in m['starts'])).isoformat(timespec='seconds')
     return out, lost
+
+
+def placed(q, people, cache, lost):
+    """(the pair's key, do the sides have to be turned) of one price, or None"""
+    k = '%s|%s|%s' % (q.tour, q.a, q.b)
+    if k not in cache:
+        cache[k] = people.pair(q.a, q.b, q.tour)
+    if not cache[k]:
+        lost.setdefault(q.venue, set()).add((q.a, q.b, q.comp))
+        return None
+    tour, x, y = cache[k]
+    return '%s:%d:%d' % (tour, min(x, y), max(x, y)), x > y
 
 
 def fair_now(m):
@@ -135,7 +148,7 @@ def keep_start(m, s, known):
 def in_time(write, now):
     """A round can take minutes on a busy computer. Nothing about a match is written once it may have started, and no bet on a price seen
     more than three minutes ago: the next round will look again."""
-    ok = lambda k, r: k not in ('forecast', 'late', 'bet', 'watch', 'check') or (hours(feeds.when(r['start']), now) * 3600 > 10 and (k in ('forecast', 'check') or hours(now, feeds.when(r['seen'])) * 60 <= 3))
+    ok = lambda k, r: k not in ('forecast', 'late', 'bet', 'watch', 'check', 'asked') or (hours(feeds.when(r['start']), now) * 3600 > 10 and (k in ('forecast', 'check') or hours(now, feeds.when(r['seen'])) * 60 <= 3))
     return [(k, r) for k, r in write if ok(k, r)]
 
 
@@ -171,8 +184,10 @@ def duel(exact, own):
 def round_once(b, people, events, say=print):
     t0, now = time.time(), feeds.now()
     st = json.loads(STATE.read_text()) if STATE.exists() else {'matches': {}, 'names': {}, 'polls': {}}
-    quotes, failed = feeds.capture()
-    m_all, lost = recognise(quotes, people, st['names'])
+    quotes, failed = feeds.capture(betfair.sources())
+    slow = [q for q in quotes if q.venue == 'betfair']            # late prices, for rule LATE alone: they never meet the others (BETFAIR_RULES.md)
+    m_all, lost = recognise([q for q in quotes if q.venue != 'betfair'], people, st['names'])
+    betfair.beside(m_all, slow, lambda q: placed(q, people, st['names'], lost), price.mirror)
     book, sealed = ledger.read(), notes()
     remember(st['matches'], book, now)
     by_key, sharp = {}, {r['match']: r['start'] for r in book if r['kind'] == 'forecast' and r['source'] == 'pinnacle'}
@@ -247,7 +262,7 @@ def round_once(b, people, events, say=print):
             failed = dict(failed, late=str(e)[-200:])
     # ---- the AI layer: verdicts that have come in, and at most one new question. It stands beside LATE and changes nothing (AI_RULES.md)
     try:
-        checks = think.turn([dict(key=k, names=m['names'], event=m['comp']['event'], level=m['comp']['level'], surface=m['comp']['surface'], start=m['start'], minutes=left[k], now=m['now'], c=(st['matches'][k].get('late') or {}).get('c'), quotes=m['quotes']) for k, m in by_key.items() if m['now'] is not None and k in st['matches']],
+        checks = think.opened(book) + think.turn([dict(key=k, names=m['names'], event=m['comp']['event'], level=m['comp']['level'], surface=m['comp']['surface'], start=m['start'], minutes=left[k], now=m['now'], c=(st['matches'][k].get('late') or {}).get('c'), quotes=m['quotes'] + m.get('delayed', [])) for k, m in by_key.items() if m['now'] is not None and k in st['matches']],
                             late, decided, {r['match'] for r in book if r['kind'] == 'check'}, now)
     except Exception as e:
         checks, failed = [], dict(failed, think=str(e)[-200:])
@@ -261,8 +276,9 @@ def round_once(b, people, events, say=print):
             said.setdefault(r['match'], []).append(r)
         if r['kind'] in ('bet', 'watch'):
             (taken if r['kind'] == 'bet' else watched).setdefault(r['match'], set()).add((r['group'], r['family']))
+        if r['kind'] in ('bet', 'watch', 'asked'):
             bets_open.setdefault(r['match'], []).append(r)
-    write, view, why = checks, [], {}
+    write, view, why = checks + betfair.taken(book, by_key, now), [], {}
     used = {r['sha256'] for r in book if r['kind'] == 'research'}
     for k, m in sorted(by_key.items(), key=lambda x: x[1]['start']):
         start = feeds.when(m['start'])
@@ -319,13 +335,14 @@ def round_once(b, people, events, say=print):
             p, js = late.decide(m['quotes'], m['now'], s['late']['c'], decide.GROUP, stop)
             write.append(('late', {'match': k, 'names': m['names'], 'start': m['start'], 'level': m['comp']['level'], 'now': round(m['now'], 4), 'correction': s['late']['c'], 'says': round(p, 4), 'least': [late.least(p), late.least(1 - p)], 'known': s['late']['known'], 'through': b['through'], 'model': late.model()['sha'][:12], 'seen': now.isoformat(timespec='seconds')}))
             go += js
+            go += [dict(j, decision='ASKED', then=j['decision'].lower()) for j in late.decide(m.get('delayed', []), m['now'], s['late']['c'], decide.GROUP, stop)[1]]
         if last is None or abs(decide.L(final) - decide.L(last['final'])) > .08 or go:
             write.append(('forecast', row))
         for j in go:
             kind, j = j['decision'].lower(), {x: y for x, y in j.items() if x not in ('decision', 'uk_firm') and (x != 'why' or j['decision'] == 'WATCH')}
             write.append((kind, {'match': k, 'names': m['names'], 'start': m['start'], 'words': price.words(j['bet'], *m['names']), 'uk': j['venue'] in feeds.UK, 'stake': int(kind == 'bet'), **j, 'other_venues_say': round(sum(others) / len(others), 4) if others else None, 'code': code()}))
             bets_open.setdefault(k, []).append({'bet': list(j['bet'])})
-        view.append(dict(row, judged=judged, ace=ace))
+        view.append(dict(row, judged=judged, ace=ace, delayed=m.get('delayed', [])))
         # the running picture of the close
         if m['source'] == 'pinnacle' or s.get('last', {}).get('source') != 'pinnacle':
             fair = {}
@@ -347,7 +364,7 @@ def round_once(b, people, events, say=print):
     keep(STATE, st)
     keep(feeds.LIVE / 'unmatched.json', {v: sorted(map(list, x)) for v, x in lost.items()})
     keep(feeds.LIVE / 'view.json', view)
-    beat = {'at': now.isoformat(timespec='seconds'), 'prices': len(quotes), 'matches_known': len(by_key), 'matches_priced': len(view), 'matches_unknown': {v: len(x) for v, x in lost.items()}, 'failed': failed, 'written': {k: sum(x[0] == k for x in write) for k in {x[0] for x in write}}, 'passes': why,
+    beat = {'at': now.isoformat(timespec='seconds'), 'betfair': betfair.state(), 'prices': len(quotes), 'matches_known': len(by_key), 'matches_priced': len(view), 'matches_unknown': {v: len(x) for v, x in lost.items()}, 'failed': failed, 'written': {k: sum(x[0] == k for x in write) for k in {x[0] for x in write}}, 'passes': why,
             'brain': b['made'], 'learnt_through': b['through'], 'seconds': round(time.time() - t0)}
     keep(BEAT, beat)
     if write or not proof.PAGE.exists() or time.time() - proof.PAGE.stat().st_mtime > 3300:      # the page changes when the record does, and once an hour to show the desk is alive

@@ -188,6 +188,8 @@ def publish(view, beat, book=None, page=PAGE):
            'Last round %s UTC: %d prices read, %d matches priced, %d matches with a player we do not know. Learnt from results up to %s.' % (UKT(beat['at']), beat['prices'], beat['matches_priced'], sum(beat['matches_unknown'].values()), str(beat['learnt_through'])[:10])]
     if beat['failed']:
         out.append('**Failed this round (tried again next round):** ' + ', '.join(beat['failed']) + '.')
+    if beat.get('betfair') == 'sign in again':
+        out.append('**Betfair: signed out.** Its prices are missing until the owner signs in again on the computer (`betfair_signin.cmd`). Everything else goes on.')
     import late
     out += late.now_page(book, beat['at'], UKT) + late.uk_page(book, G['late'], group_line)
     waiting = [b for b in G['bets'] if b['match'] not in G['res'] and b.get('n') not in G['known']]

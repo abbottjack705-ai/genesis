@@ -64,3 +64,7 @@ If that step fails or the files are missing, LATE stays silent for those matches
 ## The AI layer (think.py, `AI_RULES.md`)
 Off until `python think.py on`. Each round the desk picks up finished verdicts (ledger kind `check`, beside LATE, never part of it) and starts at most one job in a process of its own, so a slow or refused AI never holds up a round. One briefing a day after 06:00 UTC and at most six checks, 3 hours to 45 minutes before the start.
 Claude first, ChatGPT when Claude's allowance is spent and in the NFL's hours. Both may only search and read web pages. Jobs, answers and reasons are in `tennis-data/live/think/<day>/` and stay there.
+
+## Betfair, prices only (betfair.py, `BETFAIR_RULES.md`)
+Off until the owner signs in with `betfair_signin.cmd`, on their own computer and with their own free delayed key. The password is typed there, used once and not kept; the key and the day's pass are locked by Windows in `tennis-data/live/betfair.bin`. `python betfair.py state` says `never`, `on` or `sign in again`; `signout` removes both.
+While it is on, each round reads Betfair beside the other firms, but its prices go to `m['delayed']`, which only rule LATE reads. A bet there is `asked` first and becomes a `bet` only when a later reading still shows the price.

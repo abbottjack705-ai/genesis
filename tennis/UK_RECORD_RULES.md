@@ -4,7 +4,7 @@ Written 31 December 2026, 13:59 UTC. No bet of rule LATE exists yet at any firm.
 
 ## What it is
 Rule LATE stays as it is (`LATE_RULES.md`): same model, same moment, same forecast. Its bets at firms open to the UK are now a record of their own, and **that record is the one that counts for the owner**. Pinnacle's stays as the yardstick of the model: more matches, sharper price, no use to a UK wallet. Kalshi and Polymarket stay watched without a stake.
-- **Counted: exchanges open to the UK that the desk reads.** Today that is Smarkets, after its 2% commission. Matchbook is written but switched off (`UK_RULES.md`), and joins only when the owner decides. A new exchange joins from the day it is read; nothing is added backwards.
+- **Counted: exchanges open to the UK that the desk reads.** Today that is Smarkets, after its 2% commission. Matchbook is written but switched off (`UK_RULES.md`), and joins only when the owner decides. A new exchange joins from the day it is read; nothing is added backwards. *(31 December, before the first UK bet: Betfair joins from the owner's first sign-in, by the two steps in `BETFAIR_RULES.md`.)*
 - One bet a match in this record, at the best UK price.
 
 ## The lowest price worth taking

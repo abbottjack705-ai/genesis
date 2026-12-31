@@ -426,7 +426,7 @@ def test_the_uk_rule_needs_the_sharp_books_own_line_and_two_looks():
 
 
 def test_bookmakers_bets_are_settled_from_the_score(monkeypatch):
-    assert not {'unibet', 'ladbrokes', 'matchbook', 'pinnacle'} & results.SETTLES and set(feeds.SOURCES) | set(feeds.NOT_READ) | {'ladbrokes'} == set(decide.GROUP) and feeds.UK == {v for v, g in decide.GROUP.items() if g == 'uk'}
+    assert not {'unibet', 'ladbrokes', 'matchbook', 'betfair', 'pinnacle'} & results.SETTLES and set(feeds.SOURCES) | set(feeds.NOT_READ) | {'ladbrokes', 'betfair'} == set(decide.GROUP) and 'betfair' not in feeds.SOURCES and feeds.UK == {v for v, g in decide.GROUP.items() if g == 'uk'}
     monkeypatch.setattr(feeds, 'ask', lambda *a, **k: 1 / 0)
     assert results.verdict(dict(venue='unibet', ref='1|2')) is None
 

@@ -59,7 +59,7 @@ def test_it_reads_the_nfl_desk(root, tmp_path, monkeypatch):
     beat(researching=['x'])
     assert think.nfl(now)[0] and len(ran) == 1 and think.order(now) == ('gpt',)     # its list is asked once in three hours
     beat(reading=True, ai='gpt')
-    assert think.order(now) == ()                                                   # it needs one and lives on the other: tennis waits
+    assert think.order(now) == ('claude',)                                          # the owner has set the NFL to the other one
     assert think.nfl(now + timedelta(hours=1))[::2] == (False, False)               # an old sign of life counts for nothing
 
 
@@ -131,6 +131,14 @@ def test_a_refused_ai_hands_over(root, monkeypatch):
     monkeypatch.setattr(think, 'ask', lambda who, *a: (_ for _ in ()).throw(think.Spent()))
     with pytest.raises(think.Spent):
         think.either('brief', 'q', T)
+    monkeypatch.setattr(think, 'ask', ask)
+    d = think.ROOT / '20270105'
+    d.mkdir()
+    for i in range(think.GPT_JOBS):
+        assert think.either('brief', 'q', T)[0] == 'gpt'
+        think.write(d / ('check_%d.out' % i), {'asked_of': ['claude', 'gpt'], 'failed': 'TimeoutError'})        # one that came to nothing counts as well
+    with pytest.raises(think.Spent, match='enough for today'):
+        think.either('brief', 'q', T)
 
 
 def test_an_answer_is_cut_to_the_agreed_form():
@@ -178,8 +186,19 @@ def test_a_day_of_the_desk(root):
             think.write(f.with_suffix('.out'), {'match': q['match']['key'], 'names': q['match']['names'], 'start': q['match']['start'], 'side': 1, 'verdict': 'LEAVE', 'lean': 0., 'why': 'secret reason', 'facts': [FACT], 'by': ['claude', 'claude'], 'done': 'z'})
     assert len(list(day.glob('check_*.json'))) == think.CHECKS and len(root) == 1 + think.CHECKS
     rows = turn([], decided={'wta:0:2:2027-01-05'}, done={'wta:1:2:2027-01-05'})
-    assert {r['match'][4] for _, r in rows} == {'2', '3', '4', '5'} and all(k == 'check' for k, _ in rows) and 'secret' not in json.dumps(rows) and 'wtatennis' not in json.dumps(rows)
+    assert {r['match'][4] for _, r in rows} == {'2', '3', '4', '5'} and all(k == 'check' for k, _ in rows)
+    for w in ('secret', 'wtatennis', 'LEAVE', 'verdict', 'lean'):
+        assert w not in json.dumps(rows)                                            # before the match nothing but the fingerprint is public
+    book = [dict(r, kind=k, n=i) for i, (k, r) in enumerate(rows)]
+    assert think.opened(book) == []
+    over = book + [{'kind': 'result', 'match': r['match']} for r in book[:3]]
+    (day / book[1]['file'].split('/')[1]).write_text('{"verdict": "FINE"}')          # touched afterwards: it says nothing
+    z = think.opened(over)
+    assert [(k, r['check'], r['verdict']) for k, r in z] == [('verdict', 0, 'LEAVE'), ('verdict', 2, 'LEAVE')] and 'secret' not in json.dumps(z) and 'names' not in z[0][1]
+    assert think.opened(over + [dict(r, kind=k) for k, r in z]) == [] and think.opened([dict(over[0], file='../../x/check_a.out'), over[-3]]) == []
     assert turn([], t=T + timedelta(minutes=101)) == []                             # started: too late
+    (day / 'check_broken.out').write_text('{half')
+    assert turn([]) and turn([], t=T + timedelta(minutes=101)) == []                # a damaged note stops nobody else
     assert len(desk.in_time([(k, dict(r, start=(T + timedelta(minutes=m)).isoformat())) for k, r in rows[:1] for m in (5, -1)], T)) == 1
 
 
@@ -212,10 +231,11 @@ def book(stopped_wins, others_win, n=1200, true=0.):
     for i in range(n):
         k, start, v = 'm%d' % i, (T + timedelta(hours=6 * i)).isoformat(), ('LEAVE', 'LEAN', 'FINE', 'FINE')[i % 4]
         lean = float(r.choice([-.2, .2])) if v == 'LEAN' else 0.
-        out += [{'kind': 'check', 'match': k, 'start': start, 'verdict': v, 'lean': lean}, {'kind': 'late', 'match': k, 'start': start, 'now': .5, 'correction': 0., 'says': .5}]
+        out += [{'kind': 'check', 'match': k, 'start': start}, {'kind': 'late', 'match': k, 'start': start, 'now': .5, 'correction': 0., 'says': .5}]
         w = r.random() < (stopped_wins if v == 'LEAVE' else others_win)
         b = [{'n': i, 'rule': 'LATE', 'venue': z, 'outcome': 1 if w else -1, 'profit': 1. if w else -1.} for z in ('smarkets', 'pinnacle')]
         out.append({'kind': 'result', 'match': k, 'status': 'done', 'winner': 1 if r.random() < late.S(true * lean) else 2, 'bets': b})
+        out.append({'kind': 'verdict', 'match': k, 'start': start, 'verdict': v, 'lean': lean})
     return out
 
 
@@ -232,4 +252,4 @@ def test_it_cannot_change_rule_late():
     import inspect
     assert 'think' not in inspect.getsource(late) and 'check' not in inspect.getsource(late.decide)
     q = [{'venue': 'smarkets', 'bet': ('win', 1), 'odds': 1.9, 'raw': 1.9, 'size': 100., 'ref': '', 'receipt': '', 'seen': ''}]
-    assert late.record(book(.5, .5, 40))[0] == late.record([r for r in book(.5, .5, 40) if r['kind'] != 'check'])[0] and late.decide(q, .5, .2, decide.GROUP)[1]
+    assert late.record(book(.5, .5, 40))[0] == late.record([r for r in book(.5, .5, 40) if r['kind'] not in ('check', 'verdict')])[0] and late.decide(q, .5, .2, decide.GROUP)[1]

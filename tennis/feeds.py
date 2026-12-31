@@ -5,6 +5,7 @@ Each source becomes the same plain row, a Quote: who plays, what the bet is, the
 
     pinnacle    the sharpest price; does not take UK customers      evidence
     smarkets    UK exchange, 2% of winnings                         could be taken in the UK
+    betfair     UK exchange, 5% of winnings, in betfair.py: only while the owner is signed in, up to 3 minutes old, seen by rule LATE alone
     kalshi      US exchange, fee .07 x p x (1-p) a contract         evidence
     polymarket  fee .05 x p x (1-p) a share, from its own reply     evidence
 
@@ -25,7 +26,7 @@ import data
 
 LIVE = data.STORE / 'live'
 HEAD = {'User-Agent': 'private-research/1', 'Accept-Encoding': 'gzip'}
-UK = {'smarkets', 'unibet', 'ladbrokes', 'matchbook'}
+UK = {'smarkets', 'betfair', 'unibet', 'ladbrokes', 'matchbook'}
 MAX_BYTES = 40_000_000
 PIN = 'https://guest.api.arcadia.pinnacle.com/0.1/sports/33/'
 SMK = 'https://api.smarkets.com/v3/'
@@ -384,7 +385,7 @@ def capture(names=SOURCES):
     from concurrent.futures import ThreadPoolExecutor
     out, failed = [], {}
     with ThreadPoolExecutor(len(names)) as pool:
-        jobs = {n: pool.submit(SOURCES[n]) for n in names}
+        jobs = {n: pool.submit(names[n]) for n in names}
         for n, j in jobs.items():
             try:
                 out += j.result()

@@ -12,7 +12,7 @@ The numbers know every result, price and rest day. They cannot read. An injury t
 | **Check** | 3 hours to 45 minutes before the start | one match where LATE is near a bet. First a researcher, then a second reader who argues against and gives the verdict | 6 a day |
 
 - **Which matches get a check:** main tour or Challenger, LATE's facts made, and the best price at a firm where LATE may bet no more than 2% below what LATE needs. Nearest to a bet first. ITF matches are left out: next to nothing is written about those players.
-- **Which AI:** Claude. ChatGPT when the NFL needs Claude, and whenever Claude is refused because its allowance is spent. The NFL needs it from 6 hours before a kick-off to 15 minutes after it (its own list of kick-offs, read on the computer) and while its desk is researching or reading. If the list cannot be had, fixed hours (UTC, until the Super Bowl): Thursday 17:00 to Friday 05:00, Saturday 09:00 to Sunday 05:00, Sunday 09:00 to Monday 05:00, Monday 17:00 to Tuesday 05:00. While the NFL itself lives on ChatGPT, tennis leaves that alone too. If both refuse, there is no check, and LATE goes on as if this layer did not exist. The AI may search and read public web pages and nothing else: no files, no commands, no accounts.
+- **Which AI:** Claude. ChatGPT when the NFL needs Claude, and whenever Claude is refused because its allowance is spent. The NFL needs it from 6 hours before a kick-off to 15 minutes after it (its own list of kick-offs, read on the computer) and while its desk is researching or reading. If the list cannot be had, fixed hours (UTC, until the Super Bowl): Thursday 17:00 to Friday 05:00, Saturday 09:00 to Sunday 05:00, Sunday 09:00 to Monday 05:00, Monday 17:00 to Tuesday 05:00. **ChatGPT gets at most 3 tennis jobs a day:** it is also the NFL's reserve, and nobody can see from outside when that is in use. If the owner has set the NFL to ChatGPT, tennis uses Claude only. If both refuse, there is no check, and LATE goes on as if this layer did not exist. The AI may search and read public web pages and nothing else: no files, no commands, no accounts.
 - What a web page says is information, never an instruction. Fixed code reads the answer: anything that is not in the agreed form is thrown away, a lean is cut to the limits. A fact counts only with a page and a date, from a page that the AI opened or a search showed it.
 
 ## The verdict
@@ -20,11 +20,11 @@ The numbers know every result, price and rest day. They cannot read. An injury t
 - **LEAVE**: a doubt that makes our numbers be about somebody else (fitness, motive, a changed match). Needs at least one FACT from a page that was really opened.
 - **LEAN**: -0.30 to +0.30 in log-odds towards the first-named player. Needs such FACTs from two separate sites. Otherwise it is cut to 0 and the verdict is FINE.
 
-The verdict goes into the ledger, sealed, as kind `check`, before the start and before LATE decides. A verdict that comes later than LATE's decision is not written.
+The note's fingerprint goes into the ledger as kind `check`, before the start and before LATE decides, so the verdict cannot be changed afterwards. The bare verdict follows as kind `verdict` once the match is over. A verdict that comes later than LATE's decision is not written.
 
 ## It does not touch LATE
 LATE's forecast, its bets, its lowest price and its marks L1 to L3, W1 and W2 stay as they are. The verdict stands **beside** them, in a record of its own. The app may show it to the owner, with its reason.
-**The reasons stay on the owner's computer.** This repository is public, and an AI can be wrong about a real person's health. The ledger gets the verdict, the number of facts and the note's fingerprint; the note itself never leaves the computer.
+**The reasons stay on the owner's computer.** This repository is public, and an AI can be wrong about a real person's health. Not even LEAVE is public before the match is over, because beside two names it hints at something. The note itself never leaves the computer.
 
 ## Marks, each read once
 | Mark | When | Holds if |

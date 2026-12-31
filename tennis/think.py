@@ -3,7 +3,7 @@
     think.py on | off | state        the switch, for the owner's computer; off is how it comes
     think.py run <job.json>          one job, started by the desk
 
-What it finds stays on this computer (tennis-data/live/think). The ledger, which is public, gets the verdict and the note's fingerprint, never the note."""
+What it finds stays on this computer (tennis-data/live/think). The ledger, which is public, gets the note's fingerprint before the start and the bare verdict once the match is over, never the note."""
 import hashlib
 import json
 import math
@@ -25,6 +25,7 @@ ROOT = loop.LIVE / 'think'
 CHECKS, BRIEF_HOUR, FROM, TO, NEAR = 6, 6, 180, 45, .02          # checks a day; the briefing's hour, UTC; minutes before the start; how far under what LATE needs
 MINUTES = {'brief': 14, 'research': 9, 'against': 6}             # the longest one call may take
 A1_AT, A2_AT = 200, 300
+GPT_JOBS = 3                                                     # jobs a day that may go to ChatGPT: it is also the NFL's reserve, and nobody can see from outside when that is in use
 KINDS, VERDICTS, LEAN = {'FACT', 'NUMBERS', 'OPINION'}, ('FINE', 'LEAVE', 'LEAN'), .3
 now_ = lambda: datetime.now(timezone.utc)
 when = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00'))
@@ -55,7 +56,7 @@ def kickoffs(said, t):
 
 
 def nfl(t):
-    """(is it at work this minute, its kick-offs or None when they cannot be had, does it live on ChatGPT just now). Its plan is asked at most every three hours; asking starts nothing there"""
+    """(is it at work this minute, its kick-offs or None when they cannot be had, is ChatGPT its first choice by the owner's settings). Its plan is asked at most every three hours; asking starts nothing there"""
     s, busy, games, on_gpt = settings(), False, None, False
     if not s.get('nfl'):
         return busy, games, on_gpt
@@ -90,9 +91,9 @@ def nfl_needs_it(t, busy=False, games=None):
 
 
 def order(t):
-    """Which AI is asked first, and who stands in when it is refused. In the NFL's hours Claude is not asked at all, and while the NFL itself lives on ChatGPT that is left alone too"""
+    """Which AI is asked first, and who stands in when it is refused. In the NFL's hours Claude is not asked at all. When the owner has set the NFL to ChatGPT, it is the other way round"""
     busy, games, on_gpt = nfl(t)
-    return (() if nfl_needs_it(t, busy, games) else ('claude',)) + (() if on_gpt else ('gpt',))
+    return ('claude',) if on_gpt else ('gpt',) if nfl_needs_it(t, busy, games) else ('claude', 'gpt')
 
 
 # ---------------------------------------------------------------- the two programs
@@ -212,10 +213,22 @@ def ask(who, what, prompt):
         return the_json(f.read_text(encoding='utf-8', errors='replace')), opened, shown, None
 
 
+ASKED = []                                                       # whom this job has asked, answered or not
+
+
+def gpt_jobs(t):
+    """how many of today's finished jobs asked ChatGPT"""
+    return sum('gpt' in (json.loads(f.read_text(encoding='utf-8')).get('asked_of') or []) for f in (ROOT / t.strftime('%Y%m%d')).glob('*.out'))
+
+
 def either(what, prompt, t=None):
     """the first AI that answers: (who, answer, opened, shown, cost)"""
-    said = []
-    for who in order(t or now_()):
+    said, t = [], t or now_()
+    for who in order(t):
+        if who == 'gpt' and gpt_jobs(t) >= GPT_JOBS:
+            said.append('gpt: enough for today')
+            continue
+        ASKED.append(who)
         try:
             return (who, *ask(who, what, prompt))
         except (Spent, FileNotFoundError) as e:
@@ -329,6 +342,7 @@ def run(job):
     job = Path(job)
     q = json.loads(job.read_text(encoding='utf-8'))
     out = {'job': q['job'], 'asked': now_().isoformat(timespec='seconds')}
+    ASKED.clear()
     try:
         if q['job'] == 'brief':
             who, a, opened, shown, cost = either('brief', brief_prompt(q['matches'], now_()))
@@ -343,7 +357,7 @@ def run(job):
             out.update(verdict(b, opened | more, shown | also), by=[one, two], cost=[c1, c2], opened=len(opened | more), match=m['key'], names=m['names'], start=m['start'], side=m['side'], found=found)
     except Exception as e:
         out['failed'] = '%s: %s' % (type(e).__name__, text(e, 200))
-    out['done'] = now_().isoformat(timespec='seconds')
+    out['done'], out['asked_of'] = now_().isoformat(timespec='seconds'), sorted(set(ASKED))
     write(job.with_suffix('.out'), out)
 
 
@@ -408,10 +422,13 @@ def turn(ms, late, decided, done, t):
     for d in {t.strftime('%Y%m%d'), (t - timedelta(days=1)).strftime('%Y%m%d')}:
         for f in sorted((ROOT / d).glob('check_*.out')) if (ROOT / d).exists() else []:
             raw = f.read_bytes()
-            r = json.loads(raw)
-            if r.get('failed') or r['match'] in decided or r['match'] in done or when(r['start']) <= t:
+            try:
+                r = json.loads(raw)
+            except ValueError:
                 continue
-            out.append(('check', {'match': r['match'], 'names': r['names'], 'start': r['start'], 'side': r['side'], 'verdict': r['verdict'], 'lean': r['lean'], 'facts': len(r['facts']), 'by': r['by'], 'note': hashlib.sha256(raw).hexdigest(), 'file': '%s/%s' % (d, f.name), 'made': r['done']}))
+            if r.get('failed') or not {'match', 'names', 'start', 'side', 'verdict', 'by', 'done'} <= set(r) or r['match'] in decided or r['match'] in done or when(r['start']) <= t:
+                continue
+            out.append(('check', {'match': r['match'], 'names': r['names'], 'start': r['start'], 'side': r['side'], 'by': r['by'], 'note': hashlib.sha256(raw).hexdigest(), 'file': '%s/%s' % (d, f.name), 'made': r['done']}))
             done = done | {r['match']}
     if running():
         return out
@@ -429,13 +446,27 @@ def turn(ms, late, decided, done, t):
     return out
 
 
+def opened(book):
+    """The bare verdicts of matches that are over. Before that the public ledger holds only the fingerprint: nobody outside should read a doubt about a player who has yet to walk on court"""
+    over, done, out = {r['match'] for r in book if r['kind'] == 'result'}, {r['match'] for r in book if r['kind'] == 'verdict'}, []
+    for r in book:
+        if r['kind'] == 'check' and r['match'] in over - done and re.fullmatch(r'\d{8}/check_[0-9a-z_]+\.out', r['file']):
+            f = ROOT / r['file']
+            raw = f.read_bytes() if f.exists() else b''
+            if hashlib.sha256(raw).hexdigest() == r['note']:         # exactly what was sealed before the start, or nothing
+                x = json.loads(raw)
+                out.append(('verdict', {'match': r['match'], 'start': r['start'], 'check': r['n'], 'verdict': x['verdict'], 'lean': x['lean'], 'facts': len(x['facts'])}))
+                done = done | {r['match']}
+    return out
+
+
 # ---------------------------------------------------------------- its record, from the ledger only
 def record(book):
     """(checked matches with a settled LATE bet: verdict, profit, week), (finished matches with a lean: LATE's chance, lean, did side 1 win, week), the verdicts"""
     week = lambda s: when(s).strftime('%G-%V')
     check, said, res, bets = {}, {}, {}, {}
     for r in book:
-        if r['kind'] == 'check':
+        if r['kind'] == 'verdict':
             check.setdefault(r['match'], r)
         elif r['kind'] == 'late':
             said.setdefault(r['match'], r)
@@ -499,9 +530,10 @@ def advice(book):
 
 def page(book):
     a, b, check = record(book)
-    if not check:
+    n = len({r['match'] for r in book if r['kind'] == 'check'})
+    if not n:
         return []
-    out = ['', '## The AI layer, on trial', '', 'A reader checks a few matches before the start and says FINE, LEAVE or LEAN (`AI_RULES.md`). It does not change rule LATE or its record. The reasons stay on the owner\'s computer. **Not proven.**', '',
+    out = ['', '## The AI layer, on trial', '', 'A reader checks a few matches before the start and says FINE, LEAVE or LEAN (`AI_RULES.md`). It does not change rule LATE or its record. The reasons stay on the owner\'s computer, and the verdict is written here only once the match is over. **Not proven.** %d checked, %d of them over.' % (n, len(check)), '',
            '| Verdict | Matches | With a settled LATE bet | Units of those bets |', '|---|---|---|---|']
     for v in VERDICTS:
         z = [x[1] for x in a if x[0] == v]

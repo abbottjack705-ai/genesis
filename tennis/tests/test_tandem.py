@@ -152,6 +152,7 @@ def test_the_morning_starts_on_the_day_agreed(pc, monkeypatch):
     most = lambda t: int(think.research_prompt(M, [], t).split('At most ')[1].split()[0])
     assert most(before) == 25 and most(after) == 45 and think.effort('research', before) == 'medium' and think.effort('research', after) == 'high'
     assert 'views, leave it empty' in think.brief_prompt([M], before) and 'at most 24' in think.brief_prompt([M], after)
+    assert 'to its end' in think.research_prompt(M, [], after)
     asked = reader(monkeypatch, lambda p: dict(says(p), chances=[{'line': 'M1', 'chance': 57}], picks=[{'line': 'M1', 'side': 1, 'strength': 2, 'why': 'w', 'loses': 'l'}]))
     think.run(day / 'picks.json')
     out = json.loads((day / 'picks.out').read_text())

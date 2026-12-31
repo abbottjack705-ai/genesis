@@ -4,22 +4,22 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 09:30 | Essa Qabazard | Kasra Rahmani | 1.0 | 12.08 | - | - | - | - | - | - | - |
-| Thu 31 Dec 09:30 | Kasra Rahmani | Essa Qabazard | 2.3 | 2.64 | 8.00 | 29.19 | - | - |  |  |  |
-| Thu 31 Dec 09:30 | Tian Jialin | Ma Ruoxi | 1.3 | 5.94 | 31.49 | - | - | - | - | - | - |
-| Thu 31 Dec 09:30 | Ma Ruoxi | Tian Jialin | 0.4 | - | - | - | - | - |  |  |  |
-| Thu 31 Dec 09:30 | Aya El Sayed | Mia Wainwright | 1.4 | 5.03 | 23.59 | - | - | - | - | - | - |
-| Thu 31 Dec 09:30 | Mia Wainwright | Aya El Sayed | 0.6 | 25.39 | - | - | - | - |  |  |  |
-| Thu 31 Dec 09:30 | Kris Van Wyk | Ruslan Serazhetdinov | 3.5 | 1.64 | 3.29 | 8.07 | 41.30 | - | 9.78 | - | - |
-| Thu 31 Dec 09:30 | Ruslan Serazhetdinov | Kris Van Wyk | 1.9 | 3.64 | 14.06 | - | - | - |  |  |  |
-| Thu 31 Dec 09:30 | Toufik Sahtali | Omar Knani | 0.9 | 15.80 | - | - | - | - | - | - | - |
-| Thu 31 Dec 09:30 | Omar Knani | Toufik Sahtali | 1.2 | 7.85 | - | - | - | - |  |  |  |
-| Thu 31 Dec 09:30 | Katerina Mandelikova | Maria Sholokhova | 0.9 | 11.49 | - | - | - | - | - | - | - |
-| Thu 31 Dec 09:30 | Maria Sholokhova | Katerina Mandelikova | 1.0 | 9.26 | - | - | - | - |  |  |  |
-| Thu 31 Dec 09:30 | Giovanni Ciocca | Sam Olszakowski | 1.5 | 5.13 | 25.46 | - | - | - | 22.65 | - | - |
-| Thu 31 Dec 09:30 | Sam Olszakowski | Giovanni Ciocca | 2.7 | 2.13 | 5.29 | 16.16 | - | - |  |  |  |
 | Thu 31 Dec 09:30 | Barbora Michalkova | Ada Kumru | 0.4 | - | - | - | - | - | - | - | - |
 | Thu 31 Dec 09:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.78 | - | - | - | - |  |  |  |
+| Thu 31 Dec 09:30 | Toufik Sahtali | Omar Knani | 0.9 | 15.79 | - | - | - | - | - | - | - |
+| Thu 31 Dec 09:30 | Omar Knani | Toufik Sahtali | 1.2 | 7.85 | - | - | - | - |  |  |  |
+| Thu 31 Dec 09:30 | Essa Qabazard | Kasra Rahmani | 1.0 | 12.02 | - | - | - | - | - | - | - |
+| Thu 31 Dec 09:30 | Kasra Rahmani | Essa Qabazard | 2.3 | 2.63 | 7.95 | 28.89 | - | - |  |  |  |
+| Thu 31 Dec 09:30 | Giovanni Ciocca | Sam Olszakowski | 1.5 | 5.13 | 25.46 | - | - | - | 22.65 | - | - |
+| Thu 31 Dec 09:30 | Sam Olszakowski | Giovanni Ciocca | 2.7 | 2.13 | 5.29 | 16.16 | - | - |  |  |  |
+| Thu 31 Dec 09:30 | Katerina Mandelikova | Maria Sholokhova | 0.9 | 11.49 | - | - | - | - | - | - | - |
+| Thu 31 Dec 09:30 | Maria Sholokhova | Katerina Mandelikova | 1.0 | 9.26 | - | - | - | - |  |  |  |
+| Thu 31 Dec 09:30 | Tian Jialin | Ma Ruoxi | 1.3 | 5.94 | 31.49 | - | - | - | - | - | - |
+| Thu 31 Dec 09:30 | Ma Ruoxi | Tian Jialin | 0.4 | - | - | - | - | - |  |  |  |
+| Thu 31 Dec 09:30 | Kris Van Wyk | Ruslan Serazhetdinov | 3.5 | 1.64 | 3.29 | 8.07 | 41.30 | - | 9.78 | - | - |
+| Thu 31 Dec 09:30 | Ruslan Serazhetdinov | Kris Van Wyk | 1.9 | 3.64 | 14.06 | - | - | - |  |  |  |
+| Thu 31 Dec 09:30 | Aya El Sayed | Mia Wainwright | 1.4 | 5.03 | 23.59 | - | - | - | - | - | - |
+| Thu 31 Dec 09:30 | Mia Wainwright | Aya El Sayed | 0.6 | 25.39 | - | - | - | - |  |  |  |
 | Thu 31 Dec 09:30 | Amarni Banks | Charlotte Pikkaart | 1.2 | 6.50 | 36.85 | - | - | - | - | - | - |
 | Thu 31 Dec 09:30 | Charlotte Pikkaart | Amarni Banks | 0.4 | - | - | - | - | - |  |  |  |
 | Thu 31 Dec 10:00 | Jay Clarke | Branko Djuric | 1.7 | 4.32 | 18.90 | - | - | - | 5.58 | 37.96 | - |
@@ -28,12 +28,12 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 10:00 | Alexandre Aubriot | Ryan Nijboer | 2.5 | 2.40 | 6.54 | 21.73 | - | - |  |  |  |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras | Karim Bennani | 1.9 | 3.62 | 13.82 | - | - | - | - | - | - |
 | Thu 31 Dec 11:00 | Karim Bennani | Alex Marti Pujolras | 1.0 | 11.43 | - | - | - | - |  |  |  |
-| Thu 31 Dec 11:30 | Kirill Kivattsev | Sean Cuenin | 2.9 | 1.98 | 4.58 | 12.88 | - | - | 13.87 | - | - |
-| Thu 31 Dec 11:30 | Sean Cuenin | Kirill Kivattsev | 1.9 | 3.68 | 14.05 | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Sandro Kopp | Egor Khotchenkov | 1.9 | 3.62 | 14.14 | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Egor Khotchenkov | Sandro Kopp | 1.4 | 5.81 | 32.05 | - | - | - |  |  |  |
+| Thu 31 Dec 11:30 | Kirill Kivattsev | Sean Cuenin | 2.9 | 1.98 | 4.58 | 12.88 | - | - | 13.87 | - | - |
+| Thu 31 Dec 11:30 | Sean Cuenin | Kirill Kivattsev | 1.9 | 3.68 | 14.05 | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Yassine Dlimi | Tiago Pereira | 3.5 | 1.66 | 3.27 | 7.92 | 42.13 | - | 11.41 | - | - |
-| Thu 31 Dec 12:30 | Tiago Pereira | Yassine Dlimi | 1.6 | 4.71 | 22.04 | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Tiago Pereira | Yassine Dlimi | 1.6 | 4.71 | 22.03 | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 2.01 | 4.73 | 13.51 | - | - | 14.65 | - | - |
 | Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.76 | 14.56 | - | - | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.06 | 8.90 | - | 1.86 | 5.02 | 16.90 |

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 08:55 UTC: 2021 prices read, 34 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 09:00 UTC: 1977 prices read, 34 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,7 +31,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.912 (1 of 39) | 0.923 (1 of 20) |
+| match winner | 0.911 (1 of 39) | 0.923 (1 of 20) |
 | set winner | 0.896 (0 of 40) | 0.900 (0 of 21) |
 | total games | 0.911 (0 of 24) | 0.914 (0 of 12) |
 | games handicap | 0.908 (0 of 22) | 0.909 (0 of 12) |
@@ -58,23 +58,23 @@ No finished matches yet.
 | Thu 31 Dec 09:10 | Rein Koenders v Cas De Ruiter | UTR PTT Arnhem Men 01 | 51% | 61% | **61%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 09:10 | Timo de Visser v Raul Clarijs | UTR PTT Arnhem Men 01 | 46% | 50% | **50%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 09:10 | Stephanie Judith Visscher v Karla Bartel | UTR PTT Arnhem Women 01 | 68% | 81% | **81%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 09:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 1% | 3% | **3%** | 3% |  |
-| Thu 31 Dec 09:30 | Tian Jialin v Ma Ruoxi | W15 Monastir | 80% | 80% | **81%** | 84% |  |
-| Thu 31 Dec 09:30 | Aya El Sayed v Mia Wainwright | W15 Monastir | 82% | 81% | **82%** | 78% |  |
-| Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 91% |  |
-| Thu 31 Dec 09:30 | Toufik Sahtali v Omar Knani | M15 Monastir | 98% | 97% | **97%** | 90% |  |
-| Thu 31 Dec 09:30 | Katerina Mandelikova v Maria Sholokhova | W15 Monastir | 15% | 14% | **15%** | 18% |  |
-| Thu 31 Dec 09:30 | Giovanni Ciocca v Sam Olszakowski | M15 Monastir | 44% | 50% | **46%** | 63% |  |
 | Thu 31 Dec 09:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 15% | 15% | **14%** | 16% |  |
+| Thu 31 Dec 09:30 | Toufik Sahtali v Omar Knani | M15 Monastir | 98% | 97% | **96%** | 90% |  |
+| Thu 31 Dec 09:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 1% | 3% | **3%** | 3% |  |
+| Thu 31 Dec 09:30 | Giovanni Ciocca v Sam Olszakowski | M15 Monastir | 44% | 50% | **46%** | 63% |  |
+| Thu 31 Dec 09:30 | Katerina Mandelikova v Maria Sholokhova | W15 Monastir | 15% | 14% | **15%** | 18% |  |
+| Thu 31 Dec 09:30 | Tian Jialin v Ma Ruoxi | W15 Monastir | 80% | 80% | **81%** | 84% |  |
+| Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 91% |  |
+| Thu 31 Dec 09:30 | Aya El Sayed v Mia Wainwright | W15 Monastir | 82% | 81% | **82%** | 78% |  |
 | Thu 31 Dec 09:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 98% | 96% | **95%** | 88% |  |
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 57% | **55%** | 52% |  |
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 81% | **80%** | 78% |  |
 | Thu 31 Dec 10:30 | Jurriaan Bol v Lars Wagenaar | UTR PTT Arnhem Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 46% | **48%** | 54% |  |
-| Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **15%** | 13% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 98% | **98%** | 94% |  |
-| Thu 31 Dec 12:00 | Diana Marcinkevica v Sarah van Emst | UTR PTT Arnhem Women 01 | 20% | 26% | **26%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 42% | **44%** | 46% |  |
+| Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **15%** | 13% |  |
+| Thu 31 Dec 12:00 | Noah Zeiger v Maas Schotanus | UTR PTT Arnhem Men 01 | 62% | 65% | **65%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 42% | **43%** | 46% |  |
 | Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 87% | **88%** | 95% |  |
 | Thu 31 Dec 20:00 | Ritesh Patil v Prathinav Chunduru | UTR PTT Waco Men 01 | 73% | 74% | **74%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
@@ -92,4 +92,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 34 matches in all.
 
-Ledger: 837 lines, last fingerprint `0f3e7556653b1656`.
+Ledger: 838 lines, last fingerprint `1b8cf4aa2861ba0e`.

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 22:48 UTC: 3670 prices read, 50 matches priced, 46 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 22:53 UTC: 3666 prices read, 49 matches priced, 46 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -73,10 +73,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.945 (5 of 80) | 0.954 (4 of 40) |
+| match winner | 0.941 (5 of 79) | 0.952 (4 of 40) |
 | set winner | 0.895 (0 of 83) | 0.897 (0 of 42) |
-| total games | 0.915 (0 of 114) | 0.916 (0 of 60) |
-| games handicap | 0.920 (1 of 119) | 0.924 (1 of 62) |
+| total games | 0.914 (0 of 114) | 0.915 (0 of 60) |
+| games handicap | 0.918 (1 of 118) | 0.921 (1 of 62) |
 | set handicap | 0.881 (0 of 78) | 0.883 (0 of 39) |
 | one player's games | 0.909 (0 of 116) | 0.910 (0 of 58) |
 
@@ -97,7 +97,6 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Thu 31 Dec 22:50 | Yerassyl Yerdilda v Lincoln Battle | UTR PTT Waco Men 01 | 39% | 38% | **38%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 00:00 | Kayla Day v Jodie Burrage | Brisbane International - Bri | 62% | 65% | **66%** | 77% |  |
 | Fri 01 Jan 00:00 | Irina-Camelia Begu v Anastasia Zakharova | Brisbane International - Bri | 27% | 25% | **24%** | 24% |  |
 | Fri 01 Jan 00:00 | Lizette Cabrera v Kristina Liutova | Brisbane International - Bri | 7% | 7% | **6%** | 5% |  |
@@ -111,7 +110,6 @@ No finished matches yet.
 | Fri 01 Jan 01:30 | Anastasiya Sobolieva v Noma Noha Akugue | Brisbane International - Bri | 36% | 29% | **28%** | 37% |  |
 | Fri 01 Jan 01:30 | Rebecca Sramkova v Polina Kudermetova | Brisbane International - Bri | 44% | 46% | **44%** | 37% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 40% | **40%** | 39% |  |
-| Fri 01 Jan 02:30 | Jack Bruce-Smith v Dominik Macej | UTR PTT Melbourne Men 01 | 45% | 45% | **45%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:30 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 66% | **66%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:30 | Jera Staley v Oscar Andrews | UTR PTT Melbourne Men 01 | 55% | 57% | **57%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 03:00 | Mukund Sasikumar v Robert Strombachs | M15 Bali | 15% | 16% | **17%** | 25% |  |
@@ -137,7 +135,9 @@ No finished matches yet.
 | Fri 01 Jan 11:00 | Aya El Sayed v Maria Sholokhova | W15 Monastir | 17% | 11% | **11%** | 16% |  |
 | Fri 01 Jan 14:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 48% | 47% | **47%** | 47% |  |
 | Fri 01 Jan 14:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 53% | 53% | **53%** | 54% |  |
+| Fri 01 Jan 14:00 | Kirill Kivattsev v Branko Djuric | M25 Marrakech | 24% | 20% | **20%** | 17% |  |
+| Fri 01 Jan 16:30 | Alexander Aney v Sean Grosman | UTR PTT Philadelphia Men 01 | 73% | 74% | **74%** | - | price only: not a match our data can judge |
 
-Chances are for the first-named player. 50 matches in all.
+Chances are for the first-named player. 49 matches in all.
 
-Ledger: 1118 lines, last fingerprint `d9de6479bd5a9bd9`.
+Ledger: 1119 lines, last fingerprint `9fde573011bf22ba`.

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 00:10 UTC: 2586 prices read, 56 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 00:21 UTC: 2586 prices read, 56 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,7 +31,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.887 (1 of 41) | 0.903 (1 of 21) |
+| match winner | 0.891 (1 of 42) | 0.904 (1 of 21) |
 | set winner | 0.903 (0 of 38) | 0.904 (0 of 20) |
 | total games | 0.906 (0 of 10) | 0.905 (0 of 6) |
 | games handicap | 0.903 (0 of 10) | 0.902 (0 of 6) |
@@ -79,12 +79,12 @@ No finished matches yet.
 | Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 91% |  |
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 82% | **81%** | 78% |  |
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 56% | **55%** | 52% |  |
-| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 42% | **42%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 41% | **41%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 50% | **50%** | 54% |  |
 | Thu 31 Dec 11:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 63% | 64% | **64%** | 72% |  |
 | Thu 31 Dec 11:30 | Jiangxue Han v Eva Zabolotnaia | W15 Monastir | 80% | 83% | **82%** | 84% |  |
 | Thu 31 Dec 11:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 89% | 93% | **92%** | 88% |  |
-| Thu 31 Dec 11:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 73% | 75% | **74%** | 73% |  |
+| Thu 31 Dec 11:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 73% | 74% | **74%** | 73% |  |
 | Thu 31 Dec 11:30 | Ke Ren v Louna Zoppas | W15 Monastir | 44% | 39% | **40%** | 48% |  |
 | Thu 31 Dec 12:00 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **14%** | 13% |  |
 | Thu 31 Dec 12:00 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 37% | **39%** | 46% |  |
@@ -93,8 +93,8 @@ No finished matches yet.
 | Thu 31 Dec 12:30 | Jialin Tian v Ma RuoXi | W15 Monastir | 79% | 80% | **81%** | 84% |  |
 | Thu 31 Dec 12:30 | Aya El Sayed v Mia Wainwright | W15 Monastir | 86% | 82% | **82%** | 78% |  |
 | Thu 31 Dec 12:30 | Katerina Mandelikova v Maria Sholokhova | W15 Monastir | 12% | 12% | **13%** | 18% |  |
-| Thu 31 Dec 12:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 18% | 16% | **16%** | 16% |  |
+| Thu 31 Dec 12:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 18% | 15% | **15%** | 16% |  |
 
 Chances are for the first-named player. 56 matches in all.
 
-Ledger: 665 lines, last fingerprint `2a8015974e8f8118`.
+Ledger: 666 lines, last fingerprint `434f3e18ab1352bf`.

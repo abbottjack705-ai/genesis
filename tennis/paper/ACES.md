@@ -58,8 +58,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 11:30 | Eva Zabolotnaia | Jiangxue Han | 0.7 | 19.24 | - | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Amarni Banks | Charlotte Pikkaart | 1.3 | 5.90 | 30.95 | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Charlotte Pikkaart | Amarni Banks | 0.4 | - | - | - | - | - |  |  |  |
-| Thu 31 Dec 11:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 4.17 | 17.18 | - | - | - | - | - | - |
-| Thu 31 Dec 11:30 | Margot Phanthala | Astrid Cirotte | 0.7 | 16.78 | - | - | - | - |  |  |  |
+| Thu 31 Dec 11:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 4.16 | 17.11 | - | - | - | - | - | - |
+| Thu 31 Dec 11:30 | Margot Phanthala | Astrid Cirotte | 0.7 | 16.67 | - | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Ke Ren | Louna Zoppas | 0.8 | 14.39 | - | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Louna Zoppas | Ke Ren | 1.6 | 4.01 | 16.15 | - | - | - |  |  |  |
 | Thu 31 Dec 12:00 | Kirill Kivattsev | Sean Cuenin | 2.9 | 1.99 | 4.62 | 13.04 | - | - | 14.06 | - | - |
@@ -77,9 +77,9 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 12:30 | Katerina Mandelikova | Maria Sholokhova | 0.9 | 11.91 | - | - | - | - | - | - | - |
 | Thu 31 Dec 12:30 | Maria Sholokhova | Katerina Mandelikova | 1.0 | 9.47 | - | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Barbora Michalkova | Ada Kumru | 0.4 | - | - | - | - | - | - | - | - |
-| Thu 31 Dec 12:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.53 | - | - | - | - |  |  |  |
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.05 | 4.91 | 14.25 | - | - | 15.66 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.87 | 15.36 | - | - | - |  |  |  |
+| Thu 31 Dec 12:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.66 | - | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.07 | 5.02 | 14.71 | - | - | 16.34 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.95 | 15.91 | - | - | - |  |  |  |
 | Thu 31 Dec 14:00 | Sandro Kopp | Egor Khotchenkov | 2.0 | 3.23 | 11.26 | 46.52 | - | - | 47.98 | - | - |
 | Thu 31 Dec 14:00 | Egor Khotchenkov | Sandro Kopp | 1.5 | 5.06 | 24.53 | - | - | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.06 | 8.90 | - | 1.86 | 5.02 | 16.90 |

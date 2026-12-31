@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 10:33 UTC: 1804 prices read, 25 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 10:42 UTC: 1805 prices read, 23 matches priced, 55 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,12 +31,12 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.911 (3 of 39) | 0.922 (2 of 20) |
+| match winner | 0.917 (3 of 39) | 0.928 (2 of 20) |
 | set winner | 0.896 (0 of 40) | 0.899 (0 of 21) |
-| total games | 0.909 (0 of 46) | 0.913 (0 of 24) |
-| games handicap | 0.910 (0 of 46) | 0.911 (0 of 26) |
-| set handicap | 0.885 (0 of 20) | 0.886 (0 of 10) |
-| one player's games | 0.912 (0 of 16) | 0.913 (0 of 8) |
+| total games | 0.913 (0 of 48) | 0.916 (0 of 24) |
+| games handicap | 0.913 (0 of 52) | 0.916 (0 of 26) |
+| set handicap | 0.869 (0 of 22) | 0.871 (0 of 11) |
+| one player's games | 0.913 (0 of 12) | 0.914 (0 of 6) |
 
 ## Watched, not bet
 
@@ -58,18 +58,16 @@ No finished matches yet.
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 46% | **48%** | 54% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **15%** | 13% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 98% | **98%** | 94% |  |
-| Thu 31 Dec 12:00 | Peter Alam v Marcel Zielinski | UTR PTT Arnhem Men 01 | 44% | 37% | **37%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 41% | **42%** | 46% |  |
-| Thu 31 Dec 13:00 | Noah Zeiger v Maas Schotanus | UTR PTT Arnhem Men 01 | 62% | 64% | **64%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 12:55 | Noah Zeiger v Maas Schotanus | UTR PTT Arnhem Men 01 | 62% | 64% | **64%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 87% | **88%** | 95% |  |
 | Thu 31 Dec 15:00 | Kase Schinnerer v Sean Grosman | UTR PTT Philadelphia Men 01 | 75% | 78% | **78%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 16:10 | Karl Poling v Colson Wells | UTR PTT Philadelphia Men 01 | 73% | 80% | **80%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 17:00 | Michael Bassem Sobhy v Saahil Gupte | UTR PTT Waco Men 01 | 78% | 80% | **80%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 21:10 | Yerassyl Yerdilda v Lincoln Battle | UTR PTT Waco Men 01 | 39% | 34% | **34%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 01:00 | Stefan Vujic v Corey Gaal | utr men utr ptt melbourne me | 74% | 63% | **63%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:00 | Lizette Cabrera v Kristina Liutova | Brisbane International - Bri | 11% | 12% | **11%** | 6% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
+| Fri 01 Jan 03:30 | Sasikumar Mukund v Robert Strombachs | M15 Bali | 15% | 15% | **15%** | 20% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 63% | **61%** | 51% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 67% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 26% |  |
@@ -81,6 +79,6 @@ No finished matches yet.
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
 | Sun 03 Jan 01:00 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 93% |  |
 
-Chances are for the first-named player. 25 matches in all.
+Chances are for the first-named player. 23 matches in all.
 
-Ledger: 870 lines, last fingerprint `20e9812344c1a9bd`.
+Ledger: 871 lines, last fingerprint `f404e86180739637`.

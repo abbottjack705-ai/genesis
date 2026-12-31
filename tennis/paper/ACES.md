@@ -20,6 +20,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 03:00 | Kristina Liutova | Lizette Cabrera | 1.1 | 8.13 | - | - | - | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.58 | 13.39 | - | - | - | 15.59 | - | - |
 | Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.9 | 1.99 | 4.62 | 13.04 | - | - |  |  |  |
+| Fri 01 Jan 03:30 | Sasikumar Mukund | Robert Strombachs | 3.5 | 1.65 | 3.25 | 7.76 | 38.97 | - | 3.49 | 15.46 | - |
+| Fri 01 Jan 03:30 | Robert Strombachs | Sasikumar Mukund | 4.1 | 1.46 | 2.55 | 5.37 | 21.73 | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.1 | 2.72 | 8.18 | 30.70 | - | - | - | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.24 | 35.18 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.8 | 1.01 | 1.03 | 1.09 | 1.27 | 2.19 | 1.02 | 1.12 | 1.40 |

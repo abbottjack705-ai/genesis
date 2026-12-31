@@ -252,7 +252,7 @@ def round_once(b, people, events, say=print):
     decided, stop = {r['match'] for r in book if r['kind'] == 'late'}, late.halted(book)
     left = {k: 60 * hours(feeds.when(m['start']), now) for k, m in by_key.items()}
     due = [k for k in ready if k not in decided and 0 < left[k] <= late.AHEAD and (st['matches'][k].get('late') or {}).get('brain') != b['made']]
-    if any(left[k] <= late.AHEAD / 3 for k in due) and (feeds.LIVE / 'walk' / 'people.parquet').exists():
+    if late.make_now([(left[k], by_key[k]['comp']['level']) for k in due], think.is_on()) and (feeds.LIVE / 'walk' / 'people.parquet').exists():
         try:
             got = lean.late_facts([dict(key=k, start=m['start'], tour=m['tour'], level=m['comp']['level'], surface=m['comp']['surface'], best_of=m['bo'], event=m['comp']['event'], a=m['a'], b=m['b'], opened=st['matches'][k]['open']) for k in due for m in [by_key[k]]],
                                   have[have.key.isin(due)].drop_duplicates('key', keep='last'))

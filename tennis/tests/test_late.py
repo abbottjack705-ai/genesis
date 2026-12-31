@@ -142,3 +142,8 @@ def test_a_few_players_files_give_everybodys_facts(tmp_path, monkeypatch):
     f = np.array([-1. if c.startswith('d_') else 1. for c in cols])
     assert np.allclose(x[cols].iloc[0].to_numpy(float), x[cols].iloc[2].to_numpy(float) * f, atol=1e-5, equal_nan=True)      # asked the other way round
     assert str(x.last1[0].date()) == str(d[(d.w == 100) | (d.l == 100)].day.max().date())
+
+
+def test_the_facts_are_made_early_only_for_the_reader():
+    assert late.make_now([(61, 'itf'), (60, 'itf')], False) and not late.make_now([(61, 'tour'), (179, 'itf')], False) and not late.make_now([], True)
+    assert late.make_now([(170, 'chall')], True) and not late.make_now([(61, 'itf')], True)

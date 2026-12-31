@@ -113,6 +113,12 @@ def least(p):
     return [round(lo, 2), round(hi, 2)] if lo <= hi else None
 
 
+def make_now(due, reader):
+    """Is it time to make the facts? due: (minutes to the start, level) of the matches without them. In one go an hour before the first of them; when the AI reader is on, as soon as a match it may look at is in reach (AI_RULES.md).
+    The facts come from the day's history and the first price, so an earlier hour changes nothing in them"""
+    return any(m <= AHEAD / 3 or reader and level != 'itf' for m, level in due)
+
+
 def halted(book):
     """whose bets are only watched from now on: everybody's (L3), the UK's (W2), or nobody's"""
     return {'uk', 'pinnacle'} if stopped(book) else {'uk'} if stopped(book, UK, W2_EACH) else set()

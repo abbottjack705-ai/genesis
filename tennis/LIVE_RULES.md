@@ -58,3 +58,7 @@ at the bottom with a date and never applied to bets already written.
   so that evening's learning went back to 23 December.
 - **30 December 2026, 20:25 UTC. An exchange's own verdict settles its bets at once.** Until now a bet waited until the score was known too, and the score source had stopped at 23 December, so nothing had settled although the exchanges had spoken. Such bets are now written down
   as `settled`; the score, when it comes, still makes the `result` line that the forecasts are scored on. No bet is settled twice, and none by hand.
+
+## 31 December 2026: rule LATE added
+A new model, on trial, with its own rules, marks and stop: `LATE_RULES.md`. One forecast and at most one bet per group of sellers for each match, 30 to 3 minutes before the start. Counted apart: its bets are not in the totals of the other rules, and none of their marks change. No other rule was touched.
+Also mended: a height outside 140 to 230 cm counts as unknown in the live models (one player's height was his date of birth).

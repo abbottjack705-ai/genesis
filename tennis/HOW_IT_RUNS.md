@@ -55,3 +55,7 @@ this repository.
 - `mend.py` lays learnt corrections over the scoring engine for first set, total games, games handicap and first-set games, and gives fair ace odds. It only reads `models/markets.json.gz`; it learns nothing. `work/teach_markets.py` made that file here; `work/same_markets.py` shows the live answers equal the tested ones.
 - The daily learning has one more step, `learn_aces`: every player's running ace rates, from results since 2021. `paper/ACES.md` lists our fair odds for the matches ahead.
 - Every forecast now also holds `says` (corrected and plain chance for one line of each market) and `aces`; `paper/PAGE.md` scores the first against results.
+
+## Rule LATE (late.py)
+`lean.py` keeps one more file a season (`facts_YYYY.parquet`, from 2016) and what is known of each player (`people.parquet`). When a match comes within an hour, `lean.py late` makes the facts for the matches of the next three hours in a process of its own, from the files of just those players; the model is `late/model.json`, learned once in the cloud by `lab/late_train.py` and checked by fingerprint at every start.
+If that step fails or the files are missing, LATE stays silent for those matches and every other rule goes on. The first learning after the update reads all seasons again once.

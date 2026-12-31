@@ -31,3 +31,7 @@ L1 fails: the model does not work on new matches; it is taken off. L1 holds and 
 - A UK bettor cannot use Pinnacle. L2 is a test of the model, not of the owner's wallet.
 
 **Changed 10:31 UTC the same day, still before any live price.** The facts are now computed only from what the PC can know before a match (`lab/live.py`): the last rank seen, each player's own hand, height and birth date, no entry type, no hour, and without two style facts that need every opponent's own history. Learning and live use run the same code. Development: z 13.6, gain +9.3 [+6.4, +12.2], against z 13.2, gain +8.95 with the match's own file row. So nothing in the lab's result came from facts that were only known afterwards.
+
+**Built and checked by 10:43 UTC on 31 December 2026, before the first live decision.** Model `late/model.json`, 180,482 matches, fingerprint 27980b01b58f. The facts the PC makes were compared with the lab's on four real days of 2025 and 2026: corrections correlate at 0.999996 (`work/same_late.py`).
+Information, not a mark: walk-forward on the exam seasons, which had been read already: z 16.2, gain +11.8 [+9.6, +14.1]; at Pinnacle's last price 8,145 bets, +5.2% [+3.2, +7.3] (2025 +6.2%, 2026 +4.5%).
+L1, L2 and L3 are worked out by `late.py` from the ledger alone and shown on the paper page; L3 stops the bets by itself.

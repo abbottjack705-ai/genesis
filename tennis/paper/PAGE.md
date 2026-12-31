@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 17:01 UTC: 3304 prices read, 44 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 17:12 UTC: 3398 prices read, 43 matches priced, 64 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -52,16 +52,16 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.939 (4 of 79) | 0.946 (3 of 40) |
+| match winner | 0.940 (4 of 79) | 0.947 (3 of 40) |
 | set winner | 0.888 (0 of 82) | 0.893 (0 of 41) |
 | total games | 0.905 (0 of 102) | 0.907 (0 of 54) |
-| games handicap | 0.908 (0 of 112) | 0.911 (0 of 60) |
+| games handicap | 0.907 (0 of 114) | 0.910 (0 of 60) |
 | set handicap | 0.876 (0 of 70) | 0.878 (0 of 35) |
 | one player's games | 0.912 (0 of 20) | 0.913 (0 of 10) |
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 6 waiting, 11 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 7 waiting, 11 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
@@ -91,7 +91,6 @@ No finished matches yet.
 | Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | United Cup - Australia | 71% | 72% | **74%** | 72% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 40% | **40%** | 39% |  |
 | Fri 01 Jan 02:30 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 70% | **70%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 02:30 | Jera Staley v Oscar Andrews | UTR PTT Melbourne Men 01 | 55% | 57% | **57%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 03:00 | Maria Timofeeva v Teodora Kostovic | United Cup - Australia | 70% | 70% | **73%** | 79% |  |
 | Fri 01 Jan 03:00 | Shuai Zhang v Storm Hunter | United Cup - Australia | 70% | 63% | **62%** | 66% |  |
 | Fri 01 Jan 03:00 | Mukund Sasikumar v Robert Strombachs | M15 Bali | 15% | 16% | **17%** | 25% |  |
@@ -116,7 +115,8 @@ No finished matches yet.
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 61% |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 46% |  |
+| Sat 02 Jan 06:30 | Maria Sakkari v Linda Noskova | United Cup - Australia | 34% | 32% | **32%** | 27% |  |
 
-Chances are for the first-named player. 44 matches in all.
+Chances are for the first-named player. 43 matches in all.
 
-Ledger: 1051 lines, last fingerprint `fe1d6c599f73da0a`.
+Ledger: 1053 lines, last fingerprint `8498e8075781b4f1`.

@@ -51,3 +51,9 @@ found at 4.2 and 9.6 standard errors; 16 shuffles: mean +0.1, spread 0.8). Hosti
 
 Said beforehand: the present forecast has been scored on these two seasons before, the new families have not. Our data source's "closing" price is taken as it is; how late it really is, is being measured on the owner's computer without results, and if it turns out to be early, X1 is reported as "adds to an early price", whatever its size.
 If X2 holds: TEAM replaces the forecast in rule OPEN on paper. If X1 holds with X3: a paper rule at the price of the moment, with marks of its own. Whatever fails is written down and not asked again of these seasons.
+
+**How late the "closing" price is (31 December 2026, 02:15 UTC, before the exam was scored; no result read).** Against Pinnacle's own history on 4,254 matches of the first UK test: the middle distance is smallest 10 to 30 minutes before the start (0.001 in log-odds), 0.0035 at the very last price, 0.007 an hour before, 0.033 four hours before. 95% of our pairs were on show at
+Pinnacle, in half of the matches still at the start. So it is a real last price in the seasons of the exam. Two limits: three in ten matches are more than 0.02 from the very last price, most on the main tour; and it says nothing about 2022 to 2024.
+
+**A fault in the facts, found and mended before the exam was scored (31 December 2026, 02:25 UTC).** Checking only the size of the corrections showed three far too large. Cause: in the 2026 tour file one player's birth date stands in the height column (20080331 cm); other rows have a height of 0. Heights outside 140 to 230 cm now count as unknown.
+D, S and ALL were made again for 2025-26; nothing else was touched and no result had been read. `places.py` also differs from the locked list: it only looks up towns for family G, which is not in the exam.

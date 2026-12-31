@@ -132,6 +132,7 @@ def D(t):
     lf = np.where(both, lf, nan)
     o['left'] = t.pair(np.nan_to_num(lf))
     ht = t.two('winner_ht', 'loser_ht')
+    ht = np.where((ht > 140) & (ht < 230), ht, nan)                                    # the files hold heights of 0 and one birth date
     o['ht'] = t.pair(np.where(np.isfinite(ht + op(ht)), ht, nan))
     ag = t.two('winner_age', 'loser_age')
     o['age'] = t.pair(np.where(np.isfinite(ag + op(ag)), ag, nan))
@@ -320,6 +321,8 @@ def present(t):
     """family S: the facts our present sport model uses, no prices among them"""
     import model
     f = pd.read_parquet(OUT / 'exam_f.parquet').drop_duplicates('id')
+    for c in ('ht1', 'ht2'):
+        f[c] = f[c].where(f[c].between(140, 230))
     x = model.design(f)
     o = {'id': f.id.to_numpy()}
     for c in x.columns:

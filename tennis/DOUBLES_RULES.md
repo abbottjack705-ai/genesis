@@ -29,3 +29,9 @@ Chance = f(singles strength of the four, each pair's and player's own doubles re
 
 D1 to D3 hold: a paper rule on live doubles, with marks of its own. D1 alone: written down and watched. D1 fails: doubles are dropped at Kalshi.
 Said beforehand: as far as we know a person in the UK cannot open an account at Kalshi, so even a pass is not money in the owner's hand until a firm he can use offers these matches.
+
+## Added 13:50 UTC, before any price was put next to a result
+- **Prices are far apart for most of the period.** Three hours before the close half of the ITF men's matches had 0.57 or more between buying and selling price in the first 1,231 matches fetched; 12% were within 0.10. It narrowed from November (half within 0.16) to December (0.11). The middle of 0.09 and 0.75 is not an opinion, so D1 is read only where the gap is 0.10 or less, as written above. D2 pays the asking price; the 0.10 limit stays for it too. Fewer matches than hoped will count.
+- **The closing time is not proof of a start time.** Measured on 15,118 ITF singles: 21% had their listed start more than 3 hours before the close, 7% more than 4 hours. Doubles are shorter, but some prices at 3 hours will be from after the first ball. Results are therefore shown at 6 and 10 hours as well.
+- **Today, 31 December, no other firm we read lists doubles** (Pinnacle, Smarkets, Polymarket: none; no main-tour doubles are on). Kalshi has 11 matches open, now with full first names and gaps of 0.01 to 0.12.
+- The forecast by itself, development months, August and September, 3,377 matches: log loss 0.612 (a coin is 0.693), 66% right; ITF men 0.610, ITF women 0.573, Challenger 0.712, which is worse than a coin. With shuffled answers 0.721. How well two play together, how often they have, and the better or worse of the two add nothing.

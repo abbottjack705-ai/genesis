@@ -18,8 +18,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.2 | 1.25 | 1.83 | 3.20 | 9.62 | - |  |  |  |
 | Fri 01 Jan 03:00 | Mukund Sasikumar | Robert Strombachs | 3.6 | 1.63 | 3.17 | 7.49 | 37.14 | - | 3.46 | 15.36 | - |
 | Fri 01 Jan 03:00 | Robert Strombachs | Mukund Sasikumar | 4.0 | 1.47 | 2.57 | 5.44 | 22.31 | - |  |  |  |
-| Fri 01 Jan 03:00 | Lizette Cabrera | Kristina Liutova | 2.9 | 1.98 | 4.55 | 12.53 | - | - | 28.18 | - | - |
-| Fri 01 Jan 03:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 9.08 | - | - | - | - |  |  |  |
+| Fri 01 Jan 03:00 | Lizette Cabrera | Kristina Liutova | 2.9 | 1.97 | 4.49 | 12.29 | - | - | 27.45 | - | - |
+| Fri 01 Jan 03:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 8.97 | - | - | - | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.56 | 13.24 | - | - | - | 15.88 | - | - |
 | Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.8 | 2.01 | 4.71 | 13.46 | - | - |  |  |  |
 | Fri 01 Jan 06:00 | Maria Golovina | Victoria Milovanova | 1.5 | 4.42 | 19.32 | - | - | - | - | - | - |

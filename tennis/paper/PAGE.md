@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 19:32 UTC: 3562 prices read, 45 matches priced, 52 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 19:41 UTC: 3622 prices read, 46 matches priced, 53 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -56,11 +56,11 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 | | smarkets | the best of them |
 |---|---|---|
 | match winner | 0.945 (4 of 79) | 0.952 (2 of 40) |
-| set winner | 0.889 (0 of 84) | 0.894 (0 of 42) |
-| total games | 0.909 (0 of 106) | 0.911 (0 of 56) |
-| games handicap | 0.913 (1 of 114) | 0.917 (1 of 60) |
-| set handicap | 0.877 (0 of 73) | 0.880 (0 of 37) |
-| one player's games | 0.908 (0 of 72) | 0.910 (0 of 36) |
+| set winner | 0.889 (0 of 84) | 0.893 (0 of 42) |
+| total games | 0.909 (0 of 114) | 0.911 (0 of 60) |
+| games handicap | 0.913 (1 of 122) | 0.917 (1 of 64) |
+| set handicap | 0.879 (0 of 78) | 0.881 (0 of 39) |
+| one player's games | 0.909 (0 of 80) | 0.911 (0 of 40) |
 
 ## Watched, not bet
 
@@ -116,10 +116,10 @@ No finished matches yet.
 | Fri 01 Jan 11:00 | Toufik Sahtali v Amir Omarkhanov | M15 Monastir | 38% | 38% | **39%** | 57% |  |
 | Fri 01 Jan 11:00 | Kris Van Wyk v Kasra Rahmani | M15 Monastir | 23% | 23% | **24%** | 28% |  |
 | Fri 01 Jan 11:00 | Gabriele Bosio v Giovanni Ciocca | M15 Monastir | 89% | 89% | **88%** | 80% |  |
+| Fri 01 Jan 14:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 48% | 48% | **48%** | 47% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 33% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
-| Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 61% |  |
 
-Chances are for the first-named player. 45 matches in all.
+Chances are for the first-named player. 46 matches in all.
 
-Ledger: 1089 lines, last fingerprint `6760b8db25caffbb`.
+Ledger: 1090 lines, last fingerprint `6eb50d728cc0c685`.

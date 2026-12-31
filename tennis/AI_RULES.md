@@ -19,7 +19,7 @@ The numbers know every result, price and rest day. They cannot read. An injury t
 
 *Changed 31 December 2026, 21:03 UTC, still before any verdict:* the owner wants research in extreme detail, outside analysis and projections, and an AI that works together with Genesis. The researcher now goes through eight points for both players (up to 25 searches and pages, from 5 January 12:00 UTC up to 45), collects outside views apart from the facts, and writes down its own chance without having seen a price. The sceptic also says what in the note is wrong, old or in the price already. A third reader then sees everything on one page and makes picks of its own: rule AI, `AI_BET_RULES.md`. The deeper reading takes longer, so a check starts at least 60 minutes before the match. A1 to A3 are unchanged. tennisabstract.com refuses programs and is on the list of sites the AI may not open.
 
-*Changed 31 December 2026, 21:14 UTC, after the first real check:* it had opened an interview and reported that the player was training again, but not that she had broken two toes and spoke of the end of her career. The researcher is now told to read an opened page to its end and to write down everything on it about body, plans and motive.
+*Changed 31 December 2026, 21:14 UTC, after the first real check:* it had opened an interview and passed on its headline, but missed two details further down that matter more. The researcher is now told to read an opened page to its end and to write down everything on it about body, plans and motive.
 
 ## The verdict
 - **FINE**: nothing found that the price is unlikely to know.

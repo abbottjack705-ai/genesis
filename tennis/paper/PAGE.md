@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 05:59 UTC: 2180 prices read, 40 matches priced, 53 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 06:10 UTC: 2172 prices read, 40 matches priced, 53 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,7 +31,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.912 (1 of 40) | 0.922 (1 of 20) |
+| match winner | 0.911 (1 of 40) | 0.921 (1 of 20) |
 | set winner | 0.896 (0 of 40) | 0.899 (0 of 21) |
 | total games | 0.911 (0 of 24) | 0.913 (0 of 12) |
 | games handicap | 0.908 (0 of 24) | 0.910 (0 of 12) |
@@ -55,7 +55,7 @@ No finished matches yet.
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
 | Thu 31 Dec 08:00 | Cedric Stanke v Philipp Bosse | UTR PTT Arnhem Men 01 | 40% | 40% | **40%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 08:00 | Zejda Veljacic v Lea Fojcik | UTR PTT Arnhem Women 01 | 52% | 34% | **34%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 08:00 | Zejda Veljacic v Lea Fojcik | UTR PTT Arnhem Women 01 | 52% | 35% | **35%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 08:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 67% | 66% | **68%** | 72% |  |
 | Thu 31 Dec 08:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 77% | 77% | **75%** | 73% |  |
 | Thu 31 Dec 08:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 98% | 97% | **97%** | 88% |  |
@@ -64,6 +64,7 @@ No finished matches yet.
 | Thu 31 Dec 08:30 | Ke Ren v Louna Zoppas | W15 Monastir | 42% | 40% | **42%** | 48% |  |
 | Thu 31 Dec 08:30 | Jiangxue Han v Eva Zabolotnaia | W15 Monastir | 89% | 86% | **86%** | 84% |  |
 | Thu 31 Dec 08:30 | Timofei Derepasko v Sydney Zick | M15 Monastir | 54% | 57% | **58%** | 64% |  |
+| Thu 31 Dec 09:10 | Rein Koenders v Cas De Ruiter | UTR PTT Arnhem Men 01 | 51% | 53% | **53%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 91% |  |
 | Thu 31 Dec 09:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 1% | 2% | **2%** | 3% |  |
 | Thu 31 Dec 09:30 | Tian Jialin v Ma Ruoxi | W15 Monastir | 80% | 80% | **81%** | 84% |  |
@@ -75,13 +76,12 @@ No finished matches yet.
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 81% | **81%** | 78% |  |
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 54% | **54%** | 52% |  |
 | Thu 31 Dec 10:30 | Liam Gavrielides v Tim Hammes | UTR PTT Arnhem Men 01 | 81% | 82% | **82%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 31% | **31%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 10:30 | Nelly Knezkova v Danique Havermans | UTR PTT Arnhem Women 01 | 22% | 26% | **26%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 29% | **29%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 47% | **49%** | 54% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **14%** | 13% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 99% | **98%** | 94% |  |
 | Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 37% | **39%** | 46% |  |
-| Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 88% | **88%** | 95% |  |
+| Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 87% | **88%** | 95% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 62% | **61%** | 51% |  |
@@ -97,4 +97,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 40 matches in all.
 
-Ledger: 768 lines, last fingerprint `a91911ede8f761f3`.
+Ledger: 771 lines, last fingerprint `81cd43798723f163`.

@@ -15,3 +15,5 @@ Written 31 December 2026, 02:33 UTC, before any UK price was put next to TEAM. T
 
 T1 and T2: TEAM at UK prices becomes the first rule for live paper as soon as there is a permitted source of live UK prices. T1 alone: the profit may be the soft price's; both are kept on paper side by side. T1 fails: written down, not tried again on 2026. K1 to K3 and S1, S2 of `UK_CONFIRM_RULES.md` are not changed by this and are read first.
 Ranges draw whole weeks. Scored once. It cannot show that each price could really have been taken, nor how long a firm would let a winner bet.
+
+**Added 02:36 UTC the same day, before any count (pointed out by the session on the owner's computer).** T1 pools the first 4,922 matches, whose UK prices were already scored for the soft-price rule, and many of TEAM's bets will be that rule's bets too. So if K1 and T1 both hold, that is partly one finding seen twice and is reported as such. What speaks for TEAM itself is T2, and the line for the second test alone. The marks are unchanged.

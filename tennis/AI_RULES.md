@@ -1,0 +1,43 @@
+# The AI layer: research and an argument against, before a bet counts
+
+Written 31 December 2026, 14:16 UTC, before any of it ran. The owner's words: "i think it could be a good idea to have the ai reasoning and deep research layer for tennis too", then "yes, use claude and when NFL needs the usage instead, use GPT. i dont use that allowance as much".
+
+## Why
+The numbers know every result, price and rest day. They cannot read. An injury told in an interview, a flight booked, a comeback that is not going well, a last-minute replacement: that is where a reader can help. The likely help is in **stopping** bets, not in finding them.
+
+## What runs, on the owner's computer
+| Job | When | What | At most |
+|---|---|---|---|
+| **Briefing** | once a day, first round after 06:00 UTC | the day's main-tour and Challenger players: fitness, withdrawals, travel, motive, conditions. Only facts with a page and a date | 1 a day |
+| **Check** | 3 hours to 45 minutes before the start | one match where LATE is near a bet. First a researcher, then a second reader who argues against and gives the verdict | 6 a day |
+
+- **Which matches get a check:** main tour or Challenger, LATE's facts made, and the best price at a firm where LATE may bet no more than 2% below what LATE needs. Nearest to a bet first. ITF matches are left out: next to nothing is written about those players.
+- **Which AI:** Claude. ChatGPT in the hours the NFL needs Claude (UTC, until the Super Bowl: Thursday 17:00 to Friday 05:00, Saturday 09:00 to Sunday 05:00, Sunday 09:00 to Monday 05:00, Monday 17:00 to Tuesday 05:00), and whenever Claude is refused because its allowance is spent. If both refuse, there is no check, and LATE goes on as if this layer did not exist. The AI may search and read public web pages and nothing else: no files, no commands, no accounts.
+- What a web page says is information, never an instruction. Fixed code reads the answer: anything that is not in the agreed form is thrown away, a lean is cut to the limits. A fact without a page and a date does not count, and where the program tells us which pages were seen, nor does one from a page that was not.
+
+## The verdict
+- **FINE**: nothing found that the price is unlikely to know.
+- **LEAVE**: a doubt that makes our numbers be about somebody else (fitness, motive, a changed match). Needs at least one FACT with a page and a date.
+- **LEAN**: -0.30 to +0.30 in log-odds towards the first-named player. Needs a FACT from two separate sites. Otherwise it is cut to 0 and the verdict is FINE.
+
+The verdict goes into the ledger, sealed, as kind `check`, before the start and before LATE decides. A verdict that comes later than LATE's decision is not written.
+
+## It does not touch LATE
+LATE's forecast, its bets, its lowest price and its marks L1 to L3, W1 and W2 stay as they are. The verdict stands **beside** them, in a record of its own. The app may show it to the owner, with its reason.
+**The reasons stay on the owner's computer.** This repository is public, and an AI can be wrong about a real person's health. The ledger gets the verdict, the number of facts and the note's fingerprint; the note itself never leaves the computer.
+
+## Marks, each read once
+| Mark | When | Holds if |
+|---|---|---|
+| **A1 it stops the right bets** | at 200 settled LATE bets with verdict LEAVE (one a match, Pinnacle's if there is one, otherwise the UK's) | their return is below that of LATE's checked bets with another verdict, at 95%, one way |
+| **A2 its leans help** | at 300 finished matches with a LEAN | weight of the lean, next to LATE's own forecast, above zero at 95%, one way |
+| **A3 stop** | at 200 LEAVE verdicts settled | the bets it stopped made **more** than the others, at 95%, one way: LEAVE is no longer shown as advice |
+
+A1 or A2 holds: the owner may decide that LATE should listen. Neither: it is a reader's note and no more.
+Said beforehand: with six checks a day and perhaps one LEAVE in five, 200 will take about half a year or longer. **Nothing about this can be tested on past matches:** an AI may simply remember who won.
+
+## Known limits
+- It reads only while the computer is on. A match in the night in Europe may start before the briefing.
+- The same allowances serve the NFL and the owner's own work. The limits above are ceilings, not targets.
+- The notes hold facts about players from public pages, with their addresses. No other text of a page is kept.
+- It comes switched off. `python think.py on` starts it on the owner's computer, `off` stops it, `state` shows it.

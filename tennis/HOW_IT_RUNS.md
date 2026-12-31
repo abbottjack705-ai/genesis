@@ -60,3 +60,7 @@ this repository.
 `lean.py` keeps one more file a season (`facts_YYYY.parquet`, from 2016) and what is known of each player (`people.parquet`). When a match comes within an hour, `lean.py late` makes the facts for the matches of the next three hours in a process of its own, from the files of just those players; the model is `late/model.json`, learned once in the cloud by `lab/late_train.py` and checked by fingerprint at every start.
 Each forecast line in the ledger carries `least`: for each of the two players the lowest and highest odds worth taking, or nothing. The page shows them at the top until the start, then the UK record (`UK_RECORD_RULES.md`).
 If that step fails or the files are missing, LATE stays silent for those matches and every other rule goes on. The first learning after the update reads all seasons again once.
+
+## The AI layer (think.py, `AI_RULES.md`)
+Off until `python think.py on`. Each round the desk picks up finished verdicts (ledger kind `check`, beside LATE, never part of it) and starts at most one job in a process of its own, so a slow or refused AI never holds up a round. One briefing a day after 06:00 UTC and at most six checks, 3 hours to 45 minutes before the start.
+Claude first, ChatGPT when Claude's allowance is spent and in the NFL's hours. Both may only search and read web pages. Jobs, answers and reasons are in `tennis-data/live/think/<day>/` and stay there.

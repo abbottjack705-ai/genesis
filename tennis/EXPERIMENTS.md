@@ -276,3 +276,12 @@ Marks in `UK_CONFIRM_RULES.md` and `UK_TEAM_RULES.md`, both written before the p
 **Not to be quoted as results:** price alone on the winner +5.0% [+0.6, +8.9] and TEAM at 5% value or more +7.2% [+1.2, +13.5]. Neither had a mark, and both contain matches of the first test.
 
 **What follows.** Past prices of 2026 are used up for these questions. Only live paper bets, or another season's prices, can answer them.
+
+## Doubles at Kalshi (31 December 2026)
+Rules and marks in `DOUBLES_RULES.md`, written before any price was read; model frozen before October was opened; read once (`results/backtest/kalshi_doubles.txt`). Surnames matched to our singles players, singles ratings as of the day before, each player's own doubles results so far.
+- **D1, it knows something the price does not: holds, narrowly.** Weight +0.24 beside the price, z 2.46 (2.33 needed), on 1,447 matches from October to December with a price gap of 0.10 or less three hours before the close.
+- **D2, money: fails.** 502 bets at the asking price with the fee: +3.4% [-0.4, +7.0]. The whole range had to be above zero.
+- **D3, the shuffled guard: holds,** but at z 1.6 it is not as quiet as one would like, which makes D1 look a little weaker still.
+- Development had shown next to nothing (weight +0.12, z 0.9 on 468 matches), and we had said beforehand that it would fail.
+- The other project's +16.4% on 2,030 bets is not confirmed here. It counted trades at the price they were made, also in markets where buying and selling prices were far apart; three hours before the close half of the ITF men's matches of the summer had more than 0.50 between them.
+- By the rules this is written down and watched, no more. It is not built live: the owner is moving to UK firms, and no firm we read there had a doubles market on the day. If one does, D1 is the reason to look again.

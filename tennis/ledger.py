@@ -2,7 +2,7 @@
 deletion anywhere breaks every line after it, and each push to GitHub dates it from outside.
 
 kinds: forecast (every match we price, bet or not), bet, close (last sharp price before the start), result, research, note,
-late (rule LATE's one forecast of a match, bet or not)"""
+late (rule LATE's one forecast of a match, bet or not), check (the AI layer's verdict on a match, beside LATE)"""
 import hashlib
 import json
 import os

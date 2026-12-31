@@ -207,7 +207,8 @@ def publish(view, beat, book=None, page=PAGE):
         out += ['', 'Verdict, UK-takeable bets: %s.' % verdict([b for b in G['done'] if b['uk']]), '', 'Verdict, everything else: %s.' % verdict([b for b in G['done'] if not b['uk']])]
     else:
         out.append('Nothing has been settled yet.')
-    out += late.page(book) + uk_look(view)
+    import think
+    out += late.page(book) + think.page(book) + uk_look(view)
     if G['watching'] or G['watched']:
         out += ['', '## Watched, not bet', '', 'What failed the backtest. No stake: written down and settled only to see whether it goes on failing. %d waiting, %d settled.' % (len(G['watching']), len(G['watched']))]
         if G['watched']:

@@ -33,6 +33,7 @@ import players
 import price
 import proof
 import results
+import think
 
 HERE = Path(__file__).resolve().parent
 STATE, BEAT = feeds.LIVE / 'state.json', feeds.LIVE / 'desk.json'
@@ -134,7 +135,7 @@ def keep_start(m, s, known):
 def in_time(write, now):
     """A round can take minutes on a busy computer. Nothing about a match is written once it may have started, and no bet on a price seen
     more than three minutes ago: the next round will look again."""
-    ok = lambda k, r: k not in ('forecast', 'late', 'bet', 'watch') or (hours(feeds.when(r['start']), now) * 3600 > 10 and (k == 'forecast' or hours(now, feeds.when(r['seen'])) * 60 <= 3))
+    ok = lambda k, r: k not in ('forecast', 'late', 'bet', 'watch', 'check') or (hours(feeds.when(r['start']), now) * 3600 > 10 and (k in ('forecast', 'check') or hours(now, feeds.when(r['seen'])) * 60 <= 3))
     return [(k, r) for k, r in write if ok(k, r)]
 
 
@@ -244,6 +245,12 @@ def round_once(b, people, events, say=print):
                 st['matches'][k]['late'] = {'c': c, 'known': [one, two], 'brain': b['made']}
         except Exception as e:                                    # short of memory, or a fault: LATE says nothing about these matches; the other rules go on
             failed = dict(failed, late=str(e)[-200:])
+    # ---- the AI layer: verdicts that have come in, and at most one new question. It stands beside LATE and changes nothing (AI_RULES.md)
+    try:
+        checks = think.turn([dict(key=k, names=m['names'], event=m['comp']['event'], level=m['comp']['level'], surface=m['comp']['surface'], start=m['start'], minutes=left[k], now=m['now'], c=(st['matches'][k].get('late') or {}).get('c'), quotes=m['quotes']) for k, m in by_key.items() if m['now'] is not None and k in st['matches']],
+                            late, decided, {r['match'] for r in book if r['kind'] == 'check'}, now)
+    except Exception as e:
+        checks, failed = [], dict(failed, think=str(e)[-200:])
     # ---- decide
     said = {}
     taken, watched, bets_open = {}, {}, {}
@@ -255,7 +262,7 @@ def round_once(b, people, events, say=print):
         if r['kind'] in ('bet', 'watch'):
             (taken if r['kind'] == 'bet' else watched).setdefault(r['match'], set()).add((r['group'], r['family']))
             bets_open.setdefault(r['match'], []).append(r)
-    write, view, why = [], [], {}
+    write, view, why = checks, [], {}
     used = {r['sha256'] for r in book if r['kind'] == 'research'}
     for k, m in sorted(by_key.items(), key=lambda x: x[1]['start']):
         start = feeds.when(m['start'])

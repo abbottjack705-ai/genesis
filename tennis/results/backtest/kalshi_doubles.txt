@@ -1,0 +1,10 @@
+Doubles at Kalshi, October to December 2026, read once on 31 December 2026 by DOUBLES_RULES.md. 4927 matches with a result
+the forecast alone: log loss 0.5726 on 4927, right 69.5%
+D1, D2: price 3 hours before the close, 1447 matches with a firm price | log loss price 0.4936 ours 0.5478 mixed 0.4879 (price on the same 0.4936) | weight of ours +0.24 (0.10) z 2.46 | 502 bets +3.4% [-0.4 +7.0]
+   KXITFDOUBLES              382 matches, weight +0.33 (0.21) z 1.6
+   KXITFWDOUBLES             510 matches, weight +0.33 (0.19) z 1.7
+   KXATPCHALLENGERDOUBLES    555 matches, weight +0.17 (0.13) z 1.3
+D3 guard, forecasts shuffled: weight +0.08 z 1.6
+information: price 6 hours before the close, 1112 matches with a firm price | log loss price 0.5039 ours 0.5517 mixed 0.5020 (price on the same 0.5039) | weight of ours +0.23 (0.11) z 2.22 | 152 bets +3.5% [-4.3 +11.1]
+information: price 10 hours before the close, 737 matches with a firm price | log loss price 0.4728 ours 0.5166 mixed 0.4690 (price on the same 0.4728) | weight of ours +0.36 (0.12) z 2.91 | 104 bets +12.0% [-20.1 +50.4]
+D1 knows something the price does not: HOLDS | D2 money: fails | D3 guard: HOLDS

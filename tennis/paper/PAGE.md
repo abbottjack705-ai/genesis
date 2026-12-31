@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 10:10 UTC: 1928 prices read, 20 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 10:21 UTC: 1886 prices read, 20 matches priced, 55 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,10 +31,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.911 (3 of 39) | 0.925 (2 of 20) |
+| match winner | 0.904 (1 of 38) | 0.915 (1 of 20) |
 | set winner | 0.896 (0 of 40) | 0.899 (0 of 21) |
-| total games | 0.915 (0 of 36) | 0.918 (0 of 18) |
-| games handicap | 0.915 (0 of 36) | 0.917 (0 of 18) |
+| total games | 0.911 (0 of 42) | 0.910 (0 of 22) |
+| games handicap | 0.912 (0 of 40) | 0.913 (0 of 22) |
 | set handicap | 0.885 (0 of 20) | 0.886 (0 of 10) |
 | one player's games | 0.912 (0 of 16) | 0.913 (0 of 8) |
 
@@ -58,12 +58,12 @@ No finished matches yet.
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 46% | **48%** | 54% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 98% | **98%** | 94% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **15%** | 13% |  |
-| Thu 31 Dec 11:30 | Jurriaan Bol v Lars Wagenaar | UTR PTT Arnhem Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 41% | **42%** | 46% |  |
 | Thu 31 Dec 12:40 | Noah Zeiger v Maas Schotanus | UTR PTT Arnhem Men 01 | 62% | 64% | **64%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 87% | **88%** | 95% |  |
-| Thu 31 Dec 15:00 | Kase Schinnerer v Sean Grosman | UTR PTT Philadelphia Men 01 | 75% | 73% | **73%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 17:00 | Michael Bassem Sobhy v Saahil Gupte | UTR PTT Waco Men 01 | 78% | 81% | **81%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
+| Fri 01 Jan 03:00 | Lizette Cabrera v Kristina Liutova | Brisbane International - Bri | 11% | 11% | **10%** | 6% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 63% | **61%** | 51% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 67% |  |
@@ -78,4 +78,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 20 matches in all.
 
-Ledger: 864 lines, last fingerprint `962e890d50cb2c6d`.
+Ledger: 865 lines, last fingerprint `be453ad086298412`.

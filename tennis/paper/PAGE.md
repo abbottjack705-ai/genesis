@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 00:55 UTC: 2690 prices read, 53 matches priced, 57 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 00:58 UTC: 2690 prices read, 54 matches priced, 57 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -56,12 +56,13 @@ No finished matches yet.
 |---|---|---|---|---|---|---|---|
 | Thu 31 Dec 01:30 | Ryuki Matsuda v Gunawan Trismuwantara | M15 Bali | 84% | 85% | **83%** | 75% |  |
 | Thu 31 Dec 01:30 | Manas Dhamne v Ryotaro Taguchi | M15 Bali | 74% | 58% | **58%** | 69% |  |
-| Thu 31 Dec 01:30 | Aziz Dougaz v Alexander Chang | M15 Bali | 80% | 71% | **77%** | 84% |  |
+| Thu 31 Dec 01:30 | Aziz Dougaz v Alexander Chang | M15 Bali | 80% | 70% | **76%** | 84% |  |
 | Thu 31 Dec 01:30 | Sasikumar Mukund v Arthur Weber | M15 Bali | 29% | 32% | **32%** | 28% |  |
 | Thu 31 Dec 01:55 | Sam Ryan Ziegann v Pawit Sornlaksup | M15 Bali | 22% | 25% | **26%** | 39% |  |
 | Thu 31 Dec 01:55 | Muhamad Rifqi Fitriadi v Riku Takahata | M15 Bali | 89% | 88% | **88%** | 87% |  |
 | Thu 31 Dec 03:00 | Moez Echargui v Azuma Visaya | M15 Bali | 87% | 89% | **87%** | 82% |  |
 | Thu 31 Dec 03:00 | Robert Strombachs v Calvin Mueller | M15 Bali | 82% | 88% | **88%** | 85% |  |
+| Thu 31 Dec 03:00 | Yuna Sugiyama v Natsuki Irokawa | UTR PTT Saitama Women 01 | 39% | 34% | **34%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 04:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 50% | 48% | **50%** | 52% |  |
 | Thu 31 Dec 04:00 | Ekaterina Yashina v Ksenia Zaytseva | W35 Pune | 5% | 5% | **5%** | 9% |  |
 | Thu 31 Dec 04:00 | Elina Nepliy v Shihomi Li Xuan Leong | W35 Pune | 57% | 61% | **55%** | 50% |  |
@@ -93,8 +94,7 @@ No finished matches yet.
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 50% | **50%** | 54% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **14%** | 13% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 99% | **99%** | 94% |  |
-| Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 37% | **39%** | 46% |  |
 
-Chances are for the first-named player. 53 matches in all.
+Chances are for the first-named player. 54 matches in all.
 
-Ledger: 678 lines, last fingerprint `dd4ce01f0338b9cf`.
+Ledger: 679 lines, last fingerprint `7d6130ad657f97da`.

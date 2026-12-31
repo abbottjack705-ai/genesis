@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 03:48 UTC: 2592 prices read, 47 matches priced, 54 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 03:53 UTC: 2588 prices read, 48 matches priced, 53 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -40,7 +40,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 3 waiting, 6 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 4 waiting, 6 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
@@ -58,7 +58,7 @@ No finished matches yet.
 | Thu 31 Dec 04:00 | Elina Nepliy v Shihomi Li Xuan Leong | W35 Pune | 57% | 61% | **55%** | 50% |  |
 | Thu 31 Dec 04:00 | Ekaterina Yashina v Ksenia Zaytseva | W35 Pune | 5% | 5% | **5%** | 9% |  |
 | Thu 31 Dec 04:00 | Ikumi Yamazaki v Ella Seidel | W35 Pune | 13% | 14% | **14%** | 19% |  |
-| Thu 31 Dec 04:10 | Kazuki Aihara v Shion Yamada | UTR PTT Saitama Men 01 | 19% | 28% | **28%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 04:10 | Kazuki Aihara v Shion Yamada | UTR PTT Saitama Men 01 | 19% | 29% | **29%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty v Parthsarthi Arun Mundhe | W35 Pune | 90% | 90% | **89%** | 75% |  |
 | Thu 31 Dec 05:00 | Alyssa Reguer v Zuzanna Pawlikowska | W35 Pune | 16% | 16% | **17%** | 20% |  |
 | Thu 31 Dec 05:00 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 71% | **68%** | 57% |  |
@@ -71,7 +71,7 @@ No finished matches yet.
 | Thu 31 Dec 08:30 | Hazem Naw v Facundo Grasso | M15 Monastir | 89% | 90% | **90%** | 90% |  |
 | Thu 31 Dec 08:30 | Jiangxue Han v Eva Zabolotnaia | W15 Monastir | 89% | 87% | **86%** | 84% |  |
 | Thu 31 Dec 08:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 77% | 77% | **75%** | 73% |  |
-| Thu 31 Dec 08:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 67% | 66% | **68%** | 72% |  |
+| Thu 31 Dec 08:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 67% | 65% | **67%** | 72% |  |
 | Thu 31 Dec 09:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 1% | 1% | **1%** | 3% |  |
 | Thu 31 Dec 09:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 15% | 15% | **14%** | 16% |  |
 | Thu 31 Dec 09:30 | Katerina Mandelikova v Maria Sholokhova | W15 Monastir | 15% | 14% | **15%** | 18% |  |
@@ -82,19 +82,19 @@ No finished matches yet.
 | Thu 31 Dec 09:30 | Tian Jialin v Ma Ruoxi | W15 Monastir | 80% | 80% | **81%** | 84% |  |
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 82% | **81%** | 78% |  |
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 55% | **54%** | 52% |  |
-| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 33% | **33%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 34% | **34%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 47% | **49%** | 54% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 99% | **98%** | 94% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **14%** | 13% |  |
 | Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 37% | **39%** | 46% |  |
 | Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 89% | **89%** | 95% |  |
 | Thu 31 Dec 17:00 | Michael Bassem Sobhy v Saahil Gupte | UTR PTT Waco Men 01 | 78% | 78% | **78%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 21:10 | Yerassyl Yerdilda v Lincoln Battle | UTR PTT Waco Men 01 | 39% | 39% | **39%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 38% | **38%** | 39% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 52% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 62% | **61%** | 51% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 67% |  |
-| Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 26% |  |
 
-Chances are for the first-named player. 47 matches in all.
+Chances are for the first-named player. 48 matches in all.
 
-Ledger: 721 lines, last fingerprint `4dfceab57bb89dbe`.
+Ledger: 725 lines, last fingerprint `e0cbdb8377a04a21`.

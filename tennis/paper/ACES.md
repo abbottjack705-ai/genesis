@@ -34,8 +34,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 08:30 | Eva Zabolotnaia | Jiangxue Han | 0.7 | 20.59 | - | - | - | - |  |  |  |
 | Thu 31 Dec 08:30 | Astrid Cirotte | Margot Phanthala | 1.6 | 4.08 | 16.54 | - | - | - | - | - | - |
 | Thu 31 Dec 08:30 | Margot Phanthala | Astrid Cirotte | 0.7 | 16.83 | - | - | - | - |  |  |  |
-| Thu 31 Dec 08:30 | Gabriele Bosio | Nicolas Robert | 2.2 | 2.78 | 8.58 | 32.60 | - | - | 22.51 | - | - |
-| Thu 31 Dec 08:30 | Nicolas Robert | Gabriele Bosio | 2.0 | 3.19 | 11.02 | 46.70 | - | - |  |  |  |
+| Thu 31 Dec 08:30 | Gabriele Bosio | Nicolas Robert | 2.2 | 2.78 | 8.57 | 32.55 | - | - | 22.06 | - | - |
+| Thu 31 Dec 08:30 | Nicolas Robert | Gabriele Bosio | 2.0 | 3.15 | 10.73 | 45.00 | - | - |  |  |  |
 | Thu 31 Dec 09:30 | Essa Qabazard | Kasra Rahmani | 0.9 | 13.66 | - | - | - | - | - | - | - |
 | Thu 31 Dec 09:30 | Kasra Rahmani | Essa Qabazard | 2.2 | 2.83 | 9.25 | 36.91 | - | - |  |  |  |
 | Thu 31 Dec 09:30 | Barbora Michalkova | Ada Kumru | 0.4 | - | - | - | - | - | - | - | - |

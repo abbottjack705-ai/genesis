@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 14:32 UTC: 2845 prices read, 40 matches priced, 61 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 14:39 UTC: 2887 prices read, 40 matches priced, 61 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -50,10 +50,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.931 (14 of 79) | 0.938 (8 of 40) |
-| set winner | 0.886 (0 of 82) | 0.891 (0 of 41) |
-| total games | 0.906 (0 of 72) | 0.907 (0 of 38) |
-| games handicap | 0.905 (2 of 96) | 0.906 (1 of 50) |
+| match winner | 0.933 (14 of 79) | 0.940 (8 of 40) |
+| set winner | 0.886 (0 of 82) | 0.892 (0 of 41) |
+| total games | 0.901 (0 of 94) | 0.902 (0 of 50) |
+| games handicap | 0.902 (2 of 112) | 0.904 (1 of 58) |
 | set handicap | 0.878 (0 of 70) | 0.880 (0 of 35) |
 | one player's games | 0.910 (0 of 20) | 0.911 (0 of 10) |
 
@@ -74,9 +74,9 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Thu 31 Dec 15:00 | Kase Schinnerer v Sean Grosman | utr men utr ptt philadelphia | 75% | 79% | **79%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 15:00 | Kase Schinnerer v Sean Grosman | utr men utr ptt philadelphia | 75% | 78% | **78%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 16:10 | Karl Poling v Colson Wells | UTR PTT Philadelphia Men 01 | 73% | 81% | **81%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 18:00 | Sebastian Bielen v Cole Henceroth | UTR PTT Philadelphia Men 01 | 47% | 52% | **52%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 18:00 | Sebastian Bielen v Cole Henceroth | UTR PTT Philadelphia Men 01 | 47% | 55% | **55%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 18:00 | Evan Wen v Jakob Gaudreau Barnes | UTR PTT Philadelphia Men 01 | 55% | 51% | **51%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 20:00 | Ritesh Patil v Prathinav Chunduru | UTR PTT Waco Men 01 | 73% | 77% | **77%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 00:00 | Lizette Cabrera v Kristina Liutova | United Cup - Australia | 7% | 7% | **6%** | 5% |  |
@@ -99,11 +99,11 @@ No finished matches yet.
 | Fri 01 Jan 03:00 | Maria Timofeeva v Teodora Kostovic | United Cup - Australia | 70% | 70% | **73%** | 79% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 53% |  |
 | Fri 01 Jan 05:00 | Sahaja Yamalapalli v Zuzanna Pawlikowska | W35 Pune | 61% | 61% | **58%** | 44% |  |
-| Fri 01 Jan 05:10 | Natsuki Yamamoto v Aryan Jit Singh | UTR PTT Saitama Men 01 | 58% | 58% | **58%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 05:10 | Natsuki Yamamoto v Aryan Jit Singh | UTR PTT Saitama Men 01 | 58% | 56% | **56%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 05:10 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 82% | **82%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 51% | **51%** | 50% |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 26% | **26%** | 29% |  |
-| Fri 01 Jan 08:00 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 20% | 19% | **20%** | 26% |  |
+| Fri 01 Jan 08:00 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 20% | 20% | **20%** | 26% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 63% | **61%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 69% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **34%** | 33% |  |
@@ -117,4 +117,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 40 matches in all.
 
-Ledger: 1000 lines, last fingerprint `f11aeaadbe52e294`.
+Ledger: 1001 lines, last fingerprint `510ee2ed0ca5945d`.

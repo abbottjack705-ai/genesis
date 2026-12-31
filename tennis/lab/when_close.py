@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import past_uk
@@ -12,6 +13,9 @@ import uk_score as u
 AT = [0, 5, 10, 30, 60, 120, 240, 480, 720, 1440, 2880]
 said = past_uk.draw('uk_said')
 by = u.table('prices')
+at = u.data.STORE / 'live' / 'season'
+shut = pd.concat([pd.read_parquet(at / ('slim_%s.parquet' % y), columns=['id', 'w_close', 'l_close']) for y in ('2025', '2026') if (at / ('slim_%s.parquet' % y)).exists()]).set_index('id')
+shut = dict(zip(shut.index, shut.to_numpy(float)))
 lo = lambda p: np.log(p / (1 - p))
 D, last, same, lev = [], [], [], []
 for i, firms in u.each(said):
@@ -19,7 +23,7 @@ for i, firms in u.each(said):
     a, b = pin.get(('win', 1)), pin.get(('win', 2))
     if not r or not a or not b:
         continue
-    c1, c2 = (r[0].w_close, r[0].l_close) if r[1] else (r[0].l_close, r[0].w_close)
+    c1, c2 = shut[r[0].id][::1 if r[1] else -1]
     if not (c1 > 1 and c2 > 1):
         continue
     ours = lo(float(u.fair(c1, c2)))

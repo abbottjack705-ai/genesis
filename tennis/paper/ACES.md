@@ -6,8 +6,12 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Thu 31 Dec 12:30 | Yassine Dlimi | Tiago Pereira | 3.6 | 1.61 | 3.08 | 7.22 | 36.35 | - | 10.01 | - | - |
 | Thu 31 Dec 12:30 | Tiago Pereira | Yassine Dlimi | 1.7 | 4.39 | 19.46 | - | - | - |  |  |  |
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 1.99 | 4.66 | 13.20 | - | - | 15.64 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.7 | 4.13 | 17.18 | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 1.97 | 4.54 | 12.74 | - | - | 14.79 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.99 | 16.20 | - | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Aliaksandra Sasnovich | Maddison Inglis | 3.9 | 1.53 | 2.79 | 5.98 | 26.14 | - | 4.86 | 28.62 | - |
+| Fri 01 Jan 00:00 | Maddison Inglis | Aliaksandra Sasnovich | 2.8 | 2.02 | 4.72 | 13.40 | - | - |  |  |  |
+| Fri 01 Jan 00:00 | Lizette Cabrera | Kristina Liutova | 2.8 | 2.01 | 4.68 | 13.08 | - | - | 30.02 | - | - |
+| Fri 01 Jan 00:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 9.36 | - | - | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.5 | 1.21 | 1.70 | 2.86 | 7.79 | - | 2.97 | 11.71 | - |
 | Fri 01 Jan 00:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.6 | 2.24 | 5.85 | 18.46 | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Moez Echargui | Muhamad Rifqi Fitriadi | 3.3 | 1.73 | 3.55 | 8.94 | - | - | 18.15 | - | - |
@@ -18,8 +22,6 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.2 | 1.25 | 1.83 | 3.20 | 9.62 | - |  |  |  |
 | Fri 01 Jan 03:00 | Mukund Sasikumar | Robert Strombachs | 3.6 | 1.63 | 3.17 | 7.49 | 37.14 | - | 3.46 | 15.36 | - |
 | Fri 01 Jan 03:00 | Robert Strombachs | Mukund Sasikumar | 4.0 | 1.47 | 2.57 | 5.44 | 22.31 | - |  |  |  |
-| Fri 01 Jan 03:00 | Lizette Cabrera | Kristina Liutova | 2.9 | 1.97 | 4.49 | 12.29 | - | - | 27.45 | - | - |
-| Fri 01 Jan 03:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 8.97 | - | - | - | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.56 | 13.24 | - | - | - | 15.88 | - | - |
 | Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.8 | 2.01 | 4.71 | 13.46 | - | - |  |  |  |
 | Fri 01 Jan 06:00 | Maria Golovina | Victoria Milovanova | 1.5 | 4.42 | 19.32 | - | - | - | - | - | - |

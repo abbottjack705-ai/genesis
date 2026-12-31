@@ -16,6 +16,7 @@ from history import L, S, OUT
 T = dict(num_leaves=8, min_data_in_leaf=1500, lambda_l2=100, learning_rate=.03, feature_fraction=.5, bagging_fraction=.7, bagging_freq=1, verbosity=-1, num_threads=1, seed=3, deterministic=True, force_row_wise=True, objective='binary')
 ROUNDS, RIDGE, YEARS = 150, 300., {'K': (2022.5, 2023, 2023.5, 2024, 2024.5), 'O': (2023, 2023.5, 2024, 2024.5)}      # half-years scored
 BOOT = 4000
+GROUPS = {'ALL': 'ABCDEFS', 'NEW': 'ABCDEF', 'LATE': 'ABCDF'}
 
 
 def base(last=2024):
@@ -70,7 +71,8 @@ def learn(X, y, off, sg, target=None):
 
 
 def matrix(f, name, end=''):
-    x = pd.read_parquet(OUT / ('lab_%s%s.parquet' % (name, end))).drop_duplicates('id').set_index('id').reindex(f.id)
+    one = lambda n: pd.read_parquet(OUT / ('lab_%s%s.parquet' % (n, end))).drop_duplicates('id').set_index('id').reindex(f.id)
+    x = one(name) if name not in GROUPS else pd.concat([one(n).rename(columns=lambda c, n=n: c + '_' + n) for n in GROUPS[name]], axis=1)      # several families as one
     x['s_tour'], x['s_lev'], x['s_surf'], x['s_bo'] = (f.tour == 'wta').to_numpy(float), f.grp.to_numpy() % 3, f.surface.map({'hard': 0, 'indoor': 1, 'clay': 2, 'grass': 3}).to_numpy(float), f.best_of.to_numpy(float)
     return x.to_numpy(np.float32), np.array([-1. if c.startswith('d_') else 1. for c in x.columns]), list(x.columns)
 
@@ -145,12 +147,14 @@ if __name__ == '__main__':
     which, rest = sys.argv[1], sys.argv[2:]
     mode = 'shuffled' if 'shuffled' in rest else ''
     f = base()
-    for name in [r for r in rest if r != 'shuffled']:
+    end = next((r for r in rest if r.startswith('_')), '')
+    for name in [r for r in rest if r != 'shuffled' and r[0] != '_']:
         s = time.time()
-        r, c, w = run(which, name, f, mode)
+        r, c, w = run(which, name, f, mode, end)
+        r['mode'] += end
         r['seconds'] = round(time.time() - s)
         print(json.dumps(r), flush=True)
         with open(OUT / 'lab_log.jsonl', 'a') as g:
             g.write(json.dumps(r) + '\n')
         if not mode and not name.startswith('peek'):
-            np.savez_compressed(OUT / ('lab_c_%s_%s.npz' % (which, name)), id=f.id.to_numpy(), c=c, w=w)
+            np.savez_compressed(OUT / ('lab_c_%s_%s%s.npz' % (which, name, end)), id=f.id.to_numpy(), c=c, w=w)

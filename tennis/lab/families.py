@@ -349,5 +349,5 @@ if __name__ == '__main__':
     for name in sys.argv[1:]:
         s = time.time()
         x = present(t) if name == 'S' else frame(t, H(t, False) if name == 'H0' else globals()[name](t))
-        x.to_parquet(OUT / ('lab_%s%s.parquet' % (name, '' if end == '2024-12-31' else '_all')))
+        x.to_parquet(OUT / ('lab_%s%s.parquet' % (name, ('' if end == '2024-12-31' else '_all') + ('_lag%d' % h.LAG if h.LAG else ''))))
         print(name, x.shape, 'empty at most %.2f' % x.isna().mean().max(), '%.0f s' % (time.time() - s), flush=True)

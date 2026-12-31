@@ -1,6 +1,6 @@
 """One long table, two rows a match (each player's view), and averages of anything a player did before a given day.
 Everything is as of the evening before: matches of one calendar day never inform each other."""
-import re
+import os
 import sys
 from pathlib import Path
 
@@ -13,6 +13,7 @@ import data
 import ratings
 
 OUT = data.OUT
+LAG = int(os.environ.get('LAB_LAG', 0))          # hostile test: hold every result back this many extra days
 S = lambda x: 1 / (1 + np.exp(-x))
 L = lambda p: np.log(p / (1 - p))
 
@@ -106,6 +107,14 @@ class Long:
         """(sum, weight) of val over the player's earlier days. key: extra grouping, same length as the table; only: rows that count"""
         v = np.where(s.played if only is None else (only & s.played), np.asarray(val, float), np.nan)
         k = s.p.astype('int64') if key is None else pd.factorize(s.p.astype('int64') * 10 ** 7 + np.asarray(key, 'int64'))[0]
+        if LAG:
+            m = 2 * s.n
+            K, D, V = np.r_[k, k], np.r_[s.day - LAG, s.day], np.r_[np.full(m, np.nan), v]
+            o = np.argsort(D, kind='stable')
+            a, b = _before(K[o], D[o], V[o], float(half), int(k.max()) + 1)
+            x, w = np.empty(2 * m), np.empty(2 * m)
+            x[o], w[o] = a, b
+            return x[:m] * .5 ** (LAG / half), w[:m] * .5 ** (LAG / half)
         a, b = _before(k[s.o], s.day[s.o], v[s.o], float(half), int(k.max()) + 1)
         x, w = np.empty(2 * s.n), np.empty(2 * s.n)
         x[s.o], w[s.o] = a, b
@@ -117,7 +126,15 @@ class Long:
 
     def since(s, flag, key=None):
         k = s.p.astype('int64') if key is None else pd.factorize(s.p.astype('int64') * 10 ** 7 + np.asarray(key, 'int64'))[0]
-        r = _since(k[s.o], s.day[s.o], (np.asarray(flag, bool) & s.played)[s.o], int(k.max()) + 1)
+        fl = np.asarray(flag, bool) & s.played
+        if LAG:
+            m = 2 * s.n
+            K, D, V = np.r_[k, k], np.r_[s.day - LAG, s.day], np.r_[np.zeros(m, bool), fl]
+            o = np.argsort(D, kind='stable')
+            x = np.empty(2 * m)
+            x[o] = _since(K[o], D[o], V[o], int(k.max()) + 1)
+            return np.minimum(x[:m] + LAG, 1000)
+        r = _since(k[s.o], s.day[s.o], fl[s.o], int(k.max()) + 1)
         x = np.empty(2 * s.n)
         x[s.o] = r
         return x

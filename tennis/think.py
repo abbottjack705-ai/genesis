@@ -358,7 +358,7 @@ def research_prompt(m, brief, t):
 Now it is %s UTC. The match: %s.
 %s
 You are not told any price, any forecast of ours, or what anybody wants to bet. Go into detail, and treat both players equally:
-1. Their last two or three matches: how they were won or lost, serve, nerves on the big points, treatment, signs of tiredness. Match reports, not scores.
+1. Their last two or three matches: how they were won or lost, serve, nerves on the big points, treatment, signs of tiredness. Match reports, not scores. Of every match you describe say the event and the surface.
 2. Health in the last two months, and how the season ended or began for them.
 3. The road here: travel, rest, qualifying, doubles, a late finish, time in this climate.
 4. What the event means to them: ranking, defended points, home crowd, a bigger event next week.

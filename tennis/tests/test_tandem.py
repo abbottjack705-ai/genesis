@@ -233,3 +233,30 @@ def test_the_last_matches(tmp_path):
     p = tandem.past(tmp_path, 1, 2, ['Ann Bee', 'Cat Dee'])
     assert p['Ann Bee'][0] == '2026-12-20 Dubai (chall, hard) beat Eve Eff 6-4 4-6 7-5, price gave 54%, won 62% of serve points, saved 3 of 5 break points' and len(p['Ann Bee']) == 2
     assert p['Ann Bee'][1].startswith('2026-11-01 Dubai (chall, hard) lost to Cat Dee 2-3, cut short') and p["meetings, from Ann Bee's side"] == p['Ann Bee'][1:] and len(p['Cat Dee']) == 1
+
+
+def test_only_prices_it_can_have_and_never_above_three():
+    """its first pick, 31 December 2026: 3.45 with 0.80 behind it, on Genesis's own number and nothing else"""
+    J = [price_of(['win', 2], odds=3.4502, size=.8, ours=.2987, market=.279), price_of(['win', 2], odds=2.9, size=125., ours=.2987, market=.279), price_of(['win', 2], 'pinnacle', 3.31, ours=.2987, market=.279), price_of(['win', 1], 'pinnacle', 1.36, ours=.7013, market=.721),
+         price_of(['set', 1, 2], odds=2.4, size=19.9, ours=.4, market=.38), price_of(['total', 'over', 21.5], odds=1.9)]
+    x = tandem.lines(J, .721, .7013)
+    assert x['WIN']['odds'] == {'smarkets': [0., 2.9], 'pinnacle': [1.36, 0.]} and 'SET1' not in x and 'TOTAL' in x
+    assert 'smarkets 2.90' in tandem.line_text('WIN', x['WIN'], M['names']) and '3.' not in tandem.line_text('WIN', x['WIN'], M['names']).split('odds after fees')[2]
+    pick = lambda p, bet=('win', 2): [{'line': 'WIN', 'bet': list(bet), 'p': p, 'genesis': .2987, 'strength': 1}]
+    assert tandem.decide(pick(.2987), J) == [] and [(j['venue'], j['odds']) for j in tandem.decide(pick(.36), J)] == [('smarkets', 2.9)]        # 3.31 at Pinnacle is above three too
+    at = lambda **k: len(tandem.decide(pick(.35), [price_of(['win', 2], market=.33, **k)]))
+    assert at(odds=3.) == 1 and at(odds=3.01) == 0 and at(odds=2.99, shown=3.04) == 0                  # the price as the firm shows it, before the fee
+    assert late.ODDS == (1.2, 5.)                                                                      # nobody else's limit moved
+    for q in (tandem.ask_one('PAGE', x), tandem.ask_day('abc', [], T)):
+        assert 'never above 3.00' in q and "besides Genesis's number" in q and '%' not in q.split('YOUR ANSWER')[1]
+    assert 'the event and the surface' in think.research_prompt(M, [], T)
+
+
+def test_its_own_chance_and_mere_agreement_are_counted_apart():
+    b = book(4, 1.)
+    ours = [.55, .505, .51, .5]
+    b += [{'kind': 'bet', 'n': 3 * i, 'match': 'wta:%d:0:x' % i, 'rule': 'AI', 'group': 'uk', 'bet': ['win', 1], 'ours': p, 'genesis': .5} for i, p in enumerate(ours)]
+    done = [{'n': 3 * i, 'rule': 'AI', 'match': 'wta:%d:0:x' % i, 'venue': 'smarkets', 'words': 'Ann Bee to win', 'uk': True, 'odds': 1.9, 'outcome': 1, 'profit': .9, 'against_close': None, 'start': T.isoformat()} for i in range(4)]
+    page = '\n'.join(tandem.show(b, done, [], proof.group_line))
+    row = lambda words: next(r for r in page.split('\n') if words in r).split('|')[2].strip()
+    assert row('its own chance') == '2' and row('only agreed') == '2' and row('at firms open to the UK**') == '4'

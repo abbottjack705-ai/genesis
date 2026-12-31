@@ -25,8 +25,13 @@ Which AI is asked, the NFL first, at most 3 ChatGPT jobs a day: as in `AI_RULES.
 
 *Changed 31 December 2026, 21:10 UTC, before the first pick:* the owner's words: "use chatgpt for tennis until the 5th if youre worried about claude usage". Until 5 January 2027, 12:00 UTC, only ChatGPT is asked, for the briefing too, and Claude's week is left to the NFL. ChatGPT gets at most 6 tennis jobs a day in that time (the owner at 21:16 UTC: "yeah for sure, 6 even as tennis is higher volume"), and still 3 in the NFL's hours, because it is the NFL's reserve. So there are at most the briefing and 5 checks a day until then.
 
+*Changed 31 December 2026, 22:46 UTC, after the first check with a pick and before the first bet of this rule:*
+- **Never above 3.00**, the price as the firm shows it, also at Pinnacle. The owner's answer to that question at 22:45 UTC: "yes". It is for this rule only; LATE and the others keep the limits they were tested with.
+- **The AI is shown only prices it can have**: within the limits, with at least 20 on offer. Its first pick was a price of 3.45 with 0.80 behind it, so no bet could follow.
+- **A pick needs more than arithmetic.** That first pick had Genesis's chance to the decimal and no other reason, while its own research leant the other way. The question now asks for something that speaks for the pick besides Genesis's number. The code does not enforce it: it counts apart the bets where the AI's chance is a point or more from Genesis's and those where it only agreed.
+
 ## From a pick to a paper bet, by fixed code
-- The AI names the line and its chance. The code bets **one unit** at the best price of the moment at a firm open to the UK, and one at Pinnacle as the yardstick, if that price is worth 2% to 15% by the AI's chance after fees, odds 1.20 to 5.00, enough money on offer: LATE's own limits. The strength the AI gives (1 to 3) is written down and changes no stake: at the NFL feeling surer did not win more often.
+- The AI names the line and its chance. The code bets **one unit** at the best price of the moment at a firm open to the UK, and one at Pinnacle as the yardstick, if that price is worth 2% to 15% by the AI's chance after fees, odds 1.20 to 3.00, enough money on offer. All but the 3.00 are LATE's own limits. The strength the AI gives (1 to 3) is written down and changes no stake: at the NFL feeling surer did not win more often.
 - Only in the 40 minutes after the answer, and not in the last 3 before the start. No price worth it by then: no bet.
 - In one match at most one bet on who wins, in any form, and one on how long it lasts. A match judged in the morning and again in a check: the bets already made stand.
 - No Betfair: its prices come late, and only rule LATE has the second look that makes up for it.
@@ -46,7 +51,7 @@ One forecast a match counts: the check's if there is one, otherwise the morning'
 P1 without P2: it only copies Genesis, and is not worth its allowance. P2 holds: the owner may decide that LATE should listen to it, or that the two become one list.
 Said beforehand: a typical move is small, so 1,000 matches will show only a clear skill (about z 2 if its moves are right in full). Six a day is half a year, with the morning's about two months.
 
-**Shown beside it, no marks:** LATE's bets in the same matches (a kind week flatters both); bets where LATE and the AI are on the same side; the blind chance against the price; how often it takes the favourite; Claude and ChatGPT apart.
+**Shown beside it, no marks:** LATE's bets in the same matches (a kind week flatters both); bets where LATE and the AI are on the same side; bets on its own chance and bets where it only agreed with Genesis; the blind chance against the price; how often it takes the favourite; Claude and ChatGPT apart.
 
 ## Known limits
 - It cannot be tested on past matches: an AI may remember who won.

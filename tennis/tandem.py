@@ -16,6 +16,8 @@ UK = VENUES - {'pinnacle'}
 FULL_FROM = datetime(2027, 1, 5, 12, tzinfo=timezone.utc)        # deeper research, and the morning's matches
 LOOK, LAST = 40, 3                                               # minutes after the answer in which a bet may be made; none in the last minutes before the start
 P_AT, P3_AT, P4_EACH = 1000, 1000, 300
+ODDS = late.ODDS[0], 3.                                          # never above 3.00, the price as the firm shows it: the owner's word
+OWN = .01                                                        # its chance is its own when it is a point or more from Genesis's
 KINDS = ('win', 'set', 'sethcap', 'hcap', 'total', 'set1total')
 SIDES = ('win', 'set', 'sethcap', 'hcap')                        # who wins, in any form; the others: how long it lasts
 IDS = {'win': 'WIN', 'set': 'SET1', 'sethcap': 'SETS', 'hcap': 'GAMES', 'total': 'TOTAL', 'set1total': 'TOTAL1'}
@@ -46,12 +48,17 @@ def turned(bet):
     return (k, 'under' if bet[1] == 'over' else 'over', *bet[2:])
 
 
+def takeable(j):
+    """may this rule bet at this price at all: a firm we use, enough money behind it, odds within our limits. What fails is not shown to the reader either"""
+    return j['venue'] in VENUES and j.get('market') is not None and j['size'] >= late.SIZE and j['odds'] >= ODDS[0] and max(j['odds'], j['shown']) <= ODDS[1]
+
+
 def lines(judged, now, genesis, kinds=KINDS):
     """One line of each kind, the most even one, those a UK firm quotes first: {id: {bet (side 1, or over), genesis, sharp, odds: {firm: [this side, the other]}}}. Lines on a whole number are left out: they can give the stake back"""
     z = {}
     for j in judged:
         b = tuple(j['bet'])
-        if b[0] not in kinds or j['venue'] not in VENUES or j.get('market') is None or b[0] == 'set' and b[1] != 1 or b[0] not in ('win', 'set') and b[-1] % 1 != .5:
+        if b[0] not in kinds or not takeable(j) or b[0] == 'set' and b[1] != 1 or b[0] not in ('win', 'set') and b[-1] % 1 != .5:
             continue
         one = first_side(b)
         x = z.setdefault(b if one else turned(b), {'odds': {}})
@@ -116,6 +123,7 @@ What experience says:
 - A true argument is not enough: ask how often such an argument has decided a match. Look for what speaks against it as hard as for what speaks for it. What the sceptic found wrong is wrong.
 - Being surer has not made such readers right more often. Do not lean to favourites, to underdogs, to long or to short matches out of habit.
 """
+MORE = """ Only prices we may take are shown, never above %.2f; "no price" means that no bet is possible there. A pick needs more than arithmetic: `why` must name what speaks for it besides Genesis's number, such as a fact, an outside voice, the first reader's own chance or how the two play. If that other evidence points the other way, say what outweighs it, or do not pick: a bet on Genesis's number alone is already made elsewhere.""" % ODDS[1]
 
 
 def page(code, m, row, L_, about, history, found, said, t, through=None):
@@ -153,7 +161,7 @@ YOUR ANSWER, in the structured form:
 - thinking: at most 250 words. What the numbers say, what the research adds that they cannot know, what outside voices add, what the sceptic took away, and where you come out.
 - chances: for EVERY line (%s) your chance of side 1 in per cent, 2 to 98. They must fit together: a player who wins more often also wins set one and covers more often.
 - moved: one sentence. What moved you away from Genesis, or "nothing".
-- picks: at most two, or none, which is a good answer. Only where your chance times the odds on the page is at least 1.02. At most one on who wins in any form (WIN, SET1, SETS, GAMES) and one on how long it lasts (TOTAL, TOTAL1). For each: line, side (1 or 2), strength 1 to 3, why in one plain sentence for somebody who does not follow tennis, loses: the likeliest way it goes wrong.""" % ', '.join(L_)
+- picks: at most two, or none, which is a good answer. Only where your chance times the odds on the page is at least 1.02.""" % ', '.join(L_) + MORE + """ At most one on who wins in any form (WIN, SET1, SETS, GAMES) and one on how long it lasts (TOTAL, TOTAL1). For each: line, side (1 or 2), strength 1 to 3, why in one plain sentence for somebody who does not follow tennis, loses: the likeliest way it goes wrong."""
 
 
 def ask_day(code, blocks, t):
@@ -171,7 +179,7 @@ YOUR ANSWER, in the structured form:
 - thinking: at most 250 words over all matches: where you differ from Genesis and why.
 - chances: for EVERY match (%s) your chance of side 1 in per cent, 2 to 98.
 - moved: one sentence, or "nothing".
-- picks: at most one a match and six in all, or none, which is a good answer. Only where your chance times the odds is at least 1.02. For each: line (the match's id), side (1 or 2), strength 1 to 3, why in one plain sentence for somebody who does not follow tennis, loses: the likeliest way it goes wrong.""" % ', '.join(b[0] for b in blocks)
+- picks: at most one a match and six in all, or none, which is a good answer. Only where your chance times the odds is at least 1.02.""" % ', '.join(b[0] for b in blocks) + MORE + """ For each: line (the match's id), side (1 or 2), strength 1 to 3, why in one plain sentence for somebody who does not follow tennis, loses: the likeliest way it goes wrong."""
 
 
 # ---------------------------------------------------------------- reading the answers
@@ -280,7 +288,7 @@ def decide(picks, judged, had=(), stop=False):
     for p in picks:
         best = {}
         for j in judged:
-            if tuple(j['bet']) != tuple(p['bet']) or j['venue'] not in VENUES or j.get('market') is None or j['size'] < late.SIZE or not late.ODDS[0] <= j['odds'] <= late.ODDS[1]:
+            if tuple(j['bet']) != tuple(p['bet']) or not takeable(j):
                 continue
             e = p['p'] * j['odds'] - 1
             if late.NEED <= e <= late.TOP and (j['group'] not in best or e > best[j['group']]['edge']):
@@ -352,7 +360,8 @@ def show(book, done, late_done, line):
     side = lambda b: b['words'].rsplit(' to win', 1)[0]
     ai = {(b['match'], side(b)) for b in done if b['words'].endswith(' to win')}
     same = [b for b in late_done if (b['match'], side(b)) in ai]
-    table = [line(name, z) for name, z in (('**AI, at firms open to the UK**', [b for b in done if b['venue'] in UK]), ('AI, at Pinnacle (the yardstick)', [b for b in done if b['venue'] not in UK]), ("LATE's bets in the same matches, UK", [b for b in late_done if b['match'] in mine and b['venue'] in late.UK]),
+    own = {r['n'] for r in book if r['kind'] == 'bet' and r['rule'] == RULE and abs(r['ours'] - r['genesis']) >= OWN - 1e-9}
+    table = [line(name, z) for name, z in (('**AI, at firms open to the UK**', [b for b in done if b['venue'] in UK]), ('AI, at Pinnacle (the yardstick)', [b for b in done if b['venue'] not in UK]), ("of the UK ones: its own chance, a point or more from Genesis's", [b for b in done if b['venue'] in UK and b['n'] in own]), ("of the UK ones: Genesis's chance, which it only agreed with", [b for b in done if b['venue'] in UK and b['n'] not in own]), ("LATE's bets in the same matches, UK", [b for b in late_done if b['match'] in mine and b['venue'] in late.UK]),
                                            ("LATE's bets in the same matches, Pinnacle", [b for b in late_done if b['match'] in mine and b['venue'] not in late.UK]), ("LATE's bets on a side the AI took too", same)) if z]
     if table:
         out += ['', '| Group | Settled | Won | Units | Return | Against the last price | Bets with a true last price |', '|---|---|---|---|---|---|---|'] + table + ['', 'The groups share matches: never add them up.']

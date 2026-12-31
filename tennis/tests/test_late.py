@@ -147,3 +147,6 @@ def test_a_few_players_files_give_everybodys_facts(tmp_path, monkeypatch):
 def test_the_facts_are_made_early_only_for_the_reader():
     assert late.make_now([(61, 'itf'), (60, 'itf')], False) and not late.make_now([(61, 'tour'), (179, 'itf')], False) and not late.make_now([], True)
     assert late.make_now([(170, 'chall')], True) and not late.make_now([(61, 'itf')], True)
+    made = {'c': .1, 'brain': 'b1', 'open': .5}
+    assert late.stale({'open': .5}, 'b1') and late.stale({'open': .5, 'late': made}, 'b2') and late.stale({'open': .55, 'late': made}, 'b1')
+    assert not late.stale({'open': .5, 'late': made}, 'b1') and not late.stale({'open': .5, 'late': {'c': .1, 'brain': 'b1'}}, 'b1')

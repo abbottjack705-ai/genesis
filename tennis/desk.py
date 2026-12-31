@@ -251,13 +251,13 @@ def round_once(b, people, events, say=print):
     # ---- rule LATE: its facts are made once for each match, some time before the one look that counts
     decided, stop = {r['match'] for r in book if r['kind'] == 'late'}, late.halted(book)
     left = {k: 60 * hours(feeds.when(m['start']), now) for k, m in by_key.items()}
-    due = [k for k in ready if k not in decided and 0 < left[k] <= late.AHEAD and (st['matches'][k].get('late') or {}).get('brain') != b['made']]
+    due = [k for k in ready if k not in decided and 0 < left[k] <= late.AHEAD and late.stale(st['matches'][k], b['made'])]
     if late.make_now([(left[k], by_key[k]['comp']['level']) for k in due], think.is_on()) and (feeds.LIVE / 'walk' / 'people.parquet').exists():
         try:
             got = lean.late_facts([dict(key=k, start=m['start'], tour=m['tour'], level=m['comp']['level'], surface=m['comp']['surface'], best_of=m['bo'], event=m['comp']['event'], a=m['a'], b=m['b'], opened=st['matches'][k]['open']) for k in due for m in [by_key[k]]],
                                   have[have.key.isin(due)].drop_duplicates('key', keep='last'))
             for k, (c, one, two) in got.items():
-                st['matches'][k]['late'] = {'c': c, 'known': [one, two], 'brain': b['made']}
+                st['matches'][k]['late'] = {'c': c, 'known': [one, two], 'brain': b['made'], 'open': st['matches'][k]['open']}
         except Exception as e:                                    # short of memory, or a fault: LATE says nothing about these matches; the other rules go on
             failed = dict(failed, late=str(e)[-200:])
     # ---- the AI layer: verdicts that have come in, and at most one new question. It stands beside LATE and changes nothing (AI_RULES.md)

@@ -115,8 +115,14 @@ def least(p):
 
 def make_now(due, reader):
     """Is it time to make the facts? due: (minutes to the start, level) of the matches without them. In one go an hour before the first of them; when the AI reader is on, as soon as a match it may look at is in reach (AI_RULES.md).
-    The facts come from the day's history and the first price, so an earlier hour changes nothing in them"""
+    The facts come from the day's history and the first price; when either changes they are made again (stale)"""
     return any(m <= AHEAD / 3 or reader and level != 'itf' for m, level in due)
+
+
+def stale(s, made):
+    """do this match's facts have to be made (again)? s: the desk's memory of it. Yes without any, after new learning, and when the sharp book has joined since and its first price has taken the place of another's"""
+    z = s.get('late') or {}
+    return z.get('brain') != made or z.get('open', s['open']) != s['open']
 
 
 def halted(book):

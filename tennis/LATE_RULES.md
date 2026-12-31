@@ -37,3 +37,5 @@ Information, not a mark: walk-forward on the exam seasons, which had been read a
 L1, L2 and L3 are worked out by `late.py` from the ledger alone and shown on the paper page; L3 stops the bets by itself.
 
 **Added 14:06 UTC the same day, before any LATE bet.** The bets at UK firms are also counted alone, with marks W1 and W2: `UK_RECORD_RULES.md`. L1 to L3 are untouched. When L3 stops the rule, the UK bets stop too; W2 stops only the UK's.
+
+*31 December 2026, 14:57 UTC, before any LATE bet existed:* the facts of a match are made again when its first price changes, which happens when Pinnacle joins after another firm. Until now they would have kept the other firm's first price if they had been made already. With the AI reader on they are also made up to 3 hours before the start instead of 1. Model, moment, limits and marks are the same.

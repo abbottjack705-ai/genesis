@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 17:22 UTC: 3392 prices read, 44 matches priced, 63 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 17:28 UTC: 3368 prices read, 45 matches priced, 64 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -52,10 +52,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.939 (3 of 79) | 0.947 (2 of 40) |
+| match winner | 0.940 (3 of 79) | 0.948 (2 of 40) |
 | set winner | 0.887 (0 of 82) | 0.892 (0 of 41) |
 | total games | 0.905 (0 of 102) | 0.907 (0 of 54) |
-| games handicap | 0.907 (0 of 114) | 0.910 (0 of 60) |
+| games handicap | 0.908 (0 of 114) | 0.912 (0 of 60) |
 | set handicap | 0.876 (0 of 70) | 0.878 (0 of 35) |
 | one player's games | 0.912 (0 of 20) | 0.913 (0 of 10) |
 
@@ -84,6 +84,7 @@ No finished matches yet.
 | Fri 01 Jan 00:30 | Ryuki Matsuda v Manas Dhamne | M15 Bali | 30% | 31% | **30%** | 33% |  |
 | Fri 01 Jan 00:30 | Moez Echargui v Muhamad Rifqi Fitriadi | M15 Bali | 70% | 73% | **70%** | 63% |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz v Sam Ryan Ziegann | M15 Bali | 92% | 92% | **91%** | 90% |  |
+| Fri 01 Jan 01:00 | Mathieu Perchicot v Hugh Winter | UTR PTT Melbourne Men 01 | 76% | 78% | **78%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 01:00 | Stefan Vujic v Corey Gaal | UTR PTT Melbourne Men 01 | 74% | 65% | **65%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | United Cup - Australia | 75% | 75% | **72%** | 65% |  |
 | Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | United Cup - Australia | 71% | 72% | **74%** | 72% |  |
@@ -115,8 +116,7 @@ No finished matches yet.
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 33% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 61% |  |
-| Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 46% |  |
 
-Chances are for the first-named player. 44 matches in all.
+Chances are for the first-named player. 45 matches in all.
 
-Ledger: 1054 lines, last fingerprint `0514cfe04cb70df5`.
+Ledger: 1055 lines, last fingerprint `4c7f281ebc52d83d`.

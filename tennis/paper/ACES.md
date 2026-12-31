@@ -4,8 +4,6 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 08:35 | Timofei Derepasko | Sydney Zick | 3.2 | 1.77 | 3.73 | 9.63 | - | - | 7.77 | - | - |
-| Thu 31 Dec 08:35 | Sydney Zick | Timofei Derepasko | 2.4 | 2.48 | 7.00 | 24.41 | - | - |  |  |  |
 | Thu 31 Dec 09:30 | Barbora Michalkova | Ada Kumru | 0.4 | - | - | - | - | - | - | - | - |
 | Thu 31 Dec 09:30 | Ada Kumru | Barbora Michalkova | 0.7 | 16.78 | - | - | - | - |  |  |  |
 | Thu 31 Dec 09:30 | Ke Ren | Louna Zoppas | 0.8 | 14.50 | - | - | - | - | - | - | - |

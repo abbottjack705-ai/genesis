@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 08:36 UTC: 2203 prices read, 38 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 08:41 UTC: 2203 prices read, 37 matches priced, 56 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -71,11 +71,10 @@ No finished matches yet.
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 57% | **55%** | 52% |  |
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 81% | **80%** | 78% |  |
 | Thu 31 Dec 10:30 | Jurriaan Bol v Lars Wagenaar | UTR PTT Arnhem Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 43% | **43%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 47% | **47%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 47% | **49%** | 54% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **15%** | 13% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 98% | **98%** | 94% |  |
-| Thu 31 Dec 12:00 | Fleur Sprengers v Katerina Melicharova | UTR PTT Arnhem Women 01 | 54% | 50% | **50%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 12:30 | Yassine Dlimi v Tiago Pereira | M25 Marrakech | 37% | 39% | **41%** | 46% |  |
 | Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 87% | **88%** | 95% |  |
 | Thu 31 Dec 16:10 | Karl Poling v Colson Wells | UTR PTT Philadelphia Men 01 | 73% | 75% | **75%** | - | price only: not a match our data can judge |
@@ -94,6 +93,6 @@ No finished matches yet.
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
 | Sun 03 Jan 01:00 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 93% |  |
 
-Chances are for the first-named player. 38 matches in all.
+Chances are for the first-named player. 37 matches in all.
 
-Ledger: 825 lines, last fingerprint `d30d2c257dd5922e`.
+Ledger: 826 lines, last fingerprint `dbe3b29f9c415e17`.

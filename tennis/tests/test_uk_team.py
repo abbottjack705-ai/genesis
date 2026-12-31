@@ -23,7 +23,7 @@ def test_one_match():
 @pytest.mark.parametrize('true', [True, False])
 def test_known_worlds(true, tmp_path, monkeypatch):
     rng, n = np.random.default_rng(4), 5000
-    q, c = rng.uniform(.3, .7, n), rng.normal(0, .25, n)
+    q, c = rng.uniform(.3, .7, n), rng.normal(0, .5 if true else .25, n)
     y = rng.random(n) < S(L(q) + c * true)
     rows = [(i, {f: {('win', 1): [[900., 1 / (q[i] * k)]], ('win', 2): [[900., 1 / ((1 - q[i]) * k)]]} for f, k in (('pinnacle', 1.02), ('bet365', 1.04))}) for i in range(n)]
     said = {'id': np.arange(n), 'when': np.array([str(np.datetime64('2026-01-05T12:00:00') + np.timedelta64(int(k * 350 / n), 'D')) for k in range(n)]), 'level': np.array(['tour', 'chall'] * (n // 2))}

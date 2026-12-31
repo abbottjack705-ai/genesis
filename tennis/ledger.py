@@ -3,7 +3,8 @@ deletion anywhere breaks every line after it, and each push to GitHub dates it f
 
 kinds: forecast (every match we price, bet or not), bet, close (last sharp price before the start), result, research, note,
 late (rule LATE's one forecast of a match, bet or not), check (the fingerprint of the AI layer's verdict on a match, beside LATE), verdict (what it was, once the match is over),
-asked (LATE's bet at Betfair, whose prices come late: it becomes a bet only if a later reading still shows the price)"""
+asked (LATE's bet at Betfair, whose prices come late: it becomes a bet only if a later reading still shows the price),
+ai (the fingerprint of rule AI's forecast of a match), aisaid (its numbers, once the match is over)"""
 import hashlib
 import json
 import os

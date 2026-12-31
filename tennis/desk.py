@@ -34,6 +34,7 @@ import players
 import price
 import proof
 import results
+import tandem
 import think
 
 HERE = Path(__file__).resolve().parent
@@ -41,7 +42,7 @@ STATE, BEAT = feeds.LIVE / 'state.json', feeds.LIVE / 'desk.json'
 RESEARCH = HERE / 'paper' / 'research'
 DESK, PUSH = os.environ.get('GENESIS_TENNIS_DESK', 'cloud'), os.environ.get('GENESIS_TENNIS_PUSH') == '1'
 HOURS, CAUGHT, BRAIN_AGE = 96, 3., 24                           # look this far ahead; a price first seen within this many hours of a poll without it is an opening price
-CODE = ['betfair.py', 'late.py', 'aces.py', 'mend.py', 'models/markets.json.gz', 'brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'lean.py', 'ledger.py', 'level.py', 'model.py', 'players.py', 'points.py', 'price.py', 'ratings.py', 'results.py']
+CODE = ['betfair.py', 'late.py', 'tandem.py', 'think.py', 'aces.py', 'mend.py', 'models/markets.json.gz', 'brain.py', 'data.py', 'decide.py', 'desk.py', 'feeds.py', 'lean.py', 'ledger.py', 'level.py', 'model.py', 'players.py', 'points.py', 'price.py', 'ratings.py', 'results.py']
 hours = lambda a, b: (a - b).total_seconds() / 3600
 
 
@@ -148,7 +149,7 @@ def keep_start(m, s, known):
 def in_time(write, now):
     """A round can take minutes on a busy computer. Nothing about a match is written once it may have started, and no bet on a price seen
     more than three minutes ago: the next round will look again."""
-    ok = lambda k, r: k not in ('forecast', 'late', 'bet', 'watch', 'check', 'asked') or (hours(feeds.when(r['start']), now) * 3600 > 10 and (k in ('forecast', 'check') or hours(now, feeds.when(r['seen'])) * 60 <= 3))
+    ok = lambda k, r: k not in ('forecast', 'late', 'bet', 'watch', 'check', 'ai', 'asked') or (hours(feeds.when(r['start']), now) * 3600 > 10 and (k in ('forecast', 'check', 'ai') or hours(now, feeds.when(r['seen'])) * 60 <= 3))
     return [(k, r) for k, r in write if ok(k, r)]
 
 
@@ -263,9 +264,15 @@ def round_once(b, people, events, say=print):
     # ---- the AI layer: verdicts that have come in, and at most one new question. It stands beside LATE and changes nothing (AI_RULES.md)
     try:
         checks = think.opened(book) + think.turn([dict(key=k, names=m['names'], event=m['comp']['event'], level=m['comp']['level'], surface=m['comp']['surface'], start=m['start'], minutes=left[k], now=m['now'], source=m['source'], rated=m['rated'], c=(st['matches'][k].get('late') or {}).get('c'), quotes=m['quotes'] + m.get('delayed', [])) for k, m in by_key.items() if m['now'] is not None and k in st['matches']],
-                            late, decided, {r['match'] for r in book if r['kind'] == 'check'}, now)
+                            late, decided, {r['match'] for r in book if r['kind'] == 'check'}, now, lambda k: tandem.known(have[have.key == k].iloc[-1]) if have is not None and (have.key == k).any() else None)
     except Exception as e:
         checks, failed = [], dict(failed, think=str(e)[-200:])
+    picks = {}                                                    # rule AI: what its one reader picked in the last minutes, to be bet at this round's prices (AI_BET_RULES.md)
+    try:
+        checks += tandem.opened(book, think.ROOT) + (tandem.new(book, think.ROOT, now) if think.is_on() else [])
+        picks, ai_had, ai_stop = tandem.waiting(book + [dict(r, kind=k) for k, r in checks], think.ROOT, now), tandem.taken(book), bool(tandem.stopped(book))
+    except Exception as e:
+        failed = dict(failed, tandem=str(e)[-200:])
     # ---- decide
     said = {}
     taken, watched, bets_open = {}, {}, {}
@@ -336,6 +343,8 @@ def round_once(b, people, events, say=print):
             write.append(('late', {'match': k, 'names': m['names'], 'start': m['start'], 'level': m['comp']['level'], 'now': round(m['now'], 4), 'correction': s['late']['c'], 'says': round(p, 4), 'least': [late.least(p), late.least(1 - p)], 'known': s['late']['known'], 'through': b['through'], 'model': late.model()['sha'][:12], 'seen': now.isoformat(timespec='seconds')}))
             go += js
             go += [dict(j, decision='ASKED', then=j['decision'].lower()) for j in late.decide(m.get('delayed', []), m['now'], s['late']['c'], decide.GROUP, stop)[1]]
+        if k in picks:
+            go += tandem.decide(picks[k], judged, ai_had.get(k, ()), ai_stop)
         if last is None or abs(decide.L(final) - decide.L(last['final'])) > .08 or go:
             write.append(('forecast', row))
         for j in go:

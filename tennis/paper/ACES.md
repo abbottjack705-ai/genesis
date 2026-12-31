@@ -4,20 +4,16 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 10:00 | Ryan Nijboer | Alexandre Aubriot | 2.5 | 2.34 | 6.27 | 20.46 | - | - | 11.57 | - | - |
-| Thu 31 Dec 10:00 | Alexandre Aubriot | Ryan Nijboer | 2.5 | 2.40 | 6.54 | 21.73 | - | - |  |  |  |
-| Thu 31 Dec 10:00 | Jay Clarke | Branko Djuric | 1.7 | 4.33 | 18.97 | - | - | - | 5.59 | 38.12 | - |
-| Thu 31 Dec 10:00 | Branko Djuric | Jay Clarke | 4.6 | 1.33 | 2.10 | 3.99 | 13.70 | - |  |  |  |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras | Karim Bennani | 1.9 | 3.62 | 13.82 | - | - | - | - | - | - |
 | Thu 31 Dec 11:00 | Karim Bennani | Alex Marti Pujolras | 1.0 | 11.42 | - | - | - | - |  |  |  |
-| Thu 31 Dec 11:30 | Kirill Kivattsev | Sean Cuenin | 2.9 | 1.98 | 4.58 | 12.88 | - | - | 13.87 | - | - |
-| Thu 31 Dec 11:30 | Sean Cuenin | Kirill Kivattsev | 1.9 | 3.68 | 14.05 | - | - | - |  |  |  |
 | Thu 31 Dec 11:30 | Sandro Kopp | Egor Khotchenkov | 1.9 | 3.62 | 14.14 | - | - | - | - | - | - |
 | Thu 31 Dec 11:30 | Egor Khotchenkov | Sandro Kopp | 1.4 | 5.81 | 32.05 | - | - | - |  |  |  |
+| Thu 31 Dec 11:30 | Kirill Kivattsev | Sean Cuenin | 2.9 | 1.98 | 4.58 | 12.88 | - | - | 13.87 | - | - |
+| Thu 31 Dec 11:30 | Sean Cuenin | Kirill Kivattsev | 1.9 | 3.68 | 14.05 | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Yassine Dlimi | Tiago Pereira | 3.5 | 1.65 | 3.26 | 7.88 | 41.80 | - | 11.31 | - | - |
 | Thu 31 Dec 12:30 | Tiago Pereira | Yassine Dlimi | 1.6 | 4.68 | 21.78 | - | - | - |  |  |  |
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 1.99 | 4.65 | 13.17 | - | - | 13.98 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.9 | 3.64 | 13.79 | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 2.01 | 4.72 | 13.44 | - | - | 14.52 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.74 | 14.43 | - | - | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.06 | 8.90 | - | 1.86 | 5.02 | 16.90 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.1 | 1.25 | 1.85 | 3.25 | 9.85 | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.58 | 13.39 | - | - | - | 15.59 | - | - |

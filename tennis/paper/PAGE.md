@@ -2,13 +2,18 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 23:18 UTC: 3664 prices read, 49 matches priced, 48 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 23:30 UTC: 3679 prices read, 50 matches priced, 48 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
 Written 30 to 3 minutes before the start and good only until then. Bet only at the lowest price or better; above the highest, leave it: something has probably happened. At an exchange the price after commission counts. **Not proven** (`UK_RECORD_RULES.md`).
 
-No match is that close to its start.
+| Starts (UTC) | Match | The side we like more than Pinnacle does | Lowest | Highest | The other side | Lowest | Highest |
+|---|---|---|---|---|---|---|---|
+| Fri 01 Jan 00:00 | Irina-Camelia Begu v Anastasia Zakharova | **Anastasia Zakharova** | 1.34 | 1.50 | Irina-Camelia Begu | 4.31 | 4.85 |
+| Fri 01 Jan 00:00 | Aliaksandra Sasnovich v Maddison Inglis | **Maddison Inglis** | 4.77 | 5.00 | Aliaksandra Sasnovich | 1.30 | 1.46 |
+| Fri 01 Jan 00:00 | Kayla Day v Jodie Burrage | **Jodie Burrage** | 2.76 | 3.10 | Kayla Day | 1.62 | 1.82 |
+| Fri 01 Jan 00:00 | Lizette Cabrera v Kristina Liutova | **Lizette Cabrera** | no bet | - | Kristina Liutova | 1.20 | 1.24 |
 
 ## The UK record: rule LATE at firms open to the UK
 
@@ -22,6 +27,7 @@ The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK pric
 | Thu 31 Dec 04:30 | Elina Nepliy v Shihomi Li Xuan Leong | **Shihomi Li Xuan Leong to win** | 2.16 | pinnacle | no | 43% | - | 47% | +2.2% | OPEN |
 | Fri 01 Jan 00:00 | Kayla Day v Jodie Burrage | **Kayla Day to win** | 1.55 | smarkets | yes | 65% | 64% | 66% | +3.0% | OPEN |
 | Fri 01 Jan 00:00 | Irina-Camelia Begu v Anastasia Zakharova | **Anastasia Zakharova to win** | 1.36 | smarkets | yes | 75% | 73% | 76% | +3.6% | OPEN |
+| Fri 01 Jan 00:00 | Irina-Camelia Begu v Anastasia Zakharova | **Anastasia Zakharova to win** | 1.36 | smarkets | yes | 75% | 73% | 76% | +3.5% | LATE |
 | Fri 01 Jan 01:30 | Rebecca Sramkova v Polina Kudermetova | **Polina Kudermetova to win** | 1.83 | smarkets | yes | 56% | 53% | 57% | +5.2% | OPEN |
 | Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | **Olivia Gadecki to win** | 1.39 | smarkets | yes | 71% | 70% | 73% | +2.1% | OPEN |
 | Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | **Tahlia Kokkinis to win** | 3.51 | smarkets | yes | 27% | 27% | 29% | +3.2% | OPEN |
@@ -49,11 +55,11 @@ Verdict, everything else: too early: 6 of the 100 settled bets needed before a f
 
 Counted apart from everything above. One forecast a match, 30 to 3 minutes before the start; rules and marks in `LATE_RULES.md`. **Not proven.**
 
-3 forecasts written, 0 of them on finished matches (first mark at 4000). 0 settled bets at Pinnacle (money mark at 2000).
+7 forecasts written, 0 of them on finished matches (first mark at 4000). 0 settled bets at Pinnacle (money mark at 2000).
 
-## Rule AI: one reader with everything on one page
+## Rule AI: its own opinion first, then Genesis and the price
 
-Genesis's numbers, outside analysis and its own research, weighed by an AI that then makes its own picks (`AI_BET_RULES.md`). One unit each, counted apart from everything above; the reasons stay on the owner's computer. **Not proven.**
+An AI researches a match and gives its own chance before it sees a price or a number of ours. Then it weighs that against Genesis and the price, and bets only where its first opinion and its last both like the odds (`AI_BET_RULES.md`). One unit each, counted apart from everything above; the reasons stay on the owner's computer. **Not proven.**
 
 2 matches judged, 0 of them over (first mark at 1000). 0 settled bets at firms open to the UK (money mark at 1000).
 
@@ -73,16 +79,16 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.941 (6 of 80) | 0.953 (4 of 40) |
-| set winner | 0.895 (0 of 83) | 0.896 (0 of 42) |
-| total games | 0.915 (0 of 114) | 0.915 (0 of 60) |
-| games handicap | 0.920 (1 of 123) | 0.924 (1 of 64) |
+| match winner | 0.944 (6 of 80) | 0.956 (4 of 40) |
+| set winner | 0.896 (0 of 82) | 0.897 (0 of 42) |
+| total games | 0.916 (0 of 114) | 0.916 (0 of 60) |
+| games handicap | 0.919 (1 of 122) | 0.921 (1 of 64) |
 | set handicap | 0.881 (0 of 78) | 0.883 (0 of 39) |
 | one player's games | 0.909 (0 of 116) | 0.910 (0 of 58) |
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 13 waiting, 11 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 14 waiting, 11 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
@@ -110,6 +116,7 @@ No finished matches yet.
 | Fri 01 Jan 01:30 | Anastasiya Sobolieva v Noma Noha Akugue | Brisbane International - Bri | 36% | 29% | **28%** | 37% |  |
 | Fri 01 Jan 01:30 | Rebecca Sramkova v Polina Kudermetova | Brisbane International - Bri | 44% | 46% | **44%** | 37% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 40% | **40%** | 39% |  |
+| Fri 01 Jan 02:10 | Michiru Furuya v Ayane Tosaka | UTR PTT Saitama Women 01 | 62% | 63% | **63%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:30 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 66% | **66%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 02:30 | Jera Staley v Oscar Andrews | UTR PTT Melbourne Men 01 | 55% | 57% | **57%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 03:00 | Mukund Sasikumar v Robert Strombachs | M15 Bali | 15% | 17% | **17%** | 25% |  |
@@ -122,7 +129,7 @@ No finished matches yet.
 | Fri 01 Jan 05:10 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 82% | **82%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 51% | **51%** | 50% |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 26% | **27%** | 29% |  |
-| Fri 01 Jan 08:00 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 20% | 25% | **26%** | 26% |  |
+| Fri 01 Jan 08:00 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 20% | 26% | **26%** | 26% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 63% | **61%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 69% |  |
 | Fri 01 Jan 11:00 | Toufik Sahtali v Amir Omarkhanov | M15 Monastir | 38% | 38% | **39%** | 57% |  |
@@ -136,8 +143,7 @@ No finished matches yet.
 | Fri 01 Jan 14:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 48% | 47% | **47%** | 47% |  |
 | Fri 01 Jan 14:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 53% | 53% | **53%** | 54% |  |
 | Fri 01 Jan 14:00 | Kirill Kivattsev v Branko Djuric | M25 Marrakech | 24% | 21% | **21%** | 17% |  |
-| Fri 01 Jan 16:30 | Alexander Aney v Sean Grosman | UTR PTT Philadelphia Men 01 | 73% | 75% | **75%** | - | price only: not a match our data can judge |
 
-Chances are for the first-named player. 49 matches in all.
+Chances are for the first-named player. 50 matches in all.
 
-Ledger: 1123 lines, last fingerprint `4a4ca62f040c7c6e`.
+Ledger: 1131 lines, last fingerprint `87648cc46b072b52`.

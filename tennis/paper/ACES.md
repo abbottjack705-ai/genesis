@@ -44,8 +44,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 06:00 | Victoria Milovanova | Maria Golovina | 0.9 | 11.70 | - | - | - | - |  |  |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty | Ella Seidel | 5.4 | 1.28 | 1.92 | 3.31 | 9.69 | - | 3.02 | 11.94 | - |
 | Fri 01 Jan 06:00 | Ella Seidel | Shrivalli Rashmikaa Bhamidipaty | 3.0 | 1.91 | 4.25 | 11.42 | - | - |  |  |  |
-| Fri 01 Jan 08:00 | Ekaterina Yashina | Elina Nepliy | 2.4 | 2.41 | 6.52 | 21.62 | - | - | 6.16 | 42.93 | - |
-| Fri 01 Jan 08:00 | Elina Nepliy | Ekaterina Yashina | 3.8 | 1.58 | 2.95 | 6.52 | 29.90 | - |  |  |  |
+| Fri 01 Jan 08:00 | Ekaterina Yashina | Elina Nepliy | 2.4 | 2.39 | 6.43 | 21.20 | - | - | 6.10 | 42.26 | - |
+| Fri 01 Jan 08:00 | Elina Nepliy | Ekaterina Yashina | 3.8 | 1.58 | 2.94 | 6.49 | 29.72 | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.2 | 2.58 | 7.44 | 26.66 | - | - | 49.14 | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.41 | 36.74 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.7 | 1.01 | 1.03 | 1.09 | 1.28 | 2.20 | 1.02 | 1.12 | 1.40 |
@@ -84,8 +84,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 06:30 | Linda Noskova | Maria Sakkari | 6.6 | 1.18 | 1.58 | 2.41 | 5.66 | 38.65 |  |  |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas | Jiri Lehecka | 8.0 | 1.07 | 1.25 | 1.67 | 3.03 | 12.69 | 1.21 | 1.92 | 3.75 |
 | Sat 02 Jan 08:00 | Jiri Lehecka | Stefanos Tsitsipas | 7.7 | 1.08 | 1.29 | 1.74 | 3.30 | 14.80 |  |  |  |
-| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 22.44 | - | - | - | - | 40.26 | - | - |
-| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.95 | 4.41 | 12.02 | - | - |  |  |  |
+| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 23.41 | - | - | - | - | 42.42 | - | - |
+| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.97 | 4.52 | 12.43 | - | - |  |  |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry | Alexander Blockx | 6.0 | 1.17 | 1.57 | 2.48 | 6.21 | 45.16 | 1.21 | 1.94 | 3.82 |
 | Sat 02 Jan 23:30 | Alexander Blockx | Tomas Martin Etcheverry | 9.7 | 1.04 | 1.15 | 1.40 | 2.17 | 6.81 |  |  |  |
 | Sun 03 Jan 00:40 | Elise Mertens | Solana Sierra | 4.2 | 1.47 | 2.57 | 5.28 | 20.97 | - | 7.22 | - | - |

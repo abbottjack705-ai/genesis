@@ -8,8 +8,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 05:00 | Parthsarthi Arun Mundhe | Shrivalli Rashmikaa Bhamidipaty | 1.2 | 6.69 | 38.35 | - | - | - |  |  |  |
 | Thu 31 Dec 05:00 | Sandeepti Singh Rao | Victoria Milovanova | 1.0 | 9.28 | - | - | - | - | - | - | - |
 | Thu 31 Dec 05:00 | Victoria Milovanova | Sandeepti Singh Rao | 1.2 | 6.73 | 38.67 | - | - | - |  |  |  |
-| Thu 31 Dec 05:00 | Thasaporn Naklo | Maria Golovina | 2.9 | 1.94 | 4.36 | 11.86 | - | - | 14.69 | - | - |
-| Thu 31 Dec 05:00 | Maria Golovina | Thasaporn Naklo | 1.7 | 3.69 | 14.03 | - | - | - |  |  |  |
+| Thu 31 Dec 05:00 | Thasaporn Naklo | Maria Golovina | 2.9 | 1.93 | 4.36 | 11.91 | - | - | 13.40 | - | - |
+| Thu 31 Dec 05:00 | Maria Golovina | Thasaporn Naklo | 1.8 | 3.32 | 11.67 | - | - | - |  |  |  |
 | Thu 31 Dec 05:17 | Alyssa Reguer | Zuzanna Pawlikowska | 2.8 | 2.07 | 4.92 | 14.09 | - | - | 17.81 | - | - |
 | Thu 31 Dec 05:17 | Zuzanna Pawlikowska | Alyssa Reguer | 1.6 | 3.97 | 15.75 | - | - | - |  |  |  |
 | Thu 31 Dec 05:17 | Sahaja Yamalapalli | Reina Goto | 1.1 | 8.06 | - | - | - | - | - | - | - |

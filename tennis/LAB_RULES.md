@@ -25,9 +25,9 @@ Two prices are the start:
 | S | **Present sport model**, for comparison | It is what we have. |
 
 ## The test
-1. Matches of 2021 to 2024 with both prices. A family learns on the seasons before a season and is scored on that season (2022, 2023, 2024 for K; 2023, 2024 for O). Every fact is from earlier calendar days.
+1. Matches of 2022 to 2024 with both prices (corrected 01:41 UTC, before any family was scored: there are no prices for 2021). A family learns on everything before a half-year and is scored on that half-year: from July 2022 for K, from January 2023 for O. Every fact is from earlier calendar days.
 2. Each family makes one correction to the price: the average of a straight-line and a tree model, settings the same for all, fixed before the first run. No choosing.
-3. **Score: the correction's weight when put next to the price** (0: knows nothing the price does not; 1: exactly right in size), with its range drawn from whole weeks. And the gain in log loss with the weight learned on earlier seasons only.
+3. **Score: the correction's weight when put next to the price** (0: knows nothing the price does not; 1: exactly right in size), with its range drawn from whole weeks. And the gain in log loss with the weight learned on earlier matches only.
 4. **Two checks on the test itself**, before any family is read: the same families with the players' facts dealt out to the wrong matches must show nothing; the price secretly pushed 2% towards the true result must be found.
 5. Many families are asked, so chance hits are expected. A family goes on only if it holds with the false-discovery rate at 10% over all families and both prices.
 6. What goes on is scored **once** on 2025 and 2026, with everything frozen: weight above zero at 97.5% one way, and a gain in log loss whose whole 95% range is on the right side, with a Holm correction for the number that went on. Those two seasons have been used before for other questions; that is said with the result.

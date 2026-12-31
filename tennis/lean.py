@@ -19,6 +19,7 @@ import numpy as np
 import keep
 
 HERE = Path(__file__).resolve().parent
+LATE_FROM = 2016                                                 # first season rule LATE reads
 START, NEED = '2009-01-01', 1100                                 # first day learnt from; free megabytes wanted before a heavy step
 HANDS = max(1, min(4, (os.cpu_count() or 2) // 2))              # half the processor: the other desks need the rest. The trees come out the same
 FILES = ['day', 'tour', 'surf', 'lev', 'bo', 'ev', 'evy', 'a', 'b', 'win', 'done', 'ga', 'gb', 'played', 'na', 'wa', 'nb', 'wb', 'cl', 'op', 'minutes', 'ret', 'rk', 'ag', 'hts', 'lf']
@@ -103,6 +104,22 @@ def store(d, name):
     slim(d).to_parquet(where / ('slim_%s.parquet' % name))
     if 'w_open' in d:
         ace_rows(d).to_parquet(where / ('aces_%s.parquet' % name))
+    if int(name[-4:]) >= LATE_FROM:
+        late_rows(d).to_parquet(where / ('facts_%s.parquet' % name), row_group_size=20000)
+
+
+def late_rows(d):
+    """what rule LATE reads (late.py): every match with its score, prices and statistics"""
+    import pandas as pd
+    import late
+    o = d[d.status.isin(['done', 'ret', 'wo'])].reindex(columns=late.lab().KEEP)
+    o['sets'] = [[list(map(int, x)) for x in s] for s in o.sets]
+    for c in o.columns:
+        if c[:2] in ('w_', 'l_') and c[2:] != 'name' or c.endswith(('_ht', '_age', '_rank')):
+            o[c] = pd.to_numeric(o[c], errors='coerce').astype('float32' if c.endswith(('_ht', '_rank')) else 'float64')
+    for c in ('winner_hand', 'loser_hand'):
+        o[c] = o[c].where(o[c].isin(['L', 'R']), None).astype(object)
+    return o
 
 
 def ace_rows(d):
@@ -248,6 +265,7 @@ def assemble():
     import pandas as pd
     import data
     import ratings
+    import late
     where, out = live() / 'season', live() / 'walk.part'
     out.mkdir(parents=True, exist_ok=True)
     olds, news = sorted(where.glob('slim_old*.parquet')), sorted(where.glob('slim_2*.parquet'))
@@ -319,6 +337,15 @@ def assemble():
     e = pd.concat([pd.read_parquet(p) for p in sorted(where.glob('events_2*.parquet'))])
     e = e[e.day >= last_day - pd.Timedelta(days=1500)].sort_values('day', kind='stable').drop_duplicates(['tour', 'level', 'event', 'surface'], keep='last')
     g.to_parquet(out / 'names.parquet'), e.to_parquet(out / 'events.parquet')
+    who, live_ = [], late.lab()                                   # rule LATE: the seasons with our own player numbers, and what is known of each player
+    for p in sorted(where.glob('facts_*.parquet')):
+        z = pd.read_parquet(p)
+        if 'old' in p.name:
+            z['w'], z['l'] = ours(z.tour, z.w), ours(z.tour, z.l)
+        z.to_parquet(out / p.name, row_group_size=20000)
+        who.append(pd.concat([pd.DataFrame({'p': z[s], 'hand': z[a + 'hand'].map({'L': 1., 'R': 0.}).astype(float), 'ht': z[a + 'ht'], 'born': (z.day - pd.Timestamp(0)).dt.days - 365.25 * z[a + 'age']}) for a, s in live_.SIDES]))
+    if who:
+        live_.known(pd.concat(who)).to_parquet(out / 'people.parquet')
     (out / 'about.json').write_text(json.dumps({'matches': len(day), 'players': len(ids), 'ev': size['ev'], 'evy': size['evy'], 'last_day': str(last_day.date()), 'through': str(last_when)}))
     print('%d matches, %d with prices at the open, %d with serve statistics' % (len(day), np.isfinite(np.load(out / 'op.npy')).sum(), both.sum()))
 
@@ -544,6 +571,15 @@ def features(new, folder='walk'):
     return pd.read_parquet(job.with_suffix('.parquet'))
 
 
+def late_facts(new, sport, folder='walk'):
+    """rule LATE's correction for each coming match: {key: [correction, last day known of side 1, of side 2]}"""
+    job = live() / 'late.json'
+    sport.to_parquet(live() / 'late_sport.parquet')
+    job.write_text(json.dumps({'new': new, 'sport': str(live() / 'late_sport.parquet')}, default=lambda x: x.item() if hasattr(x, 'item') else str(x)), encoding='utf-8')
+    step('late', live() / folder, job, need=600)
+    return json.loads(job.with_suffix('.out.json').read_text())
+
+
 # ---------------------------------------------------------------- all of it
 def teach(refresh=True, patience=0):
     """Fetch, rebuild what changed, learn, and only then replace yesterday's models. Any failure leaves yesterday's in place."""
@@ -562,11 +598,11 @@ def teach(refresh=True, patience=0):
     where.mkdir(parents=True, exist_ok=True)
     book = json.loads((where / 'marks.json').read_text()) if (where / 'marks.json').exists() else {}
     last = max(y for y in range(data.FIRST_VBT, time.gmtime().tm_year + 1) if (data.folder('vbt', y) / ('%d.csv' % y)).exists())
-    if book.get('old') != 'done':
+    if book.get('old') != 'done' or not all((where / ('facts_old%d.parquet' % y)).exists() for y in range(LATE_FROM, data.FIRST_VBT)):
         step('past', patience=patience)
         book['old'] = 'done'
     now = {str(y): mark(sources(y, last)) for y in range(data.FIRST_VBT, last + 1)}
-    todo = [y for y in now if book.get(y) != now[y] or not (where / ('aces_%s.parquet' % y)).exists()]
+    todo = [y for y in now if book.get(y) != now[y] or not (where / ('aces_%s.parquet' % y)).exists() or not (where / ('facts_%s.parquet' % y)).exists()]
     for stage in (1, 2, 3):
         for y in todo:
             step('recent', y, last, stage, patience=patience)
@@ -606,6 +642,9 @@ if __name__ == '__main__':
         recent(int(rest[0]), int(rest[1]), int(rest[2]))
     elif what == 'question':
         question(*rest)
+    elif what == 'late':
+        import late
+        late.answer(*rest)
     else:
         {'assemble': assemble, 'rate': rate, 'learn_winner': learn_winner, 'learn_level': learn_level, 'learn_aces': learn_aces}[what](*rest)
     if os.environ.get('GENESIS_TENNIS_PEAK') and os.name != 'nt' and what != 'teach':

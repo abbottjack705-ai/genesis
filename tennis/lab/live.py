@@ -18,6 +18,10 @@ KEEP = ['id', 'day', 'when', 'tour', 'level', 'event', 'surface', 'best_of', 'st
 def people(d):
     """one row a player: hand (1 left, 0 right), height, day of birth"""
     x = pd.concat([pd.DataFrame({'p': d[s], 'hand': d[a + 'hand'].map({'L': 1., 'R': 0.}).astype(float), 'ht': pd.to_numeric(d[a + 'ht'], errors='coerce'), 'born': (d.day - pd.Timestamp(0)).dt.days - 365.25 * pd.to_numeric(d[a + 'age'], errors='coerce')}) for a, s in SIDES])
+    return known(x)
+
+
+def known(x):
     x['ht'] = x.ht.where(x.ht.between(140, 230))
     return x.groupby('p').median().dropna(how='all')
 
@@ -42,6 +46,17 @@ def last_rank(t, within=90):
     return m.was.to_numpy(float), rk
 
 
+NOT_S = ('d_rank', 'd_age', 'lo_age', 'hi_age', 'd_ht', 'd_left', 's_lo_age', 's_hi_age', 's_code', 'code')     # taken from the match's own file row, or a guess before it: P has its own
+
+
+def sport(f):
+    """family S as it can be known live. f: the ratings' numbers for a match, from brain.features() on the PC"""
+    import model
+    x = model.design(f)
+    x = x[[c for c in x.columns if not model.is_price(c)]].rename(columns=lambda c: c if c.startswith('d_') else 'd_h2h' if c == 'h2h' else 's_' + c)
+    return x.drop(columns=[c for c in NOT_S if c in x]).add_suffix('_S')
+
+
 def facts(t, rows):
     """one table, columns d_<fact>_<family> and s_<fact>_<family>, for the matches `rows` (a mask over t.d)"""
     o = {}
@@ -53,6 +68,8 @@ def facts(t, rows):
             was, rk = last_rank(t)
             lr = np.where(rk > 0, np.log(np.clip(rk, 1, 2500)), nan)
             ok = np.isfinite(was + np.r_[was[t.n:], was[:t.n]]) & (t.before(np.where(np.isfinite(lr), 1., nan), 200)[1] > 1)
+            both = np.isfinite(was + np.r_[was[t.n:], was[:t.n]])
+            x['rank'] = t.pair(np.where(both, np.log(np.clip(was, 1, 2500)), nan))
             x['climb'] = t.pair(np.where(ok, t.mean(lr, 200, .01) - np.log(np.clip(was, 1, 2500)), 0.))
         for n, v in x.items():
             if isinstance(v[0], str):
@@ -73,5 +90,10 @@ if __name__ == '__main__':                                     # the learning ta
     x = facts(t, k)
     x.to_parquet(h.OUT / 'lab_P_all.parquet')
     x[t.d.day.to_numpy()[k] < np.datetime64('2025-01-01')].to_parquet(h.OUT / 'lab_P.parquet')
+    f = pd.read_parquet(h.OUT / 'exam_f.parquet').drop_duplicates('id').reset_index(drop=True)
+    r = sport(f).assign(id=f.id)[f.id.isin(x.id)]
+    r.to_parquet(h.OUT / 'lab_R_all.parquet')
+    r[f.day[r.index] < '2025-01-01'].to_parquet(h.OUT / 'lab_R.parquet')
+    print('S as it can be known', r.shape)
     (h.OUT / 'late_const.pkl').write_bytes(pickle.dumps(t.const))
     print(x.shape, 'constants', list(t.const), '%.0f s' % (time.time() - s))

@@ -149,7 +149,8 @@ def test_the_morning_starts_on_the_day_agreed(pc, monkeypatch):
         think.write(day / 'brief.out', {'facts': [FACT], 'views': [dict(VIEW, match=KEY, chance=.58)]})
         think.turn([], late, set(), set(), t, lambda k: {'1': {'rank': 7}, '2': {'rank': 8}})
         assert (day / 'picks.json').exists() == (t is after)
-    assert think.LOOKS[tandem.deep(before)] == 25 and think.LOOKS[tandem.deep(after)] == 45 and think.effort('research', before) == 'medium' and think.effort('research', after) == 'high'
+    most = lambda *a: int(think.research_prompt(M, [], *a).split('At most ')[1].split()[0])
+    assert most(before, 'claude') == 14 and most(before, 'gpt') == 25 and most(after, 'claude') == most(after, 'gpt') == 45 and think.effort('research', before) == 'medium' and think.effort('research', after) == 'high'
     assert 'views, leave it empty' in think.brief_prompt([M], before) and 'at most 24' in think.brief_prompt([M], after)
     asked = reader(monkeypatch, lambda p: dict(says(p), chances=[{'line': 'M1', 'chance': 57}], picks=[{'line': 'M1', 'side': 1, 'strength': 2, 'why': 'w', 'loses': 'l'}]))
     think.run(day / 'picks.json')

@@ -19,9 +19,11 @@ Then a third reader, with this page and no web, no files, no tools, gives **a ch
 | From | What |
 |---|---|
 | now | the six daily checks of `AI_RULES.md`, one short question more for each |
-| 5 January 2027, 12:00 UTC, when the owner's allowance starts afresh | the research goes deeper (up to 45 searches and pages, before that 25), and the matches of the morning briefing, at most 12, are judged too: match winner only, one short question a day |
+| 5 January 2027, 12:00 UTC, when the owner's allowance starts afresh | the research goes deeper (up to 45 searches and pages; before that 25 by ChatGPT and 14 by Claude), and the matches of the morning briefing, at most 12, are judged too: match winner only, one short question a day |
 
 Which AI is asked, the NFL first, at most 3 ChatGPT jobs a day: as in `AI_RULES.md`.
+
+*Changed 31 December 2026, 21:09 UTC, before the first pick:* Claude's research keeps to 14 searches and pages until 5 January, because its week is nearly used up and the NFL needs what is left. ChatGPT's stays at 25.
 
 ## From a pick to a paper bet, by fixed code
 - The AI names the line and its chance. The code bets **one unit** at the best price of the moment at a firm open to the UK, and one at Pinnacle as the yardstick, if that price is worth 2% to 15% by the AI's chance after fees, odds 1.20 to 5.00, enough money on offer: LATE's own limits. The strength the AI gives (1 to 3) is written down and changes no stake: at the NFL feeling surer did not win more often.

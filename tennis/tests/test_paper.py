@@ -507,9 +507,62 @@ def test_smarkets_is_asked_only_for_what_is_used(tmp_path, monkeypatch):
     monkeypatch.undo()
     monkeypatch.setattr(feeds, 'LIVE', tmp_path)
     monkeypatch.setattr(feeds.time, 'sleep', lambda s: slept.append(s))
-    for header, wait in (({'Retry-After': '17'}, 17), ({'Retry-After': '900'}, 30), ({'Retry-After': 'Fri, 01 Jan'}, 6), ({}, 6)):
+    for header, wait, away in (({'Retry-After': '17'}, [17], 300), ({'Retry-After': '900'}, [], 900), ({'Retry-After': 'Fri, 01 Jan'}, [6], 300), ({}, [6], 300)):
         slept.clear()
         monkeypatch.setattr(feeds.urllib.request, 'build_opener', lambda *a: type('O', (), {'open': lambda s, r, timeout: (_ for _ in ()).throw(urllib.error.HTTPError('u', 429, 'x', header, None))})())
         with pytest.raises(urllib.error.HTTPError):
-            feeds.ask('https://x.example/', 'x')
-        assert slept == [wait]
+            feeds.smarkets()
+        assert slept == wait and abs(float((tmp_path / 'smarkets_wait.txt').read_text()) - time.time() - away) < 5
+        with pytest.raises(RuntimeError, match='asked us to wait'):                                  # and the next round does not knock
+            feeds.smarkets()
+        assert slept == wait
+        (tmp_path / 'smarkets_wait.txt').unlink()
+
+
+def test_the_city_comes_before_the_country():
+    """31 December 2026: 'wta brisbane australia women singles' was taken for the United Cup, whose place our files call Australia"""
+    import pandas as pd
+    import late
+    row = lambda tour, level, surface, event, day, city: dict(tour=tour, level=level, surface=surface, event=event, day=pd.Timestamp(day), city=city)
+    e = pd.DataFrame([row('wta', 'tour', 'hard', 'Hobart International - Hobart', '2026-01-10', 'hobart'), row('wta', 'tour', 'hard', 'Brisbane International - Brisbane', '2026-01-11', 'brisbane'), row('wta', 'chall', 'hard', 'W40 Mexico City', '2026-03-01', 'w mexico city'),
+                      row('wta', 'tour', 'hard', 'Abierto Mexicano - Acapulco', '2026-02-20', 'acapulco'), row('wta', 'chall', 'clay', 'Montevideo Open - Uruguay', '2026-11-01', 'uruguay'), row('wta', 'tour', 'hard', 'United Cup - Australia', '2026-12-29', 'australia')])
+    name = lambda *t: players.competition(list(t), 'wta', e)['event']
+    smk = 'wta wta brisbane australia women singles'
+    assert name('WTA Brisbane - Qualifiers', smk, 'Brisbane International, Qualification') == name(smk) == 'Brisbane International - Brisbane'
+    assert name('united cup united cup') == name('United Cup Women Singles - Round Robin') == 'United Cup - Australia'
+    assert name('wta wta hobart australia women singles') == 'Hobart International - Hobart' and name('wta wta acapulco mexico women singles') == 'Abierto Mexicano - Acapulco'
+    assert name('challenger montevideo uruguay') == 'Montevideo Open - Uruguay'                      # the country alone still finds an event our files know by it
+    r = players.competition(['wta wta canberra australia women singles'], 'wta', e)
+    assert not r['rated'] and r['event'].startswith('wta wta canberra')                              # a place we do not know is not guessed
+    s = {'open': .5, 'feat_event': 'B', 'late': {'brain': 'x', 'open': .5, 'event': 'A'}}
+    assert late.stale(s, 'x') and not late.stale(dict(s, feat_event='A'), 'x')
+
+
+def test_only_the_owner_of_the_ledger_can_start_a_round(tmp_path, monkeypatch, capsys):
+    """31 December 2026: 'desk.py --help' ran a real round on a computer that was not the desk"""
+    ran = []
+    monkeypatch.setattr(desk, 'round_once', lambda *a: ran.append(1) or ([], {}))
+    monkeypatch.setattr(desk, 'ready_brain', lambda: ())
+    monkeypatch.setattr(desk, 'fresh_notes', lambda: None)
+    monkeypatch.setattr(desk, 'push', lambda: None)
+    monkeypatch.setattr(desk.loop, 'busy', lambda: False)
+    monkeypatch.setattr(desk.loop, 'NEXT', tmp_path / 'next')
+    monkeypatch.setattr(feeds, 'LIVE', tmp_path)
+    monkeypatch.setattr(desk, 'DESK', 'cloud')
+    monkeypatch.setattr(desk, 'PUSH', False)
+
+    def go(*words):
+        ran.clear()
+        monkeypatch.setattr(sys, 'argv', ['desk.py', *words])
+        try:
+            desk.main()
+        except SystemExit as e:
+            return len(ran), e.code
+        return len(ran), 0
+    monkeypatch.setattr(ledger, 'FILE', desk.HERE / 'paper' / 'ledger.jsonl')
+    assert go('--help') == go('-h') == go('help') == go('once', '--dry') == (0, 2)
+    assert go() == go('once') == (0, desk.loop.OVER)                      # not the owner: refused
+    assert go('once', '--desk=pc') == go('once', '--inside', '--desk=pc') == (1, 0)
+    monkeypatch.setattr(desk, 'DESK', 'cloud')
+    monkeypatch.setattr(ledger, 'FILE', tmp_path / 'copy.jsonl')
+    assert go('once') == (1, 0)                                           # a copy is anybody's

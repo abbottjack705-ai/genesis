@@ -285,3 +285,9 @@ Rules and marks in `DOUBLES_RULES.md`, written before any price was read; model 
 - Development had shown next to nothing (weight +0.12, z 0.9 on 468 matches), and we had said beforehand that it would fail.
 - The other project's +16.4% on 2,030 bets is not confirmed here. It counted trades at the price they were made, also in markets where buying and selling prices were far apart; three hours before the close half of the ITF men's matches of the summer had more than 0.50 between them.
 - By the rules this is written down and watched, no more. It is not built live: the owner is moving to UK firms, and no firm we read there had a doubles market on the day. If one does, D1 is the reason to look again.
+
+## A wrong event name in the ledger (31 December 2026)
+Smarkets writes "wta brisbane australia women singles". Our files call the United Cup's place "Australia", so 11 Brisbane qualifying matches stood in the ledger as "United Cup - Australia" whenever Smarkets was read. Found by the desk on the owner's computer. Mended the same evening: the city counts before the country, and the place more firms name before one that fewer do. A forecast is made again when its event gets a better name.
+- **What it did to the numbers: next to nothing.** Same model, same prices, only the name changed: the chance of winning moved by 0.11 points at most over the 11 matches. Level, surface and round were right all along. The eight bets of rule OPEN on them stand.
+- **What it could have done:** the AI is told the event's name, and would have looked for news at the wrong tournament. Its one check so far ran while Smarkets was out, under the right name.
+- The old lines stay as they are. Whoever counts by event must read those 11 as Brisbane.

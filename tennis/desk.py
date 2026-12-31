@@ -218,7 +218,7 @@ def round_once(b, people, events, say=print):
                 last = st['polls'].get('pinnacle')
                 s.update(open=p, open_source=src, fresh=1. if last and hours(now, feeds.when(last)) <= CAUGHT else s['fresh'])
             s['start'], s['names'] = m['start'], m['names']
-            if m['rated'] and s.get('feat_brain') != b['made']:
+            if m['rated'] and (s.get('feat_brain') != b['made'] or s.get('feat_event') != c['event']):        # new learning, or a firm has since put a better name to the event
                 fresh_rows.append(dict(key=k, start=m['start'], tour=m['tour'], level=c['level'], code=c['code'], surface=c['surface'], best_of=m['bo'], event=c['event'], a=m['a'], b=m['b']))
     # ---- features once for each match and brain
     folder = feeds.LIVE / 'features'
@@ -232,7 +232,7 @@ def round_once(b, people, events, say=print):
             have = f if have is None else pd.concat([have[~have.key.isin(f.key)], f], ignore_index=True)
             have.to_parquet(store)
             for r in fresh_rows:
-                st['matches'][r['key']]['feat_brain'] = b['made']
+                st['matches'][r['key']].update(feat_brain=b['made'], feat_event=r['event'])
         except Exception as e:                                    # short of memory: these matches wait for the next round, nothing is guessed
             later = {r['key'] for r in fresh_rows}
             failed = dict(failed, ratings=str(e)[-200:])
@@ -258,7 +258,7 @@ def round_once(b, people, events, say=print):
             got = lean.late_facts([dict(key=k, start=m['start'], tour=m['tour'], level=m['comp']['level'], surface=m['comp']['surface'], best_of=m['bo'], event=m['comp']['event'], a=m['a'], b=m['b'], opened=st['matches'][k]['open']) for k in due for m in [by_key[k]]],
                                   have[have.key.isin(due)].drop_duplicates('key', keep='last'))
             for k, (c, one, two) in got.items():
-                st['matches'][k]['late'] = {'c': c, 'known': [one, two], 'brain': b['made'], 'open': st['matches'][k]['open']}
+                st['matches'][k]['late'] = {'c': c, 'known': [one, two], 'brain': b['made'], 'open': st['matches'][k]['open'], 'event': by_key[k]['comp']['event']}
         except Exception as e:                                    # short of memory, or a fault: LATE says nothing about these matches; the other rules go on
             failed = dict(failed, late=str(e)[-200:])
     # ---- the AI layer: verdicts that have come in, and at most one new question. It stands beside LATE and changes nothing (AI_RULES.md)
@@ -474,6 +474,12 @@ def mine():
     return r is None or r.returncode != 0 or json.loads(r.stdout).get('desk') == DESK
 
 
+def at_home():
+    """Without --push nothing asks GitHub, so the file here decides: a desk that does not own the ledger may only write to a copy (GENESIS_TENNIS_LEDGER)"""
+    f = HERE / 'paper' / 'desk_owner.json'
+    return ledger.FILE.resolve() != (HERE / 'paper' / 'ledger.jsonl').resolve() or not f.exists() or json.loads(f.read_text(encoding='utf-8')).get('desk') == DESK
+
+
 def send(up, files, message):
     """One commit on top of what GitHub has now, holding only these files. Nothing is ever removed there, and this computer's code is never changed."""
     index = {'GIT_INDEX_FILE': str(feeds.LIVE / 'push.index')}
@@ -557,6 +563,10 @@ def main():
     sys.argv = [a for a in sys.argv if not a.startswith('--')]
     DESK, PUSH = next((a[7:] for a in flags if a.startswith('--desk=')), DESK), PUSH or '--push' in flags
     what = sys.argv[1] if len(sys.argv) > 1 else 'once'
+    known = ('--push', '--inside', '--desk=')
+    if what not in ('once', 'run', 'teach', 'claim', 'update', 'owner') or any(not f.startswith(known) for f in flags):
+        print(__doc__)                                           # a word it does not know must never start a round
+        raise SystemExit(2)
     if what == 'teach':
         return lean.teach(patience=60)
     if what in ('claim', 'update', 'owner'):
@@ -568,7 +578,7 @@ def main():
         raise SystemExit(subprocess.call([sys.executable, '-X', 'utf8', str(HERE / 'loop.py'), *sys.argv[2:], *flags]))
     if '--inside' not in flags and loop.busy():
         raise SystemExit('another desk is running')
-    if not mine():
+    if not mine() or not at_home():
         print('the ledger belongs to another desk now (paper/desk_owner.json): stopping')
         raise SystemExit(loop.OVER)
     fresh_notes()

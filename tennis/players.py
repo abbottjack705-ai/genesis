@@ -2,6 +2,7 @@
 A player who cannot be found with certainty is left out: no forecast is better than a forecast for the wrong person."""
 import re
 
+import numpy as np
 import pandas as pd
 
 import data
@@ -69,6 +70,20 @@ class Players:
         return hit[0] if len(hit) == 1 else None
 
 
+PLAIN = {'challenger', 'women', 'singles', 'round', 'robin', 'match', 'open', 'united', 'professional', 'final', 'semi', 'quarter', 'winner', 'tennis', 'qualifying', 'qualifiers', 'qualification', 'tour'}
+COUNTRY = {'australia', 'mexico', 'uruguay', 'andorra', 'guatemala', 'malta', 'singapore', 'taipei', 'zealand', 'france', 'spain', 'italy', 'germany', 'china', 'japan', 'korea', 'india', 'brazil', 'argentina', 'chile', 'canada', 'monaco'}      # a firm may add it to the city: it only counts when nothing better does
+
+
+def places(texts, e):
+    """the past events these words speak of: the city before the country, the place more firms name before one that fewer do. The United Cup never by a country's name alone"""
+    own = [{w for w in re.findall(r'[a-z]{4,}', x.lower()) if w not in PLAIN} for x in texts if x]
+    for skip in (COUNTRY, set()):
+        votes = np.array([sum(bool((z - skip) & c) for z in own) if c != {'australia'} else 0 for c in (set(c.split()) for c in e.city)])
+        if len(votes) and votes.max():
+            return e[votes == votes.max()]
+    return e.iloc[:0]
+
+
 def competition(texts, tour, events):
     """texts: every venue's words for one match. events: past events (tour, level, surface, event, city key, day), newest last.
     Returns level, round code, surface, event label, rated? and what had to be assumed."""
@@ -93,11 +108,14 @@ def competition(texts, tour, events):
             guess.append('women\'s ITF grade not stated: taken as W25 or higher')
     else:
         level, find = ('masters' if any(s in low for s in MASTERS) else 'tour'), None
-    words = [w for w in re.findall(r'[a-z]{4,}', low) if w not in ('challenger', 'men', 'women', 'singles', 'round', 'robin', 'match', 'open', 'united', 'professional', 'final', 'semi', 'quarter', 'winner', 'tennis', 'qualifying', 'qualifiers', 'qualification', 'tour')]
     e = events[events.tour == tour]
-    hit = e[e.city.str.contains(find, regex=False)] if find else e[[any(w in c.split() for w in words) for c in e.city]]
-    same = hit[hit.level == level]
-    hit = same if len(same) else hit
+    if find:
+        hit = e[e.city.str.contains(find, regex=False)]
+        same = hit[hit.level == level]
+        hit = same if len(same) else hit
+    else:                                                         # first among events of this level, then among all
+        hit = places(texts, e[e.level == level])
+        hit = hit if len(hit) else places(texts, e)
     if len(hit):
         r = hit.iloc[-1]
         surface, event = r.surface, r.event

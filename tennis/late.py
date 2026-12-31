@@ -120,9 +120,9 @@ def make_now(due, reader):
 
 
 def stale(s, made):
-    """do this match's facts have to be made (again)? s: the desk's memory of it. Yes without any, after new learning, and when the sharp book has joined since and its first price has taken the place of another's"""
+    """do this match's facts have to be made (again)? s: the desk's memory of it. Yes without any, after new learning, when the sharp book has joined since and its first price has taken the place of another's, and when the event got another name"""
     z = s.get('late') or {}
-    return z.get('brain') != made or z.get('open', s['open']) != s['open']
+    return z.get('brain') != made or z.get('open', s['open']) != s['open'] or z.get('event') != s.get('feat_event')
 
 
 def halted(book):

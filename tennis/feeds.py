@@ -72,6 +72,12 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def asked_wait(e):
+    """the seconds a refusal asks us to wait; 0 when it does not say"""
+    x = str((e.headers or {}).get('Retry-After') or '')
+    return int(x) if x.isdigit() else 0
+
+
 def ask(url, name, tries=2):
     """One polite request. The bytes are stored before anybody reads them."""
     for n in range(tries):
@@ -83,8 +89,10 @@ def ask(url, name, tries=2):
         except urllib.error.HTTPError as e:
             if e.code != 429 or n + 1 == tries:
                 raise
-            wait = str(e.headers.get('Retry-After') or '')
-            time.sleep(min(30, max(6, int(wait))) if wait.isdigit() else 6)      # as long as they ask for, within reason
+            wait = asked_wait(e)
+            if wait > 30:                                         # longer than a round can stand still: give up now, and the reader stays away until then
+                raise
+            time.sleep(max(6, wait))
     sha, t = hashlib.sha256(raw).hexdigest(), now()
     d = LIVE / 'raw' / t.strftime('%Y%m%d')
     d.mkdir(parents=True, exist_ok=True)
@@ -155,6 +163,23 @@ def _smk_contracts(ids):
 
 
 def smarkets(hours=96, commission=.02):
+    """After a refusal we stay away as long as it asked, at least five minutes"""
+    f = LIVE / 'smarkets_wait.txt'
+    try:
+        until = float(f.read_text())
+    except (OSError, ValueError):
+        until = 0.
+    if time.time() < until <= time.time() + 86400:
+        raise RuntimeError('it asked us to wait until %s UTC' % time.strftime('%H:%M', time.gmtime(until)))
+    try:
+        return _smarkets(hours, commission)
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            f.write_text(str(time.time() + max(300, asked_wait(e))))
+        raise
+
+
+def _smarkets(hours, commission):
     e, _, _ = ask(SMK + 'events/?type_domain=tennis&state=upcoming&type_scope=single_event&limit=100&sort=start_datetime,id', 'smarkets_events')
     ev = {x['id']: x for x in e['events'] if ' vs ' in x['name'] and '/' not in x['name'] and (when(x['start_datetime']) - now()).total_seconds() < hours * 3600}
     out, bets, market = [], {}, {}

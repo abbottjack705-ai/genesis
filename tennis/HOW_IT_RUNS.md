@@ -41,7 +41,8 @@ computer takes newer code (`git pull` is `python desk.py update` here). `install
 **Only one computer may write the ledger.** `paper/desk_owner.json` on GitHub names it. Any other desk reads that before each round and
 stops by itself. The computer sends up the ledger, the page and research notes, never code, and signs them "Genesis Tennis desk".
 
-By hand, on any computer: `pip install -r requirements.txt`, `python first_time.py`, then `python desk.py once` or `python loop.py 24`.
+By hand, on any computer: `pip install -r requirements.txt`, `python first_time.py`, then `python desk.py once` or `python loop.py 24`. A computer that does not own the ledger
+(`paper/desk_owner.json`) is refused, unless `GENESIS_TENNIS_LEDGER` names a copy to practise on.
 
 ## If something looks wrong
 The top of the page shows the last round and any price source that failed. The page is renewed when a bet, forecast or result is written, and at least once an hour. More than two hours old: it has stopped.

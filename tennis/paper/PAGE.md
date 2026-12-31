@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 03:57 UTC: 2500 prices read, 46 matches priced, 54 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 04:02 UTC: 2496 prices read, 46 matches priced, 53 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -31,7 +31,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.908 (1 of 38) | 0.917 (1 of 20) |
+| match winner | 0.907 (1 of 38) | 0.917 (1 of 20) |
 | set winner | 0.896 (0 of 40) | 0.899 (0 of 21) |
 | total games | 0.909 (0 of 22) | 0.910 (0 of 12) |
 | games handicap | 0.907 (0 of 26) | 0.908 (0 of 14) |
@@ -54,8 +54,6 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Thu 31 Dec 04:00 | Ikumi Yamazaki v Ella Seidel | W35 Pune | 13% | 14% | **14%** | 19% |  |
-| Thu 31 Dec 04:00 | Elina Nepliy v Shihomi Li Xuan Leong | W35 Pune | 57% | 61% | **55%** | 50% |  |
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty v Parthsarthi Arun Mundhe | W35 Pune | 90% | 90% | **89%** | 75% |  |
 | Thu 31 Dec 05:00 | Alyssa Reguer v Zuzanna Pawlikowska | W35 Pune | 16% | 16% | **17%** | 20% |  |
 | Thu 31 Dec 05:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 50% | 47% | **50%** | 52% |  |
@@ -72,6 +70,7 @@ No finished matches yet.
 | Thu 31 Dec 08:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 77% | 77% | **75%** | 73% |  |
 | Thu 31 Dec 08:30 | Amir Omarkhanov v Ivan Dorokhov | M15 Monastir | 98% | 98% | **98%** | 86% |  |
 | Thu 31 Dec 08:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 67% | 65% | **67%** | 72% |  |
+| Thu 31 Dec 09:10 | Timo de Visser v Raul Clarijs | UTR PTT Arnhem Men 01 | 46% | 46% | **46%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 09:30 | Barbora Michalkova v Ada Kumru | W15 Monastir | 15% | 15% | **14%** | 16% |  |
 | Thu 31 Dec 09:30 | Kris Van Wyk v Ruslan Serazhetdinov | M15 Monastir | 97% | 97% | **97%** | 91% |  |
 | Thu 31 Dec 09:30 | Giovanni Ciocca v Sam Olszakowski | M15 Monastir | 44% | 51% | **47%** | 63% |  |
@@ -82,6 +81,7 @@ No finished matches yet.
 | Thu 31 Dec 09:30 | Toufik Sahtali v Omar Knani | M15 Monastir | 98% | 97% | **97%** | 90% |  |
 | Thu 31 Dec 10:00 | Jay Clarke v Branko Djuric | M25 Marrakech | 56% | 55% | **54%** | 52% |  |
 | Thu 31 Dec 10:00 | Ryan Nijboer v Alexandre Aubriot | M25 Marrakech | 82% | 82% | **81%** | 78% |  |
+| Thu 31 Dec 10:30 | Jasmijn Gimbrere v Rikke de Koning | UTR PTT Arnhem Women 01 | 39% | 37% | **37%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 11:00 | Alex Marti Pujolras v Karim Bennani | M25 Marrakech | 50% | 47% | **49%** | 54% |  |
 | Thu 31 Dec 11:30 | Kirill Kivattsev v Sean Cuenin | M25 Marrakech | 16% | 16% | **14%** | 13% |  |
 | Thu 31 Dec 11:30 | Sandro Kopp v Egor Khotchenkov | M25 Marrakech | 99% | 99% | **98%** | 94% |  |
@@ -97,4 +97,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 46 matches in all.
 
-Ledger: 726 lines, last fingerprint `eca10ae697b92495`.
+Ledger: 730 lines, last fingerprint `7c9e7d95a1cb7a80`.

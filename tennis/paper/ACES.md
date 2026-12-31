@@ -4,10 +4,6 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 04:00 | Ikumi Yamazaki | Ella Seidel | 1.4 | 5.21 | 25.25 | - | - | - | 39.07 | - | - |
-| Thu 31 Dec 04:00 | Ella Seidel | Ikumi Yamazaki | 2.2 | 2.62 | 7.59 | 26.80 | - | - |  |  |  |
-| Thu 31 Dec 04:00 | Elina Nepliy | Shihomi Li Xuan Leong | 1.7 | 3.59 | 13.39 | - | - | - | - | - | - |
-| Thu 31 Dec 04:00 | Shihomi Li Xuan Leong | Elina Nepliy | 1.3 | 5.94 | 32.04 | - | - | - |  |  |  |
 | Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty | Parthsarthi Arun Mundhe | 3.3 | 1.78 | 3.71 | 9.23 | - | - | 17.27 | - | - |
 | Thu 31 Dec 05:00 | Parthsarthi Arun Mundhe | Shrivalli Rashmikaa Bhamidipaty | 1.2 | 6.72 | 38.65 | - | - | - |  |  |  |
 | Thu 31 Dec 05:00 | Alyssa Reguer | Zuzanna Pawlikowska | 2.8 | 2.08 | 4.95 | 14.18 | - | - | 17.93 | - | - |

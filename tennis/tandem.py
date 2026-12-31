@@ -241,7 +241,7 @@ YOUR ANSWER, in the structured form:
 - thinking: at most 250 words. Where your own opinion and Genesis agree and differ, what decides between them, what the sceptic took away, and where you come out.
 - chances: for EVERY line (%s) your final chance of side 1 in per cent, 2 to 98. They must fit together: a player who wins more often also wins set one and covers more often.
 - moved: one sentence. What decided between your own opinion and Genesis's.
-- picks: at most two, or none, which is a good answer. """ % ', '.join(L_) + RULE_OF_TWO + """ At most one on who wins in any form (WIN, SET1, SETS, GAMES) and one on how long it lasts (TOTAL, TOTAL1). For each: line, side (1 or 2), strength 1 to 3, why in one plain sentence for somebody who does not follow tennis, loses: the likeliest way it goes wrong."""
+- picks: at most two, or none, which is a good answer. """ % ', '.join(L_) + RULE_OF_TWO + """ At most one on who wins in any form (WIN, SET1, SETS, GAMES) and one on how long it lasts (TOTAL, TOTAL1). For each: line, side (1 or 2), strength 1 to 3, why in one plain sentence of at most 80 characters for somebody who does not follow tennis, loses: the likeliest way it goes wrong, just as short. The detail belongs in thinking."""
 
 
 def day_block(i, m, about, found, look=lambda s: s):
@@ -275,7 +275,7 @@ YOUR ANSWER, in the structured form:
 - thinking: at most 250 words over all matches: where your own opinion and Genesis differ, and what decides.
 - chances: for EVERY match (%s) your final chance of side 1 in per cent, 2 to 98.
 - moved: one sentence, or "nothing".
-- picks: at most one a match and six in all, or none, which is a good answer. """ % ', '.join(b[0] for b in blocks) + RULE_OF_TWO + """ For each: line (the match's id), side (1 or 2), strength 1 to 3, why in one plain sentence for somebody who does not follow tennis, loses: the likeliest way it goes wrong."""
+- picks: at most one a match and six in all, or none, which is a good answer. """ % ', '.join(b[0] for b in blocks) + RULE_OF_TWO + """ For each: line (the match's id), side (1 or 2), strength 1 to 3, why in one plain sentence of at most 80 characters for somebody who does not follow tennis, loses: the likeliest way it goes wrong, just as short. The detail belongs in thinking."""
 
 
 # ---------------------------------------------------------------- reading the answers

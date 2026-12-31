@@ -258,7 +258,7 @@ def test_only_prices_it_can_have_and_never_above_three():
     assert at(odds=3.) == 1 and at(odds=3.01) == 0 and at(odds=2.99, shown=3.04) == 0                  # the price as the firm shows it, before the fee
     assert late.ODDS == (1.2, 5.)                                                                      # nobody else's limit moved
     for q in (tandem.ask_one('PAGE', x), tandem.ask_day('abc', [], T, {})):
-        assert 'never above 3.00' in q and 'before you saw a number' in q and '%' not in q.split('YOUR ANSWER')[1]
+        assert 'at most 80 characters' in q and 'never above 3.00' in q and 'before you saw a number' in q and '%' not in q.split('YOUR ANSWER')[1]
     assert 'the event and the surface' in think.research_prompt(M, [], T)
 
 

@@ -8,8 +8,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 05:00 | Parthsarthi Arun Mundhe | Shrivalli Rashmikaa Bhamidipaty | 1.2 | 6.69 | 38.35 | - | - | - |  |  |  |
 | Thu 31 Dec 05:00 | Sandeepti Singh Rao | Victoria Milovanova | 1.0 | 9.28 | - | - | - | - | - | - | - |
 | Thu 31 Dec 05:00 | Victoria Milovanova | Sandeepti Singh Rao | 1.2 | 6.73 | 38.67 | - | - | - |  |  |  |
-| Thu 31 Dec 05:00 | Thasaporn Naklo | Maria Golovina | 2.9 | 1.98 | 4.58 | 12.85 | - | - | 13.78 | - | - |
-| Thu 31 Dec 05:00 | Maria Golovina | Thasaporn Naklo | 1.9 | 3.21 | 11.02 | 47.52 | - | - |  |  |  |
+| Thu 31 Dec 05:00 | Thasaporn Naklo | Maria Golovina | 2.9 | 1.94 | 4.36 | 11.86 | - | - | 14.69 | - | - |
+| Thu 31 Dec 05:00 | Maria Golovina | Thasaporn Naklo | 1.7 | 3.69 | 14.03 | - | - | - |  |  |  |
 | Thu 31 Dec 05:17 | Alyssa Reguer | Zuzanna Pawlikowska | 2.8 | 2.07 | 4.92 | 14.09 | - | - | 17.81 | - | - |
 | Thu 31 Dec 05:17 | Zuzanna Pawlikowska | Alyssa Reguer | 1.6 | 3.97 | 15.75 | - | - | - |  |  |  |
 | Thu 31 Dec 05:17 | Sahaja Yamalapalli | Reina Goto | 1.1 | 8.06 | - | - | - | - | - | - | - |
@@ -58,8 +58,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Thu 31 Dec 11:30 | Egor Khotchenkov | Sandro Kopp | 1.4 | 5.86 | 33.03 | - | - | - |  |  |  |
 | Thu 31 Dec 12:30 | Yassine Dlimi | Tiago Pereira | 3.4 | 1.68 | 3.37 | 8.28 | 44.98 | - | 11.82 | - | - |
 | Thu 31 Dec 12:30 | Tiago Pereira | Yassine Dlimi | 1.6 | 4.69 | 21.82 | - | - | - |  |  |  |
-| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.8 | 2.05 | 4.91 | 14.25 | - | - | 15.66 | - | - |
-| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.87 | 15.36 | - | - | - |  |  |  |
+| Thu 31 Dec 14:00 | Calvin Hemery | Youssef Kadiri Hassani | 2.9 | 2.03 | 4.84 | 13.95 | - | - | 15.27 | - | - |
+| Thu 31 Dec 14:00 | Youssef Kadiri Hassani | Calvin Hemery | 1.8 | 3.83 | 15.06 | - | - | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.06 | 8.90 | - | 1.86 | 5.02 | 16.90 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.1 | 1.25 | 1.85 | 3.25 | 9.85 | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.7 | 3.58 | 13.41 | - | - | - | 15.63 | - | - |

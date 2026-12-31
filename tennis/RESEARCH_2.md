@@ -1,0 +1,16 @@
+# What others have found, and what we took from it (31 December 2026)
+
+Read in full unless it says otherwise. "Adds to the price" is the owner's question: does a model know something the price does not?
+
+| Source | What they did | What they found | What we took |
+|---|---|---|---|
+| Benter 1994, *Computer Based Horse Race Handicapping and Wagering Systems* (gwern.net/doc/statistics/decision/1994-benter.pdf) | Horse racing, Hong Kong. Model and public odds joined in a second step | Two models equally good alone (.1016 and .1014) added .0090 and .0002 to the odds. "Greater values have been invariably associated with greater wagering simulation profitability." Refining single factors, over years, was where the gain came from | **The lab's question itself.** Judge a family by what it adds, never by how well it does alone |
+| Yushkov 2026, *Model Edge or Model Miscalibration?* (arxiv.org/abs/2612.08019) | 5,498 Polymarket tennis markets, forecasts logged beforehand | Once trading had formed, nothing added by the models. A model that disagrees with the price is not evidence; a badly scaled one always does. Before trading forms, models do predict where the price goes | Start from the price; weight next to the price; whole weeks drawn; two checks on the test itself |
+| Clegg and Cartlidge, graph network (arxiv.org/abs/2510.20454) | 40,166 matches, 2012-25, network over who beat whom | First version claimed a 3.26% return at Pinnacle. **The later version drops the betting claim**: added to Pinnacle it gives nothing, even on "A beats B beats C beats A" matches. It does add to ratings | Common opponents and ties as one family (E), not as the answer |
+| Hubacek and Sir, *Beating the market with a bad predictive model* (arxiv.org/abs/2010.12508) | Theory, and basketball prices | Profit depends on being wrong in other places than the market, not on being right more often | Teach on what the price leaves over |
+| jnish23/Tennis-Predictor (github.com/jnish23/Tennis-Predictor) | LightGBM, 126 facts, 127,587 men's matches | Blended with the last price: -0.00003 [-0.00032, +0.00023], nothing. More weight at Challenger level | The bar to be sceptical against: a similar model added nothing |
+| manulbets-web/testModel (github.com/manulbets-web/testModel) | Ratings as a network, tested at Pinnacle, Kalshi, Novig | Nothing against sharp prices in singles; an ITF edge at Kalshi that faded within months. **Kalshi ITF doubles**: +16.4% [+9.1, +24.2] on 2,030 bets, five and a half months, thin market, fills assumed | Doubles as a market to look at; edges at new markets fade |
+| Walsh and Joshi 2024 with its correction | Basketball | Choose models by honesty of chances, not hit rate. The correction cut the reported +34.69% to -9.77% | Honesty first; distrust big numbers |
+| TabArena and "Beyond IID" (2026), seen only through a vendor's summary | Tables with a time order | Tuned trees and small networks still lead on large tables that change over time | Trees and a small network, no off-the-shelf giant |
+
+Not readable by programs, and left alone: the arbusers.com thread on a tennis model, tennisabstract.com's blog (both refuse). Found nothing: a proper study of qualifiers' prices, of layoffs, or of tie-break luck in tennis odds.

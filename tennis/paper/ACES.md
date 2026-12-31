@@ -44,8 +44,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 06:00 | Victoria Milovanova | Maria Golovina | 0.9 | 11.70 | - | - | - | - |  |  |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty | Ella Seidel | 5.4 | 1.28 | 1.92 | 3.31 | 9.69 | - | 3.02 | 11.94 | - |
 | Fri 01 Jan 06:00 | Ella Seidel | Shrivalli Rashmikaa Bhamidipaty | 3.0 | 1.91 | 4.25 | 11.42 | - | - |  |  |  |
-| Fri 01 Jan 08:00 | Ekaterina Yashina | Elina Nepliy | 2.4 | 2.41 | 6.52 | 21.62 | - | - | 6.16 | 42.93 | - |
-| Fri 01 Jan 08:00 | Elina Nepliy | Ekaterina Yashina | 3.8 | 1.58 | 2.95 | 6.52 | 29.90 | - |  |  |  |
+| Fri 01 Jan 08:00 | Ekaterina Yashina | Elina Nepliy | 2.4 | 2.42 | 6.56 | 21.81 | - | - | 6.15 | 42.70 | - |
+| Fri 01 Jan 08:00 | Elina Nepliy | Ekaterina Yashina | 3.8 | 1.58 | 2.94 | 6.47 | 29.55 | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.2 | 2.58 | 7.46 | 26.75 | - | - | 49.85 | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.50 | 37.60 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.7 | 1.01 | 1.03 | 1.09 | 1.28 | 2.20 | 1.02 | 1.12 | 1.40 |
@@ -67,11 +67,11 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 11:00 | Toufik Sahtali | Amir Omarkhanov | 0.6 | 36.16 | - | - | - | - | 42.59 | - | - |
 | Fri 01 Jan 11:00 | Amir Omarkhanov | Toufik Sahtali | 3.1 | 1.88 | 4.15 | 11.26 | - | - |  |  |  |
 | Fri 01 Jan 14:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.32 | 18.90 | - | - | - | - | - | - |
-| Fri 01 Jan 14:00 | Tiago Pereira | Ryan Nijboer | 1.8 | 3.88 | 15.68 | - | - | - |  |  |  |
-| Fri 01 Jan 14:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.40 | 6.60 | 22.40 | - | - | 39.67 | - | - |
-| Fri 01 Jan 14:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.14 | 45.22 | - | - | - |  |  |  |
-| Fri 01 Jan 14:00 | Kirill Kivattsev | Branko Djuric | 2.6 | 2.28 | 5.97 | 19.18 | - | - | 4.80 | 28.00 | - |
-| Fri 01 Jan 14:00 | Branko Djuric | Kirill Kivattsev | 4.1 | 1.46 | 2.54 | 5.35 | 21.91 | - |  |  |  |
+| Fri 01 Jan 14:00 | Tiago Pereira | Ryan Nijboer | 1.8 | 3.89 | 15.69 | - | - | - |  |  |  |
+| Fri 01 Jan 14:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.40 | 6.59 | 22.39 | - | - | 39.65 | - | - |
+| Fri 01 Jan 14:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.14 | 45.19 | - | - | - |  |  |  |
+| Fri 01 Jan 14:00 | Kirill Kivattsev | Branko Djuric | 2.6 | 2.28 | 6.00 | 19.28 | - | - | 4.82 | 28.17 | - |
+| Fri 01 Jan 14:00 | Branko Djuric | Kirill Kivattsev | 4.1 | 1.46 | 2.55 | 5.37 | 22.02 | - |  |  |  |
 | Fri 01 Jan 23:30 | Diane Parry | Emma Raducanu | 3.6 | 1.61 | 3.09 | 7.02 | 34.27 | - | 3.86 | 19.02 | - |
 | Fri 01 Jan 23:30 | Emma Raducanu | Diane Parry | 3.8 | 1.57 | 2.93 | 6.48 | 30.06 | - |  |  |  |
 | Sat 02 Jan 01:00 | Arthur Fery | Arthur Fils | 3.7 | 1.57 | 2.93 | 6.69 | 31.63 | - | 1.89 | 5.10 | 16.51 |

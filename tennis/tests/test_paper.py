@@ -464,3 +464,52 @@ def test_a_shorter_season_file_does_not_wipe_newer_days(tmp_path):
     with pytest.raises(OSError), keep.newer(f):
         raise OSError('no connection')
     assert f.read_bytes() == head + row(1, 22) + row(5, 30) and keep.last(b'') == b''
+
+
+def test_smarkets_is_asked_only_for_what_is_used(tmp_path, monkeypatch):
+    """no aces or faults, and each market's contracts once in six hours; a refusal waits as long as they ask for"""
+    import json
+    import os
+    import time
+    import urllib.error
+    import feeds
+    monkeypatch.setattr(feeds, 'LIVE', tmp_path)
+    monkeypatch.setattr(feeds.time, 'sleep', lambda s: slept.append(s))
+    slept, asked = [], []
+    start = feeds.datetime.fromtimestamp(time.time() + 18000, feeds.timezone.utc).isoformat()
+    kind = lambda i, n, **k: {'id': i, 'event_id': 'e', 'state': 'open', 'market_type': {'name': n, **k}}
+    markets = [kind('1', 'WINNER_2_WAY'), kind('2', 'PLAYER_SET_X_ACES'), kind('3', 'GAMES_OVER_UNDER', param='21.5'), dict(kind('4', 'WINNER_SET', param='1'), state='halted')]
+    contracts = {'1': [('11', 'PLAYER_A'), ('12', 'PLAYER_B')], '3': [('31', 'OVER'), ('32', 'UNDER')], '5': [('51', 'PLAYER_A'), ('52', 'PLAYER_B')]}
+
+    def ask(url, name, tries=2):
+        asked.append((name, url.split('/')[-3]))
+        ids = url.split('/')[-3].split(',')
+        x = {'smarkets_events': lambda: {'events': [{'id': 'e', 'name': 'A Bee vs C Dee', 'start_datetime': start, 'full_slug': '/sport/tennis/women-wta/x/y'}]}, 'smarkets_markets': lambda: {'markets': markets},
+             'smarkets_contracts': lambda: {'contracts': [{'id': c, 'market_id': m, 'name': n, 'contract_type': {'name': n}, 'state_or_outcome': 'new'} for m in ids for c, n in contracts[m]]},
+             'smarkets_quotes': lambda: {c: {'offers': [{'price': 5000, 'quantity': 10 ** 6}], 'bids': []} for m in ids for c, _ in contracts[m]}}[name]()
+        return x, 'sha', 'now'
+    monkeypatch.setattr(feeds, 'ask', ask)
+    one = feeds.smarkets()
+    assert {q.bet for q in one} == {('win', 1), ('win', 2), ('total', 'over', 21.5), ('total', 'under', 21.5)}
+    assert [a for a in asked if a[0] == 'smarkets_contracts'] == [('smarkets_contracts', '1,3')] and ('smarkets_quotes', '1,3') in asked
+    asked.clear()
+    assert [(q.bet, q.odds) for q in feeds.smarkets()] == [(q.bet, q.odds) for q in one] and not [a for a in asked if a[0] == 'smarkets_contracts']
+    markets.append(kind('5', 'WINNER_SET', param='1'))
+    asked.clear()
+    assert len(feeds.smarkets()) == 6 and ('smarkets_contracts', '5') in asked                       # only the new one is asked for
+    f = tmp_path / 'smarkets_contracts.json'
+    old = json.loads(f.read_text())
+    f.write_text(json.dumps({k: dict(v, at=time.time() - 7 * 3600) for k, v in old.items()}))
+    asked.clear()
+    assert len(feeds.smarkets()) == 6 and ('smarkets_contracts', '1,3,5') in asked
+    f.write_text('{broken')
+    assert len(feeds.smarkets()) == 6
+    monkeypatch.undo()
+    monkeypatch.setattr(feeds, 'LIVE', tmp_path)
+    monkeypatch.setattr(feeds.time, 'sleep', lambda s: slept.append(s))
+    for header, wait in (({'Retry-After': '17'}, 17), ({'Retry-After': '900'}, 30), ({'Retry-After': 'Fri, 01 Jan'}, 6), ({}, 6)):
+        slept.clear()
+        monkeypatch.setattr(feeds.urllib.request, 'build_opener', lambda *a: type('O', (), {'open': lambda s, r, timeout: (_ for _ in ()).throw(urllib.error.HTTPError('u', 429, 'x', header, None))})())
+        with pytest.raises(urllib.error.HTTPError):
+            feeds.ask('https://x.example/', 'x')
+        assert slept == [wait]

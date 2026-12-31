@@ -16,6 +16,7 @@ Bets are written from the point of view of the venue's first-listed player (side
 import gzip
 import hashlib
 import json
+import os
 import re
 import time
 import urllib.request
@@ -82,7 +83,8 @@ def ask(url, name, tries=2):
         except urllib.error.HTTPError as e:
             if e.code != 429 or n + 1 == tries:
                 raise
-            time.sleep(6)
+            wait = str(e.headers.get('Retry-After') or '')
+            time.sleep(min(30, max(6, int(wait))) if wait.isdigit() else 6)      # as long as they ask for, within reason
     sha, t = hashlib.sha256(raw).hexdigest(), now()
     d = LIVE / 'raw' / t.strftime('%Y%m%d')
     d.mkdir(parents=True, exist_ok=True)
@@ -131,21 +133,40 @@ def _chunks(x, n):
     return [x[i:i + n] for i in range(0, len(x), n)]
 
 
+SMK_USED = {'WINNER_2_WAY', 'WINNER_SET', 'CORRECT_SCORE', 'GAMES_OVER_UNDER', 'TOTAL_GAMES', 'PLAYER_A_TOTAL_GAMES', 'PLAYER_B_TOTAL_GAMES', 'HANDICAP', 'GAMES_HANDICAP', 'SETS_HANDICAP', 'ODD_EVEN', 'ANY_SET_TO_NIL'}          # what _smk_bet can read; the rest (aces, faults, points) is not asked for
+
+
+def _smk_contracts(ids):
+    """What each market's contracts are called. They never change (2,408 seen again over three days, none different), so each market is asked once in six hours: on 31 December Smarkets began to refuse us for asking too much"""
+    f, t = LIVE / 'smarkets_contracts.json', time.time()
+    try:
+        have = {k: v for k, v in json.loads(f.read_text(encoding='utf-8')).items() if t - v['at'] < 6 * 3600}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        have = {}
+    for some in _chunks([k for k in ids if k not in have], 40):
+        for c in ask(SMK + 'markets/%s/contracts/' % ','.join(some), 'smarkets_contracts')[0]['contracts']:
+            have.setdefault(c['market_id'], {'at': t, 'contracts': []})['contracts'].append({k: c[k] for k in ('id', 'market_id', 'name', 'contract_type')})
+        time.sleep(.3)
+    have = {k: have[k] for k in ids if k in have}
+    tmp = f.with_suffix('.part')
+    tmp.write_text(json.dumps(have), encoding='utf-8')
+    os.replace(tmp, f)
+    return [c for v in have.values() for c in v['contracts']]
+
+
 def smarkets(hours=96, commission=.02):
     e, _, _ = ask(SMK + 'events/?type_domain=tennis&state=upcoming&type_scope=single_event&limit=100&sort=start_datetime,id', 'smarkets_events')
     ev = {x['id']: x for x in e['events'] if ' vs ' in x['name'] and '/' not in x['name'] and (when(x['start_datetime']) - now()).total_seconds() < hours * 3600}
     out, bets, market = [], {}, {}
     for ids in _chunks(list(ev), 20):
         for k in ask(SMK + 'events/%s/markets/' % ','.join(ids), 'smarkets_markets')[0]['markets']:
-            if k['state'] == 'open':
+            if k['state'] == 'open' and k['market_type']['name'] in SMK_USED:
                 market[k['id']] = k
         time.sleep(.3)
-    for ids in _chunks(list(market), 40):
-        for c in ask(SMK + 'markets/%s/contracts/' % ','.join(ids), 'smarkets_contracts')[0]['contracts']:
-            b = _smk_bet(market[c['market_id']], c)
-            if b:
-                bets[c['id']] = (c, b)
-        time.sleep(.3)
+    for c in _smk_contracts(list(market)):
+        b = _smk_bet(market[c['market_id']], c)
+        if b:
+            bets[c['id']] = (c, b)
     for ids in _chunks(list(market), 40):
         q, sha, seen = ask(SMK + 'markets/%s/quotes/' % ','.join(ids), 'smarkets_quotes')
         for cid, book in q.items():

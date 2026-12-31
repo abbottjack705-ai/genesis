@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 04:57 UTC: 2343 prices read, 44 matches priced, 54 matches with a player we do not know. Learnt from results up to 2026-12-23.
+Last round Thu 31 Dec 05:02 UTC: 2343 prices read, 42 matches priced, 54 matches with a player we do not know. Learnt from results up to 2026-12-23.
 
 ## Bets waiting
 
@@ -54,12 +54,9 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty v Parthsarthi Arun Mundhe | W35 Pune | 90% | 90% | **89%** | 75% |  |
-| Thu 31 Dec 05:00 | Sandeepti Singh Rao v Victoria Milovanova | W35 Pune | 7% | 9% | **9%** | 13% |  |
-| Thu 31 Dec 05:00 | Thasaporn Naklo v Maria Golovina | W35 Pune | 50% | 45% | **49%** | 52% |  |
 | Thu 31 Dec 05:17 | Alyssa Reguer v Zuzanna Pawlikowska | W35 Pune | 16% | 17% | **17%** | 20% |  |
 | Thu 31 Dec 05:17 | Sahaja Yamalapalli v Reina Goto | W35 Pune | 72% | 72% | **69%** | 57% |  |
-| Thu 31 Dec 08:00 | Cedric Stanke v Philipp Bosse | UTR PTT Arnhem Men 01 | 40% | 39% | **39%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 08:00 | Cedric Stanke v Philipp Bosse | UTR PTT Arnhem Men 01 | 40% | 37% | **37%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 08:30 | Jiangxue Han v Eva Zabolotnaia | W15 Monastir | 89% | 86% | **86%** | 84% |  |
 | Thu 31 Dec 08:30 | Amarni Banks v Charlotte Pikkaart | W15 Monastir | 98% | 97% | **97%** | 88% |  |
 | Thu 31 Dec 08:30 | Hazem Naw v Facundo Grasso | M15 Monastir | 89% | 90% | **90%** | 90% |  |
@@ -68,7 +65,8 @@ No finished matches yet.
 | Thu 31 Dec 08:30 | Astrid Cirotte v Margot Phanthala | W15 Monastir | 77% | 77% | **75%** | 73% |  |
 | Thu 31 Dec 08:30 | Timofei Derepasko v Sydney Zick | M15 Monastir | 54% | 57% | **58%** | 64% |  |
 | Thu 31 Dec 08:30 | Gabriele Bosio v Nicolas Robert | M15 Monastir | 67% | 64% | **67%** | 72% |  |
-| Thu 31 Dec 09:10 | Stephanie Judith Visscher v Karla Bartel | UTR PTT Arnhem Women 01 | 68% | 68% | **68%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 09:10 | Rein Koenders v Cas De Ruiter | UTR PTT Arnhem Men 01 | 51% | 49% | **49%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 09:10 | Stephanie Judith Visscher v Karla Bartel | UTR PTT Arnhem Women 01 | 68% | 67% | **67%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 09:30 | Aya El Sayed v Mia Wainwright | W15 Monastir | 82% | 82% | **82%** | 78% |  |
 | Thu 31 Dec 09:30 | Giovanni Ciocca v Sam Olszakowski | M15 Monastir | 44% | 51% | **47%** | 63% |  |
 | Thu 31 Dec 09:30 | Essa Qabazard v Kasra Rahmani | M15 Monastir | 1% | 2% | **2%** | 3% |  |
@@ -94,7 +92,9 @@ No finished matches yet.
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **61%** | 61% |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 46% |  |
+| Sat 02 Jan 06:30 | Maria Sakkari v Linda Noskova | United Cup - Australia | 34% | 33% | **33%** | 27% |  |
+| Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 35% |  |
 
-Chances are for the first-named player. 44 matches in all.
+Chances are for the first-named player. 42 matches in all.
 
-Ledger: 746 lines, last fingerprint `77f6dcb446ebad68`.
+Ledger: 750 lines, last fingerprint `729d3592be8db19a`.

@@ -4,12 +4,6 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thu 31 Dec 05:00 | Shrivalli Rashmikaa Bhamidipaty | Parthsarthi Arun Mundhe | 3.3 | 1.77 | 3.70 | 9.18 | - | - | 17.14 | - | - |
-| Thu 31 Dec 05:00 | Parthsarthi Arun Mundhe | Shrivalli Rashmikaa Bhamidipaty | 1.2 | 6.69 | 38.35 | - | - | - |  |  |  |
-| Thu 31 Dec 05:00 | Sandeepti Singh Rao | Victoria Milovanova | 1.0 | 9.28 | - | - | - | - | - | - | - |
-| Thu 31 Dec 05:00 | Victoria Milovanova | Sandeepti Singh Rao | 1.2 | 6.73 | 38.67 | - | - | - |  |  |  |
-| Thu 31 Dec 05:00 | Thasaporn Naklo | Maria Golovina | 2.8 | 2.01 | 4.69 | 13.29 | - | - | 13.44 | - | - |
-| Thu 31 Dec 05:00 | Maria Golovina | Thasaporn Naklo | 2.0 | 3.06 | 10.12 | 41.93 | - | - |  |  |  |
 | Thu 31 Dec 05:17 | Alyssa Reguer | Zuzanna Pawlikowska | 2.8 | 2.07 | 4.92 | 14.09 | - | - | 17.81 | - | - |
 | Thu 31 Dec 05:17 | Zuzanna Pawlikowska | Alyssa Reguer | 1.6 | 3.97 | 15.75 | - | - | - |  |  |  |
 | Thu 31 Dec 05:17 | Sahaja Yamalapalli | Reina Goto | 1.1 | 8.06 | - | - | - | - | - | - | - |

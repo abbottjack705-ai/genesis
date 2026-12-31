@@ -30,6 +30,8 @@ Which AI is asked, the NFL first, at most 3 ChatGPT jobs a day: as in `AI_RULES.
 - **The AI is shown only prices it can have**: within the limits, with at least 20 on offer. Its first pick was a price of 3.45 with 0.80 behind it, so no bet could follow.
 - **A pick needs more than arithmetic.** That first pick had Genesis's chance to the decimal and no other reason, while its own research leant the other way. The question now asks for something that speaks for the pick besides Genesis's number. The code does not enforce it: it counts apart the bets where the AI's chance is a point or more from Genesis's and those where it only agreed.
 
+*Note, 31 December 2026:* these three changes were written at 22:46 UTC and ran on the owner's computer from 22:50:41. The first bet of this rule was made at 22:49:14, so still with the old questions (Olivia Gadecki to win, Smarkets 1.42, ledger line 1118). It is within the new limits, stands, and counts like any other: among the bets where the AI only agreed with Genesis.
+
 ## From a pick to a paper bet, by fixed code
 - The AI names the line and its chance. The code bets **one unit** at the best price of the moment at a firm open to the UK, and one at Pinnacle as the yardstick, if that price is worth 2% to 15% by the AI's chance after fees, odds 1.20 to 3.00, enough money on offer. All but the 3.00 are LATE's own limits. The strength the AI gives (1 to 3) is written down and changes no stake: at the NFL feeling surer did not win more often.
 - Only in the 40 minutes after the answer, and not in the last 3 before the start. No price worth it by then: no bet.

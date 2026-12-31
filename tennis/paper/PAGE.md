@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 15:41 UTC: 2928 prices read, 37 matches priced, 64 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 15:46 UTC: 2949 prices read, 37 matches priced, 64 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -50,11 +50,11 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.934 (5 of 77) | 0.941 (4 of 40) |
-| set winner | 0.888 (0 of 82) | 0.892 (0 of 41) |
+| match winner | 0.939 (5 of 78) | 0.949 (4 of 40) |
+| set winner | 0.888 (0 of 82) | 0.893 (0 of 41) |
 | total games | 0.904 (0 of 100) | 0.907 (0 of 54) |
 | games handicap | 0.907 (0 of 112) | 0.909 (0 of 60) |
-| set handicap | 0.877 (0 of 70) | 0.878 (0 of 35) |
+| set handicap | 0.876 (0 of 70) | 0.878 (0 of 35) |
 | one player's games | 0.912 (0 of 20) | 0.913 (0 of 10) |
 
 ## Watched, not bet
@@ -76,30 +76,30 @@ No finished matches yet.
 |---|---|---|---|---|---|---|---|
 | Thu 31 Dec 16:10 | Karl Poling v Colson Wells | UTR PTT Philadelphia Men 01 | 73% | 82% | **82%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 20:00 | Ritesh Patil v Prathinav Chunduru | UTR PTT Waco Men 01 | 73% | 77% | **77%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 00:00 | Lizette Cabrera v Kristina Liutova | United Cup - Australia | 7% | 7% | **6%** | 5% |  |
-| Fri 01 Jan 00:00 | Kayla Day v Jodie Burrage | United Cup - Australia | 62% | 62% | **65%** | 76% |  |
+| Thu 31 Dec 21:10 | Yerassyl Yerdilda v Lincoln Battle | UTR PTT Waco Men 01 | 39% | 40% | **40%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 00:00 | Aliaksandra Sasnovich v Maddison Inglis | United Cup - Australia | 80% | 77% | **76%** | 80% |  |
+| Fri 01 Jan 00:00 | Kayla Day v Jodie Burrage | United Cup - Australia | 62% | 62% | **65%** | 76% |  |
 | Fri 01 Jan 00:00 | Irina-Camelia Begu v Anastasia Zakharova | United Cup - Australia | 27% | 27% | **25%** | 24% |  |
+| Fri 01 Jan 00:00 | Lizette Cabrera v Kristina Liutova | United Cup - Australia | 7% | 7% | **6%** | 5% |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz v Sam Ryan Ziegann | M15 Bali | 92% | 93% | **92%** | 90% |  |
 | Fri 01 Jan 00:30 | Moez Echargui v Muhamad Rifqi Fitriadi | M15 Bali | 70% | 71% | **69%** | 63% |  |
 | Fri 01 Jan 00:30 | Ryuki Matsuda v Manas Dhamne | M15 Bali | 30% | 30% | **30%** | 33% |  |
-| Fri 01 Jan 01:00 | Chase Ferguson v Flynn Caruana | UTR PTT Melbourne Men 01 | 82% | 88% | **88%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 01:00 | Stefan Vujic v Corey Gaal | UTR PTT Melbourne Men 01 | 74% | 65% | **65%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | United Cup - Australia | 71% | 72% | **73%** | 72% |  |
 | Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | United Cup - Australia | 75% | 75% | **72%** | 65% |  |
 | Fri 01 Jan 01:30 | Rebecca Sramkova v Polina Kudermetova | United Cup - Australia | 44% | 46% | **44%** | 36% |  |
 | Fri 01 Jan 01:30 | Anastasiya Sobolieva v Noma Noha Akugue | United Cup - Australia | 36% | 33% | **32%** | 37% |  |
+| Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | United Cup - Australia | 71% | 72% | **73%** | 72% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 40% | **40%** | 39% |  |
 | Fri 01 Jan 03:00 | Mukund Sasikumar v Robert Strombachs | M15 Bali | 15% | 15% | **16%** | 25% |  |
-| Fri 01 Jan 03:00 | Shuai Zhang v Storm Hunter | United Cup - Australia | 70% | 64% | **64%** | 66% |  |
-| Fri 01 Jan 03:00 | Katarzyna Kawa v Jil Teichmann | United Cup - Australia | 33% | 35% | **35%** | 35% |  |
 | Fri 01 Jan 03:00 | Maria Timofeeva v Teodora Kostovic | United Cup - Australia | 70% | 70% | **73%** | 79% |  |
+| Fri 01 Jan 03:00 | Shuai Zhang v Storm Hunter | United Cup - Australia | 70% | 64% | **64%** | 66% |  |
+| Fri 01 Jan 03:00 | Katarzyna Kawa v Jil Teichmann | United Cup - Australia | 33% | 36% | **35%** | 35% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 53% |  |
 | Fri 01 Jan 05:00 | Sahaja Yamalapalli v Zuzanna Pawlikowska | W35 Pune | 61% | 60% | **57%** | 44% |  |
 | Fri 01 Jan 05:10 | Natsuki Yamamoto v Aryan Jit Singh | UTR PTT Saitama Men 01 | 58% | 58% | **58%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 05:10 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 82% | **82%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 51% | **51%** | 50% |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 26% | **26%** | 29% |  |
+| Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 51% | **51%** | 50% |  |
 | Fri 01 Jan 08:00 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 20% | 23% | **23%** | 26% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 63% | **61%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 69% |  |
@@ -114,4 +114,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 37 matches in all.
 
-Ledger: 1022 lines, last fingerprint `ed17bd1345fee3e5`.
+Ledger: 1023 lines, last fingerprint `7d59f743219902bb`.

@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Thu 31 Dec 12:48 UTC: 2043 prices read, 33 matches priced, 59 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Thu 31 Dec 13:00 UTC: 2042 prices read, 33 matches priced, 60 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Bets waiting
 
@@ -37,7 +37,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.919 (2 of 39) | 0.927 (2 of 20) |
+| match winner | 0.919 (3 of 39) | 0.928 (2 of 20) |
 | set winner | 0.897 (0 of 42) | 0.901 (0 of 21) |
 | total games | 0.912 (0 of 54) | 0.913 (0 of 28) |
 | games handicap | 0.912 (0 of 66) | 0.914 (0 of 34) |
@@ -61,23 +61,23 @@ No finished matches yet.
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 91% | **91%** | 95% |  |
-| Thu 31 Dec 15:00 | Kase Schinnerer v Sean Grosman | UTR PTT Philadelphia Men 01 | 75% | 79% | **79%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 16:10 | Karl Poling v Colson Wells | UTR PTT Philadelphia Men 01 | 73% | 81% | **81%** | - | price only: not a match our data can judge |
-| Thu 31 Dec 17:00 | Michael Bassem Sobhy v Saahil Gupte | UTR PTT Waco Men 01 | 78% | 79% | **79%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 14:00 | Calvin Hemery v Youssef Kadiri Hassani | M25 Marrakech | 89% | 94% | **94%** | 95% |  |
+| Thu 31 Dec 15:00 | Kase Schinnerer v Sean Grosman | UTR PTT Philadelphia Men 01 | 75% | 78% | **78%** | - | price only: not a match our data can judge |
+| Thu 31 Dec 16:10 | Karl Poling v Colson Wells | UTR PTT Philadelphia Men 01 | 73% | 80% | **80%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 18:00 | Sebastian Bielen v Cole Henceroth | UTR PTT Philadelphia Men 01 | 47% | 55% | **55%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 18:00 | Evan Wen v Jakob Gaudreau Barnes | UTR PTT Philadelphia Men 01 | 55% | 51% | **51%** | - | price only: not a match our data can judge |
 | Thu 31 Dec 20:00 | Ritesh Patil v Prathinav Chunduru | UTR PTT Waco Men 01 | 73% | 75% | **75%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 00:00 | Aliaksandra Sasnovich v Maddison Inglis | United Cup - Australia | 71% | 78% | **78%** | 80% |  |
+| Fri 01 Jan 00:00 | Aliaksandra Sasnovich v Maddison Inglis | United Cup - Australia | 71% | 77% | **78%** | 80% |  |
 | Fri 01 Jan 00:00 | Lizette Cabrera v Kristina Liutova | United Cup - Australia | 11% | 8% | **8%** | 5% |  |
+| Fri 01 Jan 00:00 | Kayla Day v Jodie Burrage | United Cup - Australia | 59% | 59% | **60%** | 76% |  |
 | Fri 01 Jan 00:00 | Irina-Camelia Begu v Anastasia Zakharova | United Cup - Australia | 29% | 29% | **28%** | 24% |  |
-| Fri 01 Jan 00:30 | Ryuki Matsuda v Manas Dhamne | M15 Bali | 30% | 30% | **30%** | 33% |  |
-| Fri 01 Jan 00:30 | Moez Echargui v Muhamad Rifqi Fitriadi | M15 Bali | 70% | 71% | **69%** | 63% |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz v Sam Ryan Ziegann | M15 Bali | 92% | 93% | **92%** | 90% |  |
+| Fri 01 Jan 00:30 | Moez Echargui v Muhamad Rifqi Fitriadi | M15 Bali | 70% | 71% | **69%** | 63% |  |
+| Fri 01 Jan 00:30 | Ryuki Matsuda v Manas Dhamne | M15 Bali | 30% | 30% | **30%** | 33% |  |
 | Fri 01 Jan 01:00 | Stefan Vujic v Corey Gaal | UTR PTT Melbourne Men 01 | 74% | 65% | **65%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 01:10 | Olivia Gadecki v Oleksandra Oliynykova | United Cup - Australia | 68% | 68% | **69%** | 72% |  |
-| Fri 01 Jan 01:10 | Lucia Bronzetti v Tahlia Kokkinis | United Cup - Australia | 68% | 68% | **68%** | 65% |  |
+| Fri 01 Jan 01:10 | Olivia Gadecki v Oleksandra Oliynykova | United Cup - Australia | 68% | 69% | **69%** | 72% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 41% | **41%** | 39% |  |
+| Fri 01 Jan 02:20 | Katarzyna Kawa v Jil Teichmann | United Cup - Australia | 40% | 40% | **40%** | 35% |  |
 | Fri 01 Jan 02:20 | Maria Timofeeva v Teodora Kostovic | United Cup - Australia | 64% | 64% | **64%** | 79% |  |
 | Fri 01 Jan 03:00 | Mukund Sasikumar v Robert Strombachs | M15 Bali | 15% | 15% | **16%** | 25% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 56% | **56%** | 53% |  |
@@ -97,4 +97,4 @@ No finished matches yet.
 
 Chances are for the first-named player. 33 matches in all.
 
-Ledger: 942 lines, last fingerprint `ebeeddaaf0223bd6`.
+Ledger: 945 lines, last fingerprint `2a8ef445657b9b14`.

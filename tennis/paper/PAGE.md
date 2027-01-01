@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 04:15 UTC: 2640 prices read, 30 matches priced, 71 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 04:26 UTC: 2568 prices read, 30 matches priced, 71 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -12,11 +12,11 @@ No match is that close to its start.
 
 ## The UK record: rule LATE at firms open to the UK
 
-The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK price of the moment. 2 settled UK bets; the money mark W1 is read at 2000.
+The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK price of the moment. 3 settled UK bets; the money mark W1 is read at 2000.
 
 | Group | Settled | Won | Units | Return | Against the last price | Bets with a true last price |
 |---|---|---|---|---|---|---|
-| **UK** | 2 | 1 | -0.57 | -28.7% | +1.3% | 2 of 2 |
+| **UK** | 3 | 1 | -1.57 | -52.5% | -0.7% | 3 of 3 |
 
 ## Bets waiting
 
@@ -25,8 +25,6 @@ The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK pric
 | Thu 31 Dec 04:00 | Elina Nepliy v Shihomi Li Xuan Leong | **Shihomi Li Xuan Leong over 11.5 games** | 1.90 | pinnacle | no | 49% | - | 57% | +8.9% | MODEL |
 | Thu 31 Dec 04:30 | Elina Nepliy v Shihomi Li Xuan Leong | **Shihomi Li Xuan Leong to win** | 2.16 | pinnacle | no | 43% | - | 47% | +2.2% | OPEN |
 | Fri 01 Jan 00:30 | Moez Echargui v Muhamad Rifqi Fitriadi | **Muhamad Rifqi Fitriadi to win** | 3.30 | pinnacle | no | 27% | 29% | 31% | +3.7% | LATE |
-| Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | **Tahlia Kokkinis to win** | 3.51 | smarkets | yes | 27% | 27% | 29% | +3.2% | OPEN |
-| Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | **Tahlia Kokkinis to win** | 3.35 | smarkets | yes | 28% | 28% | 30% | +2.1% | LATE |
 | Fri 01 Jan 02:57 | Shuai Zhang v Storm Hunter | **Shuai Zhang to win** | 1.49 | pinnacle | no | 66% | 66% | 69% | +2.2% | LATE |
 | Fri 01 Jan 03:00 | Katarzyna Kawa v Jil Teichmann | **Jil Teichmann to win** | 1.55 | smarkets | yes | 67% | 63% | 68% | +4.6% | OPEN |
 | Fri 01 Jan 03:00 | Maria Timofeeva v Teodora Kostovic | **Maria Timofeeva to win** | 1.41 | smarkets | yes | 70% | 70% | 73% | +2.7% | OPEN |
@@ -39,12 +37,12 @@ The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK pric
 
 | Group | Settled | Won | Units | Return | Against the closing price | Bets with a true closing price |
 |---|---|---|---|---|---|---|
-| **Could be taken in the UK** | 5 | 3 | -0.59 | -11.7% | +0.6% | 5 of 5 |
+| **Could be taken in the UK** | 6 | 3 | -1.59 | -26.5% | +0.5% | 6 of 6 |
 | Everything else (evidence only) | 7 | 5 | +0.49 | +6.9% | -0.4% | 7 of 7 |
-| rule OPEN | 5 | 3 | -0.62 | -12.5% | -0.0% | 5 of 5 |
+| rule OPEN | 6 | 3 | -1.62 | -27.1% | -0.0% | 6 of 6 |
 | rule GAP | 7 | 5 | +0.52 | +7.5% | +0.1% | 7 of 7 |
 
-Verdict, UK-takeable bets: too early: 5 of the 100 settled bets needed before a first look.
+Verdict, UK-takeable bets: too early: 6 of the 100 settled bets needed before a first look.
 
 Verdict, everything else: too early: 7 of the 100 settled bets needed before a first look.
 
@@ -64,7 +62,7 @@ An AI researches a match and gives its own chance before it sees a price or a nu
 |---|---|---|---|---|---|---|
 | **AI, at firms open to the UK** | 1 | 1 | +0.42 | +41.7% | -1.0% | 1 of 1 |
 | of the UK ones: Genesis alone would have bet too | 1 | 1 | +0.42 | +41.7% | -1.0% | 1 of 1 |
-| LATE's bets in the same matches, UK | 1 | 1 | +0.43 | +42.6% | -0.4% | 1 of 1 |
+| LATE's bets in the same matches, UK | 2 | 1 | -0.57 | -28.7% | -2.5% | 2 of 2 |
 | LATE's bets on a side the AI took too | 1 | 1 | +0.43 | +42.6% | -0.4% | 1 of 1 |
 
 The groups share matches: never add them up.
@@ -87,8 +85,8 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.949 (4 of 36) | 0.958 (4 of 18) |
-| set winner | 0.895 (0 of 36) | 0.900 (0 of 19) |
+| match winner | 0.958 (4 of 36) | 0.966 (4 of 18) |
+| set winner | 0.892 (0 of 37) | 0.900 (0 of 19) |
 | total games | 0.918 (0 of 118) | 0.919 (0 of 60) |
 | games handicap | 0.919 (0 of 124) | 0.921 (0 of 62) |
 | set handicap | 0.880 (0 of 48) | 0.883 (0 of 24) |
@@ -96,7 +94,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 9 waiting, 26 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 11 waiting, 26 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
@@ -165,11 +163,11 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 46% |  |
 | Sat 02 Jan 06:30 | Maria Sakkari v Linda Noskova | United Cup - Australia | 34% | 32% | **31%** | 27% |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 36% |  |
-| Sat 02 Jan 10:30 | Peter Alam v Stijn Paardekooper | UTR PTT Arnhem Men 01 | 23% | 25% | **25%** | - | price only: not a match our data can judge |
-| Sat 02 Jan 12:00 | Yulia Putintseva v Coco Gauff | United Cup - Australia | 20% | 19% | **18%** | 13% |  |
+| Sat 02 Jan 10:30 | Peter Alam v Stijn Paardekooper | UTR PTT Arnhem Men 01 | 23% | 27% | **27%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 12:00 | Yulia Putintseva v Coco Gauff | United Cup - Australia | 20% | 20% | **19%** | 13% |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
 | Sun 03 Jan 00:40 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 92% |  |
 
 Chances are for the first-named player. 30 matches in all.
 
-Ledger: 1250 lines, last fingerprint `3c3963193ecbc303`.
+Ledger: 1257 lines, last fingerprint `1c753d2530046928`.

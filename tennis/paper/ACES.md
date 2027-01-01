@@ -50,14 +50,16 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 01:00 | Arthur Fils | Arthur Fery | 6.6 | 1.13 | 1.44 | 2.12 | 4.67 | 25.99 |  |  |  |
 | Sat 02 Jan 02:00 | Clara Tauson | Elisabetta Cocciaretto | 5.7 | 1.24 | 1.80 | 2.98 | 8.18 | - | 3.90 | 19.55 | - |
 | Sat 02 Jan 02:00 | Elisabetta Cocciaretto | Clara Tauson | 1.7 | 3.75 | 14.53 | - | - | - |  |  |  |
+| Sat 02 Jan 03:00 | Irina-Camelia Begu | Kayla Day | 3.5 | 1.68 | 3.34 | 7.94 | 42.23 | - | 3.01 | 12.10 | - |
+| Sat 02 Jan 03:00 | Kayla Day | Irina-Camelia Begu | 4.9 | 1.34 | 2.11 | 3.87 | 12.79 | - |  |  |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli | Holger Rune | 6.9 | 1.11 | 1.39 | 2.01 | 4.26 | 23.32 | 1.38 | 2.67 | 6.39 |
 | Sat 02 Jan 03:30 | Holger Rune | Flavio Cobolli | 6.4 | 1.14 | 1.48 | 2.25 | 5.21 | 33.14 |  |  |  |
 | Sat 02 Jan 06:30 | Maria Sakkari | Linda Noskova | 5.8 | 1.23 | 1.76 | 2.88 | 7.71 | - | 1.63 | 3.59 | 11.59 |
 | Sat 02 Jan 06:30 | Linda Noskova | Maria Sakkari | 6.6 | 1.18 | 1.59 | 2.42 | 5.69 | 39.04 |  |  |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas | Jiri Lehecka | 8.0 | 1.07 | 1.25 | 1.67 | 3.03 | 12.69 | 1.21 | 1.92 | 3.75 |
 | Sat 02 Jan 08:00 | Jiri Lehecka | Stefanos Tsitsipas | 7.7 | 1.08 | 1.29 | 1.74 | 3.30 | 14.80 |  |  |  |
-| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 23.41 | - | - | - | - | 42.42 | - | - |
-| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.97 | 4.52 | 12.43 | - | - |  |  |  |
+| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 23.58 | - | - | - | - | 42.80 | - | - |
+| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.98 | 4.53 | 12.50 | - | - |  |  |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry | Alexander Blockx | 5.9 | 1.17 | 1.57 | 2.50 | 6.29 | 46.05 | 1.21 | 1.95 | 3.84 |
 | Sat 02 Jan 23:30 | Alexander Blockx | Tomas Martin Etcheverry | 9.7 | 1.04 | 1.15 | 1.40 | 2.17 | 6.82 |  |  |  |
 | Sun 03 Jan 00:40 | Elise Mertens | Solana Sierra | 4.2 | 1.48 | 2.58 | 5.31 | 21.20 | - | 7.29 | - | - |

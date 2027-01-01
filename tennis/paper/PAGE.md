@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 21:51 UTC: 6118 prices read, 80 matches priced, 122 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 21:56 UTC: 6163 prices read, 80 matches priced, 122 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -107,16 +107,16 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.963 (12 of 125) | 0.970 (10 of 63) |
+| match winner | 0.962 (12 of 125) | 0.968 (10 of 63) |
 | set winner | 0.894 (0 of 131) | 0.898 (0 of 68) |
 | total games | 0.915 (0 of 246) | 0.918 (0 of 124) |
-| games handicap | 0.915 (0 of 258) | 0.918 (0 of 130) |
+| games handicap | 0.916 (0 of 258) | 0.919 (0 of 130) |
 | set handicap | 0.883 (0 of 152) | 0.884 (0 of 76) |
 | one player's games | 0.909 (2 of 208) | 0.910 (1 of 104) |
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 24 waiting, 47 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 25 waiting, 47 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
@@ -181,7 +181,6 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 01:00 | Ayla Aksu v Caroline Dolehide | ASB Classic - Auckland | 27% | 26% | **24%** | 23% |  |
 | Sat 02 Jan 01:00 | Aziz Dougaz v Moez Echargui | M15 Bali | 56% | 50% | **50%** | 55% |  |
 | Sat 02 Jan 01:00 | Nadia Podoroska v Robin Montgomery | ASB Classic - Auckland | 34% | 34% | **33%** | 32% |  |
-| Sat 02 Jan 01:00 | Alice Pesci v Yuna Sugiyama | UTR PTT Saitama Women 01 | 46% | 46% | **46%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 01:30 | Rebecca Sramkova v Lucia Bronzetti | Brisbane International - Bri | 62% | 66% | **66%** | 64% |  |
 | Sat 02 Jan 02:00 | Grigor Dimitrov v Zachary Svajda | Brisbane International - Bri | 54% | 55% | **52%** | 48% |  |
 | Sat 02 Jan 02:00 | Yunchaokete Bu v Cruz Hewitt | Brisbane International - Bri | 76% | 75% | **76%** | 80% |  |
@@ -199,7 +198,8 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 04:00 | Lloyd Harris v Dane Sweeny | Brisbane International - Bri | 67% | 64% | **64%** | 71% |  |
 | Sat 02 Jan 05:00 | Ekaterina Yashina v Sahaja Yamalapalli | W35 Pune | 8% | 9% | **9%** | 15% |  |
 | Sat 02 Jan 06:00 | Borna Gojo v Otto Virtanen | Brisbane International - Bri | 38% | 42% | **42%** | 44% |  |
+| Sat 02 Jan 06:00 | Casey Hoole v Ethan Quinn | Brisbane International - Bri | 28% | 29% | **26%** | 18% |  |
 
 Chances are for the first-named player. 80 matches in all.
 
-Ledger: 1757 lines, last fingerprint `1a78af6dd547cde6`.
+Ledger: 1759 lines, last fingerprint `fe3494e363aae4c3`.

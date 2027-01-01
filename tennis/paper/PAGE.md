@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 03:10 UTC: 2812 prices read, 32 matches priced, 78 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 03:20 UTC: 2850 prices read, 32 matches priced, 78 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -29,7 +29,6 @@ The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK pric
 | Fri 01 Jan 00:30 | Moez Echargui v Muhamad Rifqi Fitriadi | **Muhamad Rifqi Fitriadi to win** | 3.30 | pinnacle | no | 27% | 29% | 31% | +3.7% | LATE |
 | Fri 01 Jan 01:30 | Rebecca Sramkova v Polina Kudermetova | **Polina Kudermetova to win** | 1.83 | smarkets | yes | 56% | 53% | 57% | +5.2% | OPEN |
 | Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | **Tahlia Kokkinis to win** | 3.51 | smarkets | yes | 27% | 27% | 29% | +3.2% | OPEN |
-| Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | **Olivia Gadecki to win** | 1.43 | pinnacle | no | 68% | 68% | 72% | +2.8% | OPEN |
 | Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | **Tahlia Kokkinis to win** | 3.35 | smarkets | yes | 28% | 28% | 30% | +2.1% | LATE |
 | Fri 01 Jan 02:57 | Shuai Zhang v Storm Hunter | **Shuai Zhang to win** | 1.49 | pinnacle | no | 66% | 66% | 69% | +2.2% | LATE |
 | Fri 01 Jan 03:00 | Katarzyna Kawa v Jil Teichmann | **Jil Teichmann to win** | 1.55 | smarkets | yes | 67% | 63% | 68% | +4.6% | OPEN |
@@ -43,19 +42,19 @@ The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK pric
 | Group | Settled | Won | Units | Return | Against the closing price | Bets with a true closing price |
 |---|---|---|---|---|---|---|
 | **Could be taken in the UK** | 4 | 3 | +0.41 | +10.3% | +1.1% | 4 of 4 |
-| Everything else (evidence only) | 6 | 4 | +0.05 | +0.9% | -0.5% | 6 of 6 |
-| rule OPEN | 3 | 2 | -0.06 | -1.9% | +0.3% | 3 of 3 |
+| Everything else (evidence only) | 7 | 5 | +0.49 | +6.9% | -0.4% | 7 of 7 |
+| rule OPEN | 4 | 3 | +0.38 | +9.4% | +0.3% | 4 of 4 |
 | rule GAP | 7 | 5 | +0.52 | +7.5% | +0.1% | 7 of 7 |
 
 Verdict, UK-takeable bets: too early: 4 of the 100 settled bets needed before a first look.
 
-Verdict, everything else: too early: 6 of the 100 settled bets needed before a first look.
+Verdict, everything else: too early: 7 of the 100 settled bets needed before a first look.
 
 ## Rule LATE: the new model, on trial
 
 Counted apart from everything above. One forecast a match, 30 to 3 minutes before the start; rules and marks in `LATE_RULES.md`. **Not proven.**
 
-17 forecasts written, 4 of them on finished matches (first mark at 4000). 0 settled bets at Pinnacle (money mark at 2000).
+17 forecasts written, 5 of them on finished matches (first mark at 4000). 0 settled bets at Pinnacle (money mark at 2000).
 
 ## Rule AI: its own opinion first, then Genesis and the price
 
@@ -88,31 +87,31 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.955 (2 of 48) | 0.963 (2 of 24) |
-| set winner | 0.896 (0 of 48) | 0.901 (0 of 25) |
-| total games | 0.917 (0 of 127) | 0.918 (0 of 66) |
-| games handicap | 0.920 (0 of 135) | 0.922 (0 of 68) |
-| set handicap | 0.882 (0 of 56) | 0.884 (0 of 28) |
-| one player's games | 0.911 (0 of 64) | 0.912 (0 of 32) |
+| match winner | 0.950 (3 of 48) | 0.958 (3 of 24) |
+| set winner | 0.897 (0 of 47) | 0.902 (0 of 25) |
+| total games | 0.917 (0 of 145) | 0.919 (0 of 74) |
+| games handicap | 0.920 (0 of 152) | 0.922 (0 of 76) |
+| set handicap | 0.882 (0 of 64) | 0.884 (0 of 32) |
+| one player's games | 0.912 (0 of 72) | 0.913 (0 of 36) |
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 17 waiting, 17 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 14 waiting, 20 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
-| rule OPEN | 3 | 0 | -3.00 | -100.0% | -2.7% | 2 of 3 |
+| rule OPEN | 4 | 1 | -2.57 | -64.3% | -1.9% | 3 of 4 |
 | rule GAP | 11 | 7 | -1.84 | -16.7% | +2.0% | 9 of 11 |
-| rule MODEL | 2 | 1 | -0.67 | -33.3% | +0.2% | 2 of 2 |
-| rule LATE | 1 | 0 | -1.00 | -100.0% | +2.1% | 1 of 1 |
+| rule MODEL | 3 | 2 | +0.21 | +7.0% | +0.7% | 3 of 3 |
+| rule LATE | 2 | 1 | -0.57 | -28.6% | +0.9% | 2 of 2 |
 
 ## How the forecasts have done, bet or no bet
 
-4 finished matches. Lower is better: first price 1.0880, ours 1.1019, our sport model alone 1.2051.
+5 finished matches. Lower is better: first price 0.9477, ours 0.9570, our sport model alone 1.0304.
 
-Against the closing price, on the 4 of them where one was taken within 30 minutes of the start: closing price 1.1782, ours 1.1019.
+Against the closing price, on the 5 of them where one was taken within 30 minutes of the start: closing price 1.0143, ours 0.9570.
 
-Ours minus the first price: +0.01398. Below zero is good.
+Ours minus the first price: +0.00934. Below zero is good.
 
 ## Sets and games: how the forecasts have done
 
@@ -120,10 +119,10 @@ Lower is better. *New* is the corrected model, *plain* the engine without it.
 
 | Market | Matches | New | Plain | New minus plain | New said | Happened |
 |---|---|---|---|---|---|---|
-| First set winner | 4 | 1.1501 | 1.1365 | +0.01365 | 43.9% | 75.0% |
-| Total games over 21.5 | 4 | 0.5603 | 0.5676 | -0.00733 | 42.1% | 25.0% |
-| Favourite -3.5 games | 4 | 0.9965 | 0.9641 | +0.03242 | 64.2% | 50.0% |
-| First set over 9.5 games | 4 | 0.7995 | 0.8232 | -0.02373 | 45.7% | 75.0% |
+| First set winner | 5 | 0.9959 | 0.9924 | +0.00357 | 48.8% | 80.0% |
+| Total games over 21.5 | 5 | 0.5746 | 0.5810 | -0.00635 | 43.0% | 20.0% |
+| Favourite -3.5 games | 5 | 0.9052 | 0.8910 | +0.01421 | 63.1% | 60.0% |
+| First set over 9.5 games | 5 | 0.7629 | 0.7757 | -0.01275 | 45.8% | 60.0% |
 
 ## Sets and games: ours against Pinnacle's own price
 
@@ -131,10 +130,10 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Market | Matches | Ours | Pinnacle | Ours minus Pinnacle |
 |---|---|---|---|---|
-| First set winner | 4 | 1.1537 | 1.0921 | +0.06160 |
-| First set over 9.5 games | 4 | 0.6194 | 0.5921 | +0.02738 |
-| Favourite -3.5 games | 4 | 0.7527 | 0.6936 | +0.05911 |
-| Total games over 21.5 | 4 | 0.7016 | 0.6838 | +0.01779 |
+| First set winner | 5 | 0.9986 | 0.9557 | +0.04293 |
+| First set over 9.5 games | 5 | 0.7049 | 0.6920 | +0.01293 |
+| Favourite -3.5 games | 5 | 0.7212 | 0.6935 | +0.02764 |
+| Total games over 21.5 | 5 | 0.6844 | 0.6829 | +0.00151 |
 
 ## Matches ahead
 
@@ -144,23 +143,23 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Fri 01 Jan 04:00 | Maria Timofeeva v Teodora Kostovic | Brisbane International - Bri | 70% | 71% | **73%** | 79% |  |
 | Fri 01 Jan 04:00 | Katarzyna Kawa v Jil Teichmann | Brisbane International - Bri | 33% | 37% | **37%** | 36% |  |
 | Fri 01 Jan 05:00 | Sahaja Yamalapalli v Zuzanna Pawlikowska | W35 Pune | 61% | 65% | **60%** | 44% |  |
-| Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 51% | **51%** | 50% |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 26% | **27%** | 29% |  |
+| Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 52% | **51%** | 50% |  |
 | Fri 01 Jan 06:30 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 22% | 26% | **26%** | 26% |  |
 | Fri 01 Jan 07:40 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 85% | **85%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 64% | **62%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 69% |  |
+| Fri 01 Jan 11:00 | Astrid Cirotte v Ke Ren | W15 Monastir | 76% | 76% | **77%** | 81% |  |
+| Fri 01 Jan 11:00 | Amarni Banks v Eva Zabolotnaia | W15 Monastir | 96% | 96% | **95%** | 94% |  |
+| Fri 01 Jan 11:00 | Aya El Sayed v Maria Sholokhova | W15 Monastir | 17% | 11% | **11%** | 16% |  |
+| Fri 01 Jan 11:00 | Hazem Naw v Sydney Zick | M15 Monastir | 75% | 76% | **74%** | 68% |  |
+| Fri 01 Jan 11:00 | Ada Kumru v Ma Ruoxi | W15 Monastir | 77% | 77% | **78%** | 82% |  |
+| Fri 01 Jan 11:00 | Kirill Kivattsev v Branko Djuric | M25 Marrakech | 21% | 21% | **19%** | 17% |  |
+| Fri 01 Jan 11:00 | Ivan Gakhov v Sandro Kopp | M25 Marrakech | 47% | 47% | **48%** | 50% |  |
+| Fri 01 Jan 11:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 55% | 55% | **55%** | 54% |  |
+| Fri 01 Jan 11:00 | Toufik Sahtali v Amir Omarkhanov | M15 Monastir | 38% | 41% | **41%** | 57% |  |
 | Fri 01 Jan 11:00 | Kris Van Wyk v Kasra Rahmani | M15 Monastir | 23% | 23% | **24%** | 28% |  |
 | Fri 01 Jan 11:00 | Gabriele Bosio v Giovanni Ciocca | M15 Monastir | 89% | 89% | **88%** | 80% |  |
-| Fri 01 Jan 11:00 | Amarni Banks v Eva Zabolotnaia | W15 Monastir | 96% | 96% | **95%** | 94% |  |
-| Fri 01 Jan 11:00 | Hazem Naw v Sydney Zick | M15 Monastir | 75% | 76% | **74%** | 68% |  |
-| Fri 01 Jan 11:00 | Aya El Sayed v Maria Sholokhova | W15 Monastir | 17% | 11% | **11%** | 16% |  |
-| Fri 01 Jan 11:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 55% | 55% | **55%** | 54% |  |
-| Fri 01 Jan 11:00 | Ada Kumru v Ma Ruoxi | W15 Monastir | 77% | 77% | **78%** | 82% |  |
-| Fri 01 Jan 11:00 | Toufik Sahtali v Amir Omarkhanov | M15 Monastir | 38% | 41% | **41%** | 57% |  |
-| Fri 01 Jan 11:00 | Ivan Gakhov v Sandro Kopp | M25 Marrakech | 47% | 47% | **48%** | 50% |  |
-| Fri 01 Jan 11:00 | Astrid Cirotte v Ke Ren | W15 Monastir | 76% | 76% | **77%** | 81% |  |
-| Fri 01 Jan 11:00 | Kirill Kivattsev v Branko Djuric | M25 Marrakech | 21% | 21% | **19%** | 17% |  |
 | Fri 01 Jan 12:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 47% | 47% | **46%** | 47% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **34%** | 33% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
@@ -169,10 +168,10 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 06:30 | Maria Sakkari v Linda Noskova | United Cup - Australia | 34% | 32% | **31%** | 27% |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 36% |  |
 | Sat 02 Jan 10:30 | Peter Alam v Stijn Paardekooper | UTR PTT Arnhem Men 01 | 23% | 24% | **24%** | - | price only: not a match our data can judge |
-| Sat 02 Jan 12:00 | Yulia Putintseva v Coco Gauff | United Cup - Australia | 20% | 19% | **18%** | 13% |  |
+| Sat 02 Jan 12:00 | Yulia Putintseva v Coco Gauff | United Cup - Australia | 20% | 18% | **17%** | 13% |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
 | Sun 03 Jan 00:40 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 92% |  |
 
 Chances are for the first-named player. 32 matches in all.
 
-Ledger: 1226 lines, last fingerprint `6f6bbf90e7f31282`.
+Ledger: 1228 lines, last fingerprint `9df5e79bd9fe2524`.

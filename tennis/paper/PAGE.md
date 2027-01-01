@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 03:05 UTC: 2816 prices read, 32 matches priced, 76 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 03:10 UTC: 2812 prices read, 32 matches priced, 78 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -88,7 +88,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.955 (5 of 48) | 0.962 (4 of 24) |
+| match winner | 0.955 (2 of 48) | 0.963 (2 of 24) |
 | set winner | 0.896 (0 of 48) | 0.901 (0 of 25) |
 | total games | 0.917 (0 of 127) | 0.918 (0 of 66) |
 | games handicap | 0.920 (0 of 135) | 0.922 (0 of 68) |
@@ -97,12 +97,12 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 17 waiting, 16 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 17 waiting, 17 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
 | rule OPEN | 3 | 0 | -3.00 | -100.0% | -2.7% | 2 of 3 |
-| rule GAP | 10 | 6 | -2.29 | -22.9% | +1.5% | 8 of 10 |
+| rule GAP | 11 | 7 | -1.84 | -16.7% | +2.0% | 9 of 11 |
 | rule MODEL | 2 | 1 | -0.67 | -33.3% | +0.2% | 2 of 2 |
 | rule LATE | 1 | 0 | -1.00 | -100.0% | +2.1% | 1 of 1 |
 
@@ -146,8 +146,8 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Fri 01 Jan 05:00 | Sahaja Yamalapalli v Zuzanna Pawlikowska | W35 Pune | 61% | 65% | **60%** | 44% |  |
 | Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 51% | **51%** | 50% |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 26% | **27%** | 29% |  |
-| Fri 01 Jan 06:10 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 88% | **88%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 06:30 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 22% | 26% | **26%** | 26% |  |
+| Fri 01 Jan 07:40 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 85% | **85%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 64% | **62%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 69% |  |
 | Fri 01 Jan 11:00 | Kris Van Wyk v Kasra Rahmani | M15 Monastir | 23% | 23% | **24%** | 28% |  |
@@ -175,4 +175,4 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 Chances are for the first-named player. 32 matches in all.
 
-Ledger: 1222 lines, last fingerprint `76be43c7bee90c79`.
+Ledger: 1226 lines, last fingerprint `6f6bbf90e7f31282`.

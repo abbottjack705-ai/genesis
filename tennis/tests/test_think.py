@@ -272,8 +272,9 @@ def test_a_failed_job_says_nothing(root, monkeypatch):
     think.run(f)
     r = json.loads(f.with_suffix('.out').read_text())
     assert r['verdict'] == 'LEAVE' and len(r['by']) == 2 and '55%' not in asked[0] and 'like Ann Bee better' in asked[1] and 'She retired hurt.' in asked[1]
-    monkeypatch.setattr(think, 'ask', lambda *a: (_ for _ in ()).throw(think.Spent()))
+    monkeypatch.setattr(think, 'ask', lambda *a: (_ for _ in ()).throw(think.Spent('You have hit your usage limit. Try again at 4 Jan 00:13')))
     think.run(f)
+    assert json.loads(f.with_suffix('.out').read_text())['failed'].startswith('Spent: claude: Spent You have hit your usage limit. Try again at 4 Jan 00:13')
     o = f.with_suffix('.out')
     assert think.used(f)
     os.utime(o, (time.time() - 3700,) * 2)

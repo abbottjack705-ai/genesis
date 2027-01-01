@@ -261,7 +261,7 @@ def either(what, prompt, t=None):
         try:
             return (who, *ask(who, what, prompt))
         except (Spent, FileNotFoundError) as e:
-            said.append('%s: %s' % (who, type(e).__name__))
+            said.append('%s: %s %s' % (who, type(e).__name__, text(e, 300)))       # a refusal mostly names the time it ends. It stays in the note, on this computer
     raise Spent('; '.join(said))
 
 
@@ -483,7 +483,7 @@ def run(job):
             except Exception as e:                                # the verdict stands without it
                 out['pick_failed'] = '%s: %s' % (type(e).__name__, text(e, 200))
     except Exception as e:
-        out['failed'] = '%s: %s' % (type(e).__name__, text(e, 200))
+        out['failed'] = '%s: %s' % (type(e).__name__, text(e, 400))
     out['done'], out['asked_of'] = now_().isoformat(timespec='seconds'), sorted(set(ASKED))
     write(job.with_suffix('.out'), out)
 

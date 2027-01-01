@@ -4,14 +4,6 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Fri 01 Jan 01:30 | Rebecca Sramkova | Polina Kudermetova | 7.2 | 1.14 | 1.48 | 2.15 | 4.62 | 26.35 | 1.55 | 3.21 | 9.54 |
-| Fri 01 Jan 01:30 | Polina Kudermetova | Rebecca Sramkova | 5.8 | 1.23 | 1.77 | 2.90 | 7.83 | - |  |  |  |
-| Fri 01 Jan 01:30 | Olivia Gadecki | Oleksandra Oliynykova | 2.4 | 2.43 | 6.68 | 22.55 | - | - | 35.74 | - | - |
-| Fri 01 Jan 01:30 | Oleksandra Oliynykova | Olivia Gadecki | 1.3 | 5.36 | 26.92 | - | - | - |  |  |  |
-| Fri 01 Jan 01:30 | Anastasiya Sobolieva | Noma Noha Akugue | 1.5 | 4.64 | 20.96 | - | - | - | 7.88 | - | - |
-| Fri 01 Jan 01:30 | Noma Noha Akugue | Anastasiya Sobolieva | 4.2 | 1.47 | 2.55 | 5.21 | 20.90 | - |  |  |  |
-| Fri 01 Jan 01:30 | Lucia Bronzetti | Tahlia Kokkinis | 4.9 | 1.34 | 2.10 | 3.85 | 12.57 | - | 2.50 | 8.41 | 49.90 |
-| Fri 01 Jan 01:30 | Tahlia Kokkinis | Lucia Bronzetti | 4.3 | 1.44 | 2.44 | 4.86 | 18.63 | - |  |  |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.05 | 8.87 | - | 1.85 | 4.97 | 16.70 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.2 | 1.25 | 1.83 | 3.22 | 9.69 | - |  |  |  |
 | Fri 01 Jan 03:00 | Katarzyna Kawa | Jil Teichmann | 2.8 | 2.00 | 4.67 | 13.28 | - | - | 6.88 | - | - |
@@ -58,8 +50,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 11:00 | Ma Ruoxi | Ada Kumru | 0.4 | - | - | - | - | - |  |  |  |
 | Fri 01 Jan 12:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.10 | 17.30 | - | - | - | - | - | - |
 | Fri 01 Jan 12:00 | Tiago Pereira | Ryan Nijboer | 1.8 | 3.69 | 14.36 | - | - | - |  |  |  |
-| Fri 01 Jan 14:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.40 | 6.59 | 22.39 | - | - | 39.65 | - | - |
-| Fri 01 Jan 14:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.14 | 45.19 | - | - | - |  |  |  |
+| Fri 01 Jan 14:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.40 | 6.60 | 22.41 | - | - | 39.67 | - | - |
+| Fri 01 Jan 14:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.14 | 45.22 | - | - | - |  |  |  |
 | Fri 01 Jan 23:30 | Diane Parry | Emma Raducanu | 3.6 | 1.61 | 3.09 | 7.02 | 34.27 | - | 3.86 | 19.02 | - |
 | Fri 01 Jan 23:30 | Emma Raducanu | Diane Parry | 3.8 | 1.57 | 2.93 | 6.48 | 30.06 | - |  |  |  |
 | Sat 02 Jan 01:00 | Arthur Fery | Arthur Fils | 3.7 | 1.57 | 2.93 | 6.69 | 31.63 | - | 1.89 | 5.10 | 16.51 |
@@ -72,8 +64,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 06:30 | Linda Noskova | Maria Sakkari | 6.6 | 1.18 | 1.58 | 2.41 | 5.66 | 38.65 |  |  |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas | Jiri Lehecka | 8.0 | 1.07 | 1.25 | 1.67 | 3.03 | 12.69 | 1.21 | 1.92 | 3.75 |
 | Sat 02 Jan 08:00 | Jiri Lehecka | Stefanos Tsitsipas | 7.7 | 1.08 | 1.29 | 1.74 | 3.30 | 14.80 |  |  |  |
-| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 23.41 | - | - | - | - | 42.42 | - | - |
-| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.97 | 4.52 | 12.43 | - | - |  |  |  |
+| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 23.15 | - | - | - | - | 41.73 | - | - |
+| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.97 | 4.48 | 12.29 | - | - |  |  |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry | Alexander Blockx | 6.0 | 1.17 | 1.57 | 2.48 | 6.21 | 45.16 | 1.21 | 1.94 | 3.82 |
 | Sat 02 Jan 23:30 | Alexander Blockx | Tomas Martin Etcheverry | 9.7 | 1.04 | 1.15 | 1.40 | 2.17 | 6.81 |  |  |  |
 | Sun 03 Jan 00:40 | Elise Mertens | Solana Sierra | 4.2 | 1.47 | 2.57 | 5.28 | 20.97 | - | 7.22 | - | - |

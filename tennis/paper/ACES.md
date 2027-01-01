@@ -110,10 +110,10 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 00:00 | Liudmila Samsonova | Ann Li | 4.0 | 1.51 | 2.69 | 5.67 | 24.21 | - |  |  |  |
 | Sun 03 Jan 00:00 | Ekaterina Alexandrova | Sara Bejlek | 2.4 | 2.35 | 6.25 | 20.45 | - | - | 24.47 | - | - |
 | Sun 03 Jan 00:00 | Sara Bejlek | Ekaterina Alexandrova | 1.6 | 3.96 | 15.90 | - | - | - |  |  |  |
-| Sun 03 Jan 00:00 | Anhelina Kalinina | Jasmine Paolini | 2.6 | 2.21 | 5.60 | 17.34 | - | - | 9.46 | - | - |
-| Sun 03 Jan 00:00 | Jasmine Paolini | Anhelina Kalinina | 2.7 | 2.07 | 4.96 | 14.46 | - | - |  |  |  |
-| Sun 03 Jan 00:00 | Magdalena Frech | Nikola Bartunkova | 2.3 | 2.48 | 6.87 | 23.37 | - | - | 4.62 | 25.70 | - |
-| Sun 03 Jan 00:00 | Nikola Bartunkova | Magdalena Frech | 4.6 | 1.39 | 2.29 | 4.40 | 15.66 | - |  |  |  |
+| Sun 03 Jan 00:00 | Anhelina Kalinina | Jasmine Paolini | 2.6 | 2.22 | 5.63 | 17.49 | - | - | 9.52 | - | - |
+| Sun 03 Jan 00:00 | Jasmine Paolini | Anhelina Kalinina | 2.7 | 2.08 | 4.97 | 14.51 | - | - |  |  |  |
+| Sun 03 Jan 00:00 | Magdalena Frech | Nikola Bartunkova | 2.3 | 2.47 | 6.84 | 23.23 | - | - | 4.60 | 25.51 | - |
+| Sun 03 Jan 00:00 | Nikola Bartunkova | Magdalena Frech | 4.6 | 1.39 | 2.29 | 4.39 | 15.57 | - |  |  |  |
 | Sun 03 Jan 00:00 | Daria Kasatkina | Kamilla Rakhimova | 3.6 | 1.64 | 3.18 | 7.37 | 37.32 | - | 9.56 | - | - |
 | Sun 03 Jan 00:00 | Kamilla Rakhimova | Daria Kasatkina | 1.7 | 3.60 | 13.47 | - | - | - |  |  |  |
 | Sun 03 Jan 00:00 | Cristina Bucsa | Emerson Jones | 2.2 | 2.71 | 8.12 | 30.38 | - | - | 23.80 | - | - |
@@ -124,8 +124,6 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 00:00 | Ashlyn Krueger | Kimberly Birrell | 8.1 | 1.11 | 1.38 | 1.90 | 3.68 | 16.75 |  |  |  |
 | Sun 03 Jan 00:00 | Alexander Zverev | Adolfo Vallejo | 10.3 | 1.03 | 1.12 | 1.34 | 2.00 | 5.77 | 1.36 | 2.62 | 6.02 |
 | Sun 03 Jan 00:00 | Adolfo Vallejo | Alexander Zverev | 3.3 | 1.77 | 3.73 | 9.60 | - | - |  |  |  |
-| Sun 03 Jan 00:00 | Ugo Humbert | Ignacio Buse | 6.5 | 1.14 | 1.47 | 2.20 | 5.01 | 30.37 | 1.58 | 3.54 | 9.79 |
-| Sun 03 Jan 00:00 | Ignacio Buse | Ugo Humbert | 5.3 | 1.23 | 1.77 | 3.02 | 8.64 | - |  |  |  |
 | Sun 03 Jan 00:00 | Taylor Fritz | Alexei Popyrin | 13.0 | 1.01 | 1.06 | 1.17 | 1.50 | 3.20 | 1.04 | 1.23 | 1.70 |
 | Sun 03 Jan 00:00 | Alexei Popyrin | Taylor Fritz | 10.3 | 1.03 | 1.12 | 1.34 | 1.99 | 5.66 |  |  |  |
 | Sun 03 Jan 00:00 | Jaime Faria | Diego Dedura-Palomero | 7.7 | 1.08 | 1.29 | 1.75 | 3.31 | 14.45 | 2.18 | 6.75 | 25.77 |
@@ -148,9 +146,9 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 02:00 | Jerome Kym | Yannick Hanfmann | 13.8 | 1.01 | 1.05 | 1.14 | 1.41 | 2.78 |  |  |  |
 | Sun 03 Jan 03:30 | Belinda Bencic | Tamara Korpatsch | 1.6 | 4.14 | 17.04 | - | - | - | 37.68 | - | - |
 | Sun 03 Jan 03:30 | Tamara Korpatsch | Belinda Bencic | 2.0 | 2.90 | 9.12 | 35.21 | - | - |  |  |  |
-| Sun 03 Jan 09:30 | Emma Raducanu | Talia Gibson | 6.6 | 1.18 | 1.58 | 2.41 | 5.63 | 38.11 | 1.80 | 4.39 | 16.42 |
-| Sun 03 Jan 09:30 | Talia Gibson | Emma Raducanu | 4.9 | 1.34 | 2.13 | 3.91 | 12.94 | - |  |  |  |
+| Sun 03 Jan 09:30 | Emma Raducanu | Talia Gibson | 6.6 | 1.18 | 1.59 | 2.42 | 5.67 | 38.85 | 1.79 | 4.33 | 16.12 |
+| Sun 03 Jan 09:30 | Talia Gibson | Emma Raducanu | 4.9 | 1.33 | 2.09 | 3.80 | 12.35 | - |  |  |  |
 | Sun 03 Jan 11:00 | Rinky Hijikata | Arthur Fery | 4.2 | 1.42 | 2.41 | 4.97 | 19.97 | - | 2.15 | 6.65 | 25.82 |
 | Sun 03 Jan 11:00 | Arthur Fery | Rinky Hijikata | 5.3 | 1.23 | 1.76 | 3.01 | 8.61 | - |  |  |  |
-| Sun 03 Jan 12:00 | Elisabetta Cocciaretto | Victoria Mboko | 1.1 | 7.01 | 42.53 | - | - | - | 7.44 | - | - |
-| Sun 03 Jan 12:00 | Victoria Mboko | Elisabetta Cocciaretto | 4.6 | 1.38 | 2.26 | 4.30 | 15.14 | - |  |  |  |
+| Sun 03 Jan 12:00 | Elisabetta Cocciaretto | Victoria Mboko | 1.1 | 6.97 | 42.19 | - | - | - | 7.41 | - | - |
+| Sun 03 Jan 12:00 | Victoria Mboko | Elisabetta Cocciaretto | 4.6 | 1.38 | 2.25 | 4.29 | 15.09 | - |  |  |  |

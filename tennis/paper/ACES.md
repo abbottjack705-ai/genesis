@@ -4,10 +4,10 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Fri 01 Jan 04:00 | Maria Timofeeva | Teodora Kostovic | 3.5 | 1.66 | 3.26 | 7.63 | 39.24 | - | 9.40 | - | - |
-| Fri 01 Jan 04:00 | Teodora Kostovic | Maria Timofeeva | 1.8 | 3.38 | 12.05 | - | - | - |  |  |  |
 | Fri 01 Jan 04:00 | Katarzyna Kawa | Jil Teichmann | 2.8 | 2.01 | 4.72 | 13.52 | - | - | 7.01 | - | - |
 | Fri 01 Jan 04:00 | Jil Teichmann | Katarzyna Kawa | 3.1 | 1.86 | 4.06 | 10.73 | - | - |  |  |  |
+| Fri 01 Jan 04:00 | Maria Timofeeva | Teodora Kostovic | 3.5 | 1.66 | 3.26 | 7.63 | 39.24 | - | 9.40 | - | - |
+| Fri 01 Jan 04:00 | Teodora Kostovic | Maria Timofeeva | 1.8 | 3.38 | 12.05 | - | - | - |  |  |  |
 | Fri 01 Jan 05:00 | Sahaja Yamalapalli | Zuzanna Pawlikowska | 1.8 | 3.56 | 13.16 | - | - | - | - | - | - |
 | Fri 01 Jan 05:00 | Zuzanna Pawlikowska | Sahaja Yamalapalli | 1.6 | 4.00 | 16.19 | - | - | - |  |  |  |
 | Fri 01 Jan 06:00 | Maria Golovina | Victoria Milovanova | 1.5 | 4.43 | 19.34 | - | - | - | - | - | - |
@@ -20,28 +20,28 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.50 | 37.60 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.7 | 1.01 | 1.03 | 1.09 | 1.28 | 2.20 | 1.02 | 1.12 | 1.40 |
 | Fri 01 Jan 10:30 | Jerome Kym | Hubert Hurkacz | 11.3 | 1.02 | 1.09 | 1.26 | 1.74 | 4.41 |  |  |  |
-| Fri 01 Jan 11:00 | Gabriele Bosio | Giovanni Ciocca | 2.5 | 2.38 | 6.44 | 20.92 | - | - | - | - | - |
-| Fri 01 Jan 11:00 | Giovanni Ciocca | Gabriele Bosio | 0.8 | 18.18 | - | - | - | - |  |  |  |
-| Fri 01 Jan 11:00 | Aya El Sayed | Maria Sholokhova | 1.7 | 3.72 | 14.01 | - | - | - | - | - | - |
-| Fri 01 Jan 11:00 | Maria Sholokhova | Aya El Sayed | 0.9 | 11.59 | - | - | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Kris Van Wyk | Kasra Rahmani | 2.2 | 2.75 | 8.39 | 31.18 | - | - | 24.34 | - | - |
+| Fri 01 Jan 11:00 | Kasra Rahmani | Kris Van Wyk | 1.9 | 3.50 | 12.90 | - | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Ivan Gakhov | Sandro Kopp | 4.3 | 1.40 | 2.34 | 4.75 | 18.46 | - | 5.10 | 33.04 | - |
+| Fri 01 Jan 11:00 | Sandro Kopp | Ivan Gakhov | 2.2 | 2.76 | 8.55 | 32.86 | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Toufik Sahtali | Amir Omarkhanov | 0.6 | 35.85 | - | - | - | - | 45.03 | - | - |
+| Fri 01 Jan 11:00 | Amir Omarkhanov | Toufik Sahtali | 3.0 | 1.91 | 4.27 | 11.76 | - | - |  |  |  |
 | Fri 01 Jan 11:00 | Hazem Naw | Sydney Zick | 1.8 | 3.76 | 14.64 | - | - | - | 35.13 | - | - |
 | Fri 01 Jan 11:00 | Sydney Zick | Hazem Naw | 2.0 | 3.27 | 11.41 | 48.47 | - | - |  |  |  |
 | Fri 01 Jan 11:00 | Ada Kumru | Ma Ruoxi | 0.8 | 13.43 | - | - | - | - | - | - | - |
 | Fri 01 Jan 11:00 | Ma Ruoxi | Ada Kumru | 0.4 | - | - | - | - | - |  |  |  |
-| Fri 01 Jan 11:00 | Ivan Gakhov | Sandro Kopp | 4.3 | 1.40 | 2.34 | 4.75 | 18.46 | - | 5.10 | 33.04 | - |
-| Fri 01 Jan 11:00 | Sandro Kopp | Ivan Gakhov | 2.2 | 2.76 | 8.55 | 32.86 | - | - |  |  |  |
 | Fri 01 Jan 11:00 | Astrid Cirotte | Ke Ren | 1.1 | 6.99 | 41.80 | - | - | - | - | - | - |
 | Fri 01 Jan 11:00 | Ke Ren | Astrid Cirotte | 0.8 | 15.67 | - | - | - | - |  |  |  |
-| Fri 01 Jan 11:00 | Toufik Sahtali | Amir Omarkhanov | 0.6 | 35.85 | - | - | - | - | 45.03 | - | - |
-| Fri 01 Jan 11:00 | Amir Omarkhanov | Toufik Sahtali | 3.0 | 1.91 | 4.27 | 11.76 | - | - |  |  |  |
-| Fri 01 Jan 11:00 | Kris Van Wyk | Kasra Rahmani | 2.2 | 2.75 | 8.39 | 31.18 | - | - | 24.34 | - | - |
-| Fri 01 Jan 11:00 | Kasra Rahmani | Kris Van Wyk | 1.9 | 3.50 | 12.90 | - | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Gabriele Bosio | Giovanni Ciocca | 2.5 | 2.38 | 6.44 | 20.92 | - | - | - | - | - |
+| Fri 01 Jan 11:00 | Giovanni Ciocca | Gabriele Bosio | 0.8 | 18.18 | - | - | - | - |  |  |  |
 | Fri 01 Jan 11:00 | Amarni Banks | Eva Zabolotnaia | 1.7 | 3.61 | 13.48 | - | - | - | - | - | - |
 | Fri 01 Jan 11:00 | Eva Zabolotnaia | Amarni Banks | 0.4 | - | - | - | - | - |  |  |  |
-| Fri 01 Jan 11:00 | Kirill Kivattsev | Branko Djuric | 2.5 | 2.33 | 6.24 | 20.39 | - | - | 5.05 | 30.30 | - |
-| Fri 01 Jan 11:00 | Branko Djuric | Kirill Kivattsev | 4.0 | 1.48 | 2.61 | 5.58 | 23.32 | - |  |  |  |
 | Fri 01 Jan 11:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.37 | 6.45 | 21.66 | - | - | 38.96 | - | - |
 | Fri 01 Jan 11:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.26 | 46.46 | - | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Aya El Sayed | Maria Sholokhova | 1.7 | 3.72 | 14.01 | - | - | - | - | - | - |
+| Fri 01 Jan 11:00 | Maria Sholokhova | Aya El Sayed | 0.9 | 11.59 | - | - | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Kirill Kivattsev | Branko Djuric | 2.5 | 2.33 | 6.24 | 20.39 | - | - | 5.05 | 30.30 | - |
+| Fri 01 Jan 11:00 | Branko Djuric | Kirill Kivattsev | 4.0 | 1.48 | 2.61 | 5.58 | 23.32 | - |  |  |  |
 | Fri 01 Jan 12:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.10 | 17.29 | - | - | - | - | - | - |
 | Fri 01 Jan 12:00 | Tiago Pereira | Ryan Nijboer | 1.8 | 3.69 | 14.35 | - | - | - |  |  |  |
 | Fri 01 Jan 23:30 | Diane Parry | Emma Raducanu | 3.7 | 1.61 | 3.08 | 6.99 | 34.07 | - | 3.84 | 18.90 | - |
@@ -50,16 +50,16 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 01:00 | Arthur Fils | Arthur Fery | 6.6 | 1.13 | 1.44 | 2.12 | 4.67 | 25.99 |  |  |  |
 | Sat 02 Jan 02:00 | Clara Tauson | Elisabetta Cocciaretto | 5.7 | 1.24 | 1.80 | 2.98 | 8.18 | - | 3.90 | 19.55 | - |
 | Sat 02 Jan 02:00 | Elisabetta Cocciaretto | Clara Tauson | 1.7 | 3.75 | 14.53 | - | - | - |  |  |  |
-| Sat 02 Jan 03:00 | Irina-Camelia Begu | Kayla Day | 3.5 | 1.68 | 3.34 | 7.94 | 42.23 | - | 3.01 | 12.10 | - |
-| Sat 02 Jan 03:00 | Kayla Day | Irina-Camelia Begu | 4.9 | 1.34 | 2.11 | 3.87 | 12.79 | - |  |  |  |
+| Sat 02 Jan 03:00 | Irina-Camelia Begu | Kayla Day | 3.5 | 1.68 | 3.34 | 7.94 | 42.20 | - | 3.01 | 12.10 | - |
+| Sat 02 Jan 03:00 | Kayla Day | Irina-Camelia Begu | 4.9 | 1.34 | 2.11 | 3.87 | 12.78 | - |  |  |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli | Holger Rune | 6.9 | 1.11 | 1.39 | 2.01 | 4.26 | 23.32 | 1.38 | 2.67 | 6.39 |
 | Sat 02 Jan 03:30 | Holger Rune | Flavio Cobolli | 6.4 | 1.14 | 1.48 | 2.25 | 5.21 | 33.14 |  |  |  |
 | Sat 02 Jan 06:30 | Maria Sakkari | Linda Noskova | 5.8 | 1.23 | 1.76 | 2.88 | 7.71 | - | 1.63 | 3.59 | 11.59 |
 | Sat 02 Jan 06:30 | Linda Noskova | Maria Sakkari | 6.6 | 1.18 | 1.59 | 2.42 | 5.69 | 39.04 |  |  |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas | Jiri Lehecka | 8.0 | 1.07 | 1.25 | 1.67 | 3.03 | 12.69 | 1.21 | 1.92 | 3.75 |
 | Sat 02 Jan 08:00 | Jiri Lehecka | Stefanos Tsitsipas | 7.7 | 1.08 | 1.29 | 1.74 | 3.30 | 14.80 |  |  |  |
-| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 23.58 | - | - | - | - | 42.80 | - | - |
-| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.98 | 4.53 | 12.50 | - | - |  |  |  |
+| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 22.44 | - | - | - | - | 40.26 | - | - |
+| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.95 | 4.41 | 12.02 | - | - |  |  |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry | Alexander Blockx | 5.9 | 1.17 | 1.57 | 2.50 | 6.29 | 46.05 | 1.21 | 1.95 | 3.84 |
 | Sat 02 Jan 23:30 | Alexander Blockx | Tomas Martin Etcheverry | 9.7 | 1.04 | 1.15 | 1.40 | 2.17 | 6.82 |  |  |  |
 | Sun 03 Jan 00:40 | Elise Mertens | Solana Sierra | 4.2 | 1.48 | 2.58 | 5.31 | 21.20 | - | 7.29 | - | - |

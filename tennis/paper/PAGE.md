@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 22:49 UTC: 6130 prices read, 79 matches priced, 123 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 22:54 UTC: 6170 prices read, 81 matches priced, 123 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -104,10 +104,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.960 (10 of 118) | 0.966 (8 of 59) |
-| set winner | 0.893 (0 of 128) | 0.896 (0 of 65) |
+| match winner | 0.960 (10 of 118) | 0.966 (7 of 59) |
+| set winner | 0.894 (0 of 126) | 0.898 (0 of 65) |
 | total games | 0.916 (0 of 240) | 0.919 (0 of 120) |
-| games handicap | 0.917 (0 of 248) | 0.919 (0 of 124) |
+| games handicap | 0.917 (0 of 248) | 0.920 (0 of 124) |
 | set handicap | 0.882 (0 of 148) | 0.884 (0 of 74) |
 | one player's games | 0.909 (2 of 236) | 0.910 (1 of 118) |
 
@@ -156,10 +156,10 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Fri 01 Jan 23:00 | Ekaterine Gorgodze v Mary Stoiana | ASB Classic - Auckland | 19% | 11% | **15%** | 25% |  |
-| Fri 01 Jan 23:00 | Anna-Lena Friedsam v Anna Siskova | ASB Classic - Auckland | 45% | 5% | **5%** | 32% |  |
+| Fri 01 Jan 23:00 | Ekaterine Gorgodze v Mary Stoiana | ASB Classic - Auckland | 19% | 9% | **14%** | 25% |  |
+| Fri 01 Jan 23:00 | Anna-Lena Friedsam v Anna Siskova | ASB Classic - Auckland | 45% | 3% | **3%** | 32% |  |
 | Fri 01 Jan 23:00 | Guiomar Maristany Zuleta de Reales v Elyse Tse | ASB Classic - Auckland | 95% | 96% | **95%** | 95% |  |
-| Fri 01 Jan 23:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 41% | **39%** | 33% |  |
+| Fri 01 Jan 23:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 39% | **37%** | 33% |  |
 | Fri 01 Jan 23:30 | Elizabeth Mandlik v Veronika Erjavec | ASB Classic - Auckland | 56% | 57% | **58%** | 56% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 32% |  |
 | Fri 01 Jan 23:30 | Irene Burillo Escorihuela v Mai Hontama | ASB Classic - Auckland | 29% | 28% | **27%** | 29% |  |
@@ -176,13 +176,12 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 01:00 | Nadia Podoroska v Robin Montgomery | ASB Classic - Auckland | 34% | 34% | **33%** | 32% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 18% | **18%** | 19% |  |
 | Sat 02 Jan 01:00 | Ayla Aksu v Caroline Dolehide | ASB Classic - Auckland | 27% | 26% | **24%** | 23% |  |
-| Sat 02 Jan 01:00 | Alice Pesci v Yuna Sugiyama | UTR PTT Saitama Women 01 | 46% | 44% | **44%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 01:00 | Alice Pesci v Yuna Sugiyama | UTR PTT Saitama Women 01 | 46% | 43% | **43%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 01:30 | Rebecca Sramkova v Lucia Bronzetti | Brisbane International - Bri | 62% | 67% | **67%** | 64% |  |
 | Sat 02 Jan 02:00 | Grigor Dimitrov v Zachary Svajda | Brisbane International - Bri | 54% | 55% | **52%** | 48% |  |
 | Sat 02 Jan 02:00 | Yunchaokete Bu v Cruz Hewitt | Brisbane International - Bri | 76% | 74% | **75%** | 80% |  |
 | Sat 02 Jan 02:00 | Alexandre Muller v Jacob Fearnley | Brisbane International - Bri | 24% | 26% | **26%** | 22% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 63% | **64%** | 62% |  |
-| Sat 02 Jan 02:00 | Stefan Vujic v Hugh Winter | UTR PTT Melbourne Men 01 | 67% | 71% | **71%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 02:10 | Yui Ohwaki v Azusa Ishii | UTR PTT Saitama Women 01 | 35% | 35% | **35%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 02:30 | Gabriela Knutson v Aishi Das | ASB Classic - Auckland | 87% | 87% | **88%** | 93% |  |
 | Sat 02 Jan 02:30 | Emiliana Arango v Justina Mikulskyte | ASB Classic - Auckland | 79% | 79% | **78%** | 74% |  |
@@ -196,7 +195,8 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 05:00 | Ekaterina Yashina v Sahaja Yamalapalli | W35 Pune | 8% | 10% | **10%** | 15% |  |
 | Sat 02 Jan 06:00 | Casey Hoole v Ethan Quinn | Brisbane International - Bri | 28% | 29% | **26%** | 18% |  |
 | Sat 02 Jan 06:00 | Sho Shimabukuro v Nishesh Basavareddy | Brisbane International - Bri | 25% | 24% | **25%** | 30% |  |
+| Sat 02 Jan 06:00 | Borna Gojo v Otto Virtanen | Brisbane International - Bri | 38% | 42% | **43%** | 44% |  |
 
-Chances are for the first-named player. 79 matches in all.
+Chances are for the first-named player. 81 matches in all.
 
-Ledger: 1806 lines, last fingerprint `12e022f1f03df0a2`.
+Ledger: 1810 lines, last fingerprint `7033de30e617924d`.

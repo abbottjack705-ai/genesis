@@ -2,16 +2,13 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 06:11 UTC: 2886 prices read, 42 matches priced, 69 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 06:18 UTC: 2898 prices read, 40 matches priced, 69 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
 Written 30 to 3 minutes before the start and good only until then. Bet only at the lowest price or better; above the highest, leave it: something has probably happened. At an exchange the price after commission counts. **Not proven** (`UK_RECORD_RULES.md`).
 
-| Starts (UTC) | Match | The side we like more than Pinnacle does | Lowest | Highest | The other side | Lowest | Highest |
-|---|---|---|---|---|---|---|---|
-| Fri 01 Jan 06:17 | Maria Golovina v Victoria Milovanova | **Victoria Milovanova** | 2.08 | 2.33 | Maria Golovina | 2.01 | 2.26 |
-| Fri 01 Jan 06:17 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | **Shrivalli Rashmikaa Bhamidipaty** | 3.44 | 3.87 | Ella Seidel | 1.46 | 1.63 |
+No match is that close to its start.
 
 ## The UK record: rule LATE at firms open to the UK
 
@@ -88,8 +85,8 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.965 (3 of 36) | 0.974 (3 of 18) |
-| set winner | 0.895 (0 of 37) | 0.901 (0 of 19) |
+| match winner | 0.966 (3 of 36) | 0.972 (2 of 18) |
+| set winner | 0.894 (0 of 37) | 0.902 (0 of 19) |
 | total games | 0.918 (0 of 118) | 0.919 (0 of 60) |
 | games handicap | 0.919 (0 of 124) | 0.921 (0 of 62) |
 | set handicap | 0.881 (0 of 48) | 0.883 (0 of 24) |
@@ -97,11 +94,11 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 12 waiting, 29 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 11 waiting, 30 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
-| rule OPEN | 6 | 1 | -4.57 | -76.2% | -1.4% | 5 of 6 |
+| rule OPEN | 7 | 2 | -4.03 | -57.5% | -1.6% | 6 of 7 |
 | rule GAP | 15 | 9 | -3.15 | -21.0% | +3.4% | 12 of 15 |
 | rule MODEL | 3 | 2 | +0.21 | +7.0% | +0.7% | 3 of 3 |
 | rule LATE | 5 | 3 | -0.51 | -10.3% | +0.3% | 5 of 5 |
@@ -140,9 +137,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Fri 01 Jan 06:17 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 52% | **51%** | 50% |  |
-| Fri 01 Jan 06:17 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 27% | **28%** | 29% |  |
-| Fri 01 Jan 06:30 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 22% | 37% | **37%** | 26% |  |
+| Fri 01 Jan 06:30 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 22% | 41% | **41%** | 26% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 61% | **59%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **70%** | 69% |  |
 | Fri 01 Jan 11:00 | Kris Van Wyk v Kasra Rahmani | M15 Monastir | 23% | 24% | **24%** | 28% |  |
@@ -161,7 +156,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
 | Sat 02 Jan 01:00 | Ekaterine Gorgodze v Mary Stoiana | ASB Classic - Auckland | 41% | 37% | **36%** | 27% |  |
 | Sat 02 Jan 01:00 | Anna-Lena Friedsam v Anna Siskova | ASB Classic - Auckland | 48% | 48% | **47%** | 34% |  |
-| Sat 02 Jan 01:00 | Guiomar Maristany Zuleta de Reales v Elyse Tse | ASB Classic - Auckland | 88% | 88% | **88%** | 95% |  |
+| Sat 02 Jan 01:00 | Guiomar Maristany Zuleta de Reales v Elyse Tse | ASB Classic - Auckland | 88% | 87% | **88%** | 95% |  |
 | Sat 02 Jan 02:00 | Aziz Dougaz v Moez Echargui | M15 Bali | 56% | 56% | **56%** | 55% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 61% |  |
 | Sat 02 Jan 02:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 56% | **54%** | 35% |  |
@@ -180,7 +175,9 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 36% |  |
 | Sat 02 Jan 10:30 | Peter Alam v Stijn Paardekooper | UTR PTT Arnhem Men 01 | 23% | 28% | **28%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 12:00 | Yulia Putintseva v Coco Gauff | United Cup - Australia | 20% | 20% | **19%** | 13% |  |
+| Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
+| Sun 03 Jan 00:40 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 92% |  |
 
-Chances are for the first-named player. 42 matches in all.
+Chances are for the first-named player. 40 matches in all.
 
-Ledger: 1306 lines, last fingerprint `783042d69628aae7`.
+Ledger: 1311 lines, last fingerprint `2f38b39a539dba61`.

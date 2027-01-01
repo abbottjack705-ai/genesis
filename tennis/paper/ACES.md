@@ -4,12 +4,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Fri 01 Jan 06:17 | Maria Golovina | Victoria Milovanova | 1.5 | 4.43 | 19.34 | - | - | - | - | - | - |
-| Fri 01 Jan 06:17 | Victoria Milovanova | Maria Golovina | 0.9 | 11.70 | - | - | - | - |  |  |  |
-| Fri 01 Jan 06:17 | Shrivalli Rashmikaa Bhamidipaty | Ella Seidel | 5.2 | 1.30 | 1.97 | 3.44 | 10.34 | - | 3.18 | 13.05 | - |
-| Fri 01 Jan 06:17 | Ella Seidel | Shrivalli Rashmikaa Bhamidipaty | 2.9 | 1.96 | 4.46 | 12.27 | - | - |  |  |  |
-| Fri 01 Jan 06:30 | Ekaterina Yashina | Elina Nepliy | 2.6 | 2.20 | 5.53 | 17.03 | - | - | 5.59 | 37.16 | - |
-| Fri 01 Jan 06:30 | Elina Nepliy | Ekaterina Yashina | 3.8 | 1.57 | 2.92 | 6.44 | 29.68 | - |  |  |  |
+| Fri 01 Jan 06:30 | Ekaterina Yashina | Elina Nepliy | 2.6 | 2.16 | 5.35 | 16.23 | - | - | 5.57 | 37.05 | - |
+| Fri 01 Jan 06:30 | Elina Nepliy | Ekaterina Yashina | 3.8 | 1.58 | 2.96 | 6.56 | 30.72 | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.2 | 2.63 | 7.73 | 28.22 | - | - | - | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.46 | 37.27 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.7 | 1.01 | 1.03 | 1.09 | 1.28 | 2.20 | 1.02 | 1.12 | 1.40 |
@@ -46,8 +42,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 01:00 | Mary Stoiana | Ekaterine Gorgodze | 2.1 | 2.75 | 8.33 | 31.40 | - | - |  |  |  |
 | Sat 02 Jan 01:00 | Anna-Lena Friedsam | Anna Siskova | 2.6 | 2.18 | 5.46 | 16.78 | - | - | 7.87 | - | - |
 | Sat 02 Jan 01:00 | Anna Siskova | Anna-Lena Friedsam | 3.0 | 1.87 | 4.12 | 10.94 | - | - |  |  |  |
-| Sat 02 Jan 01:00 | Guiomar Maristany Zuleta de Reales | Elyse Tse | 1.5 | 4.54 | 19.89 | - | - | - | 24.84 | - | - |
-| Sat 02 Jan 01:00 | Elyse Tse | Guiomar Maristany Zuleta de Reales | 2.5 | 2.27 | 5.84 | 18.18 | - | - |  |  |  |
+| Sat 02 Jan 01:00 | Guiomar Maristany Zuleta de Reales | Elyse Tse | 1.5 | 4.49 | 19.48 | - | - | - | 24.10 | - | - |
+| Sat 02 Jan 01:00 | Elyse Tse | Guiomar Maristany Zuleta de Reales | 2.5 | 2.25 | 5.75 | 17.75 | - | - |  |  |  |
 | Sat 02 Jan 02:00 | Aziz Dougaz | Moez Echargui | 5.4 | 1.22 | 1.73 | 2.93 | 8.29 | - | 2.92 | 12.13 | - |
 | Sat 02 Jan 02:00 | Moez Echargui | Aziz Dougaz | 2.7 | 2.14 | 5.37 | 16.77 | - | - |  |  |  |
 | Sat 02 Jan 02:00 | Clara Tauson | Elisabetta Cocciaretto | 5.7 | 1.24 | 1.80 | 2.98 | 8.18 | - | 3.90 | 19.55 | - |

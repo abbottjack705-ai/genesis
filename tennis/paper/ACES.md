@@ -4,10 +4,10 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Fri 01 Jan 12:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.29 | 18.65 | - | - | - | - | - | - |
-| Fri 01 Jan 12:00 | Tiago Pereira | Ryan Nijboer | 1.8 | 3.81 | 15.17 | - | - | - |  |  |  |
-| Fri 01 Jan 12:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.35 | 6.36 | 21.13 | - | - | 39.33 | - | - |
-| Fri 01 Jan 12:00 | Alex Marti Pujolras | Calvin Hemery | 1.2 | 7.63 | - | - | - | - |  |  |  |
+| Fri 01 Jan 12:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.39 | 19.43 | - | - | - | - | - | - |
+| Fri 01 Jan 12:00 | Tiago Pereira | Ryan Nijboer | 1.9 | 3.63 | 13.89 | - | - | - |  |  |  |
+| Fri 01 Jan 12:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.37 | 6.41 | 21.31 | - | - | 41.61 | - | - |
+| Fri 01 Jan 12:00 | Alex Marti Pujolras | Calvin Hemery | 1.2 | 8.22 | - | - | - | - |  |  |  |
 | Fri 01 Jan 22:00 | Guiomar Maristany Zuleta De Reales | Elyse Tse | 1.3 | 5.31 | 26.16 | - | - | - | 32.78 | - | - |
 | Fri 01 Jan 22:00 | Elyse Tse | Guiomar Maristany Zuleta De Reales | 2.4 | 2.39 | 6.48 | 21.29 | - | - |  |  |  |
 | Fri 01 Jan 22:00 | Anna-Lena Friedsam | Anna Siskova | 2.6 | 2.19 | 5.52 | 17.04 | - | - | 7.72 | - | - |
@@ -30,8 +30,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 00:00 | Maria Timofeeva | Jil Teichmann | 2.9 | 2.00 | 4.62 | 13.01 | - | - |  |  |  |
 | Sat 02 Jan 00:00 | Irina-Camelia Begu | Kayla Day | 3.2 | 1.81 | 3.84 | 9.83 | - | - | 3.32 | 14.43 | - |
 | Sat 02 Jan 00:00 | Kayla Day | Irina-Camelia Begu | 4.8 | 1.36 | 2.16 | 4.02 | 13.56 | - |  |  |  |
-| Sat 02 Jan 00:00 | Soonwoo Kwon | Henrique Rocha | 7.4 | 1.09 | 1.32 | 1.84 | 3.61 | 17.11 | 1.27 | 2.17 | 4.51 |
-| Sat 02 Jan 00:00 | Henrique Rocha | Soonwoo Kwon | 7.3 | 1.09 | 1.33 | 1.85 | 3.67 | 17.67 |  |  |  |
+| Sat 02 Jan 00:00 | Soonwoo Kwon | Henrique Rocha | 7.4 | 1.09 | 1.32 | 1.84 | 3.61 | 17.13 | 1.27 | 2.17 | 4.51 |
+| Sat 02 Jan 00:00 | Henrique Rocha | Soonwoo Kwon | 7.3 | 1.09 | 1.33 | 1.86 | 3.68 | 17.69 |  |  |  |
 | Sat 02 Jan 00:00 | Marco Trungelliti | Max Purcell | 6.7 | 1.12 | 1.43 | 2.10 | 4.58 | 25.86 | 1.12 | 1.58 | 2.66 |
 | Sat 02 Jan 00:00 | Max Purcell | Marco Trungelliti | 11.4 | 1.02 | 1.09 | 1.25 | 1.72 | 4.27 |  |  |  |
 | Sat 02 Jan 00:00 | Stefano Travaglia | Toby Samuel | 6.1 | 1.16 | 1.55 | 2.41 | 5.84 | 38.74 | 1.44 | 2.88 | 7.02 |
@@ -72,8 +72,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 03:00 | Manas Dhamne | Robert Strombachs | 1.3 | 6.97 | 43.36 | - | - | - |  |  |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli | Holger Rune | 6.9 | 1.11 | 1.38 | 1.99 | 4.20 | 22.76 | 1.38 | 2.66 | 6.34 |
 | Sat 02 Jan 03:30 | Holger Rune | Flavio Cobolli | 6.4 | 1.14 | 1.48 | 2.25 | 5.23 | 33.31 |  |  |  |
-| Sat 02 Jan 03:30 | Borna Gojo | Otto Virtanen | 11.7 | 1.02 | 1.08 | 1.23 | 1.67 | 4.04 | 1.06 | 1.30 | 1.89 |
-| Sat 02 Jan 03:30 | Otto Virtanen | Borna Gojo | 10.0 | 1.03 | 1.14 | 1.37 | 2.07 | 6.21 |  |  |  |
+| Sat 02 Jan 03:30 | Borna Gojo | Otto Virtanen | 11.7 | 1.02 | 1.08 | 1.24 | 1.68 | 4.07 | 1.06 | 1.30 | 1.89 |
+| Sat 02 Jan 03:30 | Otto Virtanen | Borna Gojo | 10.0 | 1.03 | 1.14 | 1.37 | 2.08 | 6.23 |  |  |  |
 | Sat 02 Jan 03:30 | Titouan Droguet | Philip Sekulic | 11.0 | 1.02 | 1.10 | 1.28 | 1.80 | 4.67 | 1.25 | 2.10 | 4.25 |
 | Sat 02 Jan 03:30 | Philip Sekulic | Titouan Droguet | 4.0 | 1.47 | 2.59 | 5.53 | 23.47 | - |  |  |  |
 | Sat 02 Jan 03:30 | Casey Hoole | Ethan Quinn | 6.9 | 1.11 | 1.39 | 2.00 | 4.21 | 21.86 | 1.26 | 2.16 | 4.44 |

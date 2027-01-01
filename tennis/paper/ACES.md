@@ -24,8 +24,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 00:00 | Toby Samuel | Stefano Travaglia | 6.8 | 1.12 | 1.41 | 2.05 | 4.38 | 23.71 |  |  |  |
 | Sat 02 Jan 00:00 | Olivia Gadecki | Noma Noha Akugue | 2.6 | 2.18 | 5.46 | 16.71 | - | - | 7.46 | - | - |
 | Sat 02 Jan 00:00 | Noma Noha Akugue | Olivia Gadecki | 3.1 | 1.82 | 3.90 | 10.04 | - | - |  |  |  |
-| Sat 02 Jan 00:00 | Soonwoo Kwon | Henrique Rocha | 7.4 | 1.09 | 1.33 | 1.85 | 3.63 | 17.30 | 1.27 | 2.19 | 4.58 |
-| Sat 02 Jan 00:00 | Henrique Rocha | Soonwoo Kwon | 7.3 | 1.10 | 1.34 | 1.87 | 3.73 | 18.10 |  |  |  |
+| Sat 02 Jan 00:00 | Soonwoo Kwon | Henrique Rocha | 7.4 | 1.09 | 1.33 | 1.85 | 3.64 | 17.34 | 1.28 | 2.20 | 4.61 |
+| Sat 02 Jan 00:00 | Henrique Rocha | Soonwoo Kwon | 7.3 | 1.10 | 1.34 | 1.88 | 3.76 | 18.35 |  |  |  |
 | Sat 02 Jan 00:00 | Jil Teichmann | Maria Timofeeva | 1.3 | 5.47 | 27.84 | - | - | - | 21.90 | - | - |
 | Sat 02 Jan 00:00 | Maria Timofeeva | Jil Teichmann | 2.9 | 1.99 | 4.61 | 12.95 | - | - |  |  |  |
 | Sat 02 Jan 00:00 | Marco Trungelliti | Max Purcell | 6.6 | 1.13 | 1.44 | 2.13 | 4.69 | 26.93 | 1.13 | 1.60 | 2.72 |
@@ -34,8 +34,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 00:00 | Kayla Day | Irina-Camelia Begu | 4.8 | 1.36 | 2.16 | 4.02 | 13.56 | - |  |  |  |
 | Sat 02 Jan 01:00 | Nadia Podoroska | Robin Montgomery | 2.9 | 1.96 | 4.45 | 12.26 | - | - | 3.38 | 14.85 | - |
 | Sat 02 Jan 01:00 | Robin Montgomery | Nadia Podoroska | 5.0 | 1.33 | 2.07 | 3.75 | 12.02 | - |  |  |  |
-| Sat 02 Jan 01:00 | Arthur Fery | Arthur Fils | 3.7 | 1.57 | 2.94 | 6.72 | 31.84 | - | 1.90 | 5.13 | 16.65 |
-| Sat 02 Jan 01:00 | Arthur Fils | Arthur Fery | 6.6 | 1.13 | 1.44 | 2.13 | 4.69 | 26.23 |  |  |  |
+| Sat 02 Jan 01:00 | Arthur Fery | Arthur Fils | 3.7 | 1.57 | 2.97 | 6.80 | 32.34 | - | 1.91 | 5.20 | 16.92 |
+| Sat 02 Jan 01:00 | Arthur Fils | Arthur Fery | 6.6 | 1.13 | 1.44 | 2.15 | 4.74 | 26.63 |  |  |  |
 | Sat 02 Jan 01:00 | Aziz Dougaz | Moez Echargui | 5.3 | 1.23 | 1.76 | 3.00 | 8.63 | - | 2.96 | 12.44 | - |
 | Sat 02 Jan 01:00 | Moez Echargui | Aziz Dougaz | 2.7 | 2.11 | 5.27 | 16.33 | - | - |  |  |  |
 | Sat 02 Jan 01:00 | Ayla Aksu | Caroline Dolehide | 1.9 | 3.25 | 11.22 | 48.46 | - | - | 11.83 | - | - |
@@ -68,12 +68,12 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 04:00 | Aidan Mayo | Benjamin Bonzi | 9.2 | 1.05 | 1.17 | 1.47 | 2.37 | 7.99 |  |  |  |
 | Sat 02 Jan 04:00 | Lloyd Harris | Dane Sweeny | 13.4 | 1.01 | 1.05 | 1.16 | 1.46 | 2.98 | 1.21 | 1.91 | 3.65 |
 | Sat 02 Jan 04:00 | Dane Sweeny | Lloyd Harris | 2.5 | 2.36 | 6.40 | 21.57 | - | - |  |  |  |
-| Sat 02 Jan 05:00 | Ekaterina Yashina | Sahaja Yamalapalli | 2.7 | 2.10 | 5.10 | 14.85 | - | - | 11.62 | - | - |
-| Sat 02 Jan 05:00 | Sahaja Yamalapalli | Ekaterina Yashina | 2.3 | 2.55 | 7.24 | 24.92 | - | - |  |  |  |
+| Sat 02 Jan 05:00 | Ekaterina Yashina | Sahaja Yamalapalli | 2.7 | 2.10 | 5.08 | 14.77 | - | - | 11.54 | - | - |
+| Sat 02 Jan 05:00 | Sahaja Yamalapalli | Ekaterina Yashina | 2.3 | 2.54 | 7.21 | 24.75 | - | - |  |  |  |
 | Sat 02 Jan 06:00 | Borna Gojo | Otto Virtanen | 12.0 | 1.02 | 1.07 | 1.21 | 1.62 | 3.77 | 1.05 | 1.27 | 1.80 |
 | Sat 02 Jan 06:00 | Otto Virtanen | Borna Gojo | 10.2 | 1.03 | 1.13 | 1.34 | 2.00 | 5.80 |  |  |  |
-| Sat 02 Jan 06:00 | Sho Shimabukuro | Nishesh Basavareddy | 8.5 | 1.06 | 1.22 | 1.58 | 2.71 | 10.04 | 1.27 | 2.17 | 4.47 |
-| Sat 02 Jan 06:00 | Nishesh Basavareddy | Sho Shimabukuro | 6.3 | 1.15 | 1.51 | 2.31 | 5.42 | 33.73 |  |  |  |
+| Sat 02 Jan 06:00 | Sho Shimabukuro | Nishesh Basavareddy | 8.5 | 1.06 | 1.22 | 1.58 | 2.72 | 10.10 | 1.27 | 2.18 | 4.48 |
+| Sat 02 Jan 06:00 | Nishesh Basavareddy | Sho Shimabukuro | 6.3 | 1.15 | 1.51 | 2.32 | 5.43 | 33.79 |  |  |  |
 | Sat 02 Jan 06:00 | Titouan Droguet | Philip Sekulic | 11.1 | 1.02 | 1.10 | 1.27 | 1.79 | 4.59 | 1.24 | 2.07 | 4.18 |
 | Sat 02 Jan 06:00 | Philip Sekulic | Titouan Droguet | 4.0 | 1.46 | 2.56 | 5.46 | 22.97 | - |  |  |  |
 | Sat 02 Jan 06:00 | Casey Hoole | Ethan Quinn | 7.1 | 1.10 | 1.37 | 1.95 | 4.01 | 20.36 | 1.25 | 2.09 | 4.23 |
@@ -82,8 +82,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 06:30 | Maria Golovina | Shrivalli Rashmikaa Bhamidipaty | 2.0 | 2.92 | 9.22 | 36.28 | - | - |  |  |  |
 | Sat 02 Jan 06:30 | Maria Sakkari | Linda Noskova | 5.8 | 1.23 | 1.76 | 2.88 | 7.70 | - | 1.63 | 3.59 | 11.58 |
 | Sat 02 Jan 06:30 | Linda Noskova | Maria Sakkari | 6.6 | 1.18 | 1.59 | 2.42 | 5.69 | 39.11 |  |  |  |
-| Sat 02 Jan 06:30 | Maria Sakkari | Laura Samson | 3.1 | 1.86 | 4.03 | 10.52 | - | - | 9.67 | - | - |
-| Sat 02 Jan 06:30 | Laura Samson | Maria Sakkari | 2.2 | 2.66 | 7.81 | 28.28 | - | - |  |  |  |
+| Sat 02 Jan 06:30 | Maria Sakkari | Laura Samson | 3.1 | 1.86 | 4.04 | 10.53 | - | - | 9.69 | - | - |
+| Sat 02 Jan 06:30 | Laura Samson | Maria Sakkari | 2.2 | 2.66 | 7.83 | 28.38 | - | - |  |  |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas | Jiri Lehecka | 8.0 | 1.07 | 1.25 | 1.67 | 3.03 | 12.71 | 1.21 | 1.92 | 3.75 |
 | Sat 02 Jan 08:00 | Jiri Lehecka | Stefanos Tsitsipas | 7.7 | 1.08 | 1.28 | 1.74 | 3.29 | 14.77 |  |  |  |
 | Sat 02 Jan 09:00 | Yulia Putintseva | Coco Gauff | 0.6 | 24.90 | - | - | - | - | 45.32 | - | - |
@@ -96,5 +96,5 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 00:40 | Solana Sierra | Elise Mertens | 1.7 | 3.85 | 14.96 | - | - | - |  |  |  |
 | Sun 03 Jan 02:00 | Yannick Hanfmann | Jerome Kym | 9.6 | 1.04 | 1.15 | 1.41 | 2.18 | 6.87 | 1.04 | 1.22 | 1.67 |
 | Sun 03 Jan 02:00 | Jerome Kym | Yannick Hanfmann | 13.8 | 1.01 | 1.05 | 1.14 | 1.41 | 2.78 |  |  |  |
-| Sun 03 Jan 06:10 | Belinda Bencic | Tamara Korpatsch | 1.6 | 4.25 | 17.78 | - | - | - | 39.95 | - | - |
-| Sun 03 Jan 06:10 | Tamara Korpatsch | Belinda Bencic | 2.0 | 2.95 | 9.37 | 36.64 | - | - |  |  |  |
+| Sun 03 Jan 06:10 | Belinda Bencic | Tamara Korpatsch | 1.6 | 4.22 | 17.58 | - | - | - | 39.19 | - | - |
+| Sun 03 Jan 06:10 | Tamara Korpatsch | Belinda Bencic | 2.0 | 2.93 | 9.25 | 36.00 | - | - |  |  |  |

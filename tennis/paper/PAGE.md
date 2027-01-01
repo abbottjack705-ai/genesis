@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 00:07 UTC: 3633 prices read, 44 matches priced, 50 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 00:12 UTC: 3537 prices read, 45 matches priced, 50 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -79,12 +79,12 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.944 (2 of 68) | 0.953 (2 of 34) |
-| set winner | 0.900 (0 of 67) | 0.904 (0 of 35) |
-| total games | 0.916 (0 of 112) | 0.917 (0 of 60) |
-| games handicap | 0.920 (0 of 124) | 0.923 (0 of 64) |
-| set handicap | 0.880 (0 of 58) | 0.883 (0 of 29) |
-| one player's games | 0.910 (0 of 80) | 0.912 (0 of 40) |
+| match winner | 0.944 (3 of 68) | 0.953 (3 of 34) |
+| set winner | 0.900 (0 of 69) | 0.904 (0 of 35) |
+| total games | 0.915 (0 of 114) | 0.916 (0 of 60) |
+| games handicap | 0.919 (0 of 124) | 0.922 (0 of 64) |
+| set handicap | 0.877 (0 of 64) | 0.879 (0 of 32) |
+| one player's games | 0.910 (0 of 88) | 0.911 (0 of 44) |
 
 ## Watched, not bet
 
@@ -112,7 +112,8 @@ No finished matches yet.
 | Fri 01 Jan 01:30 | Rebecca Sramkova v Polina Kudermetova | Brisbane International - Bri | 44% | 46% | **44%** | 37% |  |
 | Fri 01 Jan 01:30 | Anastasiya Sobolieva v Noma Noha Akugue | Brisbane International - Bri | 36% | 29% | **28%** | 37% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 40% | **40%** | 39% |  |
-| Fri 01 Jan 02:30 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 68% | **68%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 02:30 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 67% | **67%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 02:30 | Jera Staley v Oscar Andrews | UTR PTT Melbourne Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 03:00 | Shuai Zhang v Storm Hunter | Brisbane International - Bri | 70% | 63% | **63%** | 66% |  |
 | Fri 01 Jan 03:00 | Katarzyna Kawa v Jil Teichmann | Brisbane International - Bri | 33% | 37% | **37%** | 36% |  |
 | Fri 01 Jan 03:00 | Mukund Sasikumar v Robert Strombachs | M15 Bali | 15% | 17% | **17%** | 25% |  |
@@ -137,13 +138,12 @@ No finished matches yet.
 | Fri 01 Jan 14:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 48% | 46% | **46%** | 47% |  |
 | Fri 01 Jan 14:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 53% | 53% | **53%** | 54% |  |
 | Fri 01 Jan 14:00 | Kirill Kivattsev v Branko Djuric | M25 Marrakech | 24% | 21% | **21%** | 17% |  |
-| Fri 01 Jan 16:30 | Karl Poling v Leo Pade | UTR PTT Philadelphia Men 01 | 86% | 86% | **86%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 16:30 | Alexander Aney v Sean Grosman | UTR PTT Philadelphia Men 01 | 73% | 73% | **73%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 33% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 61% |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 46% |  |
-| Sat 02 Jan 06:30 | Maria Sakkari v Linda Noskova | United Cup - Australia | 34% | 32% | **32%** | 27% |  |
 
-Chances are for the first-named player. 44 matches in all.
+Chances are for the first-named player. 45 matches in all.
 
-Ledger: 1148 lines, last fingerprint `f7e009f162171be4`.
+Ledger: 1149 lines, last fingerprint `92ac64f680b19e7b`.

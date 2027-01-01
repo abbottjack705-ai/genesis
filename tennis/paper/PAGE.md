@@ -2,13 +2,17 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 21:27 UTC: 5856 prices read, 76 matches priced, 120 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 21:32 UTC: 5848 prices read, 78 matches priced, 120 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
 Written 30 to 3 minutes before the start and good only until then. Bet only at the lowest price or better; above the highest, leave it: something has probably happened. At an exchange the price after commission counts. **Not proven** (`UK_RECORD_RULES.md`).
 
-No match is that close to its start.
+| Starts (UTC) | Match | The side we like more than Pinnacle does | Lowest | Highest | The other side | Lowest | Highest |
+|---|---|---|---|---|---|---|---|
+| Fri 01 Jan 22:00 | Anna-Lena Friedsam v Anna Siskova | **Anna-Lena Friedsam** | 2.38 | 2.67 | Anna Siskova | 1.79 | 2.01 |
+| Fri 01 Jan 22:00 | Guiomar Maristany Zuleta De Reales v Elyse Tse | **Elyse Tse** | no bet | - | Guiomar Maristany Zuleta De Reales | 1.20 | 1.22 |
+| Fri 01 Jan 22:00 | Ekaterine Gorgodze v Mary Stoiana | **Mary Stoiana** | 1.26 | 1.41 | Ekaterine Gorgodze | no bet | - |
 
 ## The UK record: rule LATE at firms open to the UK
 
@@ -29,6 +33,7 @@ The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK pric
 | Fri 01 Jan 05:00 | Sahaja Yamalapalli v Zuzanna Pawlikowska | **Zuzanna Pawlikowska to win** | 2.61 | pinnacle | no | 35% | 36% | 40% | +4.1% | OPEN |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | **Belinda Bencic to win** | 1.69 | pinnacle | no | 58% | 58% | 63% | +6.0% | LATE |
 | Fri 01 Jan 22:00 | Anna-Lena Friedsam v Anna Siskova | **Anna Siskova to win** | 1.74 | smarkets | yes | 57% | 57% | 59% | +2.6% | OPEN |
+| Fri 01 Jan 22:00 | Anna-Lena Friedsam v Anna Siskova | **Anna-Lena Friedsam to win** | 2.41 | smarkets | yes | 42% | 40% | 43% | +3.7% | LATE |
 | Sat 02 Jan 00:00 | Irina-Camelia Begu v Kayla Day | **Kayla Day to win** | 1.61 | pinnacle | no | 60% | 60% | 65% | +4.7% | OPEN |
 | Sat 02 Jan 00:00 | Irina-Camelia Begu v Kayla Day | **Kayla Day to win** | 1.62 | smarkets | yes | 60% | 60% | 65% | +5.2% | OPEN |
 | Sat 02 Jan 00:00 | Jil Teichmann v Maria Timofeeva | **Maria Timofeeva to win** | 1.55 | pinnacle | no | 63% | 64% | 66% | +2.6% | OPEN |
@@ -65,7 +70,7 @@ Verdict, everything else: too early: 7 of the 100 settled bets needed before a f
 
 Counted apart from everything above. One forecast a match, 30 to 3 minutes before the start; rules and marks in `LATE_RULES.md`. **Not proven.**
 
-31 forecasts written, 11 of them on finished matches (first mark at 4000). 1 settled bets at Pinnacle (money mark at 2000).
+34 forecasts written, 11 of them on finished matches (first mark at 4000). 1 settled bets at Pinnacle (money mark at 2000).
 
 So far at Pinnacle: +0.49 units. Far too early to mean anything.
 
@@ -102,12 +107,12 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.957 (11 of 125) | 0.964 (8 of 63) |
-| set winner | 0.891 (0 of 131) | 0.896 (0 of 68) |
-| total games | 0.914 (0 of 246) | 0.918 (0 of 124) |
-| games handicap | 0.915 (0 of 262) | 0.917 (0 of 132) |
-| set handicap | 0.883 (0 of 153) | 0.885 (0 of 77) |
-| one player's games | 0.908 (2 of 208) | 0.909 (1 of 104) |
+| match winner | 0.955 (11 of 125) | 0.964 (8 of 63) |
+| set winner | 0.893 (0 of 131) | 0.898 (0 of 68) |
+| total games | 0.915 (0 of 244) | 0.918 (0 of 124) |
+| games handicap | 0.915 (0 of 260) | 0.917 (0 of 132) |
+| set handicap | 0.883 (0 of 149) | 0.885 (0 of 75) |
+| one player's games | 0.908 (2 of 208) | 0.910 (1 of 104) |
 
 ## Watched, not bet
 
@@ -158,7 +163,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Fri 01 Jan 22:00 | Guiomar Maristany Zuleta De Reales v Elyse Tse | ASB Classic - Auckland | 95% | 95% | **95%** | 95% |  |
 | Fri 01 Jan 22:00 | Ekaterine Gorgodze v Mary Stoiana | ASB Classic - Auckland | 19% | 21% | **21%** | 25% |  |
 | Fri 01 Jan 23:00 | Mathieu Perchicot v Corey Gaal | UTR PTT Melbourne Men 01 | 74% | 72% | **72%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 23:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 38% | **37%** | 33% |  |
+| Fri 01 Jan 23:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 41% | **39%** | 33% |  |
 | Fri 01 Jan 23:30 | Elizabeth Mandlik v Veronika Erjavec | ASB Classic - Auckland | 56% | 57% | **58%** | 56% |  |
 | Fri 01 Jan 23:30 | Irene Burillo Escorihuela v Mai Hontama | ASB Classic - Auckland | 29% | 28% | **27%** | 29% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 32% |  |
@@ -195,6 +200,6 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 05:00 | Ekaterina Yashina v Sahaja Yamalapalli | W35 Pune | 8% | 9% | **9%** | 15% |  |
 | Sat 02 Jan 06:00 | Borna Gojo v Otto Virtanen | Brisbane International - Bri | 38% | 42% | **42%** | 44% |  |
 
-Chances are for the first-named player. 76 matches in all.
+Chances are for the first-named player. 78 matches in all.
 
-Ledger: 1737 lines, last fingerprint `74c5271df5715f32`.
+Ledger: 1745 lines, last fingerprint `ec2bcc85736f365b`.

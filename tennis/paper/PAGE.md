@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 11:49 UTC: 3696 prices read, 47 matches priced, 77 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 11:53 UTC: 3692 prices read, 47 matches priced, 77 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -89,7 +89,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.955 (9 of 74) | 0.960 (8 of 38) |
+| match winner | 0.950 (8 of 74) | 0.956 (7 of 38) |
 | set winner | 0.884 (0 of 80) | 0.891 (0 of 40) |
 | total games | 0.906 (0 of 149) | 0.911 (0 of 76) |
 | games handicap | 0.905 (0 of 162) | 0.908 (0 of 82) |
@@ -141,8 +141,8 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Fri 01 Jan 12:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 47% | 44% | **44%** | 47% |  |
-| Fri 01 Jan 12:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 55% | 70% | **62%** | 54% |  |
+| Fri 01 Jan 12:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 47% | 50% | **47%** | 47% |  |
+| Fri 01 Jan 12:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 55% | 63% | **59%** | 54% |  |
 | Fri 01 Jan 16:30 | Karl Poling v Leo Pade | UTR PTT Philadelphia Men 01 | 86% | 87% | **87%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 16:30 | Alexander Aney v Sean Grosman | UTR PTT Philadelphia Men 01 | 73% | 73% | **73%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 22:00 | Guiomar Maristany Zuleta De Reales v Elyse Tse | ASB Classic - Auckland | 95% | 95% | **95%** | 95% |  |
@@ -180,8 +180,8 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 45% |  |
 | Sat 02 Jan 03:30 | Borna Gojo v Otto Virtanen | Brisbane International - Bri | 48% | 38% | **38%** | 44% |  |
 | Sat 02 Jan 03:30 | Titouan Droguet v Philip Sekulic | Brisbane International - Bri | 72% | 74% | **74%** | 82% |  |
-| Sat 02 Jan 03:30 | Casey Hoole v Ethan Quinn | Brisbane International - Bri | 32% | 21% | **20%** | 18% |  |
+| Sat 02 Jan 03:30 | Casey Hoole v Ethan Quinn | Brisbane International - Bri | 32% | 21% | **21%** | 18% |  |
 
 Chances are for the first-named player. 47 matches in all.
 
-Ledger: 1558 lines, last fingerprint `bf482a31a1897f9d`.
+Ledger: 1560 lines, last fingerprint `90fd56bb53d4a26a`.

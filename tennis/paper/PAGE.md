@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 17:09 UTC: 4653 prices read, 47 matches priced, 104 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 17:20 UTC: 4802 prices read, 50 matches priced, 101 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -98,16 +98,16 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.966 (15 of 120) | 0.970 (10 of 60) |
-| set winner | 0.882 (0 of 124) | 0.891 (0 of 62) |
+| match winner | 0.967 (15 of 119) | 0.971 (10 of 60) |
+| set winner | 0.883 (0 of 124) | 0.891 (0 of 62) |
 | total games | 0.907 (2 of 222) | 0.911 (1 of 114) |
-| games handicap | 0.906 (0 of 226) | 0.910 (0 of 116) |
+| games handicap | 0.906 (0 of 228) | 0.910 (0 of 118) |
 | set handicap | 0.881 (0 of 146) | 0.883 (0 of 73) |
-| one player's games | 0.913 (0 of 52) | 0.915 (0 of 26) |
+| one player's games | 0.914 (0 of 52) | 0.915 (0 of 26) |
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 15 waiting, 47 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 16 waiting, 47 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
@@ -191,6 +191,6 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 06:30 | Maria Sakkari v Laura Samson | United Cup - Australia | 78% | 77% | **79%** | 90% |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 36% |  |
 
-Chances are for the first-named player. 47 matches in all.
+Chances are for the first-named player. 50 matches in all.
 
-Ledger: 1662 lines, last fingerprint `078e2ce174811fd7`.
+Ledger: 1669 lines, last fingerprint `00b05047e930c147`.

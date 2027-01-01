@@ -80,19 +80,25 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 06:00 | Otto Virtanen | Borna Gojo | 10.2 | 1.03 | 1.12 | 1.34 | 1.99 | 5.76 |  |  |  |
 | Sat 02 Jan 06:30 | Shrivalli Rashmikaa Bhamidipaty | Maria Golovina | 3.1 | 1.83 | 3.92 | 10.09 | - | - | 10.48 | - | - |
 | Sat 02 Jan 06:30 | Maria Golovina | Shrivalli Rashmikaa Bhamidipaty | 2.0 | 2.96 | 9.47 | 37.82 | - | - |  |  |  |
-| Sat 02 Jan 06:30 | Maria Sakkari | Laura Samson | 3.1 | 1.86 | 4.03 | 10.52 | - | - | 9.68 | - | - |
-| Sat 02 Jan 06:30 | Laura Samson | Maria Sakkari | 2.2 | 2.66 | 7.82 | 28.31 | - | - |  |  |  |
+| Sat 02 Jan 06:30 | Maria Sakkari | Laura Samson | 3.1 | 1.86 | 4.04 | 10.54 | - | - | 9.76 | - | - |
+| Sat 02 Jan 06:30 | Laura Samson | Maria Sakkari | 2.2 | 2.68 | 7.92 | 28.83 | - | - |  |  |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas | Jiri Lehecka | 8.0 | 1.07 | 1.25 | 1.67 | 3.03 | 12.71 | 1.21 | 1.92 | 3.75 |
 | Sat 02 Jan 08:00 | Jiri Lehecka | Stefanos Tsitsipas | 7.7 | 1.08 | 1.28 | 1.74 | 3.29 | 14.77 |  |  |  |
 | Sat 02 Jan 09:00 | Yulia Putintseva | Coco Gauff | 0.6 | 24.90 | - | - | - | - | 45.32 | - | - |
 | Sat 02 Jan 09:00 | Coco Gauff | Yulia Putintseva | 2.9 | 2.00 | 4.64 | 12.96 | - | - |  |  |  |
 | Sat 02 Jan 11:00 | Alexander Shevchenko | Ben Shelton | 5.0 | 1.27 | 1.90 | 3.42 | 10.57 | - | 1.28 | 2.25 | 4.80 |
 | Sat 02 Jan 11:00 | Ben Shelton | Alexander Shevchenko | 9.5 | 1.04 | 1.16 | 1.43 | 2.25 | 7.18 |  |  |  |
+| Sat 02 Jan 11:00 | Toufik Sahtali | Hazem Naw | 1.1 | 9.72 | - | - | - | - | - | - | - |
+| Sat 02 Jan 11:00 | Hazem Naw | Toufik Sahtali | 2.3 | 2.72 | 8.25 | 30.73 | - | - |  |  |  |
+| Sat 02 Jan 12:00 | Gabriele Bosio | Kasra Rahmani | 1.5 | 5.55 | 28.64 | - | - | - | 31.03 | - | - |
+| Sat 02 Jan 12:00 | Kasra Rahmani | Gabriele Bosio | 2.5 | 2.44 | 6.73 | 22.55 | - | - |  |  |  |
+| Sat 02 Jan 12:00 | Amarni Banks | Astrid Cirotte | 1.7 | 3.62 | 13.40 | - | - | - | - | - | - |
+| Sat 02 Jan 12:00 | Astrid Cirotte | Amarni Banks | 0.9 | 12.18 | - | - | - | - |  |  |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry | Alexander Blockx | 5.9 | 1.17 | 1.58 | 2.52 | 6.40 | 47.50 | 1.22 | 1.96 | 3.88 |
 | Sat 02 Jan 23:30 | Alexander Blockx | Tomas Martin Etcheverry | 9.7 | 1.04 | 1.15 | 1.40 | 2.18 | 6.85 |  |  |  |
 | Sun 03 Jan 00:40 | Elise Mertens | Solana Sierra | 4.1 | 1.48 | 2.61 | 5.40 | 21.78 | - | 7.38 | - | - |
 | Sun 03 Jan 00:40 | Solana Sierra | Elise Mertens | 1.7 | 3.85 | 14.96 | - | - | - |  |  |  |
-| Sun 03 Jan 02:00 | Yannick Hanfmann | Jerome Kym | 9.6 | 1.04 | 1.15 | 1.41 | 2.18 | 6.86 | 1.04 | 1.22 | 1.67 |
+| Sun 03 Jan 02:00 | Yannick Hanfmann | Jerome Kym | 9.6 | 1.04 | 1.15 | 1.40 | 2.18 | 6.84 | 1.04 | 1.22 | 1.67 |
 | Sun 03 Jan 02:00 | Jerome Kym | Yannick Hanfmann | 13.8 | 1.01 | 1.05 | 1.14 | 1.41 | 2.78 |  |  |  |
-| Sun 03 Jan 06:10 | Belinda Bencic | Tamara Korpatsch | 1.5 | 4.42 | 18.99 | - | - | - | 44.79 | - | - |
-| Sun 03 Jan 06:10 | Tamara Korpatsch | Belinda Bencic | 2.0 | 3.08 | 10.10 | 40.65 | - | - |  |  |  |
+| Sun 03 Jan 03:30 | Belinda Bencic | Tamara Korpatsch | 1.6 | 4.14 | 17.04 | - | - | - | 37.68 | - | - |
+| Sun 03 Jan 03:30 | Tamara Korpatsch | Belinda Bencic | 2.0 | 2.90 | 9.12 | 35.21 | - | - |  |  |  |

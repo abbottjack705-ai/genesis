@@ -4,8 +4,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Fri 01 Jan 03:00 | Sasikumar Mukund | Robert Strombachs | 3.6 | 1.62 | 3.12 | 7.32 | 36.14 | - | 3.38 | 14.95 | - |
-| Fri 01 Jan 03:00 | Robert Strombachs | Sasikumar Mukund | 4.1 | 1.46 | 2.54 | 5.35 | 21.82 | - |  |  |  |
+| Fri 01 Jan 03:00 | Sasikumar Mukund | Robert Strombachs | 3.9 | 1.51 | 2.72 | 5.99 | 26.98 | - | 3.11 | 13.38 | - |
+| Fri 01 Jan 03:00 | Robert Strombachs | Sasikumar Mukund | 4.0 | 1.46 | 2.56 | 5.44 | 23.07 | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.8 | 3.55 | 13.22 | - | - | - | 15.84 | - | - |
 | Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.8 | 2.01 | 4.71 | 13.42 | - | - |  |  |  |
 | Fri 01 Jan 03:30 | Shuai Zhang | Storm Hunter | 4.1 | 1.49 | 2.65 | 5.55 | 23.35 | - | 2.60 | 9.19 | - |

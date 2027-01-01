@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 02:40 UTC: 2992 prices read, 34 matches priced, 64 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 02:49 UTC: 3038 prices read, 34 matches priced, 79 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -12,11 +12,11 @@ No match is that close to its start.
 
 ## The UK record: rule LATE at firms open to the UK
 
-The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK price of the moment. 1 settled UK bets; the money mark W1 is read at 2000.
+The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK price of the moment. 2 settled UK bets; the money mark W1 is read at 2000.
 
 | Group | Settled | Won | Units | Return | Against the last price | Bets with a true last price |
 |---|---|---|---|---|---|---|
-| **UK** | 1 | 0 | -1.00 | -100.0% | +3.0% | 1 of 1 |
+| **UK** | 2 | 1 | -0.57 | -28.7% | +1.3% | 2 of 2 |
 
 ## Bets waiting
 
@@ -27,12 +27,9 @@ The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK pric
 | Fri 01 Jan 00:00 | Kayla Day v Jodie Burrage | **Kayla Day to win** | 1.55 | smarkets | yes | 65% | 64% | 66% | +3.0% | OPEN |
 | Fri 01 Jan 00:30 | Moez Echargui v Muhamad Rifqi Fitriadi | **Muhamad Rifqi Fitriadi to win** | 3.30 | pinnacle | no | 27% | 29% | 31% | +3.7% | LATE |
 | Fri 01 Jan 01:30 | Rebecca Sramkova v Polina Kudermetova | **Polina Kudermetova to win** | 1.83 | smarkets | yes | 56% | 53% | 57% | +5.2% | OPEN |
-| Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | **Olivia Gadecki to win** | 1.39 | smarkets | yes | 71% | 70% | 73% | +2.1% | OPEN |
 | Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | **Tahlia Kokkinis to win** | 3.51 | smarkets | yes | 27% | 27% | 29% | +3.2% | OPEN |
 | Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | **Olivia Gadecki to win** | 1.43 | pinnacle | no | 68% | 68% | 72% | +2.8% | OPEN |
-| Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | **Olivia Gadecki to win** | 1.42 | smarkets | yes | 70% | 69% | 72% | +2.6% | AI |
 | Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | **Tahlia Kokkinis to win** | 3.35 | smarkets | yes | 28% | 28% | 30% | +2.1% | LATE |
-| Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | **Olivia Gadecki to win** | 1.43 | smarkets | yes | 70% | 69% | 72% | +3.2% | LATE |
 | Fri 01 Jan 03:00 | Katarzyna Kawa v Jil Teichmann | **Jil Teichmann to win** | 1.55 | smarkets | yes | 67% | 63% | 68% | +4.6% | OPEN |
 | Fri 01 Jan 03:00 | Maria Timofeeva v Teodora Kostovic | **Maria Timofeeva to win** | 1.41 | smarkets | yes | 70% | 70% | 73% | +2.7% | OPEN |
 | Fri 01 Jan 05:00 | Sahaja Yamalapalli v Zuzanna Pawlikowska | **Zuzanna Pawlikowska to win** | 2.61 | pinnacle | no | 35% | 36% | 40% | +4.1% | OPEN |
@@ -43,12 +40,12 @@ The one that counts (`UK_RECORD_RULES.md`): one bet a match, at the best UK pric
 
 | Group | Settled | Won | Units | Return | Against the closing price | Bets with a true closing price |
 |---|---|---|---|---|---|---|
-| **Could be taken in the UK** | 2 | 1 | -0.53 | -26.5% | +3.3% | 2 of 2 |
+| **Could be taken in the UK** | 3 | 2 | -0.14 | -4.6% | +1.3% | 3 of 3 |
 | Everything else (evidence only) | 6 | 4 | +0.05 | +0.9% | -0.5% | 6 of 6 |
-| rule OPEN | 1 | 0 | -1.00 | -100.0% | +3.0% | 1 of 1 |
+| rule OPEN | 2 | 1 | -0.61 | -30.4% | +0.1% | 2 of 2 |
 | rule GAP | 7 | 5 | +0.52 | +7.5% | +0.1% | 7 of 7 |
 
-Verdict, UK-takeable bets: too early: 2 of the 100 settled bets needed before a first look.
+Verdict, UK-takeable bets: too early: 3 of the 100 settled bets needed before a first look.
 
 Verdict, everything else: too early: 6 of the 100 settled bets needed before a first look.
 
@@ -62,15 +59,24 @@ Counted apart from everything above. One forecast a match, 30 to 3 minutes befor
 
 An AI researches a match and gives its own chance before it sees a price or a number of ours. Then it weighs that against Genesis and the price, and bets only where its first opinion and its last both like the odds (`AI_BET_RULES.md`). One unit each, counted apart from everything above; the reasons stay on the owner's computer. **Not proven.**
 
-2 matches judged, 0 of them over (first mark at 1000). 0 settled bets at firms open to the UK (money mark at 1000).
+2 matches judged, 0 of them over (first mark at 1000). 1 settled bets at firms open to the UK (money mark at 1000).
+
+| Group | Settled | Won | Units | Return | Against the last price | Bets with a true last price |
+|---|---|---|---|---|---|---|
+| **AI, at firms open to the UK** | 1 | 1 | +0.42 | +41.7% | -1.0% | 1 of 1 |
+| of the UK ones: Genesis alone would have bet too | 1 | 1 | +0.42 | +41.7% | -1.0% | 1 of 1 |
+| LATE's bets in the same matches, UK | 1 | 1 | +0.43 | +42.6% | -0.4% | 1 of 1 |
+| LATE's bets on a side the AI took too | 1 | 1 | +0.43 | +42.6% | -0.4% | 1 of 1 |
+
+The groups share matches: never add them up.
 
 ## The AI layer, on trial
 
-A reader checks a few matches before the start and says FINE, LEAVE or LEAN (`AI_RULES.md`). It does not change rule LATE or its record. The reasons stay on the owner's computer, and the verdict is written here only once the match is over. **Not proven.** 3 checked, 0 of them over.
+A reader checks a few matches before the start and says FINE, LEAVE or LEAN (`AI_RULES.md`). It does not change rule LATE or its record. The reasons stay on the owner's computer, and the verdict is written here only once the match is over. **Not proven.** 3 checked, 1 of them over.
 
 | Verdict | Matches | With a settled LATE bet | Units of those bets |
 |---|---|---|---|
-| FINE | 0 | 0 | +0.00 |
+| FINE | 1 | 1 | -1.00 |
 | LEAVE | 0 | 0 | +0.00 |
 | LEAN | 0 | 0 | +0.00 |
 
@@ -80,12 +86,12 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.956 (6 of 52) | 0.964 (4 of 26) |
-| set winner | 0.897 (0 of 52) | 0.902 (0 of 27) |
-| total games | 0.917 (0 of 131) | 0.918 (0 of 68) |
-| games handicap | 0.920 (0 of 139) | 0.923 (0 of 70) |
-| set handicap | 0.882 (0 of 60) | 0.884 (0 of 30) |
-| one player's games | 0.911 (0 of 72) | 0.912 (0 of 36) |
+| match winner | 0.956 (7 of 52) | 0.964 (5 of 26) |
+| set winner | 0.896 (0 of 48) | 0.901 (0 of 25) |
+| total games | 0.916 (0 of 131) | 0.918 (0 of 68) |
+| games handicap | 0.920 (0 of 135) | 0.922 (0 of 68) |
+| set handicap | 0.882 (0 of 56) | 0.884 (0 of 28) |
+| one player's games | 0.911 (0 of 64) | 0.912 (0 of 32) |
 
 ## Watched, not bet
 
@@ -132,7 +138,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Fri 01 Jan 03:00 | Sasikumar Mukund v Robert Strombachs | M15 Bali | 15% | 22% | **23%** | 25% |  |
+| Fri 01 Jan 03:00 | Sasikumar Mukund v Robert Strombachs | M15 Bali | 15% | 47% | **48%** | 25% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 57% | **57%** | 53% |  |
 | Fri 01 Jan 03:30 | Shuai Zhang v Storm Hunter | Brisbane International - Bri | 70% | 65% | **65%** | 66% |  |
 | Fri 01 Jan 04:00 | Katarzyna Kawa v Jil Teichmann | Brisbane International - Bri | 33% | 37% | **37%** | 36% |  |
@@ -162,11 +168,11 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 46% |  |
 | Sat 02 Jan 06:30 | Maria Sakkari v Linda Noskova | United Cup - Australia | 34% | 32% | **31%** | 27% |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 36% |  |
-| Sat 02 Jan 10:30 | Peter Alam v Stijn Paardekooper | UTR PTT Arnhem Men 01 | 23% | 28% | **28%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 10:30 | Peter Alam v Stijn Paardekooper | UTR PTT Arnhem Men 01 | 23% | 25% | **25%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 12:00 | Yulia Putintseva v Coco Gauff | United Cup - Australia | 20% | 18% | **17%** | 13% |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
 | Sun 03 Jan 00:40 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 92% |  |
 
 Chances are for the first-named player. 34 matches in all.
 
-Ledger: 1205 lines, last fingerprint `57ba92cee7a29877`.
+Ledger: 1209 lines, last fingerprint `4ea4650f52a8d3a4`.

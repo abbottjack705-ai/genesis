@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 23:12 UTC: 6075 prices read, 77 matches priced, 122 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 23:22 UTC: 6080 prices read, 76 matches priced, 122 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -108,9 +108,9 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.966 (11 of 118) | 0.971 (8 of 59) |
-| set winner | 0.894 (0 of 126) | 0.898 (0 of 65) |
-| total games | 0.916 (0 of 240) | 0.919 (0 of 120) |
+| match winner | 0.969 (7 of 116) | 0.973 (5 of 59) |
+| set winner | 0.893 (0 of 128) | 0.896 (0 of 65) |
+| total games | 0.916 (0 of 240) | 0.920 (0 of 120) |
 | games handicap | 0.917 (0 of 248) | 0.920 (0 of 124) |
 | set handicap | 0.882 (0 of 148) | 0.884 (0 of 74) |
 | one player's games | 0.909 (2 of 236) | 0.910 (1 of 118) |
@@ -163,7 +163,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Fri 01 Jan 23:30 | Elizabeth Mandlik v Veronika Erjavec | ASB Classic - Auckland | 56% | 57% | **58%** | 56% |  |
 | Fri 01 Jan 23:30 | Irene Burillo Escorihuela v Mai Hontama | ASB Classic - Auckland | 29% | 28% | **27%** | 29% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 32% |  |
-| Fri 01 Jan 23:30 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 39% | **37%** | 33% |  |
+| Fri 01 Jan 23:40 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 41% | **39%** | 33% |  |
 | Sat 02 Jan 00:00 | Soonwoo Kwon v Henrique Rocha | Brisbane International - Bri | 61% | 68% | **64%** | 58% |  |
 | Sat 02 Jan 00:00 | Marco Trungelliti v Max Purcell | Brisbane International - Bri | 35% | 33% | **32%** | 33% |  |
 | Sat 02 Jan 00:00 | Aliaksandra Sasnovich v Lizette Cabrera | Brisbane International - Bri | 92% | 92% | **94%** | 96% |  |
@@ -177,7 +177,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 01:00 | Oksana Selekhmeteva v Monique Barry | ASB Classic - Auckland | 97% | 94% | **94%** | 96% |  |
 | Sat 02 Jan 01:00 | Ayla Aksu v Caroline Dolehide | ASB Classic - Auckland | 27% | 26% | **24%** | 23% |  |
 | Sat 02 Jan 01:00 | Aziz Dougaz v Moez Echargui | M15 Bali | 56% | 48% | **48%** | 55% |  |
-| Sat 02 Jan 01:00 | Alice Pesci v Yuna Sugiyama | UTR PTT Saitama Women 01 | 46% | 43% | **43%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 01:00 | Alice Pesci v Yuna Sugiyama | UTR PTT Saitama Women 01 | 46% | 42% | **42%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 01:30 | Rebecca Sramkova v Lucia Bronzetti | Brisbane International - Bri | 62% | 67% | **67%** | 64% |  |
 | Sat 02 Jan 02:00 | Grigor Dimitrov v Zachary Svajda | Brisbane International - Bri | 54% | 55% | **52%** | 48% |  |
 | Sat 02 Jan 02:00 | Yunchaokete Bu v Cruz Hewitt | Brisbane International - Bri | 76% | 74% | **75%** | 80% |  |
@@ -201,6 +201,6 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 06:30 | Maria Sakkari v Laura Samson | United Cup - Australia | 78% | 79% | **81%** | 90% |  |
 | Sat 02 Jan 06:30 | Shrivalli Rashmikaa Bhamidipaty v Maria Golovina | W35 Pune | 31% | 37% | **38%** | 36% |  |
 
-Chances are for the first-named player. 77 matches in all.
+Chances are for the first-named player. 76 matches in all.
 
-Ledger: 1822 lines, last fingerprint `c5e1d56c1ff5e93b`.
+Ledger: 1824 lines, last fingerprint `6a3021bc8ca938ce`.

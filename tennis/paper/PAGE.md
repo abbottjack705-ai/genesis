@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 09:40 UTC: 3246 prices read, 51 matches priced, 70 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 09:48 UTC: 3145 prices read, 53 matches priced, 69 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -87,16 +87,16 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.951 (0 of 36) | 0.959 (0 of 18) |
-| set winner | 0.889 (0 of 38) | 0.898 (0 of 19) |
-| total games | 0.913 (0 of 104) | 0.917 (0 of 52) |
-| games handicap | 0.911 (0 of 124) | 0.914 (0 of 62) |
-| set handicap | 0.875 (0 of 48) | 0.877 (0 of 24) |
-| one player's games | 0.913 (0 of 40) | 0.914 (0 of 20) |
+| match winner | 0.946 (0 of 32) | 0.952 (0 of 18) |
+| set winner | 0.887 (0 of 33) | 0.898 (0 of 19) |
+| total games | 0.913 (0 of 94) | 0.916 (0 of 54) |
+| games handicap | 0.909 (0 of 106) | 0.910 (0 of 62) |
+| set handicap | 0.884 (0 of 36) | 0.885 (0 of 18) |
+| one player's games | 0.915 (0 of 24) | 0.916 (0 of 12) |
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 9 waiting, 36 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 11 waiting, 36 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
@@ -161,25 +161,25 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 01:00 | Ekaterine Gorgodze v Mary Stoiana | ASB Classic - Auckland | 41% | 28% | **27%** | 27% |  |
 | Sat 02 Jan 01:00 | Anna-Lena Friedsam v Anna Siskova | ASB Classic - Auckland | 48% | 44% | **43%** | 34% |  |
 | Sat 02 Jan 01:00 | Guiomar Maristany Zuleta de Reales v Elyse Tse | ASB Classic - Auckland | 88% | 86% | **87%** | 95% |  |
-| Sat 02 Jan 01:10 | Rebecca Sramkova v Lucia Bronzetti | Brisbane International - Bri | 57% | 61% | **61%** | 64% |  |
-| Sat 02 Jan 01:10 | Shuai Zhang v Elizara Yaneva | Brisbane International - Bri | 61% | 65% | **65%** | 59% |  |
+| Sat 02 Jan 01:10 | Rebecca Sramkova v Lucia Bronzetti | Brisbane International - Bri | 57% | 61% | **62%** | 64% |  |
+| Sat 02 Jan 01:10 | Shuai Zhang v Elizara Yaneva | Brisbane International - Bri | 61% | 66% | **66%** | 59% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 61% |  |
 | Sat 02 Jan 02:00 | Stefan Vujic v Hugh Winter | UTR PTT Melbourne Men 01 | 67% | 68% | **68%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 02:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 48% | **47%** | 35% |  |
 | Sat 02 Jan 02:10 | Elizabeth Mandlik v Veronika Erjavec | ASB Classic - Auckland | 36% | 52% | **53%** | 57% |  |
 | Sat 02 Jan 02:10 | Irene Burillo Escorihuela v Mai Hontama | ASB Classic - Auckland | 36% | 29% | **28%** | 29% |  |
-| Sat 02 Jan 02:20 | Jil Teichmann v Maria Timofeeva | Brisbane International - Bri | 43% | 36% | **35%** | 28% |  |
+| Sat 02 Jan 02:20 | Jil Teichmann v Maria Timofeeva | Brisbane International - Bri | 43% | 37% | **36%** | 28% |  |
 | Sat 02 Jan 03:00 | Robert Strombachs v Manas Dhamne | M15 Bali | 60% | 59% | **60%** | 60% |  |
-| Sat 02 Jan 03:00 | Casey Hoole v Ethan Quinn | Brisbane International - Bri | 32% | 25% | **24%** | 14% |  |
+| Sat 02 Jan 03:00 | Casey Hoole v Ethan Quinn | Brisbane International - Bri | 32% | 30% | **29%** | 14% |  |
 | Sat 02 Jan 03:00 | Borna Gojo v Otto Virtanen | Brisbane International - Bri | 48% | 50% | **50%** | 45% |  |
-| Sat 02 Jan 03:00 | Lloyd Harris v Dane Sweeny | Brisbane International - Bri | 66% | 70% | **69%** | 69% |  |
-| Sat 02 Jan 03:00 | Yunchaokete Bu v Cruz Hewitt | Brisbane International - Bri | 66% | 74% | **75%** | 80% |  |
+| Sat 02 Jan 03:00 | Lloyd Harris v Dane Sweeny | Brisbane International - Bri | 66% | 71% | **70%** | 69% |  |
+| Sat 02 Jan 03:00 | Titouan Droguet v Philip Sekulic | Brisbane International - Bri | 72% | 72% | **72%** | 83% |  |
+| Sat 02 Jan 03:00 | Sho Shimabukuro v Nishesh Basavareddy | Brisbane International - Bri | 34% | 34% | **33%** | 32% |  |
+| Sat 02 Jan 03:00 | Yunchaokete Bu v Cruz Hewitt | Brisbane International - Bri | 66% | 72% | **73%** | 80% |  |
 | Sat 02 Jan 03:00 | Alexandre Muller v Jacob Fearnley | Brisbane International - Bri | 39% | 36% | **36%** | 22% |  |
 | Sat 02 Jan 03:00 | Benjamin Bonzi v Aidan Mayo | Brisbane International - Bri | 66% | 66% | **65%** | 60% |  |
 | Sat 02 Jan 03:00 | Marco Trungelliti v Max Purcell | Brisbane International - Bri | 43% | 37% | **36%** | 35% |  |
-| Sat 02 Jan 03:00 | Soonwoo Kwon v Henrique Rocha | Brisbane International - Bri | 47% | 56% | **56%** | 58% |  |
-| Sat 02 Jan 03:20 | Oksana Selekhmeteva v Monique Barry | ASB Classic - Auckland | 88% | 91% | **92%** | 96% |  |
 
-Chances are for the first-named player. 51 matches in all.
+Chances are for the first-named player. 53 matches in all.
 
-Ledger: 1397 lines, last fingerprint `8e2033fdc7d7ddb9`.
+Ledger: 1406 lines, last fingerprint `9bf0871e4a7a6877`.

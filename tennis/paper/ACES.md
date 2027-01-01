@@ -4,8 +4,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Fri 01 Jan 03:00 | Sasikumar Mukund | Robert Strombachs | 3.5 | 1.63 | 3.18 | 7.51 | 37.54 | - | 3.46 | 15.49 | - |
-| Fri 01 Jan 03:00 | Robert Strombachs | Sasikumar Mukund | 4.0 | 1.47 | 2.58 | 5.46 | 22.51 | - |  |  |  |
+| Fri 01 Jan 03:00 | Sasikumar Mukund | Robert Strombachs | 3.6 | 1.62 | 3.12 | 7.32 | 36.14 | - | 3.38 | 14.95 | - |
+| Fri 01 Jan 03:00 | Robert Strombachs | Sasikumar Mukund | 4.1 | 1.46 | 2.54 | 5.35 | 21.82 | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.8 | 3.55 | 13.22 | - | - | - | 15.84 | - | - |
 | Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.8 | 2.01 | 4.71 | 13.42 | - | - |  |  |  |
 | Fri 01 Jan 03:30 | Shuai Zhang | Storm Hunter | 4.1 | 1.49 | 2.65 | 5.55 | 23.35 | - | 2.60 | 9.19 | - |
@@ -62,8 +62,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 06:30 | Linda Noskova | Maria Sakkari | 6.6 | 1.18 | 1.59 | 2.42 | 5.69 | 39.04 |  |  |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas | Jiri Lehecka | 8.0 | 1.07 | 1.25 | 1.67 | 3.03 | 12.69 | 1.21 | 1.92 | 3.75 |
 | Sat 02 Jan 08:00 | Jiri Lehecka | Stefanos Tsitsipas | 7.7 | 1.08 | 1.29 | 1.74 | 3.30 | 14.80 |  |  |  |
-| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 23.15 | - | - | - | - | 41.73 | - | - |
-| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.97 | 4.48 | 12.29 | - | - |  |  |  |
+| Sat 02 Jan 12:00 | Yulia Putintseva | Coco Gauff | 0.6 | 23.41 | - | - | - | - | 42.42 | - | - |
+| Sat 02 Jan 12:00 | Coco Gauff | Yulia Putintseva | 2.9 | 1.97 | 4.52 | 12.43 | - | - |  |  |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry | Alexander Blockx | 5.9 | 1.17 | 1.57 | 2.50 | 6.29 | 46.05 | 1.21 | 1.95 | 3.84 |
 | Sat 02 Jan 23:30 | Alexander Blockx | Tomas Martin Etcheverry | 9.7 | 1.04 | 1.15 | 1.40 | 2.17 | 6.82 |  |  |  |
 | Sun 03 Jan 00:40 | Elise Mertens | Solana Sierra | 4.2 | 1.48 | 2.58 | 5.31 | 21.20 | - | 7.29 | - | - |

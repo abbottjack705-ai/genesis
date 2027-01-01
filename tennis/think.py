@@ -31,7 +31,7 @@ CLAUDE_FROM = tandem.FULL_FROM                                   # until its wee
 A1_AT, A2_AT = 200, 300
 PAGE_ONLY = ('own', 'pick')                                      # these two questions get one page and nothing else
 BIG = {'slam': 0, 'masters': 1, 'tour': 2}                       # events with proper coverage; their qualifying rounds are left out
-GPT_JOBS, GPT_ALONE = 3, 6                                       # jobs a day that may go to ChatGPT: it is also the NFL's reserve, and nobody can see from outside when that is in use. The second: while tennis asks nobody else, outside the NFL's hours
+GPT_JOBS, GPT_ALONE = 3, 3                                       # jobs a day that may go to ChatGPT: it is also the NFL's reserve, and nobody can see from outside when that is in use. The second: while tennis asks nobody else, outside the NFL's hours
 KINDS, VERDICTS, LEAN = {'FACT', 'NUMBERS', 'OPINION'}, ('FINE', 'LEAVE', 'LEAN'), .3
 now_ = lambda: datetime.now(timezone.utc)
 when = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00'))
@@ -246,7 +246,12 @@ def gpt_jobs(t):
     return sum('gpt' in (json.loads(f.read_text(encoding='utf-8')).get('asked_of') or []) for f in (ROOT / t.strftime('%Y%m%d')).glob('*.out'))
 
 
+NFL_SUNDAY = datetime(2027, 1, 3, 15, tzinfo=timezone.utc), datetime(2027, 1, 3, 22, tzinfo=timezone.utc)      # eleven games share one or two of ChatGPT's windows: tennis asks nothing
+
+
 def gpt_most(t):
+    if NFL_SUNDAY[0] <= t < NFL_SUNDAY[1]:
+        return 0
     return GPT_JOBS if t >= CLAUDE_FROM or nfl_needs_it(t, *nfl(t)[:2]) else GPT_ALONE
 
 

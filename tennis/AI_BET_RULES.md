@@ -25,6 +25,8 @@ Which AI is asked, the NFL first, at most 3 ChatGPT jobs a day: as in `AI_RULES.
 
 *Changed 31 December 2026, 21:10 UTC, before the first pick:* the owner's words: "use chatgpt for tennis until the 5th if youre worried about claude usage". Until 5 January 2027, 12:00 UTC, only ChatGPT is asked, for the briefing too, and Claude's week is left to the NFL. ChatGPT gets at most 6 tennis jobs a day in that time (the owner at 21:16 UTC: "yeah for sure, 6 even as tennis is higher volume"), and still 3 in the NFL's hours, because it is the NFL's reserve. So there are at most the briefing and 5 checks a day until then.
 
+*Changed 1 January 2027, 02:58 UTC:* ChatGPT gets at most **3** tennis jobs a day until 5 January, 12:00 UTC, not 6, and none on Sunday 3 January from 15:00 to 22:00 UTC: until Claude's week starts again the NFL's reading goes to ChatGPT. The owner's answer in the app's chat, passed on by that session: "That's fine".
+
 *Changed 31 December 2026, 22:46 UTC, after the first check with a pick and before the first bet of this rule:*
 - **Never above 3.00**, the price as the firm shows it, also at Pinnacle. The owner's answer to that question at 22:45 UTC: "yes". It is for this rule only; LATE and the others keep the limits they were tested with.
 - **The AI is shown only prices it can have**: within the limits, with at least 20 on offer. Its first pick was a price of 3.45 with 0.80 behind it, so no bet could follow.

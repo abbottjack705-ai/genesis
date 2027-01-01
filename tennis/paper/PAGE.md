@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 20:13 UTC: 5526 prices read, 57 matches priced, 113 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 20:24 UTC: 5596 prices read, 58 matches priced, 113 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -102,12 +102,12 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.957 (22 of 126) | 0.964 (14 of 63) |
-| set winner | 0.887 (0 of 130) | 0.894 (0 of 67) |
-| total games | 0.911 (0 of 250) | 0.915 (0 of 126) |
-| games handicap | 0.912 (0 of 262) | 0.915 (0 of 132) |
+| match winner | 0.957 (17 of 126) | 0.963 (12 of 63) |
+| set winner | 0.889 (0 of 130) | 0.895 (0 of 67) |
+| total games | 0.912 (0 of 250) | 0.916 (0 of 126) |
+| games handicap | 0.913 (0 of 262) | 0.916 (0 of 132) |
 | set handicap | 0.883 (0 of 154) | 0.886 (0 of 78) |
-| one player's games | 0.910 (2 of 136) | 0.911 (1 of 68) |
+| one player's games | 0.910 (2 of 156) | 0.911 (1 of 78) |
 
 ## Watched, not bet
 
@@ -169,7 +169,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 00:00 | Stefano Travaglia v Toby Samuel | Brisbane International - Bri | 26% | 26% | **24%** | 23% |  |
 | Sat 02 Jan 00:00 | Jil Teichmann v Maria Timofeeva | Brisbane International - Bri | 37% | 38% | **34%** | 26% |  |
 | Sat 02 Jan 00:00 | Irina-Camelia Begu v Kayla Day | Brisbane International - Bri | 40% | 33% | **30%** | 25% |  |
-| Sat 02 Jan 00:30 | Daniel Howard v Oscar Andrews | UTR PTT Melbourne Men 01 | 22% | 22% | **22%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 00:30 | Daniel Howard v Oscar Andrews | UTR PTT Melbourne Men 01 | 22% | 23% | **23%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 01:00 | Aziz Dougaz v Moez Echargui | M15 Bali | 56% | 50% | **50%** | 55% |  |
 | Sat 02 Jan 01:00 | Nadia Podoroska v Robin Montgomery | ASB Classic - Auckland | 34% | 34% | **33%** | 32% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 18% | **18%** | 19% |  |
@@ -181,7 +181,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 02:00 | Yunchaokete Bu v Cruz Hewitt | Brisbane International - Bri | 76% | 75% | **76%** | 80% |  |
 | Sat 02 Jan 02:00 | Grigor Dimitrov v Zachary Svajda | Brisbane International - Bri | 54% | 55% | **52%** | 48% |  |
 | Sat 02 Jan 02:00 | Dimitri Bagaric v Flynn Caruana | UTR PTT Melbourne Men 01 | 39% | 36% | **36%** | - | price only: not a match our data can judge |
-| Sat 02 Jan 02:00 | Stefan Vujic v Hugh Winter | UTR PTT Melbourne Men 01 | 67% | 74% | **74%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 02:00 | Stefan Vujic v Hugh Winter | UTR PTT Melbourne Men 01 | 67% | 73% | **73%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 02:30 | Sara Sorribes Tormo v Lisa Pigato | ASB Classic - Auckland | 53% | 51% | **50%** | 45% |  |
 | Sat 02 Jan 02:30 | Gabriela Knutson v Aishi Das | ASB Classic - Auckland | 87% | 87% | **88%** | 93% |  |
 | Sat 02 Jan 02:30 | Emiliana Arango v Justina Mikulskyte | ASB Classic - Auckland | 79% | 79% | **78%** | 74% |  |
@@ -195,6 +195,6 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 06:00 | Casey Hoole v Ethan Quinn | Brisbane International - Bri | 28% | 29% | **26%** | 18% |  |
 | Sat 02 Jan 06:00 | Titouan Droguet v Philip Sekulic | Brisbane International - Bri | 78% | 77% | **78%** | 82% |  |
 
-Chances are for the first-named player. 57 matches in all.
+Chances are for the first-named player. 58 matches in all.
 
-Ledger: 1706 lines, last fingerprint `7f06f362992812db`.
+Ledger: 1707 lines, last fingerprint `44121653123dc378`.

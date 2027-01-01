@@ -10,7 +10,7 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 22:00 | Anna Siskova | Anna-Lena Friedsam | 3.1 | 1.83 | 3.94 | 10.22 | - | - |  |  |  |
 | Fri 01 Jan 22:00 | Guiomar Maristany Zuleta De Reales | Elyse Tse | 1.3 | 5.37 | 26.63 | - | - | - | 33.46 | - | - |
 | Fri 01 Jan 22:00 | Elyse Tse | Guiomar Maristany Zuleta De Reales | 2.4 | 2.41 | 6.55 | 21.62 | - | - |  |  |  |
-| Fri 01 Jan 23:10 | Julia Grabher | Yeon Woo Ku | 2.8 | 2.06 | 4.92 | 14.31 | - | - | 19.98 | - | - |
+| Fri 01 Jan 23:10 | Julia Grabher | Yeon Woo Ku | 2.8 | 2.06 | 4.92 | 14.33 | - | - | 20.01 | - | - |
 | Fri 01 Jan 23:10 | Yeon Woo Ku | Julia Grabher | 1.5 | 4.33 | 18.64 | - | - | - |  |  |  |
 | Fri 01 Jan 23:30 | Irene Burillo Escorihuela | Mai Hontama | 0.9 | 11.04 | - | - | - | - | - | - | - |
 | Fri 01 Jan 23:30 | Mai Hontama | Irene Burillo Escorihuela | 0.9 | 11.11 | - | - | - | - |  |  |  |
@@ -108,3 +108,5 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 02:00 | Jerome Kym | Yannick Hanfmann | 13.8 | 1.01 | 1.05 | 1.14 | 1.41 | 2.78 |  |  |  |
 | Sun 03 Jan 03:30 | Belinda Bencic | Tamara Korpatsch | 1.6 | 4.14 | 17.04 | - | - | - | 37.68 | - | - |
 | Sun 03 Jan 03:30 | Tamara Korpatsch | Belinda Bencic | 2.0 | 2.90 | 9.12 | 35.21 | - | - |  |  |  |
+| Sun 03 Jan 09:30 | Emma Raducanu | Talia Gibson | 6.6 | 1.18 | 1.59 | 2.42 | 5.68 | 38.91 | 1.79 | 4.34 | 16.18 |
+| Sun 03 Jan 09:30 | Talia Gibson | Emma Raducanu | 4.9 | 1.33 | 2.09 | 3.81 | 12.40 | - |  |  |  |

@@ -6,8 +6,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Fri 01 Jan 22:00 | Guiomar Maristany Zuleta De Reales | Elyse Tse | 1.3 | 5.37 | 26.63 | - | - | - | 33.46 | - | - |
 | Fri 01 Jan 22:00 | Elyse Tse | Guiomar Maristany Zuleta De Reales | 2.4 | 2.41 | 6.55 | 21.62 | - | - |  |  |  |
-| Fri 01 Jan 22:00 | Anna-Lena Friedsam | Anna Siskova | 2.6 | 2.20 | 5.57 | 17.27 | - | - | 7.64 | - | - |
-| Fri 01 Jan 22:00 | Anna Siskova | Anna-Lena Friedsam | 3.1 | 1.83 | 3.94 | 10.21 | - | - |  |  |  |
+| Fri 01 Jan 22:00 | Anna-Lena Friedsam | Anna Siskova | 2.6 | 2.20 | 5.57 | 17.29 | - | - | 7.66 | - | - |
+| Fri 01 Jan 22:00 | Anna Siskova | Anna-Lena Friedsam | 3.1 | 1.83 | 3.94 | 10.23 | - | - |  |  |  |
 | Fri 01 Jan 22:00 | Ekaterine Gorgodze | Mary Stoiana | 1.2 | 6.70 | 39.09 | - | - | - | - | - | - |
 | Fri 01 Jan 22:00 | Mary Stoiana | Ekaterine Gorgodze | 2.2 | 2.67 | 7.89 | 28.70 | - | - |  |  |  |
 | Fri 01 Jan 23:10 | Julia Grabher | Yeon Woo Ku | 2.7 | 2.08 | 5.00 | 14.64 | - | - | 20.36 | - | - |
@@ -20,12 +20,12 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 23:30 | Emma Raducanu | Diane Parry | 3.8 | 1.57 | 2.90 | 6.38 | 29.31 | - |  |  |  |
 | Sat 02 Jan 00:00 | Aliaksandra Sasnovich | Lizette Cabrera | 2.2 | 2.64 | 7.70 | 27.44 | - | - | 6.43 | 44.43 | - |
 | Sat 02 Jan 00:00 | Lizette Cabrera | Aliaksandra Sasnovich | 3.9 | 1.55 | 2.84 | 6.16 | 27.04 | - |  |  |  |
-| Sat 02 Jan 00:00 | Stefano Travaglia | Toby Samuel | 6.1 | 1.16 | 1.55 | 2.41 | 5.84 | 38.69 | 1.44 | 2.88 | 7.01 |
-| Sat 02 Jan 00:00 | Toby Samuel | Stefano Travaglia | 6.8 | 1.12 | 1.41 | 2.07 | 4.46 | 24.34 |  |  |  |
+| Sat 02 Jan 00:00 | Stefano Travaglia | Toby Samuel | 6.1 | 1.16 | 1.55 | 2.42 | 5.86 | 38.75 | 1.44 | 2.89 | 7.04 |
+| Sat 02 Jan 00:00 | Toby Samuel | Stefano Travaglia | 6.8 | 1.12 | 1.42 | 2.07 | 4.48 | 24.50 |  |  |  |
 | Sat 02 Jan 00:00 | Olivia Gadecki | Noma Noha Akugue | 2.6 | 2.19 | 5.48 | 16.80 | - | - | 7.57 | - | - |
 | Sat 02 Jan 00:00 | Noma Noha Akugue | Olivia Gadecki | 3.1 | 1.84 | 3.95 | 10.24 | - | - |  |  |  |
-| Sat 02 Jan 00:00 | Soonwoo Kwon | Henrique Rocha | 7.3 | 1.09 | 1.33 | 1.86 | 3.68 | 17.63 | 1.28 | 2.23 | 4.69 |
-| Sat 02 Jan 00:00 | Henrique Rocha | Soonwoo Kwon | 7.2 | 1.10 | 1.35 | 1.90 | 3.82 | 18.83 |  |  |  |
+| Sat 02 Jan 00:00 | Soonwoo Kwon | Henrique Rocha | 7.3 | 1.09 | 1.33 | 1.86 | 3.68 | 17.62 | 1.28 | 2.23 | 4.69 |
+| Sat 02 Jan 00:00 | Henrique Rocha | Soonwoo Kwon | 7.2 | 1.10 | 1.35 | 1.90 | 3.82 | 18.82 |  |  |  |
 | Sat 02 Jan 00:00 | Jil Teichmann | Maria Timofeeva | 1.3 | 5.30 | 26.39 | - | - | - | 21.52 | - | - |
 | Sat 02 Jan 00:00 | Maria Timofeeva | Jil Teichmann | 2.9 | 1.99 | 4.62 | 13.00 | - | - |  |  |  |
 | Sat 02 Jan 00:00 | Marco Trungelliti | Max Purcell | 6.6 | 1.13 | 1.44 | 2.13 | 4.69 | 26.90 | 1.13 | 1.60 | 2.72 |
@@ -74,12 +74,12 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 06:00 | Otto Virtanen | Borna Gojo | 10.2 | 1.03 | 1.12 | 1.34 | 1.99 | 5.76 |  |  |  |
 | Sat 02 Jan 06:00 | Sho Shimabukuro | Nishesh Basavareddy | 8.6 | 1.06 | 1.22 | 1.57 | 2.69 | 9.94 | 1.27 | 2.16 | 4.43 |
 | Sat 02 Jan 06:00 | Nishesh Basavareddy | Sho Shimabukuro | 6.3 | 1.15 | 1.51 | 2.30 | 5.38 | 33.40 |  |  |  |
-| Sat 02 Jan 06:00 | Titouan Droguet | Philip Sekulic | 11.1 | 1.02 | 1.10 | 1.28 | 1.79 | 4.61 | 1.25 | 2.08 | 4.21 |
-| Sat 02 Jan 06:00 | Philip Sekulic | Titouan Droguet | 4.0 | 1.47 | 2.57 | 5.48 | 23.12 | - |  |  |  |
+| Sat 02 Jan 06:00 | Titouan Droguet | Philip Sekulic | 11.1 | 1.02 | 1.10 | 1.28 | 1.79 | 4.62 | 1.25 | 2.08 | 4.21 |
+| Sat 02 Jan 06:00 | Philip Sekulic | Titouan Droguet | 4.0 | 1.47 | 2.57 | 5.48 | 23.10 | - |  |  |  |
 | Sat 02 Jan 06:00 | Casey Hoole | Ethan Quinn | 7.1 | 1.10 | 1.36 | 1.93 | 3.93 | 19.79 | 1.24 | 2.06 | 4.14 |
 | Sat 02 Jan 06:00 | Ethan Quinn | Casey Hoole | 8.1 | 1.07 | 1.26 | 1.67 | 3.02 | 12.33 |  |  |  |
-| Sat 02 Jan 06:30 | Shrivalli Rashmikaa Bhamidipaty | Maria Golovina | 3.1 | 1.84 | 3.98 | 10.33 | - | - | 10.69 | - | - |
-| Sat 02 Jan 06:30 | Maria Golovina | Shrivalli Rashmikaa Bhamidipaty | 2.0 | 2.96 | 9.49 | 37.93 | - | - |  |  |  |
+| Sat 02 Jan 06:30 | Shrivalli Rashmikaa Bhamidipaty | Maria Golovina | 3.1 | 1.82 | 3.90 | 10.02 | - | - | 10.51 | - | - |
+| Sat 02 Jan 06:30 | Maria Golovina | Shrivalli Rashmikaa Bhamidipaty | 2.0 | 2.98 | 9.60 | 38.63 | - | - |  |  |  |
 | Sat 02 Jan 06:30 | Maria Sakkari | Laura Samson | 3.0 | 1.88 | 4.13 | 10.86 | - | - | 10.24 | - | - |
 | Sat 02 Jan 06:30 | Laura Samson | Maria Sakkari | 2.1 | 2.75 | 8.30 | 30.78 | - | - |  |  |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas | Jiri Lehecka | 8.0 | 1.07 | 1.25 | 1.67 | 3.03 | 12.71 | 1.21 | 1.92 | 3.75 |
@@ -108,7 +108,7 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 02:00 | Jerome Kym | Yannick Hanfmann | 13.8 | 1.01 | 1.05 | 1.14 | 1.41 | 2.78 |  |  |  |
 | Sun 03 Jan 03:30 | Belinda Bencic | Tamara Korpatsch | 1.6 | 4.14 | 17.04 | - | - | - | 37.68 | - | - |
 | Sun 03 Jan 03:30 | Tamara Korpatsch | Belinda Bencic | 2.0 | 2.90 | 9.12 | 35.21 | - | - |  |  |  |
-| Sun 03 Jan 09:30 | Emma Raducanu | Talia Gibson | 6.6 | 1.18 | 1.58 | 2.41 | 5.63 | 38.11 | 1.80 | 4.39 | 16.42 |
-| Sun 03 Jan 09:30 | Talia Gibson | Emma Raducanu | 4.9 | 1.34 | 2.13 | 3.91 | 12.94 | - |  |  |  |
-| Sun 03 Jan 11:00 | Rinky Hijikata | Arthur Fery | 4.2 | 1.41 | 2.39 | 4.90 | 19.50 | - | 2.13 | 6.57 | 25.41 |
-| Sun 03 Jan 11:00 | Arthur Fery | Rinky Hijikata | 5.3 | 1.23 | 1.76 | 3.00 | 8.57 | - |  |  |  |
+| Sun 03 Jan 09:30 | Emma Raducanu | Talia Gibson | 6.6 | 1.18 | 1.58 | 2.41 | 5.64 | 38.24 | 1.81 | 4.42 | 16.62 |
+| Sun 03 Jan 09:30 | Talia Gibson | Emma Raducanu | 4.8 | 1.35 | 2.14 | 3.94 | 13.14 | - |  |  |  |
+| Sun 03 Jan 11:00 | Rinky Hijikata | Arthur Fery | 4.2 | 1.41 | 2.39 | 4.89 | 19.47 | - | 2.13 | 6.56 | 25.38 |
+| Sun 03 Jan 11:00 | Arthur Fery | Rinky Hijikata | 5.3 | 1.23 | 1.76 | 3.00 | 8.56 | - |  |  |  |

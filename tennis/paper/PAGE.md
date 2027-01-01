@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 17:43 UTC: 4970 prices read, 53 matches priced, 103 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 17:54 UTC: 5016 prices read, 53 matches priced, 102 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -100,12 +100,12 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.958 (10 of 122) | 0.964 (7 of 61) |
-| set winner | 0.882 (0 of 121) | 0.891 (0 of 63) |
-| total games | 0.908 (2 of 234) | 0.911 (1 of 120) |
+| match winner | 0.960 (11 of 122) | 0.966 (8 of 61) |
+| set winner | 0.883 (0 of 121) | 0.891 (0 of 63) |
+| total games | 0.908 (2 of 238) | 0.911 (1 of 122) |
 | games handicap | 0.907 (0 of 248) | 0.911 (0 of 128) |
-| set handicap | 0.882 (0 of 150) | 0.883 (0 of 75) |
-| one player's games | 0.912 (0 of 60) | 0.913 (0 of 30) |
+| set handicap | 0.882 (0 of 150) | 0.884 (0 of 75) |
+| one player's games | 0.912 (0 of 60) | 0.914 (0 of 30) |
 
 ## Watched, not bet
 
@@ -156,7 +156,6 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Fri 01 Jan 22:00 | Guiomar Maristany Zuleta De Reales v Elyse Tse | ASB Classic - Auckland | 95% | 95% | **94%** | 95% |  |
 | Fri 01 Jan 22:00 | Ekaterine Gorgodze v Mary Stoiana | ASB Classic - Auckland | 19% | 21% | **21%** | 25% |  |
 | Fri 01 Jan 23:00 | Mathieu Perchicot v Corey Gaal | UTR PTT Melbourne Men 01 | 74% | 72% | **72%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 23:00 | Jeremy Beale v Chase Ferguson | UTR PTT Melbourne Men 01 | 47% | 46% | **46%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 23:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 40% | **38%** | 33% |  |
 | Fri 01 Jan 23:30 | Elizabeth Mandlik v Veronika Erjavec | ASB Classic - Auckland | 56% | 57% | **58%** | 56% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 32% |  |
@@ -186,6 +185,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 42% | **42%** | 45% |  |
 | Sat 02 Jan 04:00 | Lloyd Harris v Dane Sweeny | Brisbane International - Bri | 67% | 64% | **64%** | 71% |  |
 | Sat 02 Jan 04:00 | Benjamin Bonzi v Aidan Mayo | Brisbane International - Bri | 64% | 65% | **62%** | 58% |  |
+| Sat 02 Jan 04:00 | Aryan Jit Singh v Shion Yamada | UTR PTT Saitama Men 01 | 26% | 26% | **26%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 05:00 | Ekaterina Yashina v Sahaja Yamalapalli | W35 Pune | 8% | 9% | **9%** | 15% |  |
 | Sat 02 Jan 06:00 | Sho Shimabukuro v Nishesh Basavareddy | Brisbane International - Bri | 25% | 23% | **24%** | 30% |  |
 | Sat 02 Jan 06:00 | Borna Gojo v Otto Virtanen | Brisbane International - Bri | 38% | 42% | **42%** | 44% |  |
@@ -195,4 +195,4 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 Chances are for the first-named player. 53 matches in all.
 
-Ledger: 1677 lines, last fingerprint `4818fdd3b4b5e8ba`.
+Ledger: 1680 lines, last fingerprint `71eb5025e17ab21a`.

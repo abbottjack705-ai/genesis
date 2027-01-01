@@ -94,8 +94,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 11:00 | Kasra Rahmani | Gabriele Bosio | 2.5 | 2.39 | 6.49 | 21.44 | - | - |  |  |  |
 | Sat 02 Jan 11:00 | Alexander Shevchenko | Ben Shelton | 5.0 | 1.27 | 1.90 | 3.42 | 10.57 | - | 1.28 | 2.25 | 4.80 |
 | Sat 02 Jan 11:00 | Ben Shelton | Alexander Shevchenko | 9.5 | 1.04 | 1.16 | 1.43 | 2.25 | 7.18 |  |  |  |
-| Sat 02 Jan 12:00 | Maria Sholokhova | Ada Kumru | 0.8 | 14.30 | - | - | - | - | - | - | - |
-| Sat 02 Jan 12:00 | Ada Kumru | Maria Sholokhova | 1.0 | 8.51 | - | - | - | - |  |  |  |
+| Sat 02 Jan 12:00 | Maria Sholokhova | Ada Kumru | 0.8 | 14.46 | - | - | - | - | - | - | - |
+| Sat 02 Jan 12:00 | Ada Kumru | Maria Sholokhova | 1.0 | 8.23 | - | - | - | - |  |  |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry | Alexander Blockx | 5.9 | 1.17 | 1.58 | 2.52 | 6.40 | 47.50 | 1.22 | 1.96 | 3.88 |
 | Sat 02 Jan 23:30 | Alexander Blockx | Tomas Martin Etcheverry | 9.7 | 1.04 | 1.15 | 1.40 | 2.18 | 6.85 |  |  |  |
 | Sun 03 Jan 00:40 | Elise Mertens | Solana Sierra | 4.1 | 1.48 | 2.61 | 5.40 | 21.78 | - | 7.38 | - | - |

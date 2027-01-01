@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 11:03 UTC: 3083 prices read, 49 matches priced, 70 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 11:23 UTC: 3557 prices read, 48 matches priced, 74 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -89,16 +89,16 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.953 (2 of 43) | 0.958 (2 of 22) |
-| set winner | 0.889 (0 of 46) | 0.895 (0 of 23) |
-| total games | 0.910 (0 of 103) | 0.915 (0 of 52) |
-| games handicap | 0.907 (0 of 118) | 0.909 (0 of 60) |
-| set handicap | 0.875 (0 of 56) | 0.876 (0 of 28) |
+| match winner | 0.950 (7 of 71) | 0.957 (6 of 36) |
+| set winner | 0.886 (0 of 74) | 0.893 (0 of 37) |
+| total games | 0.906 (0 of 127) | 0.911 (0 of 64) |
+| games handicap | 0.905 (0 of 142) | 0.907 (0 of 72) |
+| set handicap | 0.878 (0 of 90) | 0.879 (0 of 45) |
 | one player's games | 0.911 (0 of 36) | 0.912 (0 of 18) |
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 15 waiting, 38 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 17 waiting, 38 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
@@ -141,47 +141,47 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Fri 01 Jan 12:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 47% | 48% | **46%** | 47% |  |
-| Fri 01 Jan 12:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 55% | 53% | **52%** | 54% |  |
-| Fri 01 Jan 15:30 | Zuzanna Kubacha v Kenna Erickson | UTR PTT Waco Women 01 | 90% | 92% | **92%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 12:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 47% | 25% | **25%** | 47% |  |
+| Fri 01 Jan 12:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 55% | 60% | **57%** | 54% |  |
 | Fri 01 Jan 15:30 | Alian Zack v Nadia Elle Valdez | UTR PTT Waco Women 01 | 60% | 60% | **60%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 16:30 | Karl Poling v Leo Pade | UTR PTT Philadelphia Men 01 | 86% | 87% | **87%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 16:40 | Tomas Jirousek v Nour Fathalla | UTR PTT Waco Men 01 | 46% | 46% | **46%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 22:00 | Anna-Lena Friedsam v Anna Siskova | ASB Classic - Auckland | 48% | 44% | **44%** | 34% |  |
-| Fri 01 Jan 22:00 | Guiomar Maristany Zuleta de Reales v Elyse Tse | ASB Classic - Auckland | 88% | 89% | **89%** | 95% |  |
-| Fri 01 Jan 22:00 | Ekaterine Gorgodze v Mary Stoiana | ASB Classic - Auckland | 41% | 25% | **24%** | 27% |  |
-| Fri 01 Jan 23:00 | Mathieu Perchicot v Corey Gaal | UTR PTT Melbourne Men 01 | 74% | 74% | **74%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 23:10 | Irene Burillo Escorihuela v Mai Hontama | ASB Classic - Auckland | 36% | 27% | **26%** | 29% |  |
-| Fri 01 Jan 23:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 48% | **47%** | 35% |  |
-| Fri 01 Jan 23:10 | Elizabeth Mandlik v Veronika Erjavec | ASB Classic - Auckland | 36% | 52% | **53%** | 57% |  |
-| Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **34%** | 33% |  |
-| Sat 02 Jan 00:00 | Olivia Gadecki v Noma Noha Akugue | Brisbane International - Bri | 61% | 61% | **63%** | 63% |  |
-| Sat 02 Jan 00:00 | Jil Teichmann v Maria Timofeeva | Brisbane International - Bri | 37% | 38% | **34%** | 28% |  |
-| Sat 02 Jan 00:00 | Irina-Camelia Begu v Kayla Day | Brisbane International - Bri | 40% | 40% | **35%** | 26% |  |
+| Fri 01 Jan 16:30 | Alexander Aney v Sean Grosman | UTR PTT Philadelphia Men 01 | 73% | 73% | **73%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 16:40 | Tomas Jirousek v Nour Fathalla | UTR PTT Waco Men 01 | 46% | 44% | **44%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 22:00 | Guiomar Maristany Zuleta De Reales v Elyse Tse | ASB Classic - Auckland | 95% | 95% | **95%** | 95% |  |
+| Fri 01 Jan 22:00 | Anna-Lena Friedsam v Anna Siskova | ASB Classic - Auckland | 45% | 45% | **42%** | 32% |  |
+| Fri 01 Jan 22:00 | Ekaterine Gorgodze v Mary Stoiana | ASB Classic - Auckland | 19% | 19% | **19%** | 25% |  |
+| Fri 01 Jan 23:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 42% | **40%** | 33% |  |
+| Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 32% |  |
+| Fri 01 Jan 23:30 | Irene Burillo Escorihuela v Mai Hontama | ASB Classic - Auckland | 29% | 29% | **28%** | 29% |  |
+| Fri 01 Jan 23:30 | Elizabeth Mandlik v Veronika Erjavec | ASB Classic - Auckland | 56% | 56% | **58%** | 56% |  |
+| Sat 02 Jan 00:00 | Irina-Camelia Begu v Kayla Day | Brisbane International - Bri | 40% | 40% | **35%** | 25% |  |
+| Sat 02 Jan 00:00 | Jil Teichmann v Maria Timofeeva | Brisbane International - Bri | 37% | 38% | **34%** | 26% |  |
+| Sat 02 Jan 00:00 | Olivia Gadecki v Noma Noha Akugue | Brisbane International - Bri | 61% | 61% | **63%** | 62% |  |
 | Sat 02 Jan 00:00 | Aliaksandra Sasnovich v Lizette Cabrera | Brisbane International - Bri | 92% | 92% | **93%** | 96% |  |
-| Sat 02 Jan 00:00 | Soonwoo Kwon v Henrique Rocha | Brisbane International - Bri | 47% | 56% | **56%** | 58% |  |
-| Sat 02 Jan 00:00 | Marco Trungelliti v Max Purcell | Brisbane International - Bri | 43% | 36% | **35%** | 35% |  |
-| Sat 02 Jan 00:00 | Stefano Travaglia v Toby Samuel | Brisbane International - Bri | 30% | 27% | **26%** | 24% |  |
-| Sat 02 Jan 00:20 | Nadia Podoroska v Robin Montgomery | ASB Classic - Auckland | 45% | 37% | **35%** | 33% |  |
-| Sat 02 Jan 00:20 | Ayla Aksu v Caroline Dolehide | ASB Classic - Auckland | 35% | 28% | **27%** | 27% |  |
-| Sat 02 Jan 00:20 | Oksana Selekhmeteva v Monique Barry | ASB Classic - Auckland | 88% | 92% | **93%** | 96% |  |
-| Sat 02 Jan 01:00 | Aziz Dougaz v Moez Echargui | M15 Bali | 56% | 55% | **55%** | 55% |  |
+| Sat 02 Jan 00:00 | Soonwoo Kwon v Henrique Rocha | Brisbane International - Bri | 47% | 61% | **61%** | 58% |  |
+| Sat 02 Jan 00:00 | Marco Trungelliti v Max Purcell | Brisbane International - Bri | 43% | 34% | **33%** | 33% |  |
+| Sat 02 Jan 00:00 | Stefano Travaglia v Toby Samuel | Brisbane International - Bri | 30% | 27% | **26%** | 23% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
-| Sat 02 Jan 01:10 | Alexandre Muller v Jacob Fearnley | Brisbane International - Bri | 39% | 25% | **24%** | 22% |  |
-| Sat 02 Jan 01:10 | Grigor Dimitrov v Zachary Svajda | Brisbane International - Bri | 52% | 55% | **55%** | 49% |  |
-| Sat 02 Jan 01:10 | Yunchaokete Bu v Cruz Hewitt | Brisbane International - Bri | 66% | 75% | **75%** | 80% |  |
+| Sat 02 Jan 01:00 | Aziz Dougaz v Moez Echargui | M15 Bali | 56% | 55% | **55%** | 55% |  |
+| Sat 02 Jan 01:00 | Oksana Selekhmeteva v Monique Barry | ASB Classic - Auckland | 97% | 97% | **97%** | 96% |  |
+| Sat 02 Jan 01:00 | Nadia Podoroska v Robin Montgomery | ASB Classic - Auckland | 34% | 34% | **33%** | 32% |  |
+| Sat 02 Jan 01:00 | Ayla Aksu v Caroline Dolehide | ASB Classic - Auckland | 27% | 27% | **24%** | 23% |  |
+| Sat 02 Jan 01:10 | Grigor Dimitrov v Zachary Svajda | Brisbane International - Bri | 52% | 56% | **55%** | 48% |  |
+| Sat 02 Jan 01:10 | Yunchaokete Bu v Cruz Hewitt | Brisbane International - Bri | 66% | 74% | **75%** | 80% |  |
+| Sat 02 Jan 01:10 | Alexandre Muller v Jacob Fearnley | Brisbane International - Bri | 39% | 23% | **23%** | 22% |  |
 | Sat 02 Jan 01:30 | Rebecca Sramkova v Lucia Bronzetti | Brisbane International - Bri | 62% | 62% | **63%** | 64% |  |
-| Sat 02 Jan 01:30 | Sara Sorribes Tormo v Lisa Pigato | ASB Classic - Auckland | 52% | 51% | **50%** | 47% |  |
-| Sat 02 Jan 01:30 | Gabriela Knutson v Aishi Das | ASB Classic - Auckland | 81% | 83% | **83%** | 90% |  |
-| Sat 02 Jan 01:30 | Emiliana Arango v Justina Mikulskyte | ASB Classic - Auckland | 68% | 75% | **76%** | 71% |  |
-| Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 61% |  |
+| Sat 02 Jan 01:30 | Sara Sorribes Tormo v Lisa Pigato | ASB Classic - Auckland | 52% | 53% | **52%** | 45% |  |
+| Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 62% |  |
 | Sat 02 Jan 02:00 | Stefan Vujic v Hugh Winter | UTR PTT Melbourne Men 01 | 67% | 68% | **68%** | - | price only: not a match our data can judge |
-| Sat 02 Jan 02:20 | Benjamin Bonzi v Aidan Mayo | Brisbane International - Bri | 66% | 65% | **65%** | 60% |  |
-| Sat 02 Jan 02:20 | Lloyd Harris v Dane Sweeny | Brisbane International - Bri | 66% | 68% | **67%** | 69% |  |
+| Sat 02 Jan 02:20 | Lloyd Harris v Dane Sweeny | Brisbane International - Bri | 66% | 68% | **67%** | 71% |  |
+| Sat 02 Jan 02:20 | Benjamin Bonzi v Aidan Mayo | Brisbane International - Bri | 66% | 67% | **66%** | 58% |  |
+| Sat 02 Jan 02:30 | Emiliana Arango v Justina Mikulskyte | ASB Classic - Auckland | 79% | 79% | **78%** | 74% |  |
+| Sat 02 Jan 02:30 | Gabriela Knutson v Aishi Das | ASB Classic - Auckland | 87% | 87% | **88%** | 93% |  |
+| Sat 02 Jan 03:00 | Robert Strombachs v Manas Dhamne | M15 Bali | 60% | 58% | **59%** | 63% |  |
 | Sat 02 Jan 03:00 | Shuai Zhang v Elizara Yaneva | Brisbane International - Bri | 64% | 64% | **64%** | 59% |  |
-| Sat 02 Jan 03:00 | Robert Strombachs v Manas Dhamne | M15 Bali | 60% | 58% | **59%** | 60% |  |
-| Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 46% |  |
+| Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 45% |  |
+| Sat 02 Jan 03:30 | Sho Shimabukuro v Nishesh Basavareddy | Brisbane International - Bri | 34% | 30% | **29%** | 30% |  |
 
-Chances are for the first-named player. 49 matches in all.
+Chances are for the first-named player. 48 matches in all.
 
-Ledger: 1519 lines, last fingerprint `081c90c5fa54fea9`.
+Ledger: 1539 lines, last fingerprint `ee091804e1d333d9`.

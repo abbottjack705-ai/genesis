@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 01:20 UTC: 3534 prices read, 41 matches priced, 50 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 01:26 UTC: 3529 prices read, 40 matches priced, 50 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -82,10 +82,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.949 (8 of 68) | 0.958 (7 of 34) |
-| set winner | 0.898 (0 of 69) | 0.903 (0 of 35) |
-| total games | 0.915 (0 of 128) | 0.916 (0 of 66) |
-| games handicap | 0.917 (0 of 137) | 0.921 (0 of 70) |
+| match winner | 0.954 (6 of 68) | 0.962 (6 of 34) |
+| set winner | 0.897 (0 of 68) | 0.903 (0 of 35) |
+| total games | 0.917 (0 of 128) | 0.918 (0 of 66) |
+| games handicap | 0.920 (0 of 137) | 0.923 (0 of 70) |
 | set handicap | 0.879 (0 of 68) | 0.881 (0 of 34) |
 | one player's games | 0.910 (0 of 96) | 0.911 (0 of 48) |
 
@@ -121,6 +121,7 @@ No finished matches yet.
 | Fri 01 Jan 05:00 | Shion Yamada v Hisano,Yuto | UTR PTT Saitama Men 01 | 67% | 67% | **67%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 51% | **51%** | 50% |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 26% | **27%** | 29% |  |
+| Fri 01 Jan 06:10 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 88% | **88%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 06:30 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 22% | 22% | **23%** | 26% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 64% | **62%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 69% |  |
@@ -136,17 +137,16 @@ No finished matches yet.
 | Fri 01 Jan 11:00 | Ada Kumru v Ma Ruoxi | W15 Monastir | 77% | 77% | **78%** | 82% |  |
 | Fri 01 Jan 12:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 47% | 47% | **46%** | 47% |  |
 | Fri 01 Jan 14:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 53% | 53% | **53%** | 54% |  |
-| Fri 01 Jan 16:30 | Alexander Aney v Sean Grosman | UTR PTT Philadelphia Men 01 | 73% | 71% | **71%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 33% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 61% |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 46% |  |
 | Sat 02 Jan 06:30 | Maria Sakkari v Linda Noskova | United Cup - Australia | 34% | 32% | **32%** | 27% |  |
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 36% |  |
-| Sat 02 Jan 10:30 | Peter Alam v Stijn Paardekooper | UTR PTT Arnhem Men 01 | 23% | 27% | **27%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 12:00 | Yulia Putintseva v Coco Gauff | United Cup - Australia | 20% | 18% | **17%** | 13% |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
+| Sun 03 Jan 00:40 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 92% |  |
 
-Chances are for the first-named player. 41 matches in all.
+Chances are for the first-named player. 40 matches in all.
 
-Ledger: 1181 lines, last fingerprint `b746fe39afc7aeab`.
+Ledger: 1182 lines, last fingerprint `da751accba20da7f`.

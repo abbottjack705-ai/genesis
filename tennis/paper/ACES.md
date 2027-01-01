@@ -8,8 +8,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 06:17 | Ella Seidel | Shrivalli Rashmikaa Bhamidipaty | 2.9 | 1.96 | 4.46 | 12.27 | - | - |  |  |  |
 | Fri 01 Jan 06:17 | Maria Golovina | Victoria Milovanova | 1.5 | 4.43 | 19.34 | - | - | - | - | - | - |
 | Fri 01 Jan 06:17 | Victoria Milovanova | Maria Golovina | 0.9 | 11.70 | - | - | - | - |  |  |  |
-| Fri 01 Jan 06:30 | Ekaterina Yashina | Elina Nepliy | 2.2 | 2.66 | 7.79 | 27.85 | - | - | 7.13 | - | - |
-| Fri 01 Jan 06:30 | Elina Nepliy | Ekaterina Yashina | 3.7 | 1.62 | 3.10 | 7.00 | 33.09 | - |  |  |  |
+| Fri 01 Jan 06:30 | Ekaterina Yashina | Elina Nepliy | 2.2 | 2.61 | 7.55 | 26.62 | - | - | 6.88 | - | - |
+| Fri 01 Jan 06:30 | Elina Nepliy | Ekaterina Yashina | 3.7 | 1.61 | 3.04 | 6.82 | 31.85 | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.2 | 2.63 | 7.73 | 28.22 | - | - | - | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.46 | 37.27 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.7 | 1.01 | 1.03 | 1.09 | 1.28 | 2.20 | 1.02 | 1.12 | 1.40 |
@@ -42,12 +42,12 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 23:30 | Emma Raducanu | Diane Parry | 3.8 | 1.57 | 2.92 | 6.45 | 29.86 | - |  |  |  |
 | Sat 02 Jan 01:00 | Arthur Fery | Arthur Fils | 3.7 | 1.57 | 2.93 | 6.69 | 31.63 | - | 1.89 | 5.10 | 16.51 |
 | Sat 02 Jan 01:00 | Arthur Fils | Arthur Fery | 6.6 | 1.13 | 1.44 | 2.12 | 4.67 | 25.99 |  |  |  |
-| Sat 02 Jan 01:00 | Ekaterine Gorgodze | Mary Stoiana | 1.2 | 6.19 | 34.56 | - | - | - | - | - | - |
-| Sat 02 Jan 01:00 | Mary Stoiana | Ekaterine Gorgodze | 2.1 | 2.75 | 8.33 | 31.40 | - | - |  |  |  |
+| Sat 02 Jan 01:00 | Ekaterine Gorgodze | Mary Stoiana | 1.2 | 6.18 | 34.42 | - | - | - | - | - | - |
+| Sat 02 Jan 01:00 | Mary Stoiana | Ekaterine Gorgodze | 2.1 | 2.75 | 8.31 | 31.32 | - | - |  |  |  |
 | Sat 02 Jan 01:00 | Anna-Lena Friedsam | Anna Siskova | 2.6 | 2.18 | 5.46 | 16.78 | - | - | 7.87 | - | - |
 | Sat 02 Jan 01:00 | Anna Siskova | Anna-Lena Friedsam | 3.0 | 1.87 | 4.12 | 10.94 | - | - |  |  |  |
-| Sat 02 Jan 01:00 | Guiomar Maristany Zuleta de Reales | Elyse Tse | 1.5 | 4.54 | 19.89 | - | - | - | 24.84 | - | - |
-| Sat 02 Jan 01:00 | Elyse Tse | Guiomar Maristany Zuleta de Reales | 2.5 | 2.27 | 5.84 | 18.18 | - | - |  |  |  |
+| Sat 02 Jan 01:00 | Guiomar Maristany Zuleta de Reales | Elyse Tse | 1.5 | 4.49 | 19.48 | - | - | - | 24.10 | - | - |
+| Sat 02 Jan 01:00 | Elyse Tse | Guiomar Maristany Zuleta de Reales | 2.5 | 2.25 | 5.75 | 17.75 | - | - |  |  |  |
 | Sat 02 Jan 02:00 | Clara Tauson | Elisabetta Cocciaretto | 5.7 | 1.24 | 1.80 | 2.98 | 8.18 | - | 3.90 | 19.55 | - |
 | Sat 02 Jan 02:00 | Elisabetta Cocciaretto | Clara Tauson | 1.7 | 3.75 | 14.53 | - | - | - |  |  |  |
 | Sat 02 Jan 02:00 | Aziz Dougaz | Moez Echargui | 5.4 | 1.22 | 1.73 | 2.93 | 8.29 | - | 2.92 | 12.13 | - |
@@ -58,10 +58,12 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 03:00 | Kayla Day | Irina-Camelia Begu | 4.9 | 1.34 | 2.11 | 3.87 | 12.79 | - |  |  |  |
 | Sat 02 Jan 03:00 | Aliaksandra Sasnovich | Lizette Cabrera | 2.2 | 2.59 | 7.42 | 25.98 | - | - | 6.00 | 39.94 | - |
 | Sat 02 Jan 03:00 | Lizette Cabrera | Aliaksandra Sasnovich | 4.0 | 1.52 | 2.74 | 5.81 | 24.52 | - |  |  |  |
-| Sat 02 Jan 03:20 | Oksana Selekhmeteva | Monique Barry | 1.2 | 6.48 | 36.39 | - | - | - | - | - | - |
-| Sat 02 Jan 03:20 | Monique Barry | Oksana Selekhmeteva | 1.8 | 3.38 | 11.89 | - | - | - |  |  |  |
-| Sat 02 Jan 03:20 | Nadia Podoroska | Robin Montgomery | 3.2 | 1.80 | 3.81 | 9.74 | - | - | 3.00 | 12.01 | - |
-| Sat 02 Jan 03:20 | Robin Montgomery | Nadia Podoroska | 5.2 | 1.30 | 1.98 | 3.50 | 10.75 | - |  |  |  |
+| Sat 02 Jan 03:20 | Oksana Selekhmeteva | Monique Barry | 1.2 | 6.50 | 36.57 | - | - | - | - | - | - |
+| Sat 02 Jan 03:20 | Monique Barry | Oksana Selekhmeteva | 1.8 | 3.40 | 12.01 | - | - | - |  |  |  |
+| Sat 02 Jan 03:20 | Ayla Aksu | Caroline Dolehide | 1.9 | 3.18 | 10.82 | 46.24 | - | - | 12.04 | - | - |
+| Sat 02 Jan 03:20 | Caroline Dolehide | Ayla Aksu | 3.0 | 1.88 | 4.12 | 10.95 | - | - |  |  |  |
+| Sat 02 Jan 03:20 | Nadia Podoroska | Robin Montgomery | 3.2 | 1.80 | 3.82 | 9.75 | - | - | 2.99 | 11.95 | - |
+| Sat 02 Jan 03:20 | Robin Montgomery | Nadia Podoroska | 5.2 | 1.30 | 1.98 | 3.48 | 10.68 | - |  |  |  |
 | Sat 02 Jan 03:30 | Flavio Cobolli | Holger Rune | 6.9 | 1.11 | 1.39 | 2.01 | 4.26 | 23.32 | 1.38 | 2.67 | 6.39 |
 | Sat 02 Jan 03:30 | Holger Rune | Flavio Cobolli | 6.4 | 1.14 | 1.48 | 2.25 | 5.21 | 33.14 |  |  |  |
 | Sat 02 Jan 04:30 | Gabriela Knutson | Aishi Das | 4.2 | 1.46 | 2.53 | 5.11 | 19.93 | - | 5.76 | 37.31 | - |

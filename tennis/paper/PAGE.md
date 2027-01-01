@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 03:20 UTC: 2850 prices read, 32 matches priced, 78 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 03:26 UTC: 2855 prices read, 32 matches priced, 78 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -60,7 +60,7 @@ Counted apart from everything above. One forecast a match, 30 to 3 minutes befor
 
 An AI researches a match and gives its own chance before it sees a price or a number of ours. Then it weighs that against Genesis and the price, and bets only where its first opinion and its last both like the odds (`AI_BET_RULES.md`). One unit each, counted apart from everything above; the reasons stay on the owner's computer. **Not proven.**
 
-2 matches judged, 0 of them over (first mark at 1000). 1 settled bets at firms open to the UK (money mark at 1000).
+2 matches judged, 1 of them over (first mark at 1000). 1 settled bets at firms open to the UK (money mark at 1000).
 
 | Group | Settled | Won | Units | Return | Against the last price | Bets with a true last price |
 |---|---|---|---|---|---|---|
@@ -71,13 +71,15 @@ An AI researches a match and gives its own chance before it sees a price or a nu
 
 The groups share matches: never add them up.
 
+Forecasts on the finished ones, lower is better: price 0.3587, Genesis 0.3232, AI 0.3230. Before it saw any number, on 1: 0.4780, the price there 0.3587. The AI takes the favourite above the price in 100% of them.
+
 ## The AI layer, on trial
 
-A reader checks a few matches before the start and says FINE, LEAVE or LEAN (`AI_RULES.md`). It does not change rule LATE or its record. The reasons stay on the owner's computer, and the verdict is written here only once the match is over. **Not proven.** 3 checked, 1 of them over.
+A reader checks a few matches before the start and says FINE, LEAVE or LEAN (`AI_RULES.md`). It does not change rule LATE or its record. The reasons stay on the owner's computer, and the verdict is written here only once the match is over. **Not proven.** 3 checked, 2 of them over.
 
 | Verdict | Matches | With a settled LATE bet | Units of those bets |
 |---|---|---|---|
-| FINE | 1 | 1 | -1.00 |
+| FINE | 2 | 2 | -0.57 |
 | LEAVE | 0 | 0 | +0.00 |
 | LEAN | 0 | 0 | +0.00 |
 
@@ -87,23 +89,23 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.950 (3 of 48) | 0.958 (3 of 24) |
-| set winner | 0.897 (0 of 47) | 0.902 (0 of 25) |
-| total games | 0.917 (0 of 145) | 0.919 (0 of 74) |
+| match winner | 0.949 (3 of 48) | 0.956 (3 of 24) |
+| set winner | 0.897 (0 of 47) | 0.903 (0 of 25) |
+| total games | 0.918 (0 of 146) | 0.919 (0 of 74) |
 | games handicap | 0.920 (0 of 152) | 0.922 (0 of 76) |
 | set handicap | 0.882 (0 of 64) | 0.884 (0 of 32) |
 | one player's games | 0.912 (0 of 72) | 0.913 (0 of 36) |
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 14 waiting, 20 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 12 waiting, 22 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
 | rule OPEN | 4 | 1 | -2.57 | -64.3% | -1.9% | 3 of 4 |
-| rule GAP | 11 | 7 | -1.84 | -16.7% | +2.0% | 9 of 11 |
+| rule GAP | 12 | 8 | -1.36 | -11.3% | +1.6% | 10 of 12 |
 | rule MODEL | 3 | 2 | +0.21 | +7.0% | +0.7% | 3 of 3 |
-| rule LATE | 2 | 1 | -0.57 | -28.6% | +0.9% | 2 of 2 |
+| rule LATE | 3 | 2 | -0.05 | -1.6% | +1.0% | 3 of 3 |
 
 ## How the forecasts have done, bet or no bet
 
@@ -146,7 +148,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 26% | **27%** | 29% |  |
 | Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 52% | **51%** | 50% |  |
 | Fri 01 Jan 06:30 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 22% | 26% | **26%** | 26% |  |
-| Fri 01 Jan 07:40 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 85% | **85%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 08:10 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 85% | **85%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 64% | **62%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 69% |  |
 | Fri 01 Jan 11:00 | Astrid Cirotte v Ke Ren | W15 Monastir | 76% | 76% | **77%** | 81% |  |
@@ -174,4 +176,4 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 Chances are for the first-named player. 32 matches in all.
 
-Ledger: 1228 lines, last fingerprint `9df5e79bd9fe2524`.
+Ledger: 1231 lines, last fingerprint `93d3dec6725e13c0`.

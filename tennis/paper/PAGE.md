@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 01:00 UTC: 3364 prices read, 41 matches priced, 50 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 01:16 UTC: 3323 prices read, 42 matches priced, 50 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -82,10 +82,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.949 (4 of 68) | 0.957 (4 of 34) |
+| match winner | 0.949 (6 of 68) | 0.958 (6 of 34) |
 | set winner | 0.898 (0 of 68) | 0.903 (0 of 35) |
 | total games | 0.917 (0 of 128) | 0.918 (0 of 66) |
-| games handicap | 0.918 (0 of 139) | 0.921 (0 of 70) |
+| games handicap | 0.920 (0 of 137) | 0.923 (0 of 70) |
 | set handicap | 0.879 (0 of 68) | 0.881 (0 of 34) |
 | one player's games | 0.910 (0 of 96) | 0.911 (0 of 48) |
 
@@ -107,35 +107,36 @@ No finished matches yet.
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
 | Fri 01 Jan 01:30 | Lucia Bronzetti v Tahlia Kokkinis | Brisbane International - Bri | 75% | 72% | **69%** | 65% |  |
-| Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | Brisbane International - Bri | 71% | 70% | **73%** | 72% |  |
-| Fri 01 Jan 01:30 | Anastasiya Sobolieva v Noma Noha Akugue | Brisbane International - Bri | 36% | 29% | **28%** | 37% |  |
 | Fri 01 Jan 01:30 | Rebecca Sramkova v Polina Kudermetova | Brisbane International - Bri | 44% | 46% | **44%** | 37% |  |
+| Fri 01 Jan 01:30 | Anastasiya Sobolieva v Noma Noha Akugue | Brisbane International - Bri | 36% | 29% | **28%** | 37% |  |
+| Fri 01 Jan 01:30 | Olivia Gadecki v Oleksandra Oliynykova | Brisbane International - Bri | 71% | 70% | **73%** | 72% |  |
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 40% | **40%** | 39% |  |
-| Fri 01 Jan 02:30 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 66% | **66%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 02:30 | Jera Staley v Oscar Andrews | UTR PTT Melbourne Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 03:00 | Mukund Sasikumar v Robert Strombachs | M15 Bali | 15% | 17% | **17%** | 25% |  |
+| Fri 01 Jan 02:30 | Jack Bruce-Smith v Dominik Macej | UTR PTT Melbourne Men 01 | 45% | 44% | **44%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 02:45 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 66% | **66%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 03:00 | Shuai Zhang v Storm Hunter | Brisbane International - Bri | 70% | 63% | **63%** | 66% |  |
+| Fri 01 Jan 03:00 | Mukund Sasikumar v Robert Strombachs | M15 Bali | 15% | 17% | **17%** | 25% |  |
 | Fri 01 Jan 03:00 | Katarzyna Kawa v Jil Teichmann | Brisbane International - Bri | 33% | 37% | **37%** | 36% |  |
 | Fri 01 Jan 03:00 | Maria Timofeeva v Teodora Kostovic | Brisbane International - Bri | 70% | 71% | **73%** | 79% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 57% | **57%** | 53% |  |
 | Fri 01 Jan 05:00 | Sahaja Yamalapalli v Zuzanna Pawlikowska | W35 Pune | 61% | 65% | **60%** | 44% |  |
-| Fri 01 Jan 05:40 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 82% | **82%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 05:00 | Shion Yamada v Hisano,Yuto | UTR PTT Saitama Men 01 | 67% | 67% | **67%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 51% | **51%** | 50% |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 26% | **27%** | 29% |  |
+| Fri 01 Jan 06:10 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 83% | **83%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 08:00 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 20% | 26% | **27%** | 26% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 64% | **62%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 69% |  |
-| Fri 01 Jan 11:00 | Toufik Sahtali v Amir Omarkhanov | M15 Monastir | 38% | 38% | **39%** | 57% |  |
-| Fri 01 Jan 11:00 | Aya El Sayed v Maria Sholokhova | W15 Monastir | 17% | 11% | **11%** | 16% |  |
 | Fri 01 Jan 11:00 | Kris Van Wyk v Kasra Rahmani | M15 Monastir | 23% | 23% | **24%** | 28% |  |
-| Fri 01 Jan 11:00 | Gabriele Bosio v Giovanni Ciocca | M15 Monastir | 89% | 89% | **88%** | 80% |  |
 | Fri 01 Jan 11:00 | Hazem Naw v Sydney Zick | M15 Monastir | 75% | 76% | **74%** | 68% |  |
-| Fri 01 Jan 11:00 | Astrid Cirotte v Ke Ren | W15 Monastir | 76% | 76% | **76%** | 81% |  |
+| Fri 01 Jan 11:00 | Gabriele Bosio v Giovanni Ciocca | M15 Monastir | 89% | 89% | **88%** | 80% |  |
+| Fri 01 Jan 11:00 | Toufik Sahtali v Amir Omarkhanov | M15 Monastir | 38% | 38% | **39%** | 57% |  |
 | Fri 01 Jan 11:00 | Amarni Banks v Eva Zabolotnaia | W15 Monastir | 96% | 96% | **95%** | 94% |  |
 | Fri 01 Jan 11:00 | Ada Kumru v Ma Ruoxi | W15 Monastir | 77% | 77% | **78%** | 82% |  |
+| Fri 01 Jan 11:00 | Aya El Sayed v Maria Sholokhova | W15 Monastir | 17% | 11% | **11%** | 16% |  |
+| Fri 01 Jan 11:00 | Astrid Cirotte v Ke Ren | W15 Monastir | 76% | 76% | **76%** | 81% |  |
 | Fri 01 Jan 14:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 48% | 46% | **46%** | 47% |  |
 | Fri 01 Jan 14:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 53% | 53% | **53%** | 54% |  |
-| Fri 01 Jan 14:00 | Kirill Kivattsev v Branko Djuric | M25 Marrakech | 24% | 22% | **21%** | 17% |  |
+| Fri 01 Jan 14:00 | Kirill Kivattsev v Branko Djuric | M25 Marrakech | 24% | 23% | **22%** | 17% |  |
 | Fri 01 Jan 16:30 | Alexander Aney v Sean Grosman | UTR PTT Philadelphia Men 01 | 73% | 71% | **71%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 33% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
@@ -145,8 +146,7 @@ No finished matches yet.
 | Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 36% |  |
 | Sat 02 Jan 10:30 | Peter Alam v Stijn Paardekooper | UTR PTT Arnhem Men 01 | 23% | 27% | **27%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 12:00 | Yulia Putintseva v Coco Gauff | United Cup - Australia | 20% | 18% | **17%** | 13% |  |
-| Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
 
-Chances are for the first-named player. 41 matches in all.
+Chances are for the first-named player. 42 matches in all.
 
-Ledger: 1173 lines, last fingerprint `51be2d78f11a49fa`.
+Ledger: 1176 lines, last fingerprint `9c1c9137cd131903`.

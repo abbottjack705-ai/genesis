@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 21:32 UTC: 5848 prices read, 78 matches priced, 120 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 21:38 UTC: 5858 prices read, 81 matches priced, 120 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -107,11 +107,11 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.955 (11 of 125) | 0.964 (8 of 63) |
+| match winner | 0.957 (12 of 125) | 0.965 (9 of 63) |
 | set winner | 0.893 (0 of 131) | 0.898 (0 of 68) |
-| total games | 0.915 (0 of 244) | 0.918 (0 of 124) |
-| games handicap | 0.915 (0 of 260) | 0.917 (0 of 132) |
-| set handicap | 0.883 (0 of 149) | 0.885 (0 of 75) |
+| total games | 0.915 (0 of 246) | 0.918 (0 of 124) |
+| games handicap | 0.915 (0 of 262) | 0.918 (0 of 132) |
+| set handicap | 0.883 (0 of 153) | 0.885 (0 of 77) |
 | one player's games | 0.908 (2 of 208) | 0.910 (1 of 104) |
 
 ## Watched, not bet
@@ -163,6 +163,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Fri 01 Jan 22:00 | Guiomar Maristany Zuleta De Reales v Elyse Tse | ASB Classic - Auckland | 95% | 95% | **95%** | 95% |  |
 | Fri 01 Jan 22:00 | Ekaterine Gorgodze v Mary Stoiana | ASB Classic - Auckland | 19% | 21% | **21%** | 25% |  |
 | Fri 01 Jan 23:00 | Mathieu Perchicot v Corey Gaal | UTR PTT Melbourne Men 01 | 74% | 72% | **72%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 23:00 | Jeremy Beale v Chase Ferguson | UTR PTT Melbourne Men 01 | 47% | 56% | **56%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 23:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 41% | **39%** | 33% |  |
 | Fri 01 Jan 23:30 | Elizabeth Mandlik v Veronika Erjavec | ASB Classic - Auckland | 56% | 57% | **58%** | 56% |  |
 | Fri 01 Jan 23:30 | Irene Burillo Escorihuela v Mai Hontama | ASB Classic - Auckland | 29% | 28% | **27%** | 29% |  |
@@ -188,7 +189,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 63% | **64%** | 62% |  |
 | Sat 02 Jan 02:00 | Dimitri Bagaric v Flynn Caruana | UTR PTT Melbourne Men 01 | 39% | 36% | **36%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 02:00 | Stefan Vujic v Hugh Winter | UTR PTT Melbourne Men 01 | 67% | 74% | **74%** | - | price only: not a match our data can judge |
-| Sat 02 Jan 02:10 | Yui Ohwaki v Azusa Ishii | UTR PTT Saitama Women 01 | 35% | 35% | **35%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 02:10 | Yui Ohwaki v Azusa Ishii | UTR PTT Saitama Women 01 | 35% | 38% | **38%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 02:30 | Emiliana Arango v Justina Mikulskyte | ASB Classic - Auckland | 79% | 79% | **78%** | 74% |  |
 | Sat 02 Jan 02:30 | Gabriela Knutson v Aishi Das | ASB Classic - Auckland | 87% | 87% | **88%** | 93% |  |
 | Sat 02 Jan 02:30 | Sara Sorribes Tormo v Lisa Pigato | ASB Classic - Auckland | 53% | 51% | **50%** | 45% |  |
@@ -198,8 +199,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 04:00 | Benjamin Bonzi v Aidan Mayo | Brisbane International - Bri | 64% | 68% | **64%** | 58% |  |
 | Sat 02 Jan 04:00 | Lloyd Harris v Dane Sweeny | Brisbane International - Bri | 67% | 64% | **64%** | 71% |  |
 | Sat 02 Jan 05:00 | Ekaterina Yashina v Sahaja Yamalapalli | W35 Pune | 8% | 9% | **9%** | 15% |  |
-| Sat 02 Jan 06:00 | Borna Gojo v Otto Virtanen | Brisbane International - Bri | 38% | 42% | **42%** | 44% |  |
 
-Chances are for the first-named player. 78 matches in all.
+Chances are for the first-named player. 81 matches in all.
 
-Ledger: 1745 lines, last fingerprint `ec2bcc85736f365b`.
+Ledger: 1750 lines, last fingerprint `69c0cca54685ae7f`.

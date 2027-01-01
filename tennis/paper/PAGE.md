@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 23:33 UTC: 6060 prices read, 77 matches priced, 121 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 23:39 UTC: 6128 prices read, 78 matches priced, 121 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -117,10 +117,10 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.963 (7 of 110) | 0.969 (4 of 55) |
+| match winner | 0.959 (7 of 106) | 0.964 (4 of 53) |
 | set winner | 0.892 (0 of 116) | 0.895 (0 of 59) |
 | total games | 0.916 (0 of 212) | 0.920 (0 of 106) |
-| games handicap | 0.918 (0 of 220) | 0.921 (0 of 110) |
+| games handicap | 0.917 (0 of 220) | 0.921 (0 of 110) |
 | set handicap | 0.883 (0 of 134) | 0.885 (0 of 67) |
 | one player's games | 0.909 (2 of 220) | 0.910 (1 of 110) |
 
@@ -169,8 +169,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Fri 01 Jan 23:33 | Irene Burillo Escorihuela v Mai Hontama | ASB Classic - Auckland | 29% | 29% | **28%** | 29% |  |
-| Fri 01 Jan 23:50 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 42% | **40%** | 33% |  |
+| Fri 01 Jan 23:40 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 41% | **39%** | 33% |  |
 | Sat 02 Jan 00:00 | Soonwoo Kwon v Henrique Rocha | Brisbane International - Bri | 61% | 68% | **64%** | 58% |  |
 | Sat 02 Jan 00:00 | Irina-Camelia Begu v Kayla Day | Brisbane International - Bri | 40% | 35% | **32%** | 25% |  |
 | Sat 02 Jan 00:00 | Jil Teichmann v Maria Timofeeva | Brisbane International - Bri | 37% | 38% | **34%** | 26% |  |
@@ -209,7 +208,8 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 06:00 | Borna Gojo v Otto Virtanen | Brisbane International - Bri | 38% | 42% | **43%** | 44% |  |
 | Sat 02 Jan 06:30 | Shrivalli Rashmikaa Bhamidipaty v Maria Golovina | W35 Pune | 31% | 37% | **38%** | 36% |  |
 | Sat 02 Jan 06:30 | Maria Sakkari v Laura Samson | United Cup - Australia | 78% | 79% | **81%** | 90% |  |
+| Sat 02 Jan 08:00 | Stefanos Tsitsipas v Jiri Lehecka | United Cup - Australia | 39% | 38% | **37%** | 36% |  |
 
-Chances are for the first-named player. 77 matches in all.
+Chances are for the first-named player. 78 matches in all.
 
-Ledger: 1853 lines, last fingerprint `6915090e3dfab2ea`.
+Ledger: 1857 lines, last fingerprint `e1dabdc0bb6c8b35`.

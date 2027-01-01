@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 14:39 UTC: 3860 prices read, 51 matches priced, 96 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 14:50 UTC: 3860 prices read, 51 matches priced, 96 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -91,7 +91,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.962 (5 of 71) | 0.968 (5 of 36) |
+| match winner | 0.967 (9 of 72) | 0.972 (7 of 36) |
 | set winner | 0.885 (0 of 74) | 0.892 (0 of 37) |
 | total games | 0.907 (0 of 154) | 0.912 (0 of 78) |
 | games handicap | 0.907 (0 of 158) | 0.909 (0 of 80) |
@@ -143,7 +143,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Fri 01 Jan 15:30 | Zuzanna Kubacha v Kenna Erickson | utr women utr ptt waco women | 90% | 93% | **93%** | - | price only: not a match our data can judge |
+| Fri 01 Jan 15:30 | Zuzanna Kubacha v Kenna Erickson | utr women utr ptt waco women | 90% | 94% | **94%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 15:30 | Devin Badenhorst v Saahil Gupte | utr men utr ptt waco men 01 | 91% | 94% | **94%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 16:30 | Karl Poling v Leo Pade | UTR PTT Philadelphia Men 01 | 86% | 87% | **87%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 16:30 | Alexander Aney v Sean Grosman | UTR PTT Philadelphia Men 01 | 73% | 71% | **71%** | - | price only: not a match our data can judge |
@@ -182,8 +182,8 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 03:30 | Flavio Cobolli v Holger Rune | United Cup - Australia | 44% | 43% | **43%** | 45% |  |
 | Sat 02 Jan 03:30 | Titouan Droguet v Philip Sekulic | Brisbane International - Bri | 72% | 74% | **74%** | 82% |  |
 | Sat 02 Jan 03:30 | Sho Shimabukuro v Nishesh Basavareddy | Brisbane International - Bri | 34% | 26% | **26%** | 30% |  |
-| Sat 02 Jan 03:30 | Borna Gojo v Otto Virtanen | Brisbane International - Bri | 48% | 38% | **38%** | 44% |  |
+| Sat 02 Jan 03:30 | Borna Gojo v Otto Virtanen | Brisbane International - Bri | 48% | 39% | **39%** | 44% |  |
 
 Chances are for the first-named player. 51 matches in all.
 
-Ledger: 1615 lines, last fingerprint `0d1d65a9a0a9db43`.
+Ledger: 1617 lines, last fingerprint `715304576a22ebc9`.

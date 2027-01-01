@@ -4,8 +4,6 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.8 | 3.49 | 12.79 | - | - | - | 15.14 | - | - |
-| Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.9 | 1.99 | 4.60 | 12.98 | - | - |  |  |  |
 | Fri 01 Jan 04:00 | Maria Timofeeva | Teodora Kostovic | 3.5 | 1.66 | 3.26 | 7.62 | 39.16 | - | 9.38 | - | - |
 | Fri 01 Jan 04:00 | Teodora Kostovic | Maria Timofeeva | 1.8 | 3.38 | 12.04 | - | - | - |  |  |  |
 | Fri 01 Jan 04:00 | Katarzyna Kawa | Jil Teichmann | 2.8 | 2.01 | 4.72 | 13.52 | - | - | 7.01 | - | - |

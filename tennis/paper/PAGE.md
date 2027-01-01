@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 01:30 UTC: 3514 prices read, 36 matches priced, 50 matches with a player we do not know. Learnt from results up to 2026-12-24.
+Last round Fri 01 Jan 01:38 UTC: 3538 prices read, 34 matches priced, 50 matches with a player we do not know. Learnt from results up to 2026-12-24.
 
 ## Worth taking now, at any UK firm
 
@@ -82,7 +82,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 | match winner | 0.954 (5 of 52) | 0.963 (5 of 26) |
 | set winner | 0.897 (0 of 52) | 0.903 (0 of 27) |
 | total games | 0.917 (0 of 112) | 0.918 (0 of 58) |
-| games handicap | 0.920 (0 of 121) | 0.923 (0 of 62) |
+| games handicap | 0.920 (0 of 122) | 0.922 (0 of 62) |
 | set handicap | 0.880 (0 of 52) | 0.882 (0 of 26) |
 | one player's games | 0.911 (0 of 68) | 0.912 (0 of 34) |
 
@@ -130,32 +130,30 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
 | Fri 01 Jan 02:00 | Alexander Shevchenko v Dino Prizmic | United Cup - Australia | 38% | 40% | **40%** | 39% |  |
-| Fri 01 Jan 02:30 | Jera Staley v Oscar Andrews | UTR PTT Melbourne Men 01 | 55% | 55% | **55%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 02:45 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 66% | **66%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 03:00 | Katarzyna Kawa v Jil Teichmann | Brisbane International - Bri | 33% | 37% | **37%** | 36% |  |
-| Fri 01 Jan 03:00 | Shuai Zhang v Storm Hunter | Brisbane International - Bri | 70% | 63% | **63%** | 66% |  |
-| Fri 01 Jan 03:00 | Maria Timofeeva v Teodora Kostovic | Brisbane International - Bri | 70% | 71% | **73%** | 79% |  |
+| Fri 01 Jan 02:45 | Tom Evans v Zachary Adam-Gedge | UTR PTT Melbourne Men 01 | 80% | 65% | **65%** | - | price only: not a match our data can judge |
 | Fri 01 Jan 03:00 | Mukund Sasikumar v Robert Strombachs | M15 Bali | 15% | 17% | **17%** | 25% |  |
+| Fri 01 Jan 03:30 | Shuai Zhang v Storm Hunter | Brisbane International - Bri | 70% | 63% | **63%** | 66% |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva v Donna Vekic | United Cup - Australia | 56% | 57% | **57%** | 53% |  |
+| Fri 01 Jan 04:00 | Katarzyna Kawa v Jil Teichmann | Brisbane International - Bri | 33% | 37% | **37%** | 36% |  |
+| Fri 01 Jan 04:00 | Maria Timofeeva v Teodora Kostovic | Brisbane International - Bri | 70% | 71% | **73%** | 79% |  |
 | Fri 01 Jan 05:00 | Sahaja Yamalapalli v Zuzanna Pawlikowska | W35 Pune | 61% | 65% | **60%** | 44% |  |
 | Fri 01 Jan 06:00 | Maria Golovina v Victoria Milovanova | W35 Pune | 54% | 51% | **51%** | 50% |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty v Ella Seidel | W35 Pune | 26% | 26% | **27%** | 29% |  |
-| Fri 01 Jan 06:10 | Shohei Chikami v Kazuki Aihara | UTR PTT Saitama Men 01 | 82% | 88% | **88%** | - | price only: not a match our data can judge |
-| Fri 01 Jan 06:30 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 22% | 22% | **23%** | 26% |  |
+| Fri 01 Jan 06:30 | Ekaterina Yashina v Elina Nepliy | W35 Pune | 22% | 23% | **23%** | 26% |  |
 | Fri 01 Jan 09:00 | Belinda Bencic v Maja Chwalinska | United Cup - Australia | 60% | 64% | **62%** | 49% |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz v Jerome Kym | United Cup - Australia | 69% | 70% | **69%** | 69% |  |
-| Fri 01 Jan 11:00 | Ivan Gakhov v Sandro Kopp | M25 Marrakech | 47% | 47% | **48%** | 50% |  |
-| Fri 01 Jan 11:00 | Astrid Cirotte v Ke Ren | W15 Monastir | 76% | 76% | **76%** | 81% |  |
-| Fri 01 Jan 11:00 | Amarni Banks v Eva Zabolotnaia | W15 Monastir | 96% | 96% | **95%** | 94% |  |
 | Fri 01 Jan 11:00 | Hazem Naw v Sydney Zick | M15 Monastir | 75% | 76% | **74%** | 68% |  |
-| Fri 01 Jan 11:00 | Gabriele Bosio v Giovanni Ciocca | M15 Monastir | 89% | 89% | **88%** | 80% |  |
-| Fri 01 Jan 11:00 | Kirill Kivattsev v Branko Djuric | M25 Marrakech | 21% | 21% | **19%** | 17% |  |
 | Fri 01 Jan 11:00 | Kris Van Wyk v Kasra Rahmani | M15 Monastir | 23% | 23% | **24%** | 28% |  |
-| Fri 01 Jan 11:00 | Toufik Sahtali v Amir Omarkhanov | M15 Monastir | 38% | 38% | **39%** | 57% |  |
 | Fri 01 Jan 11:00 | Aya El Sayed v Maria Sholokhova | W15 Monastir | 17% | 11% | **11%** | 16% |  |
+| Fri 01 Jan 11:00 | Ivan Gakhov v Sandro Kopp | M25 Marrakech | 47% | 47% | **48%** | 50% |  |
+| Fri 01 Jan 11:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 55% | 55% | **55%** | 54% |  |
+| Fri 01 Jan 11:00 | Kirill Kivattsev v Branko Djuric | M25 Marrakech | 21% | 21% | **19%** | 17% |  |
+| Fri 01 Jan 11:00 | Amarni Banks v Eva Zabolotnaia | W15 Monastir | 96% | 96% | **95%** | 94% |  |
+| Fri 01 Jan 11:00 | Astrid Cirotte v Ke Ren | W15 Monastir | 76% | 76% | **76%** | 81% |  |
+| Fri 01 Jan 11:00 | Toufik Sahtali v Amir Omarkhanov | M15 Monastir | 38% | 38% | **39%** | 57% |  |
+| Fri 01 Jan 11:00 | Gabriele Bosio v Giovanni Ciocca | M15 Monastir | 89% | 89% | **88%** | 80% |  |
 | Fri 01 Jan 11:00 | Ada Kumru v Ma Ruoxi | W15 Monastir | 77% | 77% | **78%** | 82% |  |
 | Fri 01 Jan 12:00 | Ryan Nijboer v Tiago Pereira | M25 Marrakech | 47% | 47% | **46%** | 47% |  |
-| Fri 01 Jan 14:00 | Calvin Hemery v Alex Marti Pujolras | M25 Marrakech | 53% | 54% | **53%** | 54% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 33% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 61% | **62%** | 61% |  |
@@ -166,6 +164,6 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 36% |  |
 | Sun 03 Jan 00:40 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 92% |  |
 
-Chances are for the first-named player. 36 matches in all.
+Chances are for the first-named player. 34 matches in all.
 
-Ledger: 1188 lines, last fingerprint `05eef81049bacd22`.
+Ledger: 1189 lines, last fingerprint `0febf3bf4d77e201`.

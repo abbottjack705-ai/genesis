@@ -6,52 +6,52 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Fri 01 Jan 02:00 | Alexander Shevchenko | Dino Prizmic | 5.3 | 1.23 | 1.78 | 3.05 | 8.87 | - | 1.85 | 4.97 | 16.70 |
 | Fri 01 Jan 02:00 | Dino Prizmic | Alexander Shevchenko | 5.2 | 1.25 | 1.83 | 3.22 | 9.69 | - |  |  |  |
-| Fri 01 Jan 03:00 | Katarzyna Kawa | Jil Teichmann | 2.8 | 2.00 | 4.67 | 13.28 | - | - | 6.88 | - | - |
-| Fri 01 Jan 03:00 | Jil Teichmann | Katarzyna Kawa | 3.1 | 1.85 | 4.01 | 10.55 | - | - |  |  |  |
-| Fri 01 Jan 03:00 | Shuai Zhang | Storm Hunter | 4.1 | 1.48 | 2.61 | 5.41 | 22.50 | - | 2.53 | 8.75 | - |
-| Fri 01 Jan 03:00 | Storm Hunter | Shuai Zhang | 5.0 | 1.32 | 2.04 | 3.66 | 11.67 | - |  |  |  |
-| Fri 01 Jan 03:00 | Maria Timofeeva | Teodora Kostovic | 3.5 | 1.66 | 3.26 | 7.62 | 39.16 | - | 9.38 | - | - |
-| Fri 01 Jan 03:00 | Teodora Kostovic | Maria Timofeeva | 1.8 | 3.38 | 12.04 | - | - | - |  |  |  |
 | Fri 01 Jan 03:00 | Mukund Sasikumar | Robert Strombachs | 3.6 | 1.61 | 3.10 | 7.26 | 35.50 | - | 3.37 | 14.73 | - |
 | Fri 01 Jan 03:00 | Robert Strombachs | Mukund Sasikumar | 4.1 | 1.46 | 2.53 | 5.32 | 21.54 | - |  |  |  |
+| Fri 01 Jan 03:30 | Shuai Zhang | Storm Hunter | 4.1 | 1.48 | 2.61 | 5.41 | 22.50 | - | 2.53 | 8.75 | - |
+| Fri 01 Jan 03:30 | Storm Hunter | Shuai Zhang | 5.0 | 1.32 | 2.04 | 3.66 | 11.67 | - |  |  |  |
 | Fri 01 Jan 03:30 | Yulia Putintseva | Donna Vekic | 1.8 | 3.55 | 13.22 | - | - | - | 15.84 | - | - |
 | Fri 01 Jan 03:30 | Donna Vekic | Yulia Putintseva | 2.8 | 2.01 | 4.71 | 13.42 | - | - |  |  |  |
+| Fri 01 Jan 04:00 | Katarzyna Kawa | Jil Teichmann | 2.8 | 2.00 | 4.67 | 13.28 | - | - | 6.88 | - | - |
+| Fri 01 Jan 04:00 | Jil Teichmann | Katarzyna Kawa | 3.1 | 1.85 | 4.01 | 10.55 | - | - |  |  |  |
+| Fri 01 Jan 04:00 | Maria Timofeeva | Teodora Kostovic | 3.5 | 1.66 | 3.26 | 7.62 | 39.16 | - | 9.38 | - | - |
+| Fri 01 Jan 04:00 | Teodora Kostovic | Maria Timofeeva | 1.8 | 3.38 | 12.04 | - | - | - |  |  |  |
 | Fri 01 Jan 05:00 | Sahaja Yamalapalli | Zuzanna Pawlikowska | 1.8 | 3.56 | 13.16 | - | - | - | - | - | - |
 | Fri 01 Jan 05:00 | Zuzanna Pawlikowska | Sahaja Yamalapalli | 1.6 | 4.00 | 16.19 | - | - | - |  |  |  |
 | Fri 01 Jan 06:00 | Maria Golovina | Victoria Milovanova | 1.5 | 4.43 | 19.34 | - | - | - | - | - | - |
 | Fri 01 Jan 06:00 | Victoria Milovanova | Maria Golovina | 0.9 | 11.70 | - | - | - | - |  |  |  |
 | Fri 01 Jan 06:00 | Shrivalli Rashmikaa Bhamidipaty | Ella Seidel | 5.4 | 1.28 | 1.91 | 3.30 | 9.65 | - | 3.01 | 11.89 | - |
 | Fri 01 Jan 06:00 | Ella Seidel | Shrivalli Rashmikaa Bhamidipaty | 3.0 | 1.91 | 4.25 | 11.39 | - | - |  |  |  |
-| Fri 01 Jan 06:30 | Ekaterina Yashina | Elina Nepliy | 2.4 | 2.37 | 6.32 | 20.66 | - | - | 5.85 | 39.22 | - |
+| Fri 01 Jan 06:30 | Ekaterina Yashina | Elina Nepliy | 2.4 | 2.36 | 6.31 | 20.63 | - | - | 5.85 | 39.20 | - |
 | Fri 01 Jan 06:30 | Elina Nepliy | Ekaterina Yashina | 3.9 | 1.55 | 2.86 | 6.21 | 27.66 | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.2 | 2.58 | 7.46 | 26.75 | - | - | 49.85 | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.50 | 37.60 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.7 | 1.01 | 1.03 | 1.09 | 1.28 | 2.20 | 1.02 | 1.12 | 1.40 |
 | Fri 01 Jan 10:30 | Jerome Kym | Hubert Hurkacz | 11.3 | 1.02 | 1.09 | 1.26 | 1.74 | 4.41 |  |  |  |
-| Fri 01 Jan 11:00 | Ivan Gakhov | Sandro Kopp | 4.3 | 1.40 | 2.34 | 4.75 | 18.46 | - | 5.10 | 33.03 | - |
-| Fri 01 Jan 11:00 | Sandro Kopp | Ivan Gakhov | 2.2 | 2.76 | 8.54 | 32.85 | - | - |  |  |  |
-| Fri 01 Jan 11:00 | Astrid Cirotte | Ke Ren | 1.1 | 6.99 | 41.85 | - | - | - | - | - | - |
-| Fri 01 Jan 11:00 | Ke Ren | Astrid Cirotte | 0.8 | 15.56 | - | - | - | - |  |  |  |
-| Fri 01 Jan 11:00 | Amarni Banks | Eva Zabolotnaia | 1.7 | 3.61 | 13.48 | - | - | - | - | - | - |
-| Fri 01 Jan 11:00 | Eva Zabolotnaia | Amarni Banks | 0.4 | - | - | - | - | - |  |  |  |
 | Fri 01 Jan 11:00 | Hazem Naw | Sydney Zick | 1.8 | 3.76 | 14.64 | - | - | - | 35.13 | - | - |
 | Fri 01 Jan 11:00 | Sydney Zick | Hazem Naw | 2.0 | 3.27 | 11.41 | 48.47 | - | - |  |  |  |
-| Fri 01 Jan 11:00 | Gabriele Bosio | Giovanni Ciocca | 2.5 | 2.38 | 6.44 | 20.92 | - | - | - | - | - |
-| Fri 01 Jan 11:00 | Giovanni Ciocca | Gabriele Bosio | 0.8 | 18.18 | - | - | - | - |  |  |  |
-| Fri 01 Jan 11:00 | Kirill Kivattsev | Branko Djuric | 2.6 | 2.27 | 5.93 | 18.99 | - | - | 4.78 | 27.75 | - |
-| Fri 01 Jan 11:00 | Branko Djuric | Kirill Kivattsev | 4.1 | 1.46 | 2.53 | 5.33 | 21.80 | - |  |  |  |
 | Fri 01 Jan 11:00 | Kris Van Wyk | Kasra Rahmani | 2.2 | 2.75 | 8.39 | 31.18 | - | - | 24.34 | - | - |
 | Fri 01 Jan 11:00 | Kasra Rahmani | Kris Van Wyk | 1.9 | 3.50 | 12.90 | - | - | - |  |  |  |
-| Fri 01 Jan 11:00 | Toufik Sahtali | Amir Omarkhanov | 0.6 | 36.16 | - | - | - | - | 42.59 | - | - |
-| Fri 01 Jan 11:00 | Amir Omarkhanov | Toufik Sahtali | 3.1 | 1.88 | 4.15 | 11.26 | - | - |  |  |  |
 | Fri 01 Jan 11:00 | Aya El Sayed | Maria Sholokhova | 1.7 | 3.72 | 14.01 | - | - | - | - | - | - |
 | Fri 01 Jan 11:00 | Maria Sholokhova | Aya El Sayed | 0.9 | 11.59 | - | - | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Ivan Gakhov | Sandro Kopp | 4.3 | 1.40 | 2.34 | 4.75 | 18.46 | - | 5.10 | 33.04 | - |
+| Fri 01 Jan 11:00 | Sandro Kopp | Ivan Gakhov | 2.2 | 2.76 | 8.55 | 32.86 | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.37 | 6.45 | 21.66 | - | - | 38.96 | - | - |
+| Fri 01 Jan 11:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.26 | 46.46 | - | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Kirill Kivattsev | Branko Djuric | 2.5 | 2.33 | 6.24 | 20.39 | - | - | 5.05 | 30.30 | - |
+| Fri 01 Jan 11:00 | Branko Djuric | Kirill Kivattsev | 4.0 | 1.48 | 2.61 | 5.58 | 23.32 | - |  |  |  |
+| Fri 01 Jan 11:00 | Amarni Banks | Eva Zabolotnaia | 1.7 | 3.61 | 13.48 | - | - | - | - | - | - |
+| Fri 01 Jan 11:00 | Eva Zabolotnaia | Amarni Banks | 0.4 | - | - | - | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Astrid Cirotte | Ke Ren | 1.1 | 6.99 | 41.85 | - | - | - | - | - | - |
+| Fri 01 Jan 11:00 | Ke Ren | Astrid Cirotte | 0.8 | 15.56 | - | - | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Toufik Sahtali | Amir Omarkhanov | 0.6 | 36.16 | - | - | - | - | 42.59 | - | - |
+| Fri 01 Jan 11:00 | Amir Omarkhanov | Toufik Sahtali | 3.1 | 1.88 | 4.15 | 11.26 | - | - |  |  |  |
+| Fri 01 Jan 11:00 | Gabriele Bosio | Giovanni Ciocca | 2.5 | 2.38 | 6.44 | 20.92 | - | - | - | - | - |
+| Fri 01 Jan 11:00 | Giovanni Ciocca | Gabriele Bosio | 0.8 | 18.18 | - | - | - | - |  |  |  |
 | Fri 01 Jan 11:00 | Ada Kumru | Ma Ruoxi | 0.8 | 13.43 | - | - | - | - | - | - | - |
 | Fri 01 Jan 11:00 | Ma Ruoxi | Ada Kumru | 0.4 | - | - | - | - | - |  |  |  |
-| Fri 01 Jan 12:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.10 | 17.30 | - | - | - | - | - | - |
-| Fri 01 Jan 12:00 | Tiago Pereira | Ryan Nijboer | 1.8 | 3.69 | 14.36 | - | - | - |  |  |  |
-| Fri 01 Jan 14:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.40 | 6.60 | 22.41 | - | - | 39.67 | - | - |
-| Fri 01 Jan 14:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.14 | 45.22 | - | - | - |  |  |  |
+| Fri 01 Jan 12:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.10 | 17.29 | - | - | - | - | - | - |
+| Fri 01 Jan 12:00 | Tiago Pereira | Ryan Nijboer | 1.8 | 3.69 | 14.35 | - | - | - |  |  |  |
 | Fri 01 Jan 23:30 | Diane Parry | Emma Raducanu | 3.6 | 1.61 | 3.09 | 7.02 | 34.27 | - | 3.86 | 19.02 | - |
 | Fri 01 Jan 23:30 | Emma Raducanu | Diane Parry | 3.8 | 1.57 | 2.93 | 6.48 | 30.06 | - |  |  |  |
 | Sat 02 Jan 01:00 | Arthur Fery | Arthur Fils | 3.7 | 1.57 | 2.93 | 6.69 | 31.63 | - | 1.89 | 5.10 | 16.51 |

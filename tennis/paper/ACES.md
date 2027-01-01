@@ -18,8 +18,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 00:00 | Toby Samuel | Stefano Travaglia | 6.8 | 1.12 | 1.42 | 2.07 | 4.48 | 24.54 |  |  |  |
 | Sat 02 Jan 00:00 | Irina-Camelia Begu | Kayla Day | 3.1 | 1.86 | 4.03 | 10.56 | - | - | 3.41 | 15.10 | - |
 | Sat 02 Jan 00:00 | Kayla Day | Irina-Camelia Begu | 4.8 | 1.36 | 2.17 | 4.04 | 13.64 | - |  |  |  |
-| Sat 02 Jan 00:30 | Diane Parry | Emma Raducanu | 3.6 | 1.63 | 3.15 | 7.23 | 35.84 | - | 3.96 | 19.79 | - |
-| Sat 02 Jan 00:30 | Emma Raducanu | Diane Parry | 3.7 | 1.58 | 2.97 | 6.60 | 30.87 | - |  |  |  |
+| Sat 02 Jan 00:30 | Diane Parry | Emma Raducanu | 3.7 | 1.59 | 2.98 | 6.66 | 31.57 | - | 3.78 | 18.41 | - |
+| Sat 02 Jan 00:30 | Emma Raducanu | Diane Parry | 3.8 | 1.58 | 2.95 | 6.55 | 30.71 | - |  |  |  |
 | Sat 02 Jan 01:00 | Nadia Podoroska | Robin Montgomery | 2.9 | 1.97 | 4.51 | 12.53 | - | - | 3.44 | 15.34 | - |
 | Sat 02 Jan 01:00 | Robin Montgomery | Nadia Podoroska | 4.9 | 1.33 | 2.09 | 3.80 | 12.33 | - |  |  |  |
 | Sat 02 Jan 01:00 | Oksana Selekhmeteva | Monique Barry | 1.1 | 7.47 | 46.34 | - | - | - | - | - | - |
@@ -40,8 +40,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 02:00 | Zachary Svajda | Grigor Dimitrov | 7.5 | 1.09 | 1.31 | 1.81 | 3.51 | 16.35 |  |  |  |
 | Sat 02 Jan 02:00 | Alexandre Muller | Jacob Fearnley | 4.0 | 1.46 | 2.56 | 5.43 | 22.72 | - | 1.59 | 3.59 | 9.84 |
 | Sat 02 Jan 02:00 | Jacob Fearnley | Alexandre Muller | 7.7 | 1.08 | 1.29 | 1.76 | 3.33 | 14.57 |  |  |  |
-| Sat 02 Jan 02:10 | Julia Grabher | Yeon Woo Ku | 2.8 | 2.05 | 4.89 | 14.19 | - | - | 19.84 | - | - |
-| Sat 02 Jan 02:10 | Yeon Woo Ku | Julia Grabher | 1.5 | 4.33 | 18.64 | - | - | - |  |  |  |
+| Sat 02 Jan 02:10 | Julia Grabher | Yeon Woo Ku | 2.8 | 2.02 | 4.72 | 13.46 | - | - | 19.53 | - | - |
+| Sat 02 Jan 02:10 | Yeon Woo Ku | Julia Grabher | 1.5 | 4.48 | 19.78 | - | - | - |  |  |  |
 | Sat 02 Jan 02:30 | Emiliana Arango | Justina Mikulskyte | 1.1 | 7.01 | 41.96 | - | - | - | - | - | - |
 | Sat 02 Jan 02:30 | Justina Mikulskyte | Emiliana Arango | 1.3 | 5.57 | 28.33 | - | - | - |  |  |  |
 | Sat 02 Jan 02:30 | Gabriela Knutson | Aishi Das | 4.1 | 1.50 | 2.65 | 5.50 | 22.37 | - | 6.42 | 44.15 | - |
@@ -92,14 +92,14 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 23:30 | Alexander Blockx | Tomas Martin Etcheverry | 9.7 | 1.04 | 1.15 | 1.40 | 2.18 | 6.85 |  |  |  |
 | Sun 03 Jan 00:00 | Calvin Hemery | Ivan Gakhov | 3.9 | 1.51 | 2.72 | 5.99 | 27.09 | - | 4.35 | 24.91 | - |
 | Sun 03 Jan 00:00 | Ivan Gakhov | Calvin Hemery | 3.0 | 1.90 | 4.29 | 11.98 | - | - |  |  |  |
-| Sun 03 Jan 00:00 | Tatjana Maria | Katie Boulter | 6.2 | 1.20 | 1.67 | 2.62 | 6.55 | - | 2.57 | 8.93 | - |
+| Sun 03 Jan 00:00 | Tatjana Maria | Katie Boulter | 6.2 | 1.20 | 1.67 | 2.63 | 6.55 | - | 2.57 | 8.94 | - |
 | Sun 03 Jan 00:00 | Katie Boulter | Tatjana Maria | 2.9 | 1.99 | 4.59 | 12.90 | - | - |  |  |  |
 | Sun 03 Jan 00:00 | Zeynep Sonmez | Peyton Stearns | 2.2 | 2.66 | 7.88 | 29.04 | - | - | 3.78 | 18.45 | - |
 | Sun 03 Jan 00:00 | Peyton Stearns | Zeynep Sonmez | 5.3 | 1.28 | 1.93 | 3.35 | 9.96 | - |  |  |  |
 | Sun 03 Jan 00:00 | Ann Li | Liudmila Samsonova | 6.5 | 1.18 | 1.61 | 2.48 | 5.94 | 42.61 | 2.03 | 5.65 | 25.72 |
 | Sun 03 Jan 00:00 | Liudmila Samsonova | Ann Li | 4.0 | 1.51 | 2.69 | 5.68 | 24.29 | - |  |  |  |
-| Sun 03 Jan 00:00 | Ekaterina Alexandrova | Sara Bejlek | 2.4 | 2.34 | 6.21 | 20.29 | - | - | 23.70 | - | - |
-| Sun 03 Jan 00:00 | Sara Bejlek | Ekaterina Alexandrova | 1.7 | 3.86 | 15.20 | - | - | - |  |  |  |
+| Sun 03 Jan 00:00 | Ekaterina Alexandrova | Sara Bejlek | 2.4 | 2.34 | 6.24 | 20.44 | - | - | 23.81 | - | - |
+| Sun 03 Jan 00:00 | Sara Bejlek | Ekaterina Alexandrova | 1.7 | 3.85 | 15.17 | - | - | - |  |  |  |
 | Sun 03 Jan 00:00 | Anhelina Kalinina | Jasmine Paolini | 2.6 | 2.21 | 5.59 | 17.31 | - | - | 9.44 | - | - |
 | Sun 03 Jan 00:00 | Jasmine Paolini | Anhelina Kalinina | 2.7 | 2.07 | 4.96 | 14.44 | - | - |  |  |  |
 | Sun 03 Jan 00:00 | Magdalena Frech | Nikola Bartunkova | 2.4 | 2.44 | 6.67 | 22.41 | - | - | 4.51 | 24.78 | - |
@@ -130,8 +130,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 01:00 | Brandon Nakashima | James Duckworth | 14.6 | 1.01 | 1.04 | 1.12 | 1.35 | 2.53 |  |  |  |
 | Sun 03 Jan 01:00 | Alex de Minaur | Thiago Agustin Tirante | 5.6 | 1.21 | 1.69 | 2.81 | 7.63 | - | 1.42 | 2.83 | 6.80 |
 | Sun 03 Jan 01:00 | Thiago Agustin Tirante | Alex de Minaur | 7.4 | 1.09 | 1.32 | 1.83 | 3.59 | 16.75 |  |  |  |
-| Sun 03 Jan 01:00 | Tomas Machac | Learner Tien | 6.7 | 1.12 | 1.42 | 2.07 | 4.50 | 25.42 | 1.41 | 2.79 | 6.78 |
-| Sun 03 Jan 01:00 | Learner Tien | Tomas Machac | 6.3 | 1.15 | 1.50 | 2.30 | 5.39 | 34.81 |  |  |  |
+| Sun 03 Jan 01:00 | Tomas Machac | Learner Tien | 6.7 | 1.12 | 1.42 | 2.07 | 4.50 | 25.46 | 1.41 | 2.79 | 6.79 |
+| Sun 03 Jan 01:00 | Learner Tien | Tomas Machac | 6.3 | 1.15 | 1.50 | 2.30 | 5.40 | 34.87 |  |  |  |
 | Sun 03 Jan 01:00 | Ugo Humbert | Ignacio Buse | 6.5 | 1.14 | 1.47 | 2.21 | 5.02 | 30.47 | 1.58 | 3.55 | 9.84 |
 | Sun 03 Jan 01:00 | Ignacio Buse | Ugo Humbert | 5.3 | 1.23 | 1.77 | 3.03 | 8.69 | - |  |  |  |
 | Sun 03 Jan 01:00 | Jaime Faria | Diego Dedura | 7.8 | 1.08 | 1.29 | 1.74 | 3.26 | 14.21 | 2.15 | 6.61 | 25.24 |
@@ -146,5 +146,5 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 11:00 | Arthur Fery | Rinky Hijikata | 5.3 | 1.23 | 1.76 | 3.01 | 8.61 | - |  |  |  |
 | Sun 03 Jan 12:00 | Elisabetta Cocciaretto | Victoria Mboko | 1.1 | 7.13 | 43.65 | - | - | - | 7.41 | - | - |
 | Sun 03 Jan 12:00 | Victoria Mboko | Elisabetta Cocciaretto | 4.6 | 1.38 | 2.25 | 4.27 | 14.94 | - |  |  |  |
-| Sun 03 Jan 13:10 | Felix Auger-Aliassime | Flavio Cobolli | 9.8 | 1.04 | 1.14 | 1.39 | 2.12 | 6.48 | 1.28 | 2.20 | 4.64 |
-| Sun 03 Jan 13:10 | Flavio Cobolli | Felix Auger-Aliassime | 4.8 | 1.30 | 2.00 | 3.71 | 12.29 | - |  |  |  |
+| Sun 03 Jan 13:10 | Felix Auger-Aliassime | Flavio Cobolli | 9.8 | 1.04 | 1.14 | 1.39 | 2.13 | 6.49 | 1.28 | 2.21 | 4.65 |
+| Sun 03 Jan 13:10 | Flavio Cobolli | Felix Auger-Aliassime | 4.8 | 1.30 | 2.01 | 3.71 | 12.31 | - |  |  |  |

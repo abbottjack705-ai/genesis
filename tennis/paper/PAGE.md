@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Fri 01 Jan 23:00 UTC: 6161 prices read, 78 matches priced, 121 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Fri 01 Jan 23:06 UTC: 6072 prices read, 77 matches priced, 122 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -108,12 +108,12 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.961 (11 of 118) | 0.967 (8 of 59) |
-| set winner | 0.894 (0 of 126) | 0.898 (0 of 65) |
-| total games | 0.916 (0 of 238) | 0.919 (0 of 120) |
-| games handicap | 0.916 (0 of 246) | 0.919 (0 of 124) |
+| match winner | 0.962 (12 of 118) | 0.967 (9 of 59) |
+| set winner | 0.893 (0 of 127) | 0.897 (0 of 65) |
+| total games | 0.916 (0 of 240) | 0.919 (0 of 120) |
+| games handicap | 0.916 (0 of 248) | 0.919 (0 of 124) |
 | set handicap | 0.882 (0 of 148) | 0.884 (0 of 74) |
-| one player's games | 0.909 (2 of 228) | 0.910 (1 of 114) |
+| one player's games | 0.909 (2 of 236) | 0.910 (1 of 118) |
 
 ## Watched, not bet
 
@@ -160,7 +160,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Fri 01 Jan 23:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 39% | **37%** | 33% |  |
+| Fri 01 Jan 23:20 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 39% | **37%** | 33% |  |
 | Fri 01 Jan 23:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 34% | **33%** | 32% |  |
 | Fri 01 Jan 23:30 | Elizabeth Mandlik v Veronika Erjavec | ASB Classic - Auckland | 56% | 57% | **58%** | 56% |  |
 | Fri 01 Jan 23:30 | Irene Burillo Escorihuela v Mai Hontama | ASB Classic - Auckland | 29% | 28% | **27%** | 29% |  |
@@ -201,6 +201,6 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 06:30 | Maria Sakkari v Laura Samson | United Cup - Australia | 78% | 79% | **81%** | 90% |  |
 | Sat 02 Jan 06:30 | Shrivalli Rashmikaa Bhamidipaty v Maria Golovina | W35 Pune | 31% | 37% | **38%** | 36% |  |
 
-Chances are for the first-named player. 78 matches in all.
+Chances are for the first-named player. 77 matches in all.
 
-Ledger: 1820 lines, last fingerprint `be222b7efaa28c2a`.
+Ledger: 1821 lines, last fingerprint `c2033c8be466d235`.

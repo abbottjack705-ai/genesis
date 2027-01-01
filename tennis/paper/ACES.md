@@ -4,14 +4,6 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 
 | Starts (UTC) | Player | Against | Expected | 3+ | 5+ | 7+ | 10+ | 15+ | Match 10+ | Match 15+ | Match 20+ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Fri 01 Jan 00:00 | Kayla Day | Jodie Burrage | 7.2 | 1.14 | 1.48 | 2.15 | 4.59 | 25.86 | 1.58 | 3.34 | 10.16 |
-| Fri 01 Jan 00:00 | Jodie Burrage | Kayla Day | 5.6 | 1.26 | 1.84 | 3.10 | 8.72 | - |  |  |  |
-| Fri 01 Jan 00:00 | Lizette Cabrera | Kristina Liutova | 3.0 | 1.92 | 4.32 | 11.68 | - | - | 25.65 | - | - |
-| Fri 01 Jan 00:00 | Kristina Liutova | Lizette Cabrera | 1.0 | 8.62 | - | - | - | - |  |  |  |
-| Fri 01 Jan 00:00 | Irina-Camelia Begu | Anastasia Zakharova | 4.5 | 1.41 | 2.34 | 4.55 | 16.60 | - | 6.89 | - | - |
-| Fri 01 Jan 00:00 | Anastasia Zakharova | Irina-Camelia Begu | 1.4 | 4.80 | 22.12 | - | - | - |  |  |  |
-| Fri 01 Jan 00:00 | Aliaksandra Sasnovich | Maddison Inglis | 5.1 | 1.31 | 2.01 | 3.59 | 11.16 | - | 2.75 | 10.05 | - |
-| Fri 01 Jan 00:00 | Maddison Inglis | Aliaksandra Sasnovich | 3.7 | 1.61 | 3.06 | 6.94 | 33.37 | - |  |  |  |
 | Fri 01 Jan 00:30 | Aziz Dougaz | Sam Ryan Ziegann | 5.5 | 1.21 | 1.72 | 2.90 | 7.95 | - | 3.02 | 11.99 | - |
 | Fri 01 Jan 00:30 | Sam Ryan Ziegann | Aziz Dougaz | 2.6 | 2.27 | 5.97 | 18.94 | - | - |  |  |  |
 | Fri 01 Jan 00:30 | Ryuki Matsuda | Manas Dhamne | 1.2 | 8.14 | - | - | - | - | - | - | - |
@@ -44,8 +36,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 06:00 | Ella Seidel | Shrivalli Rashmikaa Bhamidipaty | 3.0 | 1.91 | 4.25 | 11.42 | - | - |  |  |  |
 | Fri 01 Jan 06:00 | Maria Golovina | Victoria Milovanova | 1.5 | 4.43 | 19.34 | - | - | - | - | - | - |
 | Fri 01 Jan 06:00 | Victoria Milovanova | Maria Golovina | 0.9 | 11.70 | - | - | - | - |  |  |  |
-| Fri 01 Jan 08:00 | Ekaterina Yashina | Elina Nepliy | 2.4 | 2.41 | 6.52 | 21.62 | - | - | 6.16 | 42.93 | - |
-| Fri 01 Jan 08:00 | Elina Nepliy | Ekaterina Yashina | 3.8 | 1.58 | 2.95 | 6.52 | 29.90 | - |  |  |  |
+| Fri 01 Jan 08:00 | Ekaterina Yashina | Elina Nepliy | 2.4 | 2.39 | 6.41 | 21.09 | - | - | 6.08 | 42.07 | - |
+| Fri 01 Jan 08:00 | Elina Nepliy | Ekaterina Yashina | 3.8 | 1.58 | 2.94 | 6.48 | 29.66 | - |  |  |  |
 | Fri 01 Jan 09:00 | Belinda Bencic | Maja Chwalinska | 2.2 | 2.58 | 7.46 | 26.75 | - | - | 49.85 | - | - |
 | Fri 01 Jan 09:00 | Maja Chwalinska | Belinda Bencic | 1.2 | 6.50 | 37.60 | - | - | - |  |  |  |
 | Fri 01 Jan 10:30 | Hubert Hurkacz | Jerome Kym | 15.7 | 1.01 | 1.03 | 1.09 | 1.28 | 2.20 | 1.02 | 1.12 | 1.40 |
@@ -68,8 +60,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Fri 01 Jan 11:00 | Ma Ruoxi | Ada Kumru | 0.4 | - | - | - | - | - |  |  |  |
 | Fri 01 Jan 14:00 | Ryan Nijboer | Tiago Pereira | 1.7 | 4.32 | 18.90 | - | - | - | - | - | - |
 | Fri 01 Jan 14:00 | Tiago Pereira | Ryan Nijboer | 1.8 | 3.89 | 15.69 | - | - | - |  |  |  |
-| Fri 01 Jan 14:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.40 | 6.60 | 22.40 | - | - | 39.67 | - | - |
-| Fri 01 Jan 14:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.14 | 45.22 | - | - | - |  |  |  |
+| Fri 01 Jan 14:00 | Calvin Hemery | Alex Marti Pujolras | 2.5 | 2.40 | 6.59 | 22.39 | - | - | 39.65 | - | - |
+| Fri 01 Jan 14:00 | Alex Marti Pujolras | Calvin Hemery | 1.3 | 7.14 | 45.19 | - | - | - |  |  |  |
 | Fri 01 Jan 14:00 | Kirill Kivattsev | Branko Djuric | 2.6 | 2.28 | 6.00 | 19.28 | - | - | 4.82 | 28.17 | - |
 | Fri 01 Jan 14:00 | Branko Djuric | Kirill Kivattsev | 4.1 | 1.46 | 2.55 | 5.37 | 22.02 | - |  |  |  |
 | Fri 01 Jan 23:30 | Diane Parry | Emma Raducanu | 3.6 | 1.61 | 3.09 | 7.02 | 34.27 | - | 3.86 | 19.02 | - |

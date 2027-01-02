@@ -24,30 +24,30 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 23:30 | Alexander Blockx | Tomas Martin Etcheverry | 9.7 | 1.04 | 1.15 | 1.40 | 2.18 | 6.85 |  |  |  |
 | Sun 03 Jan 00:00 | Calvin Hemery | Ivan Gakhov | 3.9 | 1.51 | 2.72 | 5.99 | 27.09 | - | 4.35 | 24.91 | - |
 | Sun 03 Jan 00:00 | Ivan Gakhov | Calvin Hemery | 3.0 | 1.90 | 4.29 | 11.98 | - | - |  |  |  |
-| Sun 03 Jan 00:00 | Stefano Travaglia | Yunchaokete Bu | 12.1 | 1.02 | 1.07 | 1.21 | 1.62 | 3.74 | 1.08 | 1.38 | 2.12 |
-| Sun 03 Jan 00:00 | Yunchaokete Bu | Stefano Travaglia | 8.2 | 1.06 | 1.24 | 1.63 | 2.89 | 11.54 |  |  |  |
+| Sun 03 Jan 00:00 | Stefano Travaglia | Yunchaokete Bu | 12.1 | 1.02 | 1.07 | 1.21 | 1.62 | 3.74 | 1.08 | 1.38 | 2.11 |
+| Sun 03 Jan 00:00 | Yunchaokete Bu | Stefano Travaglia | 8.2 | 1.06 | 1.24 | 1.63 | 2.89 | 11.51 |  |  |  |
 | Sun 03 Jan 00:00 | Max Purcell | Henrique Rocha | 8.4 | 1.06 | 1.23 | 1.60 | 2.80 | 10.97 | 1.24 | 2.05 | 4.16 |
 | Sun 03 Jan 00:00 | Henrique Rocha | Max Purcell | 6.8 | 1.12 | 1.40 | 2.04 | 4.38 | 24.33 |  |  |  |
 | Sun 03 Jan 00:00 | Lisa Pigato | Aishi Das | 1.7 | 3.58 | 13.19 | - | - | - | 16.07 | - | - |
 | Sun 03 Jan 00:00 | Aishi Das | Lisa Pigato | 2.8 | 2.06 | 4.88 | 13.93 | - | - |  |  |  |
 | Sun 03 Jan 00:00 | Caroline Dolehide | Oksana Selekhmeteva | 2.2 | 2.61 | 7.60 | 27.44 | - | - | 27.67 | - | - |
 | Sun 03 Jan 00:00 | Oksana Selekhmeteva | Caroline Dolehide | 1.7 | 3.63 | 13.71 | - | - | - |  |  |  |
-| Sun 03 Jan 00:00 | Elizabeth Mandlik | Yeon Woo Ku | 2.5 | 2.29 | 5.98 | 19.22 | - | - | 15.33 | - | - |
-| Sun 03 Jan 00:00 | Yeon Woo Ku | Elizabeth Mandlik | 2.1 | 2.76 | 8.40 | 31.92 | - | - |  |  |  |
+| Sun 03 Jan 00:00 | Elizabeth Mandlik | Yeon Woo Ku | 2.5 | 2.29 | 5.98 | 19.21 | - | - | 15.33 | - | - |
+| Sun 03 Jan 00:00 | Yeon Woo Ku | Elizabeth Mandlik | 2.1 | 2.76 | 8.40 | 31.90 | - | - |  |  |  |
 | Sun 03 Jan 00:00 | Guiomar Maristany Zuleta de Reales | Mai Hontama | 1.4 | 4.84 | 22.64 | - | - | - | - | - | - |
 | Sun 03 Jan 00:00 | Mai Hontama | Guiomar Maristany Zuleta de Reales | 0.8 | 13.78 | - | - | - | - |  |  |  |
-| Sun 03 Jan 00:00 | Anna Siskova | Mary Stoiana | 2.3 | 2.49 | 6.94 | 23.99 | - | - | - | - | - |
-| Sun 03 Jan 00:00 | Mary Stoiana | Anna Siskova | 0.9 | 10.08 | - | - | - | - |  |  |  |
+| Sun 03 Jan 00:00 | Anna Siskova | Mary Stoiana | 2.3 | 2.48 | 6.90 | 23.76 | - | - | - | - | - |
+| Sun 03 Jan 00:00 | Mary Stoiana | Anna Siskova | 0.9 | 10.11 | - | - | - | - |  |  |  |
 | Sun 03 Jan 00:40 | Elise Mertens | Solana Sierra | 4.1 | 1.48 | 2.61 | 5.40 | 21.78 | - | 7.38 | - | - |
 | Sun 03 Jan 00:40 | Solana Sierra | Elise Mertens | 1.7 | 3.85 | 14.96 | - | - | - |  |  |  |
 | Sun 03 Jan 01:00 | Daniil Medvedev | Denis Shapovalov | 6.1 | 1.16 | 1.54 | 2.40 | 5.80 | 38.19 | 1.68 | 4.03 | 11.76 |
 | Sun 03 Jan 01:00 | Denis Shapovalov | Daniil Medvedev | 5.1 | 1.26 | 1.85 | 3.26 | 9.77 | - |  |  |  |
 | Sun 03 Jan 01:00 | Sebastian Baez | Nuno Borges | 2.8 | 2.09 | 5.09 | 15.31 | - | - | 1.86 | 4.92 | 15.93 |
 | Sun 03 Jan 01:00 | Nuno Borges | Sebastian Baez | 7.7 | 1.08 | 1.29 | 1.76 | 3.33 | 14.65 |  |  |  |
-| Sun 03 Jan 01:00 | James Duckworth | Brandon Nakashima | 9.3 | 1.04 | 1.17 | 1.45 | 2.33 | 7.66 | 1.04 | 1.21 | 1.64 |
-| Sun 03 Jan 01:00 | Brandon Nakashima | James Duckworth | 14.5 | 1.01 | 1.04 | 1.12 | 1.35 | 2.54 |  |  |  |
-| Sun 03 Jan 01:00 | Alex de Minaur | Thiago Agustin Tirante | 5.5 | 1.21 | 1.71 | 2.84 | 7.76 | - | 1.43 | 2.88 | 6.98 |
-| Sun 03 Jan 01:00 | Thiago Agustin Tirante | Alex de Minaur | 7.4 | 1.09 | 1.33 | 1.86 | 3.67 | 17.27 |  |  |  |
+| Sun 03 Jan 01:00 | James Duckworth | Brandon Nakashima | 9.3 | 1.04 | 1.17 | 1.46 | 2.33 | 7.68 | 1.04 | 1.21 | 1.65 |
+| Sun 03 Jan 01:00 | Brandon Nakashima | James Duckworth | 14.5 | 1.01 | 1.04 | 1.12 | 1.36 | 2.54 |  |  |  |
+| Sun 03 Jan 01:00 | Alex de Minaur | Thiago Agustin Tirante | 5.5 | 1.21 | 1.71 | 2.85 | 7.77 | - | 1.43 | 2.88 | 6.99 |
+| Sun 03 Jan 01:00 | Thiago Agustin Tirante | Alex de Minaur | 7.4 | 1.09 | 1.33 | 1.86 | 3.67 | 17.31 |  |  |  |
 | Sun 03 Jan 01:00 | Quentin Halys | Arthur Rinderknech | 12.2 | 1.02 | 1.07 | 1.21 | 1.60 | 3.68 | 1.03 | 1.17 | 1.53 |
 | Sun 03 Jan 01:00 | Arthur Rinderknech | Quentin Halys | 12.9 | 1.01 | 1.06 | 1.17 | 1.50 | 3.22 |  |  |  |
 | Sun 03 Jan 01:00 | Tomas Machac | Learner Tien | 6.7 | 1.12 | 1.42 | 2.09 | 4.57 | 26.05 | 1.42 | 2.82 | 6.88 |
@@ -60,15 +60,15 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 01:00 | Alexei Popyrin | Taylor Fritz | 10.4 | 1.03 | 1.12 | 1.33 | 1.96 | 5.54 |  |  |  |
 | Sun 03 Jan 01:00 | Alexander Zverev | Adolfo Daniel Vallejo | 10.3 | 1.03 | 1.12 | 1.34 | 2.00 | 5.76 | 1.36 | 2.61 | 5.97 |
 | Sun 03 Jan 01:00 | Adolfo Daniel Vallejo | Alexander Zverev | 3.3 | 1.75 | 3.68 | 9.40 | - | - |  |  |  |
-| Sun 03 Jan 01:00 | Cristina Bucsa | Emerson Jones | 2.2 | 2.71 | 8.12 | 30.35 | - | - | 23.78 | - | - |
-| Sun 03 Jan 01:00 | Emerson Jones | Cristina Bucsa | 1.9 | 3.07 | 10.19 | 42.49 | - | - |  |  |  |
-| Sun 03 Jan 01:00 | Elena-Gabriela Ruse | Alycia Parks | 2.9 | 1.95 | 4.43 | 12.23 | - | - | 2.34 | 7.45 | 41.18 |
-| Sun 03 Jan 01:00 | Alycia Parks | Elena-Gabriela Ruse | 6.7 | 1.17 | 1.57 | 2.38 | 5.53 | 36.95 |  |  |  |
+| Sun 03 Jan 01:00 | Cristina Bucsa | Emerson Jones | 2.2 | 2.71 | 8.12 | 30.34 | - | - | 23.77 | - | - |
+| Sun 03 Jan 01:00 | Emerson Jones | Cristina Bucsa | 1.9 | 3.07 | 10.19 | 42.48 | - | - |  |  |  |
+| Sun 03 Jan 01:00 | Elena-Gabriela Ruse | Alycia Parks | 2.9 | 1.95 | 4.44 | 12.25 | - | - | 2.34 | 7.45 | 41.18 |
+| Sun 03 Jan 01:00 | Alycia Parks | Elena-Gabriela Ruse | 6.7 | 1.17 | 1.57 | 2.38 | 5.52 | 36.90 |  |  |  |
 | Sun 03 Jan 01:00 | Daria Kasatkina | Kamilla Rakhimova | 3.6 | 1.64 | 3.18 | 7.37 | 37.32 | - | 9.56 | - | - |
 | Sun 03 Jan 01:00 | Kamilla Rakhimova | Daria Kasatkina | 1.7 | 3.60 | 13.47 | - | - | - |  |  |  |
 | Sun 03 Jan 01:00 | Magdalena Frech | Nikola Bartunkova | 2.3 | 2.47 | 6.85 | 23.29 | - | - | 4.60 | 25.58 | - |
 | Sun 03 Jan 01:00 | Nikola Bartunkova | Magdalena Frech | 4.6 | 1.39 | 2.29 | 4.39 | 15.60 | - |  |  |  |
-| Sun 03 Jan 01:00 | Ekaterina Alexandrova | Sara Bejlek | 2.4 | 2.34 | 6.20 | 20.24 | - | - | 23.73 | - | - |
+| Sun 03 Jan 01:00 | Ekaterina Alexandrova | Sara Bejlek | 2.4 | 2.34 | 6.20 | 20.24 | - | - | 23.74 | - | - |
 | Sun 03 Jan 01:00 | Sara Bejlek | Ekaterina Alexandrova | 1.7 | 3.87 | 15.29 | - | - | - |  |  |  |
 | Sun 03 Jan 01:00 | Anhelina Kalinina | Jasmine Paolini | 2.5 | 2.26 | 5.84 | 18.47 | - | - | 9.86 | - | - |
 | Sun 03 Jan 01:00 | Jasmine Paolini | Anhelina Kalinina | 2.7 | 2.09 | 5.02 | 14.69 | - | - |  |  |  |
@@ -94,9 +94,9 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 12:00 | Victoria Mboko | Elisabetta Cocciaretto | 4.6 | 1.39 | 2.26 | 4.31 | 15.15 | - |  |  |  |
 | Sun 03 Jan 13:10 | Felix Auger-Aliassime | Flavio Cobolli | 9.8 | 1.04 | 1.14 | 1.39 | 2.13 | 6.49 | 1.28 | 2.21 | 4.65 |
 | Sun 03 Jan 13:10 | Flavio Cobolli | Felix Auger-Aliassime | 4.8 | 1.30 | 2.01 | 3.72 | 12.33 | - |  |  |  |
-| Sun 03 Jan 22:00 | Sofia Kenin | Katie Volynets | 1.4 | 5.11 | 24.75 | - | - | - | 22.28 | - | - |
-| Sun 03 Jan 22:00 | Katie Volynets | Sofia Kenin | 2.8 | 2.04 | 4.84 | 13.92 | - | - |  |  |  |
-| Sun 03 Jan 22:00 | Claire Liu | Iva Jovic | 4.3 | 1.45 | 2.48 | 4.97 | 19.21 | - | 4.80 | 27.69 | - |
-| Sun 03 Jan 22:00 | Iva Jovic | Claire Liu | 2.5 | 2.29 | 5.96 | 18.97 | - | - |  |  |  |
-| Sun 03 Jan 22:00 | Magda Linette | Xiyu Wang | 2.9 | 1.94 | 4.40 | 12.10 | - | - | 9.47 | - | - |
-| Sun 03 Jan 22:00 | Xiyu Wang | Magda Linette | 2.4 | 2.39 | 6.49 | 21.76 | - | - |  |  |  |
+| Sun 03 Jan 22:00 | Sofia Kenin | Katie Volynets | 1.4 | 5.13 | 24.91 | - | - | - | 22.39 | - | - |
+| Sun 03 Jan 22:00 | Katie Volynets | Sofia Kenin | 2.8 | 2.05 | 4.85 | 13.96 | - | - |  |  |  |
+| Sun 03 Jan 22:00 | Claire Liu | Iva Jovic | 4.3 | 1.45 | 2.47 | 4.96 | 19.12 | - | 4.80 | 27.72 | - |
+| Sun 03 Jan 22:00 | Iva Jovic | Claire Liu | 2.5 | 2.30 | 6.00 | 19.13 | - | - |  |  |  |
+| Sun 03 Jan 22:00 | Magda Linette | Xiyu Wang | 2.9 | 1.94 | 4.40 | 12.12 | - | - | 9.48 | - | - |
+| Sun 03 Jan 22:00 | Xiyu Wang | Magda Linette | 2.4 | 2.39 | 6.50 | 21.78 | - | - |  |  |  |

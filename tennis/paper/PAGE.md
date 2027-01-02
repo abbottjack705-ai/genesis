@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Sat 02 Jan 10:04 UTC: 5300 prices read, 80 matches priced, 119 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Sat 02 Jan 10:09 UTC: 5334 prices read, 80 matches priced, 119 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -93,16 +93,16 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.965 (7 of 68) | 0.970 (6 of 34) |
+| match winner | 0.964 (7 of 68) | 0.969 (6 of 34) |
 | set winner | 0.892 (0 of 75) | 0.895 (0 of 38) |
-| total games | 0.915 (0 of 298) | 0.918 (0 of 150) |
+| total games | 0.915 (0 of 300) | 0.918 (0 of 150) |
 | games handicap | 0.912 (0 of 300) | 0.916 (0 of 150) |
 | set handicap | 0.881 (0 of 111) | 0.883 (0 of 56) |
 | one player's games | 0.912 (2 of 100) | 0.913 (1 of 50) |
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 10 waiting, 82 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 11 waiting, 82 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
@@ -150,28 +150,28 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 10:50 | Charlotte van Zonneveld v Fleur Sprengers | UTR PTT Arnhem Women 01 | 81% | 89% | **89%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 11:00 | Kirill Kivattsev v Tiago Pereira | M25 Marrakech | 27% | 27% | **26%** | 23% |  |
 | Sat 02 Jan 11:00 | Alexander Shevchenko v Ben Shelton | United Cup - Australia | 13% | 12% | **13%** | 16% |  |
-| Sat 02 Jan 11:00 | Gabriele Bosio v Kasra Rahmani | M15 Monastir | 18% | 63% | **64%** | 30% |  |
-| Sat 02 Jan 11:00 | Maria Sholokhova v Ada Kumru | W15 Monastir | 67% | 33% | **33%** | 67% |  |
-| Sat 02 Jan 12:20 | Ida Clement v Laurie Barendse | UTR PTT Arnhem Women 01 | 26% | 28% | **28%** | - | price only: not a match our data can judge |
-| Sat 02 Jan 13:10 | Philipp Bosse v Maas Schotanus | UTR PTT Arnhem Men 01 | 82% | 82% | **82%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 11:00 | Gabriele Bosio v Kasra Rahmani | M15 Monastir | 18% | 76% | **77%** | 30% |  |
+| Sat 02 Jan 11:00 | Maria Sholokhova v Ada Kumru | W15 Monastir | 67% | 23% | **23%** | 67% |  |
+| Sat 02 Jan 12:40 | Ida Clement v Laurie Barendse | UTR PTT Arnhem Women 01 | 26% | 29% | **29%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 13:10 | Philipp Bosse v Maas Schotanus | UTR PTT Arnhem Men 01 | 82% | 84% | **84%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 15:00 | Erkezhan Arystanbekova v Kenna Erickson | UTR PTT Waco Women 01 | 74% | 75% | **75%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 15:00 | Tomas Jirousek v Michael Bassem Sobhy | UTR PTT Waco Men 01 | 73% | 71% | **71%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 15:00 | Colson Wells v Alexander Aney | UTR PTT Philadelphia Men 01 | 67% | 69% | **69%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 22:00 | Anna Siskova v Mary Stoiana | ASB Classic - Auckland | 33% | 33% | **34%** | 39% |  |
 | Sat 02 Jan 22:00 | Guiomar Maristany Zuleta De Reales v Mai Hontama | ASB Classic - Auckland | 49% | 50% | **51%** | 59% |  |
 | Sat 02 Jan 22:00 | Elizabeth Mandlik v Yeon Woo Ku | ASB Classic - Auckland | 51% | 45% | **44%** | 39% |  |
-| Sat 02 Jan 23:00 | Henry Searle v Ziga Sesko | Canberra Challenger | 76% | 78% | **78%** | 85% |  |
-| Sat 02 Jan 23:00 | Thomas Fancutt v Jake Delaney | Canberra Challenger | 32% | 35% | **34%** | 32% |  |
-| Sat 02 Jan 23:00 | Marvin Moeller v Derek Pham | Canberra Challenger | 73% | 73% | **72%** | 73% |  |
+| Sat 02 Jan 23:00 | Henry Searle v Ziga Sesko | Canberra Challenger | 76% | 81% | **81%** | 85% |  |
+| Sat 02 Jan 23:00 | Thomas Fancutt v Jake Delaney | Canberra Challenger | 32% | 34% | **34%** | 32% |  |
+| Sat 02 Jan 23:00 | Marvin Moeller v Derek Pham | Canberra Challenger | 73% | 70% | **70%** | 73% |  |
 | Sat 02 Jan 23:00 | Inaki Montes-de la Torre v Hayden Jones | Canberra Challenger | 83% | 84% | **84%** | 87% |  |
-| Sat 02 Jan 23:00 | Alexander Donski v Daniil Glinka | Canberra Challenger | 28% | 28% | **27%** | 22% |  |
+| Sat 02 Jan 23:00 | Alexander Donski v Daniil Glinka | Canberra Challenger | 28% | 24% | **24%** | 22% |  |
 | Sat 02 Jan 23:00 | Ilya Ivashka v Joshua Charlton | Canberra Challenger | 88% | 88% | **88%** | 90% |  |
 | Sat 02 Jan 23:00 | Kilian Feldbausch v Lachlan James McFadzean | Canberra Challenger | 91% | 91% | **92%** | 96% |  |
 | Sat 02 Jan 23:00 | Philip Henning v Charlie Camus | Canberra Challenger | 91% | 89% | **90%** | 95% |  |
-| Sat 02 Jan 23:00 | Chen Dong v Marat Sharipov | Canberra Challenger | 6% | 7% | **7%** | 4% |  |
+| Sat 02 Jan 23:00 | Chen Dong v Marat Sharipov | Canberra Challenger | 6% | 6% | **6%** | 4% |  |
 | Sat 02 Jan 23:00 | Federico Agustin Gomez v Harrison Satara | Canberra Challenger | 90% | 86% | **86%** | 86% |  |
-| Sat 02 Jan 23:00 | Remy Bertola v Ymerali Ibraimi | Canberra Challenger | 89% | 93% | **93%** | 92% |  |
-| Sat 02 Jan 23:00 | Sascha Gueymard Wayenburg v Mustafa Ege Sik | Canberra Challenger | 92% | 93% | **93%** | 96% |  |
+| Sat 02 Jan 23:00 | Remy Bertola v Ymerali Ibraimi | Canberra Challenger | 89% | 94% | **93%** | 92% |  |
+| Sat 02 Jan 23:00 | Sascha Gueymard Wayenburg v Mustafa Ege Sik | Canberra Challenger | 92% | 96% | **96%** | 96% |  |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 32% |  |
 | Sat 02 Jan 23:30 | Caroline Dolehide v Oksana Selekhmeteva | ASB Classic - Auckland | 62% | 62% | **64%** | 66% |  |
 | Sat 02 Jan 23:30 | Lisa Pigato v Aishi Das | ASB Classic - Auckland | 89% | 89% | **90%** | 92% |  |
@@ -188,4 +188,4 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 Chances are for the first-named player. 80 matches in all.
 
-Ledger: 2339 lines, last fingerprint `e1cddf38023d1c45`.
+Ledger: 2350 lines, last fingerprint `8781729da603ecba`.

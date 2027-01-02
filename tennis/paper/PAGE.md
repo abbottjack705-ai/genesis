@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Sat 02 Jan 01:48 UTC: 5673 prices read, 65 matches priced, 113 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Sat 02 Jan 01:54 UTC: 5624 prices read, 64 matches priced, 113 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -115,7 +115,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.965 (5 of 67) | 0.969 (3 of 34) |
+| match winner | 0.964 (5 of 67) | 0.969 (3 of 34) |
 | set winner | 0.894 (0 of 74) | 0.900 (0 of 37) |
 | total games | 0.916 (0 of 166) | 0.918 (0 of 86) |
 | games handicap | 0.918 (0 of 180) | 0.920 (0 of 94) |
@@ -124,12 +124,12 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 ## Watched, not bet
 
-What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 28 waiting, 50 settled.
+What failed the backtest. No stake: written down and settled only to see whether it goes on failing. 27 waiting, 51 settled.
 
 | Group | Settled | Won | Units, had they been bets | Return | Against the closing price | With a true closing price |
 |---|---|---|---|---|---|---|
 | rule OPEN | 12 | 4 | -5.61 | -46.7% | -0.7% | 10 of 12 |
-| rule GAP | 23 | 14 | -4.62 | -20.1% | +2.2% | 17 of 23 |
+| rule GAP | 24 | 15 | -2.96 | -12.4% | +1.5% | 18 of 24 |
 | rule MODEL | 4 | 3 | +1.19 | +29.8% | -0.4% | 4 of 4 |
 | rule LATE | 11 | 7 | +0.14 | +1.3% | +1.0% | 11 of 11 |
 
@@ -171,7 +171,7 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 02:00 | Alexandre Muller v Jacob Fearnley | Brisbane International - Bri | 24% | 28% | **27%** | 22% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 63% | **64%** | 62% |  |
 | Sat 02 Jan 02:00 | Grigor Dimitrov v Zachary Svajda | Brisbane International - Bri | 54% | 55% | **52%** | 48% |  |
-| Sat 02 Jan 02:00 | Oksana Selekhmeteva v Monique Barry | ASB Classic - Auckland | 97% | 98% | **97%** | 96% |  |
+| Sat 02 Jan 02:00 | Oksana Selekhmeteva v Monique Barry | ASB Classic - Auckland | 97% | 99% | **98%** | 96% |  |
 | Sat 02 Jan 02:30 | Gabriela Knutson v Aishi Das | ASB Classic - Auckland | 87% | 87% | **88%** | 93% |  |
 | Sat 02 Jan 02:30 | Emiliana Arango v Justina Mikulskyte | ASB Classic - Auckland | 79% | 79% | **78%** | 74% |  |
 | Sat 02 Jan 02:30 | Sara Sorribes Tormo v Lisa Pigato | ASB Classic - Auckland | 53% | 50% | **49%** | 45% |  |
@@ -181,7 +181,6 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 04:00 | Lloyd Harris v Dane Sweeny | Brisbane International - Bri | 67% | 65% | **65%** | 71% |  |
 | Sat 02 Jan 04:00 | Benjamin Bonzi v Aidan Mayo | Brisbane International - Bri | 64% | 67% | **64%** | 58% |  |
 | Sat 02 Jan 04:00 | Aryan Jit Singh v Shion Yamada | UTR PTT Saitama Men 01 | 26% | 28% | **28%** | - | price only: not a match our data can judge |
-| Sat 02 Jan 04:20 | Geoffrey Blancaneaux v Arthur Fery | United Cup - Australia | 18% | 4% | **5%** | 17% |  |
 | Sat 02 Jan 05:00 | Ekaterina Yashina v Sahaja Yamalapalli | W35 Pune | 8% | 10% | **10%** | 15% |  |
 | Sat 02 Jan 06:00 | Titouan Droguet v Philip Sekulic | Brisbane International - Bri | 78% | 78% | **78%** | 82% |  |
 | Sat 02 Jan 06:00 | Casey Hoole v Ethan Quinn | Brisbane International - Bri | 28% | 26% | **25%** | 18% |  |
@@ -205,9 +204,10 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 32% |  |
 | Sun 03 Jan 00:00 | Calvin Hemery v Ivan Gakhov | M25 Marrakech | 55% | 50% | **50%** | 55% |  |
 | Sun 03 Jan 00:40 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 92% |  |
-| Sun 03 Jan 01:00 | Daniil Medvedev v Denis Shapovalov | Brisbane International - Bri | 73% | 73% | **73%** | 70% |  |
-| Sun 03 Jan 01:00 | James Duckworth v Brandon Nakashima | Brisbane International - Bri | 21% | 21% | **20%** | 20% |  |
+| Sun 03 Jan 01:00 | Daniil Medvedev v Denis Shapovalov | Brisbane International - Bri | 73% | 76% | **76%** | 70% |  |
+| Sun 03 Jan 01:00 | James Duckworth v Brandon Nakashima | Brisbane International - Bri | 21% | 19% | **19%** | 20% |  |
+| Sun 03 Jan 01:00 | Sebastian Baez v Nuno Borges | Brisbane International - Bri | 26% | 26% | **26%** | 26% |  |
 
-Chances are for the first-named player. 65 matches in all.
+Chances are for the first-named player. 64 matches in all.
 
-Ledger: 1961 lines, last fingerprint `816df59d79fb29b8`.
+Ledger: 1969 lines, last fingerprint `e9ad6bf639bfe27a`.

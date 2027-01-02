@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Sat 02 Jan 00:15 UTC: 5470 prices read, 69 matches priced, 118 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Sat 02 Jan 00:21 UTC: 5454 prices read, 72 matches priced, 118 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -78,7 +78,7 @@ So far at Pinnacle: +0.49 units. Far too early to mean anything.
 
 An AI researches a match and gives its own chance before it sees a price or a number of ours. Then it weighs that against Genesis and the price, and bets only where its first opinion and its last both like the odds (`AI_BET_RULES.md`). One unit each, counted apart from everything above; the reasons stay on the owner's computer. **Not proven.**
 
-4 matches judged, 2 of them over (first mark at 1000). 1 settled bets at firms open to the UK (money mark at 1000).
+5 matches judged, 3 of them over (first mark at 1000). 1 settled bets at firms open to the UK (money mark at 1000).
 
 | Group | Settled | Won | Units | Return | Against the last price | Bets with a true last price |
 |---|---|---|---|---|---|---|
@@ -89,15 +89,15 @@ An AI researches a match and gives its own chance before it sees a price or a nu
 
 The groups share matches: never add them up.
 
-Forecasts on the finished ones, lower is better: price 0.3428, Genesis 0.3390, AI 0.3391. Before it saw any number, on 2: 0.3896, the price there 0.3428. The AI takes the favourite above the price in 50% of them.
+Forecasts on the finished ones, lower is better: price 0.4114, Genesis 0.4123, AI 0.4117. Before it saw any number, on 3: 0.4590, the price there 0.4114. The AI takes the favourite above the price in 33% of them.
 
 ## The AI layer, on trial
 
-A reader checks a few matches before the start and says FINE, LEAVE or LEAN (`AI_RULES.md`). It does not change rule LATE or its record. The reasons stay on the owner's computer, and the verdict is written here only once the match is over. **Not proven.** 5 checked, 3 of them over.
+A reader checks a few matches before the start and says FINE, LEAVE or LEAN (`AI_RULES.md`). It does not change rule LATE or its record. The reasons stay on the owner's computer, and the verdict is written here only once the match is over. **Not proven.** 6 checked, 4 of them over.
 
 | Verdict | Matches | With a settled LATE bet | Units of those bets |
 |---|---|---|---|
-| FINE | 3 | 3 | -1.57 |
+| FINE | 4 | 4 | -2.57 |
 | LEAVE | 0 | 0 | +0.00 |
 | LEAN | 0 | 0 | +0.00 |
 
@@ -107,9 +107,9 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.960 (5 of 81) | 0.967 (3 of 41) |
+| match winner | 0.959 (5 of 81) | 0.966 (3 of 41) |
 | set winner | 0.892 (0 of 91) | 0.897 (0 of 46) |
-| total games | 0.916 (2 of 190) | 0.919 (1 of 98) |
+| total games | 0.916 (0 of 190) | 0.918 (0 of 98) |
 | games handicap | 0.918 (0 of 201) | 0.921 (0 of 104) |
 | set handicap | 0.885 (0 of 106) | 0.886 (0 of 53) |
 | one player's games | 0.910 (2 of 168) | 0.911 (1 of 84) |
@@ -159,21 +159,21 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Sat 02 Jan 00:30 | Daniel Howard v Oscar Andrews | utr men utr ptt melbourne me | 22% | 22% | **22%** | - | price only: not a match our data can judge |
-| Sat 02 Jan 00:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 37% | **35%** | 32% |  |
+| Sat 02 Jan 00:30 | Daniel Howard v Oscar Andrews | utr men utr ptt melbourne me | 22% | 23% | **23%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 00:30 | Diane Parry v Emma Raducanu | United Cup - Australia | 34% | 29% | **28%** | 32% |  |
 | Sat 02 Jan 01:00 | Arthur Fery v Arthur Fils | United Cup - Australia | 19% | 19% | **19%** | 19% |  |
 | Sat 02 Jan 01:00 | Aziz Dougaz v Moez Echargui | M15 Bali | 56% | 48% | **48%** | 55% |  |
 | Sat 02 Jan 01:00 | Oksana Selekhmeteva v Monique Barry | ASB Classic - Auckland | 97% | 94% | **94%** | 96% |  |
 | Sat 02 Jan 01:00 | Nadia Podoroska v Robin Montgomery | ASB Classic - Auckland | 34% | 34% | **33%** | 32% |  |
 | Sat 02 Jan 01:00 | Ayla Aksu v Caroline Dolehide | ASB Classic - Auckland | 27% | 26% | **24%** | 23% |  |
-| Sat 02 Jan 01:00 | Stefano Travaglia v Toby Samuel | Brisbane International - Bri | 26% | 29% | **26%** | 23% |  |
-| Sat 02 Jan 01:00 | Soonwoo Kwon v Henrique Rocha | Brisbane International - Bri | 61% | 71% | **66%** | 58% |  |
+| Sat 02 Jan 01:00 | Stefano Travaglia v Toby Samuel | Brisbane International - Bri | 26% | 46% | **33%** | 23% |  |
+| Sat 02 Jan 01:00 | Soonwoo Kwon v Henrique Rocha | Brisbane International - Bri | 61% | 85% | **74%** | 58% |  |
 | Sat 02 Jan 01:30 | Rebecca Sramkova v Lucia Bronzetti | Brisbane International - Bri | 62% | 67% | **67%** | 64% |  |
 | Sat 02 Jan 02:00 | Alexandre Muller v Jacob Fearnley | Brisbane International - Bri | 24% | 27% | **27%** | 22% |  |
 | Sat 02 Jan 02:00 | Yunchaokete Bu v Cruz Hewitt | Brisbane International - Bri | 76% | 74% | **75%** | 80% |  |
 | Sat 02 Jan 02:00 | Grigor Dimitrov v Zachary Svajda | Brisbane International - Bri | 54% | 56% | **52%** | 48% |  |
 | Sat 02 Jan 02:00 | Clara Tauson v Elisabetta Cocciaretto | United Cup - Australia | 60% | 63% | **64%** | 62% |  |
-| Sat 02 Jan 02:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 20% | **19%** | 33% |  |
+| Sat 02 Jan 02:10 | Julia Grabher v Yeon Woo Ku | ASB Classic - Auckland | 59% | 16% | **15%** | 33% |  |
 | Sat 02 Jan 02:10 | Yui Ohwaki v Azusa Ishii | UTR PTT Saitama Women 01 | 35% | 35% | **35%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 02:30 | Emiliana Arango v Justina Mikulskyte | ASB Classic - Auckland | 79% | 79% | **78%** | 74% |  |
 | Sat 02 Jan 02:30 | Sara Sorribes Tormo v Lisa Pigato | ASB Classic - Auckland | 53% | 50% | **49%** | 45% |  |
@@ -195,11 +195,11 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 08:00 | Rikke de Koning v Ida Wobker | UTR PTT Arnhem Women 01 | 17% | 17% | **17%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 08:00 | Diana Marcinkevica v Stephanie Judith Visscher | UTR PTT Arnhem Women 01 | 17% | 18% | **18%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 09:00 | Yulia Putintseva v Coco Gauff | United Cup - Australia | 11% | 11% | **11%** | 12% |  |
+| Sat 02 Jan 10:30 | Zejda Veljacic v Danique Havermans | UTR PTT Arnhem Women 01 | 25% | 25% | **25%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 10:30 | Charlotte van Zonneveld v Fleur Sprengers | UTR PTT Arnhem Women 01 | 81% | 81% | **81%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 11:00 | Maria Sholokhova v Ada Kumru | W15 Monastir | 67% | 62% | **62%** | 67% |  |
 | Sat 02 Jan 11:00 | Amarni Banks v Astrid Cirotte | W15 Monastir | 81% | 79% | **78%** | 63% |  |
-| Sat 02 Jan 11:00 | Gabriele Bosio v Kasra Rahmani | M15 Monastir | 18% | 18% | **20%** | 30% |  |
-| Sat 02 Jan 11:00 | Toufik Sahtali v Hazem Naw | M15 Monastir | 34% | 32% | **34%** | 41% |  |
 
-Chances are for the first-named player. 69 matches in all.
+Chances are for the first-named player. 72 matches in all.
 
-Ledger: 1879 lines, last fingerprint `07306b27d6f7368d`.
+Ledger: 1887 lines, last fingerprint `a6e24eff820d46ee`.

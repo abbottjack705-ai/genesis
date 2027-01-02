@@ -2,7 +2,8 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Sat 02 Jan 11:49 UTC: 5148 prices read, 96 matches priced, 118 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Sat 02 Jan 11:55 UTC: 5166 prices read, 95 matches priced, 118 matches with a player we do not know. Learnt from results up to 2026-12-25.
+**Failed this round (tried again next round):** ratings.
 
 ## Worth taking now, at any UK firm
 
@@ -94,11 +95,11 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 | | smarkets | the best of them |
 |---|---|---|
 | match winner | 0.971 (3 of 44) | 0.977 (3 of 22) |
-| set winner | 0.889 (0 of 48) | 0.895 (0 of 24) |
-| total games | 0.913 (0 of 156) | 0.917 (0 of 78) |
-| games handicap | 0.913 (2 of 155) | 0.917 (1 of 78) |
-| set handicap | 0.880 (0 of 76) | 0.882 (0 of 38) |
-| one player's games | 0.913 (4 of 40) | 0.914 (2 of 20) |
+| set winner | 0.894 (0 of 46) | 0.901 (0 of 23) |
+| total games | 0.913 (0 of 136) | 0.917 (0 of 68) |
+| games handicap | 0.913 (2 of 140) | 0.917 (1 of 70) |
+| set handicap | 0.879 (0 of 72) | 0.880 (0 of 36) |
+| one player's games | 0.913 (4 of 32) | 0.914 (2 of 16) |
 
 ## Watched, not bet
 
@@ -145,8 +146,8 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 
 | Starts (UTC) | Match | Where | First price | Price now | We say | Sport only | |
 |---|---|---|---|---|---|---|---|
-| Sat 02 Jan 12:00 | Kirill Kivattsev v Tiago Pereira | M25 Marrakech | 27% | 15% | **15%** | 23% |  |
-| Sat 02 Jan 13:00 | Ida Clement v Laurie Barendse | UTR PTT Arnhem Women 01 | 26% | 33% | **33%** | - | price only: not a match our data can judge |
+| Sat 02 Jan 12:00 | Kirill Kivattsev v Tiago Pereira | M25 Marrakech | 27% | 10% | **10%** | 23% |  |
+| Sat 02 Jan 13:10 | Ida Clement v Laurie Barendse | UTR PTT Arnhem Women 01 | 26% | 33% | **33%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 13:15 | Philipp Bosse v Maas Schotanus | UTR PTT Arnhem Men 01 | 82% | 82% | **82%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 15:00 | Erkezhan Arystanbekova v Kenna Erickson | UTR PTT Waco Women 01 | 74% | 74% | **74%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 15:00 | Tomas Jirousek v Michael Bassem Sobhy | UTR PTT Waco Men 01 | 73% | 71% | **71%** | - | price only: not a match our data can judge |
@@ -176,8 +177,8 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sun 03 Jan 00:00 | Benjamin Bonzi v Jacob Fearnley | Brisbane International - Bri | 42% | 42% | **41%** | 39% |  |
 | Sun 03 Jan 00:00 | Alexander Zverev v Adolfo Daniel Vallejo | Brisbane International - Bri | 92% | 92% | **92%** | 88% |  |
 | Sun 03 Jan 00:40 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 92% |  |
-| Sun 03 Jan 00:40 | Thomas Fancutt v Jake Delaney | Canberra Challenger | 32% | 33% | **33%** | 32% |  |
-| Sun 03 Jan 00:40 | Chen Dong v Marat Sharipov | Canberra Challenger | 6% | 5% | **4%** | 4% |  |
+| Sun 03 Jan 00:40 | Thomas Fancutt v Jake Delaney | Canberra Challenger | 32% | 33% | **32%** | 32% |  |
+| Sun 03 Jan 00:40 | Chen Dong v Marat Sharipov | Canberra Challenger | 6% | 6% | **6%** | 4% |  |
 | Sun 03 Jan 00:40 | Sascha Gueymard Wayenburg v Mustafa Ege Sik | Canberra Challenger | 92% | 93% | **93%** | 96% |  |
 | Sun 03 Jan 01:00 | Quentin Halys v Arthur Rinderknech | Brisbane International - Bri | 52% | 51% | **50%** | 49% |  |
 | Sun 03 Jan 01:00 | Ugo Humbert v Ignacio Buse | Brisbane International - Bri | 66% | 64% | **64%** | 60% |  |
@@ -186,6 +187,6 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sun 03 Jan 01:00 | Daria Kasatkina v Kamilla Rakhimova | Brisbane International - Bri | 50% | 49% | **48%** | 43% |  |
 | Sun 03 Jan 01:00 | Tomas Machac v Learner Tien | Brisbane International - Bri | 40% | 40% | **39%** | 36% |  |
 
-Chances are for the first-named player. 96 matches in all.
+Chances are for the first-named player. 95 matches in all.
 
-Ledger: 2474 lines, last fingerprint `7eba42bdacf2ee77`.
+Ledger: 2477 lines, last fingerprint `1cacf4e324d13b42`.

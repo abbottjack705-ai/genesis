@@ -8,10 +8,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 11:00 | Tiago Pereira | Kirill Kivattsev | 1.7 | 4.45 | 19.83 | - | - | - |  |  |  |
 | Sat 02 Jan 11:00 | Alexander Shevchenko | Ben Shelton | 5.0 | 1.27 | 1.90 | 3.41 | 10.55 | - | 1.28 | 2.25 | 4.79 |
 | Sat 02 Jan 11:00 | Ben Shelton | Alexander Shevchenko | 9.5 | 1.04 | 1.16 | 1.42 | 2.25 | 7.17 |  |  |  |
-| Sat 02 Jan 11:00 | Gabriele Bosio | Kasra Rahmani | 1.4 | 6.32 | 37.65 | - | - | - | - | - | - |
-| Sat 02 Jan 11:00 | Kasra Rahmani | Gabriele Bosio | 1.6 | 4.63 | 22.04 | - | - | - |  |  |  |
-| Sat 02 Jan 11:00 | Maria Sholokhova | Ada Kumru | 0.8 | 14.48 | - | - | - | - | - | - | - |
-| Sat 02 Jan 11:00 | Ada Kumru | Maria Sholokhova | 1.0 | 8.26 | - | - | - | - |  |  |  |
+| Sat 02 Jan 11:00 | Maria Sholokhova | Ada Kumru | 0.8 | 14.86 | - | - | - | - | - | - | - |
+| Sat 02 Jan 11:00 | Ada Kumru | Maria Sholokhova | 1.1 | 7.25 | 44.93 | - | - | - |  |  |  |
 | Sat 02 Jan 22:00 | Anna Siskova | Mary Stoiana | 2.3 | 2.52 | 7.13 | 24.93 | - | - | - | - | - |
 | Sat 02 Jan 22:00 | Mary Stoiana | Anna Siskova | 1.0 | 9.78 | - | - | - | - |  |  |  |
 | Sat 02 Jan 22:00 | Guiomar Maristany Zuleta De Reales | Mai Hontama | 1.4 | 5.00 | 23.98 | - | - | - | - | - | - |
@@ -28,8 +26,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 23:00 | Hayden Jones | Inaki Montes-de la Torre | 4.2 | 1.42 | 2.41 | 4.91 | 18.82 | - |  |  |  |
 | Sat 02 Jan 23:00 | Alexander Donski | Daniil Glinka | 11.5 | 1.02 | 1.09 | 1.25 | 1.72 | 4.26 | 1.07 | 1.34 | 1.99 |
 | Sat 02 Jan 23:00 | Daniil Glinka | Alexander Donski | 9.6 | 1.04 | 1.15 | 1.42 | 2.21 | 6.92 |  |  |  |
-| Sat 02 Jan 23:00 | Ilya Ivashka | Joshua Charlton | 7.8 | 1.08 | 1.29 | 1.75 | 3.29 | 14.08 | 1.27 | 2.19 | 4.54 |
-| Sat 02 Jan 23:00 | Joshua Charlton | Ilya Ivashka | 7.0 | 1.11 | 1.37 | 1.97 | 4.09 | 20.37 |  |  |  |
+| Sat 02 Jan 23:00 | Ilya Ivashka | Joshua Charlton | 7.8 | 1.08 | 1.28 | 1.74 | 3.28 | 13.95 | 1.26 | 2.18 | 4.51 |
+| Sat 02 Jan 23:00 | Joshua Charlton | Ilya Ivashka | 7.1 | 1.11 | 1.37 | 1.96 | 4.06 | 20.18 |  |  |  |
 | Sat 02 Jan 23:00 | Kilian Feldbausch | Lachlan James McFadzean | 5.2 | 1.25 | 1.83 | 3.20 | 9.32 | - | 2.80 | 10.44 | 43.69 |
 | Sat 02 Jan 23:00 | Lachlan James McFadzean | Kilian Feldbausch | 3.2 | 1.81 | 3.91 | 10.20 | - | - |  |  |  |
 | Sat 02 Jan 23:00 | Philip Henning | Charlie Camus | 6.9 | 1.11 | 1.40 | 2.03 | 4.32 | 22.03 | 1.73 | 4.29 | 12.24 |
@@ -40,8 +38,8 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sat 02 Jan 23:00 | Harrison Satara | Federico Agustin Gomez | 7.3 | 1.10 | 1.34 | 1.89 | 3.81 | 18.12 |  |  |  |
 | Sat 02 Jan 23:00 | Remy Bertola | Ymerali Ibraimi | 6.4 | 1.14 | 1.48 | 2.25 | 5.17 | 29.69 | 1.92 | 5.27 | 16.47 |
 | Sat 02 Jan 23:00 | Ymerali Ibraimi | Remy Bertola | 3.9 | 1.51 | 2.72 | 5.96 | 25.49 | - |  |  |  |
-| Sat 02 Jan 23:00 | Sascha Gueymard Wayenburg | Mustafa Ege Sik | 10.1 | 1.03 | 1.13 | 1.36 | 2.06 | 6.08 | 1.32 | 2.43 | 5.37 |
-| Sat 02 Jan 23:00 | Mustafa Ege Sik | Sascha Gueymard Wayenburg | 4.0 | 1.49 | 2.65 | 5.74 | 24.05 | - |  |  |  |
+| Sat 02 Jan 23:00 | Sascha Gueymard Wayenburg | Mustafa Ege Sik | 10.2 | 1.03 | 1.13 | 1.36 | 2.04 | 5.97 | 1.31 | 2.40 | 5.26 |
+| Sat 02 Jan 23:00 | Mustafa Ege Sik | Sascha Gueymard Wayenburg | 4.0 | 1.48 | 2.63 | 5.65 | 23.45 | - |  |  |  |
 | Sat 02 Jan 23:30 | Caroline Dolehide | Oksana Selekhmeteva | 2.3 | 2.48 | 6.92 | 23.95 | - | - | 23.28 | - | - |
 | Sat 02 Jan 23:30 | Oksana Selekhmeteva | Caroline Dolehide | 1.8 | 3.40 | 12.21 | - | - | - |  |  |  |
 | Sat 02 Jan 23:30 | Lisa Pigato | Aishi Das | 1.8 | 3.50 | 12.64 | - | - | - | 15.03 | - | - |
@@ -68,10 +66,10 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 00:00 | Jasmine Paolini | Anhelina Kalinina | 2.7 | 2.08 | 4.99 | 14.58 | - | - |  |  |  |
 | Sun 03 Jan 00:00 | Max Purcell | Henrique Rocha | 8.3 | 1.06 | 1.23 | 1.61 | 2.82 | 11.11 | 1.24 | 2.06 | 4.18 |
 | Sun 03 Jan 00:00 | Henrique Rocha | Max Purcell | 6.8 | 1.12 | 1.40 | 2.04 | 4.37 | 24.24 |  |  |  |
-| Sun 03 Jan 00:00 | Benjamin Bonzi | Jacob Fearnley | 5.9 | 1.18 | 1.59 | 2.55 | 6.46 | 47.18 | 1.37 | 2.62 | 6.13 |
-| Sun 03 Jan 00:00 | Jacob Fearnley | Benjamin Bonzi | 7.5 | 1.09 | 1.31 | 1.80 | 3.49 | 16.21 |  |  |  |
+| Sun 03 Jan 00:00 | Benjamin Bonzi | Jacob Fearnley | 5.9 | 1.18 | 1.59 | 2.54 | 6.43 | 46.85 | 1.37 | 2.62 | 6.11 |
+| Sun 03 Jan 00:00 | Jacob Fearnley | Benjamin Bonzi | 7.5 | 1.09 | 1.31 | 1.80 | 3.49 | 16.19 |  |  |  |
 | Sun 03 Jan 00:00 | Grigor Dimitrov | Lloyd Harris | 8.1 | 1.07 | 1.25 | 1.65 | 2.96 | 12.17 | 1.06 | 1.34 | 1.99 |
-| Sun 03 Jan 00:00 | Lloyd Harris | Grigor Dimitrov | 12.9 | 1.01 | 1.06 | 1.18 | 1.51 | 3.24 |  |  |  |
+| Sun 03 Jan 00:00 | Lloyd Harris | Grigor Dimitrov | 12.9 | 1.01 | 1.06 | 1.18 | 1.51 | 3.23 |  |  |  |
 | Sun 03 Jan 00:40 | Elise Mertens | Solana Sierra | 4.1 | 1.49 | 2.62 | 5.42 | 21.89 | - | 7.41 | - | - |
 | Sun 03 Jan 00:40 | Solana Sierra | Elise Mertens | 1.7 | 3.85 | 15.01 | - | - | - |  |  |  |
 | Sun 03 Jan 01:00 | Quentin Halys | Arthur Rinderknech | 12.7 | 1.01 | 1.06 | 1.18 | 1.52 | 3.32 | 1.02 | 1.14 | 1.44 |
@@ -104,43 +102,43 @@ Not bets. A price is only interesting when it is clearly **higher** than the fai
 | Sun 03 Jan 04:00 | Alycia Parks | Elena-Gabriela Ruse | 6.8 | 1.17 | 1.55 | 2.33 | 5.33 | 34.65 |  |  |  |
 | Sun 03 Jan 04:00 | Jaime Faria | Diego Dedura | 7.7 | 1.08 | 1.30 | 1.76 | 3.34 | 14.76 | 2.19 | 6.85 | 26.39 |
 | Sun 03 Jan 04:00 | Diego Dedura | Jaime Faria | 1.8 | 3.96 | 16.27 | - | - | - |  |  |  |
-| Sun 03 Jan 04:00 | Moez Echargui | Manas Dhamne | 3.0 | 1.91 | 4.32 | 11.99 | - | - | 26.35 | - | - |
-| Sun 03 Jan 04:00 | Manas Dhamne | Moez Echargui | 1.1 | 9.57 | - | - | - | - |  |  |  |
-| Sun 03 Jan 05:00 | Coleman Wong | Martin Landaluce | 10.8 | 1.03 | 1.11 | 1.30 | 1.85 | 4.94 | 1.18 | 1.81 | 3.37 |
-| Sun 03 Jan 05:00 | Martin Landaluce | Coleman Wong | 5.6 | 1.20 | 1.68 | 2.78 | 7.54 | - |  |  |  |
-| Sun 03 Jan 05:00 | Lorenzo Musetti | Terence Atmane | 4.4 | 1.37 | 2.23 | 4.38 | 16.04 | - | 1.93 | 5.33 | 17.94 |
-| Sun 03 Jan 05:00 | Terence Atmane | Lorenzo Musetti | 5.8 | 1.19 | 1.63 | 2.63 | 6.79 | 49.94 |  |  |  |
-| Sun 03 Jan 05:00 | Botic Van de Zandschulp | Sebastian Korda | 6.2 | 1.15 | 1.52 | 2.35 | 5.60 | 36.41 | 1.29 | 2.25 | 4.78 |
-| Sun 03 Jan 05:00 | Sebastian Korda | Botic Van de Zandschulp | 8.3 | 1.06 | 1.24 | 1.62 | 2.86 | 11.23 |  |  |  |
-| Sun 03 Jan 05:00 | Jaume Munar | Miomir Kecmanovic | 7.8 | 1.08 | 1.28 | 1.73 | 3.25 | 14.23 | 1.61 | 3.71 | 10.60 |
-| Sun 03 Jan 05:00 | Miomir Kecmanovic | Jaume Munar | 3.8 | 1.53 | 2.81 | 6.32 | 29.67 | - |  |  |  |
-| Sun 03 Jan 05:00 | Alex Molcan | Valentin Vacherot | 4.3 | 1.39 | 2.30 | 4.62 | 17.73 | - | 1.16 | 1.72 | 3.08 |
+| Sun 03 Jan 04:00 | Moez Echargui | Manas Dhamne | 3.0 | 1.90 | 4.25 | 11.72 | - | - | 25.74 | - | - |
+| Sun 03 Jan 04:00 | Manas Dhamne | Moez Echargui | 1.1 | 9.59 | - | - | - | - |  |  |  |
+| Sun 03 Jan 05:00 | Coleman Wong | Martin Landaluce | 10.8 | 1.03 | 1.11 | 1.29 | 1.85 | 4.93 | 1.18 | 1.81 | 3.37 |
+| Sun 03 Jan 05:00 | Martin Landaluce | Coleman Wong | 5.6 | 1.20 | 1.68 | 2.78 | 7.52 | - |  |  |  |
+| Sun 03 Jan 05:00 | Lorenzo Musetti | Terence Atmane | 4.4 | 1.37 | 2.22 | 4.36 | 15.91 | - | 1.92 | 5.28 | 17.75 |
+| Sun 03 Jan 05:00 | Terence Atmane | Lorenzo Musetti | 5.8 | 1.18 | 1.62 | 2.62 | 6.74 | 49.38 |  |  |  |
+| Sun 03 Jan 05:00 | Botic Van de Zandschulp | Sebastian Korda | 6.2 | 1.15 | 1.52 | 2.35 | 5.61 | 36.52 | 1.29 | 2.26 | 4.79 |
+| Sun 03 Jan 05:00 | Sebastian Korda | Botic Van de Zandschulp | 8.3 | 1.06 | 1.24 | 1.62 | 2.87 | 11.29 |  |  |  |
+| Sun 03 Jan 05:00 | Jaume Munar | Miomir Kecmanovic | 7.8 | 1.08 | 1.28 | 1.73 | 3.24 | 14.23 | 1.61 | 3.70 | 10.55 |
+| Sun 03 Jan 05:00 | Miomir Kecmanovic | Jaume Munar | 3.8 | 1.53 | 2.79 | 6.25 | 29.21 | - |  |  |  |
+| Sun 03 Jan 05:00 | Alex Molcan | Valentin Vacherot | 4.3 | 1.39 | 2.30 | 4.62 | 17.71 | - | 1.16 | 1.72 | 3.08 |
 | Sun 03 Jan 05:00 | Valentin Vacherot | Alex Molcan | 12.7 | 1.01 | 1.06 | 1.18 | 1.53 | 3.34 |  |  |  |
 | Sun 03 Jan 05:00 | Tallon Griekspoor | Alex Michelsen | 8.6 | 1.06 | 1.21 | 1.56 | 2.67 | 9.93 | 1.19 | 1.84 | 3.45 |
 | Sun 03 Jan 05:00 | Alex Michelsen | Tallon Griekspoor | 7.7 | 1.08 | 1.29 | 1.76 | 3.34 | 14.92 |  |  |  |
-| Sun 03 Jan 05:00 | Zhizhen Zhang | Juncheng Shang | 11.2 | 1.02 | 1.09 | 1.26 | 1.76 | 4.46 | 1.16 | 1.75 | 3.18 |
-| Sun 03 Jan 05:00 | Juncheng Shang | Zhizhen Zhang | 5.5 | 1.21 | 1.69 | 2.82 | 7.71 | - |  |  |  |
+| Sun 03 Jan 05:00 | Zhizhen Zhang | Juncheng Shang | 11.2 | 1.02 | 1.09 | 1.26 | 1.76 | 4.45 | 1.16 | 1.75 | 3.17 |
+| Sun 03 Jan 05:00 | Juncheng Shang | Zhizhen Zhang | 5.5 | 1.21 | 1.69 | 2.81 | 7.70 | - |  |  |  |
+| Sun 03 Jan 05:00 | Roman Safiullin | Zizou Bergs | 5.8 | 1.18 | 1.62 | 2.62 | 6.80 | - | 1.34 | 2.50 | 5.70 |
+| Sun 03 Jan 05:00 | Zizou Bergs | Roman Safiullin | 7.9 | 1.07 | 1.27 | 1.70 | 3.12 | 13.30 |  |  |  |
 | Sun 03 Jan 05:30 | Magdalena Frech | Nikola Bartunkova | 2.5 | 2.31 | 6.09 | 19.65 | - | - | 4.11 | 21.17 | - |
 | Sun 03 Jan 05:30 | Nikola Bartunkova | Magdalena Frech | 4.8 | 1.36 | 2.17 | 4.05 | 13.74 | - |  |  |  |
 | Sun 03 Jan 06:30 | Emma Raducanu | Talia Gibson | 6.4 | 1.19 | 1.62 | 2.50 | 5.98 | 42.95 | 1.84 | 4.58 | 17.74 |
 | Sun 03 Jan 06:30 | Talia Gibson | Emma Raducanu | 4.8 | 1.35 | 2.13 | 3.93 | 13.07 | - |  |  |  |
 | Sun 03 Jan 07:00 | Otto Virtanen | Ethan Quinn | 10.3 | 1.03 | 1.12 | 1.33 | 1.97 | 5.61 | 1.14 | 1.67 | 2.95 |
 | Sun 03 Jan 07:00 | Ethan Quinn | Otto Virtanen | 7.0 | 1.11 | 1.37 | 1.97 | 4.12 | 22.00 |  |  |  |
-| Sun 03 Jan 07:30 | Titouan Droguet | Nishesh Basavareddy | 11.4 | 1.02 | 1.09 | 1.25 | 1.72 | 4.28 | 1.19 | 1.86 | 3.51 |
-| Sun 03 Jan 07:30 | Nishesh Basavareddy | Titouan Droguet | 4.7 | 1.32 | 2.05 | 3.85 | 13.16 | - |  |  |  |
+| Sun 03 Jan 07:30 | Titouan Droguet | Nishesh Basavareddy | 11.4 | 1.02 | 1.09 | 1.25 | 1.73 | 4.29 | 1.19 | 1.86 | 3.51 |
+| Sun 03 Jan 07:30 | Nishesh Basavareddy | Titouan Droguet | 4.7 | 1.31 | 2.04 | 3.82 | 12.96 | - |  |  |  |
 | Sun 03 Jan 11:00 | Rinky Hijikata | Arthur Fery | 4.2 | 1.42 | 2.41 | 4.95 | 19.87 | - | 2.15 | 6.64 | 25.75 |
 | Sun 03 Jan 11:00 | Arthur Fery | Rinky Hijikata | 5.3 | 1.23 | 1.76 | 3.01 | 8.61 | - |  |  |  |
-| Sun 03 Jan 12:00 | Elisabetta Cocciaretto | Victoria Mboko | 1.1 | 7.12 | 43.56 | - | - | - | 7.43 | - | - |
-| Sun 03 Jan 12:00 | Victoria Mboko | Elisabetta Cocciaretto | 4.6 | 1.38 | 2.25 | 4.28 | 15.00 | - |  |  |  |
-| Sun 03 Jan 13:10 | Felix Auger-Aliassime | Flavio Cobolli | 9.8 | 1.04 | 1.14 | 1.38 | 2.12 | 6.43 | 1.27 | 2.18 | 4.58 |
-| Sun 03 Jan 13:10 | Flavio Cobolli | Felix Auger-Aliassime | 4.8 | 1.29 | 1.98 | 3.64 | 11.93 | - |  |  |  |
-| Sun 03 Jan 23:00 | Federico Cina | Nicolai Budkov Kjaer | 6.8 | 1.12 | 1.40 | 2.04 | 4.39 | 24.39 | 1.34 | 2.49 | 5.68 |
-| Sun 03 Jan 23:00 | Nicolai Budkov Kjaer | Federico Cina | 6.9 | 1.11 | 1.39 | 2.01 | 4.24 | 22.97 |  |  |  |
-| Sun 03 Jan 23:00 | Dusan Lajovic | Corentin Moutet | 3.8 | 1.54 | 2.84 | 6.40 | 30.06 | - | 2.56 | 9.29 | 42.46 |
-| Sun 03 Jan 23:00 | Corentin Moutet | Dusan Lajovic | 4.9 | 1.29 | 1.95 | 3.55 | 11.37 | - |  |  |  |
-| Sun 03 Jan 23:00 | Gustavo Heide | Maxim Mrva | 7.5 | 1.09 | 1.32 | 1.82 | 3.55 | 16.72 | 1.21 | 1.93 | 3.74 |
-| Sun 03 Jan 23:00 | Maxim Mrva | Gustavo Heide | 8.3 | 1.06 | 1.23 | 1.61 | 2.84 | 11.19 |  |  |  |
-| Sun 03 Jan 23:00 | Nicolas Mejia | Matthew Dellavedova | 5.8 | 1.18 | 1.62 | 2.60 | 6.75 | - | 1.55 | 3.45 | 9.50 |
-| Sun 03 Jan 23:00 | Matthew Dellavedova | Nicolas Mejia | 6.1 | 1.16 | 1.54 | 2.39 | 5.80 | 39.72 |  |  |  |
+| Sun 03 Jan 12:00 | Elisabetta Cocciaretto | Victoria Mboko | 1.1 | 7.08 | 43.24 | - | - | - | 7.39 | - | - |
+| Sun 03 Jan 12:00 | Victoria Mboko | Elisabetta Cocciaretto | 4.6 | 1.38 | 2.25 | 4.26 | 14.93 | - |  |  |  |
+| Sun 03 Jan 13:10 | Felix Auger-Aliassime | Flavio Cobolli | 9.9 | 1.04 | 1.14 | 1.38 | 2.11 | 6.41 | 1.27 | 2.18 | 4.56 |
+| Sun 03 Jan 13:10 | Flavio Cobolli | Felix Auger-Aliassime | 4.8 | 1.29 | 1.98 | 3.63 | 11.89 | - |  |  |  |
+| Sun 03 Jan 23:00 | Federico Cina | Nicolai Budkov Kjaer | 6.8 | 1.12 | 1.40 | 2.04 | 4.38 | 24.29 | 1.34 | 2.49 | 5.67 |
+| Sun 03 Jan 23:00 | Nicolai Budkov Kjaer | Federico Cina | 6.9 | 1.11 | 1.39 | 2.01 | 4.24 | 22.98 |  |  |  |
+| Sun 03 Jan 23:00 | Nicolas Mejia | Matthew Dellavedova | 5.8 | 1.18 | 1.62 | 2.61 | 6.75 | - | 1.55 | 3.44 | 9.45 |
+| Sun 03 Jan 23:00 | Matthew Dellavedova | Nicolas Mejia | 6.1 | 1.16 | 1.53 | 2.38 | 5.76 | 39.21 |  |  |  |
+| Sun 03 Jan 23:00 | Pavel Kotov | Tristan Schoolkate | 9.9 | 1.03 | 1.14 | 1.38 | 2.09 | 6.29 | 1.06 | 1.33 | 1.98 |
+| Sun 03 Jan 23:00 | Tristan Schoolkate | Pavel Kotov | 11.1 | 1.02 | 1.10 | 1.27 | 1.78 | 4.58 |  |  |  |
 | Sun 03 Jan 23:00 | Giovanni Mpetshi Perricard | Edward Winter | 18.1 | 1.00 | 1.02 | 1.06 | 1.18 | 1.79 | 1.06 | 1.32 | 1.95 |
-| Sun 03 Jan 23:00 | Edward Winter | Giovanni Mpetshi Perricard | 3.3 | 1.77 | 3.73 | 9.65 | - | - |  |  |  |
+| Sun 03 Jan 23:00 | Edward Winter | Giovanni Mpetshi Perricard | 3.2 | 1.77 | 3.74 | 9.69 | - | - |  |  |  |

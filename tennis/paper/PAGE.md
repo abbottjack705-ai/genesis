@@ -2,7 +2,7 @@
 
 Paper only. **Nothing here is a proven winner.** Every line below comes from the ledger, which can only grow.
 
-Last round Sat 02 Jan 02:05 UTC: 5692 prices read, 60 matches priced, 115 matches with a player we do not know. Learnt from results up to 2026-12-25.
+Last round Sat 02 Jan 02:12 UTC: 5698 prices read, 61 matches priced, 112 matches with a player we do not know. Learnt from results up to 2026-12-25.
 
 ## Worth taking now, at any UK firm
 
@@ -116,7 +116,7 @@ What one unit is worth on average at each firm, on lines Pinnacle quotes too, od
 
 | | smarkets | the best of them |
 |---|---|---|
-| match winner | 0.952 (2 of 51) | 0.961 (1 of 26) |
+| match winner | 0.951 (2 of 51) | 0.960 (1 of 26) |
 | set winner | 0.892 (0 of 58) | 0.899 (0 of 29) |
 | total games | 0.916 (0 of 134) | 0.918 (0 of 70) |
 | games handicap | 0.918 (0 of 148) | 0.920 (0 of 78) |
@@ -198,17 +198,17 @@ Same line, same moment; ours is made without seeing the price it is compared wit
 | Sat 02 Jan 11:00 | Maria Sholokhova v Ada Kumru | W15 Monastir | 67% | 62% | **62%** | 67% |  |
 | Sat 02 Jan 11:00 | Alexander Shevchenko v Ben Shelton | United Cup - Australia | 13% | 13% | **13%** | 16% |  |
 | Sat 02 Jan 11:00 | Gabriele Bosio v Kasra Rahmani | M15 Monastir | 18% | 18% | **20%** | 30% |  |
+| Sat 02 Jan 12:00 | Ida Clement v Laurie Barendse | UTR PTT Arnhem Women 01 | 26% | 27% | **27%** | - | price only: not a match our data can judge |
 | Sat 02 Jan 23:30 | Tomas Martin Etcheverry v Alexander Blockx | United Cup - Australia | 40% | 39% | **39%** | 32% |  |
 | Sun 03 Jan 00:00 | Calvin Hemery v Ivan Gakhov | M25 Marrakech | 55% | 50% | **50%** | 55% |  |
 | Sun 03 Jan 00:40 | Elise Mertens v Solana Sierra | United Cup - Australia | 88% | 88% | **89%** | 92% |  |
 | Sun 03 Jan 01:00 | Daniil Medvedev v Denis Shapovalov | Brisbane International - Bri | 73% | 76% | **76%** | 70% |  |
-| Sun 03 Jan 01:00 | Sebastian Baez v Nuno Borges | Brisbane International - Bri | 26% | 26% | **26%** | 26% |  |
 | Sun 03 Jan 01:00 | James Duckworth v Brandon Nakashima | Brisbane International - Bri | 21% | 19% | **19%** | 20% |  |
+| Sun 03 Jan 01:00 | Sebastian Baez v Nuno Borges | Brisbane International - Bri | 26% | 25% | **25%** | 26% |  |
 | Sun 03 Jan 01:00 | Alex de Minaur v Thiago Agustin Tirante | Brisbane International - Bri | 79% | 79% | **78%** | 73% |  |
-| Sun 03 Jan 01:00 | Quentin Halys v Arthur Rinderknech | Brisbane International - Bri | 53% | 54% | **53%** | 49% |  |
 | Sun 03 Jan 01:00 | Tomas Machac v Learner Tien | Brisbane International - Bri | 41% | 41% | **40%** | 36% |  |
-| Sun 03 Jan 01:00 | Ugo Humbert v Ignacio Buse | Brisbane International - Bri | 68% | 68% | **68%** | 60% |  |
+| Sun 03 Jan 01:00 | Jaime Faria v Diego Dedura | Brisbane International - Bri | 73% | 76% | **76%** | 79% |  |
 
-Chances are for the first-named player. 60 matches in all.
+Chances are for the first-named player. 61 matches in all.
 
-Ledger: 1990 lines, last fingerprint `1aa388aaeff27af0`.
+Ledger: 1991 lines, last fingerprint `fd56af32d558ccc1`.
